@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Las tres ecuaciones · 1 Técpatl</title>
+<style>
+:root{ /* obsidiana y jade; una columna en el teléfono, dos en pantalla ancha */
+ --bg:#f2f3ef; --card:#ffffff; --ink:#15181a; --muted:#5b6461; --line:#d9ddd6;
+ --jade:#1d6f62; --ocre:#b77a1f; --cinabrio:#b3392b;
+ --q0:#3b4245; --q1:#3f6c8f; --q2:#b3392b; --q3:#c9b98f;
+ --display:"Spectral",Georgia,serif; --body:"Public Sans",system-ui,sans-serif;
+ color-scheme:light;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --bg:#0f1213; --card:#171b1c; --ink:#e7ebe6; --muted:#9aa5a0; --line:#2b3234;
+ --jade:#4fb3a1; --ocre:#e0a64a; --cinabrio:#e0675a; --q0:#59636a; --q1:#5d8fb6; --q2:#c8574a; --q3:#a89a72; color-scheme:dark;}}
+:root[data-theme="dark"]{--bg:#0f1213; --card:#171b1c; --ink:#e7ebe6; --muted:#9aa5a0; --line:#2b3234;
+ --jade:#4fb3a1; --ocre:#e0a64a; --cinabrio:#e0675a; --q0:#59636a; --q1:#5d8fb6; --q2:#c8574a; --q3:#a89a72; color-scheme:dark;}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--body)}
+main{max-width:1080px;margin:0 auto;padding:16px;display:grid;gap:16px;grid-template-columns:1fr}
+@media (min-width:860px){main{grid-template-columns:1fr 1fr}.ancho{grid-column:1/-1}}
+header{grid-column:1/-1}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:28px} h2{font-size:20px;margin-bottom:8px}
+.sub{color:var(--muted);margin:4px 0 0;max-width:65ch}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
+.form{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+label{display:grid;gap:4px;font-size:12px;color:var(--muted)}
+input,select,button{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 8px}
+button{cursor:pointer;background:var(--card)} button:hover{border-color:var(--jade)}
+button.pri{background:var(--jade);color:var(--card);border-color:var(--jade)}
+:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+.botones{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.nombre{font-family:var(--display);font-size:40px;line-height:1.1;margin:4px 0}
+.glosa{color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td,th{padding:6px 4px;border-top:1px solid var(--line);vertical-align:top;text-align:left}
+th{font-weight:600;color:var(--muted);font-size:12px}
+td:first-child{color:var(--muted);width:42%}
+.chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;border:1px solid var(--line);margin:2px 4px 2px 0}
+.chip.si{border-color:var(--jade);color:var(--jade)} .chip.no{border-color:var(--ocre);color:var(--ocre)}
+.nota{font-size:12px;color:var(--muted);max-width:70ch}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--ink);font-family:var(--body)}
+.fig{max-width:420px;margin:0 auto}
+.scroll{overflow-x:auto}
+.leyenda{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin:6px 0}
+.lista{margin:0;padding-left:18px;display:grid;gap:8px;max-width:70ch}
+.ok{color:var(--jade);font-weight:700}.mal{color:var(--cinabrio);font-weight:700}
+.pt{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle;margin-right:4px}
+.fila{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:6px 0 10px}
+h3{font-family:var(--display);font-size:16px;margin:16px 0 6px}
+.lc{margin:4px 0 10px}
+select,input{max-width:100%}
+.fila label{flex:1 1 220px;min-width:0;max-width:100%;grid-template-columns:minmax(0,1fr)}
+.fila select{width:100%;min-width:0}
+#derivaC td,#derivaC th,#derivaP td,#derivaP th,#escTab td,#escTab th,#escE td,#escE th,#tresTab td,#tresTab th{font-size:12px}
+#derivaC td:first-child,#derivaP td:first-child,#escTab td:first-child,#escE td:first-child,#tresTab td:first-child{width:auto;min-width:9em}
+#derivaC td:not(:first-child){text-align:center}
+.ecuaciones{font-family:"Cambria Math",Cambria,serif;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.7em 1em;margin:.8em 0;line-height:1.7}
+.tabla3 td,.tabla3 th{font-size:12.5px}
+.tabla3 td:first-child{width:auto;min-width:8em}
+#ruedasTab td,#ruedasTab th,#ruedaTab td,#ruedaTab th{font-size:12.5px}
+#ruedasTab td:first-child,#ruedaTab td:first-child{width:auto}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <h1>Las tres ecuaciones</h1>
+ <p class="sub">Un modelo visual de cómo trabajan juntas la cuenta del norte, la del sur y la del ecuador. Cada rueda es una cuenta; en el centro gira el engrane que las corrige a las tres, el nodo de la Luna, y alrededor el anillo lento de la precesión. Elige una fecha o pon a correr el tiempo. Según <em>1 Técpatl · La ecuación unificada de Anáhuac</em>, tesis IV, de Hugo Muñoz Ortiz.</p>
+</header>
+<section class="ancho">
+ <div class="form">
+  <label for="dia">Día<input id="dia" type="number" min="1" max="31"></label>
+  <label for="mes">Mes<select id="mes"></select></label>
+  <label for="anio">Año<input id="anio" type="number" min="1" max="99999"></label>
+  <label for="era">Era<select id="era"><option value="dC">d. C.</option><option value="aC">a. C.</option></select></label>
+ </div>
+ <div class="botones">
+  <button id="ahora" class="pri">Hoy</button><button id="play">▶ Correr</button>
+  <label style="display:flex;gap:6px;align-items:center">Paso <select id="paso"><option value="1">un día</option><option value="27">un mes de las estrellas</option><option value="365" selected>un año</option><option value="6939">19 años (rueda del sur)</option><option value="6798">un giro del nodo (18.6 años)</option><option value="36524">un siglo</option></select></label>
+  <button id="d4">Ir al día 1 del ecuador (3432 a. C.)</button><button id="d1521">Ir al día doble (1521)</button><button id="d2024">Ir al cero del sur (2024)</button>
+ </div>
+ <div class="scroll"><div id="mecanismo" style="min-width:560px;max-width:720px;margin:auto"></div></div>
+ <div class="leyenda" id="bandas"></div>
+ <div class="leyenda" id="senales"></div>
+</section>
+<section class="ancho">
+ <h2>Las tres ecuaciones en esta fecha</h2>
+ <div class="scroll"><table id="ecTres"></table></div>
+ <p class="nota">Cómo leer el modelo. Cada rueda avanza con su propia cuenta: el norte por la cuenta de 260 (aguja roja) y el año E5 (anillo interior), el sur por la rueda de 254 vueltas de la Luna contra las Pléyades (aguja) y la noche de la vuelta (anillo interior), el ecuador por la rueda de 634 140 días (aguja) y el año E5 con su cenit en el día 24 (anillo interior, punto ocre). El engrane del centro gira hacia atrás, como el nodo, una vuelta cada 18.6 años; se pone rojo cuando el hueco de la Luna está abierto. Las tres bandas que lo unen a las ruedas dicen cómo lo lee cada cuenta: en los eclipses y contra las estrellas, 6 793.477 días; contra el Sol, 6 798.383. La diferencia es el anillo de afuera: la precesión, 25 772 años. Las señales de abajo se encienden cuando ocurre lo que cada cuenta vigila.</p>
+</section>
+<section class="ancho" id="unionSec">
+ <h2>Cómo encajan las tres cuentas</h2>
+ <p class="nota">Las tres ecuaciones no son una sola fórmula, ni tres sueltas. Hay uniones de tres clases. Una <b>igualdad</b> es la misma cosa vista desde dos lados: da el mismo número porque es el mismo engrane. Un <b>encaje exacto</b> son números enteros que cierran juntos sin error. Un <b>encaje aproximado</b> cierra con un error que se dice, y a veces el azar lo daría. Todo se calcula aquí, con la fecha elegida.</p>
+ <div class="fig" id="unionDia" style="max-width:640px"></div>
+ <div id="unionTab"></div>
+ <p class="nota"><b>En corto: sí cuadran, y hay una razón.</b> Las tres cuentas leen la misma pieza, el nodo de la Luna, cada una contra su propio cielo: el sur contra las estrellas (6 793.5 días), el ecuador contra el Sol (6 798.4, el hueco de la Luna) y el norte en los eclipses (tres medios años ≈ 2 × 260). Los 5 días de diferencia son la precesión, la misma que separa el año de las Pléyades del año del Sol. El norte y el ecuador son, además, la misma cuenta de días con el mismo año; sólo los separan los escalones del norte. Lo que une al sur con el norte en números enteros (1 815 × 260 ≈ 68 ruedas del sur) es un encaje débil. Repartir un astro a cada cuenta es cuestión de énfasis: Cusco también tiene su 260 del Sol. Lo exacto es que el nodo une a las tres.</p>
+</section>
+
+</main>
+
+<p class="nota" style="text-align:center;margin:20px 0">Las calculadoras: <a href="Cuenta_de_Anahuac_completa.html">Cuenta de Anáhuac (norte)</a> · <a href="Cuenta_del_Sur.html">Cuenta del Sur</a> · <a href="Cuenta_del_Ecuador.html">Cuenta del Ecuador</a> · <a href="Las_tres_ecuaciones.html">Las tres ecuaciones</a>. Ábrelas desde la misma carpeta para que los enlaces funcionen.<br>Obra completa, código y datos: edición v29 · DOI general: <a href="https://doi.org/10.5281/zenodo.24484100">doi.org/10.5281/zenodo.24484100</a> (v29: 10.5281/zenodo.24723921; v28: 10.5281/zenodo.24694695; v27: 10.5281/zenodo.24688523; v25: 10.5281/zenodo.24484101; v24: 10.5281/zenodo.24442174; anterior: v20, <a href="https://doi.org/10.5281/zenodo.24397561">doi.org/10.5281/zenodo.24397561</a>) · Hugo Muñoz Ortiz, Corazón de Obsidiana · CC BY 4.0</p>
+<script>
+// ===== Núcleo de la cuenta: las mismas fórmulas de la calculadora principal (E1–E7) =====
+const NAH=["Cipactli","Ehécatl","Calli","Cuetzpalin","Cóatl","Miquiztli","Mázatl","Tochtli","Atl","Itzcuintli","Ozomatli","Malinalli","Ácatl","Océlotl","Cuauhtli","Cozcacuauhtli","Ollin","Técpatl","Quiáhuitl","Xóchitl"];
+const GLOSA=["caimán","viento","casa","lagartija","serpiente","muerte","venado","conejo","agua","perro","mono","hierba","caña","jaguar","águila","zopilote","movimiento","pedernal","lluvia","flor"];
+const MAYA=["Imix","Ik'","Ak'bal","K'an","Chikchan","Kimi","Manik'","Lamat","Muluk","Ok","Chuwen","Eb","Ben","Ix","Men","Kib","Kaban","Etz'nab","Kawak","Ajaw"];
+const HAAB=["Pop","Wo","Sip","Sotz'","Sek","Xul","Yaxk'in","Mol","Ch'en","Yax","Sak","Keh","Mak","K'ank'in","Muwan","Pax","K'ayab","Kumk'u","Wayeb'"];
+const XIUH=["Atlcahualo","Tlacaxipehualiztli","Tozoztontli","Huey Tozoztli","Tóxcatl","Etzalcualiztli","Tecuilhuitontli","Huey Tecuilhuitl","Tlaxochimaco","Xócotl Huetzi","Ochpaniztli","Teotleco","Tepeílhuitl","Quecholli","Panquetzaliztli","Atemoztli","Títitl","Izcalli"];
+const MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const SOLES=[{s:13,n:"4 Océlotl"},{s:1,n:"4 Ehécatl"},{s:18,n:"4 Quiáhuitl"},{s:8,n:"4 Atl"},{s:16,n:"4 Ollin"}];
+const RUMBOS=[ // cuartos del reloj de los rumbos (sección 10.6), desde el ocaso
+ {r:"Mictlampa",d:"norte",tramo:"ocaso → medianoche",s:[1,5,9,13,17]},
+ {r:"Huitztlampa",d:"sur",tramo:"medianoche → alba",s:[3,7,11,15,19]},
+ {r:"Tlapcopa",d:"oriente",tramo:"alba → mediodía",s:[0,4,8,12,16]},
+ {r:"Cihuatlampa",d:"poniente",tramo:"mediodía → ocaso",s:[2,6,10,14,18]}];
+const mod=(a,m)=>((a%m)+m)%m;
+const JM1=568442, JS=2240622, J1=2276643, J2=4326484;
+// Fecha cristiana -> número de día juliano (juliano antes del 15 oct 1582, gregoriano después). Año astronómico (1 a.C. = 0).
+function jdn(y,m,d){const a=Math.floor((14-m)/12),Y=y+4800-a,M=m+12*a-3;
+ const greg=(y>1582)||(y===1582&&(m>10||(m===10&&d>=15)));
+ return greg? d+Math.floor((153*M+2)/5)+365*Y+Math.floor(Y/4)-Math.floor(Y/100)+Math.floor(Y/400)-32045
+            : d+Math.floor((153*M+2)/5)+365*Y+Math.floor(Y/4)-32083;}
+function fromJdn(J){let b,c; if(J>=2299161){const a=J+32044;b=Math.floor((4*a+3)/146097);c=a-Math.floor(146097*b/4);}else{b=0;c=J+32082;}
+ const d=Math.floor((4*c+3)/1461),e=c-Math.floor(1461*d/4),m=Math.floor((5*e+2)/153);
+ return {d:e-Math.floor((153*m+2)/5)+1,m:m+3-12*Math.floor(m/10),y:100*b+d-4800+Math.floor(m/10),greg:J>=2299161};}
+function constante(J){return 584285+(J>=JM1)-4*(J>=JS)+(J>=J1)+(J>=J2);}       // E1
+function diaD(J){return J-constante(J);}
+function tonal(D){const n=mod(D+3,13)+1,s=mod(D+19,20);return {n,s,p:mod(D+159,260)};} // E2
+function posDe(n,s){for(let p=0;p<260;p++)if(p%13===n-1&&p%20===s)return p;}
+function cuentaLarga(D){const b=Math.floor(D/144000);let r=D-b*144000;const k=Math.floor(r/7200);r-=k*7200;
+ const t=Math.floor(r/360);r-=t*360;const w=Math.floor(r/20);return [b,k,t,w,r-w*20];}      // E3
+function haab(D){const h=mod(D+348,365);return {dia:h%20,mes:Math.floor(h/20)};}       // E4
+function xiuh(D){const x=mod(D+142,365);return x>=360?{x,nem:x-359}:{x,vein:Math.floor(x/20),dia:x%20};}  // día 0 = asiento
+function anioCorrido(D){const x=mod(D+142,365);return tonal(D-x+80);}                   // E7: primero de Tóxcatl
+function anioSol(J){const N=4629+Math.floor((J-2271535)*260/94963);                      // E5–E6 (marco propuesto)
+ const sol=Math.floor((N-1)/5200)+5, aS=mod(N-1,5200)+1, at=Math.floor((aS-1)/52)+1;
+ return {N,sol,aS,aAt:mod(aS-1,52)+1,at,rueda:Math.floor((at-1)/20)+1,atR:mod(at-1,20)+1,gran:mod((sol-1)*5200+aS-1,26000)+1};}
+function senorNoche(D){return mod(D+8,9)+1;}
+const fmtA=y=>y<=0?`${1-y} a. C.`:`${y}`;
+const fmtJ=J=>{const f=fromJdn(J);return `${f.d} ${MESES[f.m-1]} ${fmtA(f.y)}`;};
+const anioDe=J=>fromJdn(J).y;
+const nomb=t=>`${t.n} ${NAH[t.s]}`;
+const miles=n=>n.toLocaleString("es-MX");
+const $=id=>document.getElementById(id);
+function lcTexto(D){if(D===0)return "13.0.0.0.0";const c=cuentaLarga(D);return c[0]<-13?c.join("."):c[0]<0?`${c[0]+13}.${c.slice(1).join(".")}`:c[0]>=20?`${Math.floor(c[0]/20)}.${c[0]%20}.${c.slice(1).join(".")}`:c.join(".");}
+function vtxt(x){return x.nem?`nemontemi ${x.nem}`:`${x.dia===0?"asiento":"día "+x.dia} de ${XIUH[x.vein]}`;}
+// ===== Luna, Sol y Pléyades en vivo (teoría abreviada de Meeus; ΔT = −20 + 32u² s) =====
+const RAD=Math.PI/180, DEG=180/Math.PI;
+const norm360=x=>((x%360)+360)%360;
+function deltaT(J){const y=2000+(J-2451545)/365.25,u=(y-1820)/100;if(y>1600&&y<2100){ // tramo moderno, aproximado
+  const t=y-2000;if(y>=2005)return 62.92+0.32217*t+0.005589*t*t;if(y>=1986)return 63.86+0.3345*t-0.060374*t*t+0.0017275*t**3;
+  if(y>=1961){const s=y-1975;return 45.45+1.067*s-s*s/260-s**3/718;}if(y>=1941){const s=y-1950;return 29.07+0.407*s-s*s/233+s**3/2547;}
+  if(y>=1920){const s=y-1920;return 21.20+0.84493*s-0.076100*s*s+0.0020936*s**3;}if(y>=1900){const s=y-1900;return -2.79+1.494119*s-0.0598939*s*s+0.0061966*s**3-0.000197*s**4;}
+  if(y>=1860){const s=y-1860;return 7.62+0.5737*s-0.251754*s*s+0.01680668*s**3-0.0004473624*s**4+s**5/233174;}
+  if(y>=1800){const s=y-1800;return 13.72-0.332447*s+0.0068612*s*s+0.0041116*s**3-0.00037436*s**4+0.0000121272*s**5-0.0000001699*s**6+0.000000000875*s**7;}
+  if(y>=1700){const s=y-1700;return 8.83+0.1603*s-0.0059285*s*s+0.00013336*s**3-s**4/1174000;}
+  const s=y-1600;return 120-0.9808*s-0.01532*s*s+s**3/7129;}
+ return -20+32*u*u;}
+// Luna geocéntrica: longitud y latitud eclípticas de la fecha (grados), distancia (km)
+function lunaGeo(Jtt){const T=(Jtt-2451545)/36525;
+ const Lp=norm360(218.3164477+481267.88123421*T-0.0015786*T*T+T**3/538841),D=norm360(297.8501921+445267.1114034*T-0.0018819*T*T+T**3/545868),
+  M=norm360(357.5291092+35999.0502909*T-0.0001536*T*T),Mp=norm360(134.9633964+477198.8675055*T+0.0087414*T*T+T**3/69699),
+  F=norm360(93.2720950+483202.0175233*T-0.0036539*T*T-T**3/3526000),E=1-0.002516*T-0.0000074*T*T;
+ const s=x=>Math.sin(x*RAD),c=x=>Math.cos(x*RAD);
+ // términos principales de la longitud (en 1e-6 grados) [D,M,M',F,coef]
+ const TL=[[0,0,1,0,6288774],[2,0,-1,0,1274027],[2,0,0,0,658314],[0,0,2,0,213618],[0,1,0,0,-185116],[0,0,0,2,-114332],[2,0,-2,0,58793],[2,-1,-1,0,57066],[2,0,1,0,53322],[2,-1,0,0,45758],[0,1,-1,0,-40923],[1,0,0,0,-34720],[0,1,1,0,-30383],[2,0,0,-2,15327],[0,0,1,2,-12528],[0,0,1,-2,10980],[4,0,-1,0,10675],[0,0,3,0,10034],[4,0,-2,0,8548],[2,1,-1,0,-7888],[2,1,0,0,-6766],[1,0,-1,0,-5163],[1,1,0,0,4987],[2,-1,1,0,4036],[2,0,2,0,3994],[4,0,0,0,3861],[2,0,-3,0,3665],[0,1,-2,0,-2689],[2,0,-1,2,-2602],[2,-1,-2,0,2390],[1,0,1,0,-2348],[2,-2,0,0,2236],[0,1,2,0,-2120],[0,2,0,0,-2069],[2,-2,-1,0,2048],[2,0,1,-2,-1773],[2,0,0,2,-1595],[4,-1,-1,0,1215],[0,0,2,2,-1110],[3,0,-1,0,-892],[2,1,1,0,-810],[4,-1,-2,0,759],[0,2,-1,0,-713],[2,2,-1,0,-700],[2,1,-2,0,691],[2,-1,0,-2,596],[4,0,1,0,549],[0,0,4,0,537],[4,-1,0,0,520],[1,0,-2,0,-487]];
+ const TR=[[0,0,1,0,-20905355],[2,0,-1,0,-3699111],[2,0,0,0,-2955968],[0,0,2,0,-569925],[0,1,0,0,48888],[0,0,0,2,-3149],[2,0,-2,0,246158],[2,-1,-1,0,-152138],[2,0,1,0,-170733],[2,-1,0,0,-204586],[0,1,-1,0,-129620],[1,0,0,0,108743],[0,1,1,0,104755],[2,0,0,-2,10321],[0,0,1,-2,79661],[4,0,-1,0,-34782],[0,0,3,0,-23210],[4,0,-2,0,-21636],[2,1,-1,0,24208],[2,1,0,0,30824],[1,0,-1,0,-8379],[1,1,0,0,-16675],[2,-1,1,0,-12831],[2,0,2,0,-10445],[4,0,0,0,-11650],[2,0,-3,0,14403],[0,1,-2,0,-7003],[2,-1,-2,0,10056],[1,0,1,0,6322],[2,-2,0,0,-9884]];
+ const TB=[[0,0,0,1,5128122],[0,0,1,1,280602],[0,0,1,-1,277693],[2,0,0,-1,173237],[2,0,-1,1,55413],[2,0,-1,-1,46271],[2,0,0,1,32573],[0,0,2,1,17198],[2,0,1,-1,9266],[0,0,2,-1,8822],[2,-1,0,-1,8216],[2,0,-2,-1,4324],[2,0,1,1,4200],[2,1,0,-1,-3359],[2,-1,-1,1,2463],[2,-1,0,1,2211],[2,-1,-1,-1,2065],[0,1,-1,-1,-1870],[4,0,-1,-1,1828],[0,1,0,1,-1794],[0,0,0,3,-1749],[0,1,-1,1,-1565],[1,0,0,1,-1491],[0,1,1,1,-1475],[0,1,1,-1,-1410],[0,1,0,-1,-1344],[1,0,0,-1,-1335],[0,0,3,1,1107],[4,0,0,-1,1021],[4,0,-1,1,833]];
+ let sl=0,sr=0,sb=0;
+ for(const [d,m,mp,f,k] of TL){const a=d*D+m*M+mp*Mp+f*F,e=Math.abs(m)===1?E:Math.abs(m)===2?E*E:1;sl+=k*e*s(a);}
+ for(const [d,m,mp,f,k] of TR){const a=d*D+m*M+mp*Mp+f*F,e=Math.abs(m)===1?E:Math.abs(m)===2?E*E:1;sr+=k*e*c(a);}
+ for(const [d,m,mp,f,k] of TB){const a=d*D+m*M+mp*Mp+f*F,e=Math.abs(m)===1?E:Math.abs(m)===2?E*E:1;sb+=k*e*s(a);}
+ const A1=norm360(119.75+131.849*T),A2=norm360(53.09+479264.290*T),A3=norm360(313.45+481266.484*T);
+ sl+=3958*s(A1)+1962*s(Lp-F)+318*s(A2);sb+=-2235*s(Lp)+382*s(A3)+175*s(A1-F)+175*s(A1+F)+127*s(Lp-Mp)-115*s(Lp+Mp);
+ return {lon:norm360(Lp+sl/1e6),lat:sb/1e6,dist:385000.56+sr/1000,elong:D};}
+function solGeo(Jtt){const T=(Jtt-2451545)/36525,L0=280.46646+36000.76983*T+0.0003032*T*T,M=357.52911+35999.05029*T-0.0001537*T*T;
+ const C=(1.914602-0.004817*T-0.000014*T*T)*Math.sin(M*RAD)+(0.019993-0.000101*T)*Math.sin(2*M*RAD)+0.000289*Math.sin(3*M*RAD);
+ return {lon:norm360(L0+C),M:norm360(M)};}
+function oblicuidad(Jtt){const T=(Jtt-2451545)/36525;return 23.4392911-0.0130042*T-1.64e-7*T*T+5.04e-7*T**3;}
+function ecl2eq(lon,lat,eps){const l=lon*RAD,b=lat*RAD,e=eps*RAD;
+ const ra=Math.atan2(Math.sin(l)*Math.cos(e)-Math.tan(b)*Math.sin(e),Math.cos(l)),dec=Math.asin(Math.sin(b)*Math.cos(e)+Math.cos(b)*Math.sin(e)*Math.sin(l));
+ return {ra:norm360(ra*DEG),dec:dec*DEG};}
+// Alcyone (η Tau), J2000 y movimiento propio; precesión IAU 1976
+const ALC={ra:56.871152,dec:24.105136,pmra:0.01936/3600,pmdec:-0.04367/3600};
+function precesa(ra,dec,Jtt){const T=(Jtt-2451545)/36525,z1=(2306.2181*T+0.30188*T*T+0.017998*T**3)/3600,z=(2306.2181*T+1.09468*T*T+0.018203*T**3)/3600,th=(2004.3109*T-0.42665*T*T-0.041833*T**3)/3600;
+ const a=ra*RAD,d=dec*RAD,A=Math.cos(d)*Math.sin(a+z1*RAD),B=Math.cos(th*RAD)*Math.cos(d)*Math.cos(a+z1*RAD)-Math.sin(th*RAD)*Math.sin(d),C=Math.sin(th*RAD)*Math.cos(d)*Math.cos(a+z1*RAD)+Math.cos(th*RAD)*Math.sin(d);
+ return {ra:norm360(Math.atan2(A,B)*DEG+z),dec:Math.asin(C)*DEG};}
+function alcyone(Jtt){const yrs=(Jtt-2451545)/365.25;return precesa(ALC.ra+ALC.pmra*yrs/Math.cos(ALC.dec*RAD),ALC.dec+ALC.pmdec*yrs,Jtt);}
+function gmst(Jut){const T=(Jut-2451545)/36525;return norm360(280.46061837+360.98564736629*(Jut-2451545)+0.000387933*T*T-T**3/38710000);}
+// separación Luna–Alcyone vista desde un lugar (topocéntrica, sin refracción) y datos de la Luna; Jut = día juliano (UT, con fracción)
+function lunaPleyades(Jut,lat,lon){const Jtt=Jut+deltaT(Jut)/86400,L=lunaGeo(Jtt),eps=oblicuidad(Jtt),q=ecl2eq(L.lon,L.lat,eps);
+ const H=(gmst(Jut)+lon-q.ra)*RAD,phi=lat*RAD,sp=6378.14/L.dist,rho=1,dec=q.dec*RAD;
+ const dra=Math.atan2(-rho*Math.cos(phi)*sp*Math.sin(H),Math.cos(dec)-rho*Math.cos(phi)*sp*Math.cos(H));
+ const dect=Math.atan2((Math.sin(dec)-rho*Math.sin(phi)*sp)*Math.cos(dra),Math.cos(dec)-rho*Math.cos(phi)*sp*Math.cos(H));
+ const rat=q.ra*RAD+dra,a=alcyone(Jtt),ar=a.ra*RAD,ad=a.dec*RAD;
+ const sep=Math.acos(Math.min(1,Math.sin(dect)*Math.sin(ad)+Math.cos(dect)*Math.cos(ad)*Math.cos(rat-ar)))*DEG;
+ const S=solGeo(Jtt),el=norm360(L.lon-S.lon),ilum=(1-Math.cos(el*RAD))/2;
+ const lst=norm360(gmst(Jut)+lon),alt=Math.asin(Math.sin(phi)*Math.sin(dect)+Math.cos(phi)*Math.cos(dect)*Math.cos(lst*RAD-rat))*DEG;
+ const lonAlc=(()=>{const e=eps*RAD,ra=a.ra*RAD,dd=a.dec*RAD;return norm360(Math.atan2(Math.sin(ra)*Math.cos(e)+Math.tan(dd)*Math.sin(e),Math.cos(ra))*DEG);})();
+ return {sep,ilum,elong:el,alt,dLon:((L.lon-lonAlc+540)%360)-180,lat:L.lat};}
+//={lunaGeo,solGeo,lunaPleyades,alcyone,deltaT,gmst,oblicuidad,ecl2eq};
+
+// ===== Las tres cuentas: igualdades y encajes (sección común de las calculadoras del sur y del ecuador) =====
+const SID=27.321661, DRA=27.212221, SIN=29.530589, YSID=365.256363, YTROP=365.242190, EYEAR=346.620075, E5Y=94963/260;
+const JP=2460466.826, JSTAND=2460676, OM=6793.5;
+// constantes precisas (Meeus) para las igualdades: mes dracónico, mes sideral, año de eclipses, año sideral, año trópico
+const DRAp=27.212220817, SIDp=27.321661547, EYp=346.620075883, YSIDp=365.256363004, YTROPp=365.242190402;
+const surL=J=>{const x=J+0.5-JP;return {L:mod(Math.floor(x/SID),254),noche:mod(x,SID),k:Math.floor(x/YSID)};};
+function declSol(Jut){const Jtt=Jut+deltaT(Jut)/86400,s=solGeo(Jtt),e=oblicuidad(Jtt)*RAD;return Math.asin(Math.sin(e)*Math.sin(s.lon*RAD))*DEG;}
+// instante (UT) en que la declinación del Sol vale d, subiendo (sube=true) o bajando, buscado cerca de J0
+function cruceDecl(J0,d,sube){let a=J0-60,prev=declSol(a)-d;for(let J=a+1;J<=J0+60;J+=1){const v=declSol(J)-d;if((prev<0&&v>=0&&sube)||(prev>0&&v<=0&&!sube)){let lo=J-1,hi=J;for(let k=0;k<30;k++){const m=(lo+hi)/2,w=declSol(m)-d;if(sube?w<0:w>0)lo=m;else hi=m;}return (lo+hi)/2;}prev=v;}return null;}
+// intervalo largo entre los dos pasos del Sol por el cenit a la latitud lat (grados; negativa al sur), alrededor del año y
+function intervaloLargo(y,lat){const yy=y<=0?y+1:y;
+ if(lat>=0){const b=cruceDecl(jdn(yy,8,10),lat,false),s=cruceDecl(jdn(yy+1,5,1),lat,true);return b&&s?s-b:null;}
+ const s=cruceDecl(jdn(yy,2,15),lat,true),b=cruceDecl(jdn(yy,10,25),lat,false);return b&&s?b-s:null;}
+function latPara(y,dias,sur){let lo=5,hi=23;for(let k=0;k<26;k++){const m=(lo+hi)/2,v=intervaloLargo(y,sur?-m:m);if(v===null)return null;
+ // en el norte el intervalo largo crece con la latitud; en el sur también (el invierno se alarga hacia el trópico)
+ if(v<dias)lo=m;else hi=m;}return (lo+hi)/2;}
+const CZ_CACHE={};
+function cuscoCenit(y){if(y in CZ_CACHE)return CZ_CACHE[y];const yy=y<=0?y+1:y,a=cruceDecl(jdn(yy,2,15),-13.52,true),b=cruceDecl(jdn(yy,10,25),-13.52,false),f=x=>Math.floor(x+0.5-71.97/360);return CZ_CACHE[y]=a&&b?{a:f(a),b:f(b),L:b-a}:null;}
+const ESP_C={};
+function espejo(y){if(ESP_C[y])return ESP_C[y];return ESP_C[y]=espejo0(y);}
+function espejo0(y){const n=latPara(y,260,false),s=latPara(y,9*SIN,true);return {n,s,medio:n!==null&&s!==null?(n-s)/2:null};}
+const UNION_CLASE={ig:["Igualdad","var(--jade)"],ex:["Encaje exacto","var(--q1)"],ap:["Encaje aproximado","var(--ocre)"],no:["No encaja","var(--cinabrio)"]};
+function unionHTML(J){const D=diaD(J),C=constante(J),D0=J-584285,t=tonal(D),t0=tonal(D0),s=surL(J),N=anioSol(J).N,y=anioDe(J);
+ const fase=mod((J-JSTAND)/OM,1),ini=2271535+Math.ceil((N-4629)*94963/260);
+ const f6=x=>x.toLocaleString("es-MX",{minimumFractionDigits:1,maximumFractionDigits:1});
+ const om1=1/(1/EYp-1/YSIDp),om2=1/(1/DRAp-1/SIDp),P=1/(1/E5Y-1/YSIDp),dN=584285-C,es=espejo(y);
+ const clase=k=>`<span class="chip" style="border-color:${UNION_CLASE[k][1]};color:${UNION_CLASE[k][1]}">${UNION_CLASE[k][0]}</span>`;
+ let h=`<div class="scroll"><table class="tabla3"><tr><th>${fmtJ(J)}</th><th>Norte</th><th>Sur</th><th>Ecuador</th></tr>
+ <tr><td>Qué cuenta</td><td>días</td><td>noches</td><td>días, con el cenit en el equinoccio</td></tr>
+ <tr><td>Esta fecha</td><td><b>${nomb(t)}</b> · ${lcTexto(D)}</td><td><b>vuelta ${s.L} de 254</b> · noche ${s.noche.toFixed(1)} de 27⅓</td><td><b>${nomb(t0)}</b> (cuenta pura)</td></tr>
+ <tr><td>Constante</td><td>${miles(C)}</td><td>J<sub>P</sub> = 5 jun 2024, Cusco</td><td>584,285</td></tr>
+ <tr><td>Año</td><td>E5: año ${miles(N)}, día ${J-ini}</td><td>año ${s.k>=0?s.k+1:s.k} desde el regreso de 2024 · ${mod(s.k,19)+1} de la rueda de 19</td><td>E5: año ${miles(N)}, día ${J-ini}</td></tr>
+ <tr><td>Corrector</td><td colspan="3">el mismo nodo lunar: fase ${Math.round(fase*100)} % de sus 18.6 años desde la parada mayor de 2024–2025</td></tr></table></div>`;
+ const OMS=36525*360/1934.136261,P1=1/(1/om2-1/OMS),P2=1/(1/YTROPp-1/YSIDp),cz=cuscoCenit(y),f3=x=>x.toLocaleString("es-MX",{minimumFractionDigits:3,maximumFractionDigits:3});
+ const filas=[
+  ["ig","El corrector: el nodo, leído en tres cielos","Las tres cuentas miden la misma pieza, el nodo de la Luna (18.6 años), cada una contra su cielo",`<b>Sur, contra las estrellas:</b> 1/27.212 221 − 1/27.321 662 = 1/${f3(om2)} días: la Luna vuelve junto a las Pléyades con ese desfase. <b>Ecuador, contra el Sol:</b> 360° / 1 934.136° por siglo = ${f3(OMS)} días: el hueco de la Luna se abre y se cierra. <b>Norte, en los eclipses:</b> 1/346.620 076 − 1/365.256 363 = 1/${f3(om1)} días: el mismo número que el del sur, y tres medios años de eclipse = ${(1.5*EYEAR).toFixed(2)} días ≈ 2 × 260.`],
+  ["ig","La precesión cierra las dos diferencias","Los 5 días entre el nodo de las estrellas y el del Sol, y el año de las Pléyades contra el año del Sol",`Por los nodos: 1/${f3(om2)} − 1/${f3(OMS)} = 1/${miles(Math.round(P1))} días = <b>${miles(Math.round(P1/YTROPp))} años</b>. Por los años: 1/365.242 190 − 1/365.256 363 = 1/${miles(Math.round(P2))} días = <b>${miles(Math.round(P2/YTROPp))} años</b>. Las dos restas dan la misma rueda, la precesión, el gran atado: es una igualdad exacta, no un parecido. Con el año E5 sale ${miles(Math.round(P/365.2422))} años; por eso el regreso de las Pléyades se atrasa un día cada ${(P2/YTROPp/YTROPp).toFixed(0)} años.`],
+  ["ig","Los ceros del sur siguen al nodo, no a la rueda","Luna oscura junto a Alcyone a ±6 días del regreso de las Pléyades, en Cusco",`De 1000 a 1700 hay 78 ceros, siempre con Luna vieja (0.8–3.7 % iluminada), en grupos cada 18.6 años en promedio: el ritmo del nodo. Ninguno cae en un año múltiplo de 19 desde 2024. La rueda de 254 lleva la cuenta; el nodo dice cuándo vuelve el cero (PyEphem, mismo criterio de la obra).`],
+  ["ig","El año del norte y del ecuador","E5 = 94 963/260 días",`${E5Y.toFixed(6)} días en los dos. En el norte ordena el Fuego Nuevo de 1507; en el ecuador, el cenit cae en el día 23 o 24.`],
+  ["ig","El día del norte y del ecuador","La misma cuenta de días, salvo escalones",`D<sub>norte</sub> − D<sub>ecuador</sub> = 584 285 − C(J) = <b>${dN>0?"+":""}${dN}</b> en esta fecha. Antes del 3157 a. C. era 0: eran la misma cuenta. Después, −1 en el Clásico, +3 de 1422 a 1521 y +2 desde 1521.`],
+  ["ap","El 260 también está en Cusco","El Sol pasa por el cenit de Cusco dos veces al año",cz?`En ${fmtA(y)}: el ${fmtJ(cz.a)} y el ${fmtJ(cz.b)}, con <b>${Math.round(cz.L)} días</b> de por medio. El 260 del Sol existe en el sur; lo que cambia es el énfasis: el sur cuenta noches contra las estrellas.`:"fuera del alcance del cálculo"],
+  ["ap","La rueda del sur","254 meses de las estrellas, 235 lunaciones, 19 años de las Pléyades",`254 × 27.3217 = ${(254*SID).toFixed(2)} · 235 × 29.5306 = ${(235*SIN).toFixed(2)} · 19 × 365.257 = ${(19*365.257).toFixed(2)} noches. 254 − 235 = 19 siempre (es la misma cuenta vista desde el Sol): el encaje es uno solo, con 0.18 noches de error cada 19 años.`],
+  ["ap","El espejo de la latitud","260 días entre cenits al norte; 9 lunaciones (265.8 días) al sur",es.n!==null?`En ${fmtA(y)}: 260 días a ${es.n.toFixed(2)}° N; 9 lunas a ${es.s.toFixed(2)}° S. Punto medio: <b>${Math.abs(es.medio).toFixed(2)}° ${es.medio>=0?"N":"S"}</b>, el ecuador. Es un espejo de lugares, no de números: 260 y 265.8 no son iguales.`:"fuera del alcance del cálculo"],
+  ["ap","Norte con sur por la rueda","1 815 cuentas de 260 contra 68 ruedas del sur",`1 815 × 260 = 471 900 días · 68 × 254 × 27.3217 = ${(68*254*SID).toFixed(1)} noches: ${(471900-68*254*SID).toFixed(1)} de diferencia. El azar da una cercanía así un 22 % de las veces: es un punto de encuentro posible, no una prueba.`],
+  ["ex","Las ruedas del norte","enteros que cierran juntos",`18 980 = 73 × 260 = 52 × 365 · 37 960 = 146 × 260 = 65 × 584 · 341 640 = MCM(260, 360, 365) · 634 140 = 2 439 × 260, la rueda grande que el ecuador recorre sin pasos de 3432 a. C. a 5250.`],
+  ["no","Lo que no cierra","",`634 140 días son ${(634140/(254*SID)).toFixed(2)} ruedas del sur: no cierra. 260 días son ${(260/SID).toFixed(2)} meses de las estrellas: el sur no puede contar 260 con la Luna; cuenta 9 lunaciones. El año son ${(YSID/SID).toFixed(3)} meses de las estrellas: el sur sólo lo alcanza por aproximaciones (40/3, 107/8, 254/19, 4 024/301).`]];
+ h+=`<div class="scroll"><table class="tabla3"><tr><th>Unión</th><th>Qué se compara</th><th>Números, calculados aquí</th><th>Clase</th></tr>`+filas.map(([k,a,b,c])=>`<tr><td><b>${a}</b></td><td>${b}</td><td>${c}</td><td>${clase(k)}</td></tr>`).join("")+`</table></div>`;
+ return h;}
+function unionDiagrama(J){const W=640,H=300,P={N:[110,70],E:[320,250],S:[530,70]},C=UNION_CLASE;let s="";
+ const lado=(a,b,lin,cl)=>{const [x1,y1]=P[a],[x2,y2]=P[b],mx=(x1+x2)/2,my=(y1+y2)/2;s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--line)" stroke-width="10" stroke-linecap="round"/>`;
+  lin.forEach((t,i)=>{const top=a==="N"&&b==="S",yy=my+(top?-44+i*14:(i-(lin.length-1)/2)*14),xx=top?mx:a==="N"?mx-16:mx+16,an=top?"middle":a==="N"?"end":"start";s+=`<text x="${xx}" y="${yy}" font-size="10" text-anchor="${an}" fill="${C[cl[i]][1]}" paint-order="stroke" stroke="var(--card)" stroke-width="3">${t}</text>`;});};
+ lado("N","S",["el mismo nodo: 6 793.5 días","1 815 × 260 ≈ 68 ruedas del sur (0.3 d)","espejo: 260 días ↔ 9 lunas"],["ig","ap","ap"]);
+ lado("N","E",["el mismo día, salvo escalones","el mismo año E5","eclipses: 3 medios años ≈ 2 × 260"],["ig","ig","ig"]);
+ lado("S","E",["nodo: 6 793.5 (estrellas) y 6 798.4 (Sol)","la diferencia es la precesión","el espejo se cierra aquí"],["ig","ig","ap"]);
+ const nodo=(k,t1,t2,col)=>{const [x,y]=P[k];s+=`<circle cx="${x}" cy="${y}" r="34" fill="${col}"/><text x="${x}" y="${y-2}" font-size="13" font-weight="700" text-anchor="middle" fill="var(--card)">${t1}</text><text x="${x}" y="${y+13}" font-size="9" text-anchor="middle" fill="var(--card)">${t2}</text>`;};
+ nodo("N","Norte","cuenta días","var(--q2)");nodo("S","Sur","cuenta noches","var(--q1)");nodo("E","Ecuador","ve las dos","var(--jade)");
+ [["ig",20],["ex",110],["ap",215],["no",345]].forEach(([k,x])=>{s+=`<rect x="${x}" y="${H-17}" width="10" height="10" rx="2" fill="${C[k][1]}"/><text x="${x+14}" y="${H-8}" font-size="9.5">${C[k][0].toLowerCase()}</text>`;});
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Cómo se unen las tres cuentas">${s}</svg>`;}
+function unionRender(){if(!$("unionTab"))return;$("unionTab").innerHTML=unionHTML(est.J);$("unionDia").innerHTML=unionDiagrama(est.J);}
+// ===== Las tres ecuaciones: modelo visual =====
+const est={J:jdn(2026,11,20)};
+const RNG=634140,J1E=468039,NODO_R=1934.136261/36525;
+const iniE5=N=>2271535+Math.ceil((N-4629)*94963/260),anioE5=J=>4629+Math.floor((J-2271535)*260/94963);
+function nodoOm(J){const T=(J-2451545)/36525;return mod(125.04452-1934.136261*T,360);}
+function leer(){let y=parseInt($("anio").value)||1;if($("era").value==="aC")y=1-y;const m=+$("mes").value,d=Math.min(31,Math.max(1,parseInt($("dia").value)||1));est.J=jdn(y,m,d);render();}
+function escribir(){const f=fromJdn(est.J);$("dia").value=f.d;$("mes").value=f.m;$("anio").value=f.y<=0?1-f.y:f.y;$("era").value=f.y<=0?"aC":"dC";}
+function rueda(cx,cy,R,col,frac,frac2,tit,l1,l2,marcas,n){let g=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="var(--card)" stroke="${col}" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="${R-22}" fill="none" stroke="var(--line)" stroke-width="7"/>`;
+ for(let k=0;k<n;k++){const a=k/n*2*Math.PI-Math.PI/2,r1=R-(k%5===0?9:5);g+=`<line x1="${cx+R*Math.cos(a)}" y1="${cy+R*Math.sin(a)}" x2="${cx+r1*Math.cos(a)}" y2="${cy+r1*Math.sin(a)}" stroke="${col}" stroke-opacity=".55"/>`;}
+ (marcas||[]).forEach(([f,c])=>{const a=f*2*Math.PI-Math.PI/2;g+=`<circle cx="${cx+(R-22)*Math.cos(a)}" cy="${cy+(R-22)*Math.sin(a)}" r="4" fill="${c}"/>`;});
+ const a=frac*2*Math.PI-Math.PI/2,a2=frac2*2*Math.PI-Math.PI/2;
+ g+=`<line x1="${cx}" y1="${cy}" x2="${cx+(R-4)*Math.cos(a)}" y2="${cy+(R-4)*Math.sin(a)}" stroke="var(--cinabrio)" stroke-width="3" stroke-linecap="round"/>`;
+ g+=`<circle cx="${cx+(R-22)*Math.cos(a2)}" cy="${cy+(R-22)*Math.sin(a2)}" r="6" fill="${col}" stroke="var(--card)" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="4" fill="var(--cinabrio)"/>`;
+ g+=`<text x="${cx}" y="${cy-R-12}" font-size="14" font-weight="700" text-anchor="middle" fill="${col}">${tit}</text>`;
+ g+=`<text x="${cx}" y="${cy+R+18}" font-size="12" font-weight="700" text-anchor="middle">${l1}</text><text x="${cx}" y="${cy+R+33}" font-size="10" text-anchor="middle" fill-opacity=".75">${l2}</text>`;
+ return g;}
+function engrane(cx,cy,R,ang,col){let p="";const n=24;for(let k=0;k<2*n;k++){const a=ang*RAD+k*Math.PI/n,r=k%2?R:R+9;p+=`${k?"L":"M"}${(cx+r*Math.cos(a)).toFixed(1)},${(cy+r*Math.sin(a)).toFixed(1)}`;}
+ return `<path d="${p}Z" fill="${col}" fill-opacity=".9"/><circle cx="${cx}" cy="${cy}" r="${R-14}" fill="var(--card)"/>`;}
+// ===== Calendario del ecuador [P] · propuesta de noviembre de 2026 (no es histórico) =====
+// Día 1 = equinoccio de marzo en hora local de Pedernales (80.05° O), cuando el Sol pasa por el cenit del ecuador.
+// Dos soles de 14 trecenas (182 días cada uno) y uno o dos días del cenit al final. Lunas desde la luna nueva.
+const EC_LON=-80.05, EC_SIN=29.530589, EC_KICHWA=["shuk","ishkay","kimsa","chusku","pichka","sukta","kanchis","pusak","iskun","chunka","chunka shuk","chunka ishkay","chunka kimsa","chunka chusku"];
+const ecFecha=Jut=>Math.floor(Jut+0.5+EC_LON/360);          // instante UT -> fecha local (JDN)
+const ecFin=J=>J+0.5-EC_LON/360;                              // instante UT en que termina el día local J
+function ecLonSol(J){const Jtt=J+deltaT(J)/86400;return solGeo(Jtt).lon;}
+function ecCruce(J0,obj){const f=J=>((ecLonSol(J)-obj+540)%360)-180;let a=J0-45,fa=f(a);
+ for(let J=a+1;J<=J0+45;J++){const fb=f(J);if(fa<0&&fb>=0){let lo=J-1,hi=J;for(let k=0;k<30;k++){const m=(lo+hi)/2;if(f(m)<0)lo=m;else hi=m;}return (lo+hi)/2;}fa=fb;}return null;}
+const EC_EQ={};
+function ecEquinoccio(y){if(!(y in EC_EQ)){const t=ecCruce(jdn(y,3,20),0);EC_EQ[y]=t===null?null:ecFecha(t);}return EC_EQ[y];}
+function ecSept(y){const t=ecCruce(jdn(y,9,22),180);return t===null?null:ecFecha(t);}
+function ecElong(J){const Jtt=J+deltaT(J)/86400;return norm360(lunaGeo(Jtt).lon-solGeo(Jtt).lon);}
+function ecLunaNueva(t){let a=t,ea=ecElong(a);for(let k=0;k<40;k++){const b=a-1,eb=ecElong(b);
+ if(eb>ea){let lo=b,hi=a;for(let i=0;i<40;i++){const m=(lo+hi)/2;if(ecElong(m)>180)lo=m;else hi=m;}return (lo+hi)/2;}a=b;ea=eb;}return null;}
+function calEcuador(J){let y=fromJdn(J).y,e=ecEquinoccio(y);if(e===null)return null;if(J<e){y--;e=ecEquinoccio(y);}
+ const e2=ecEquinoccio(y+1);if(e===null||e2===null)return null;
+ const k=J-e+1,largo=e2-e,sep=ecSept(y),r={y,e,e2,k,largo,sepK:sep===null?null:sep-e+1};
+ if(k<=182){r.sol=1;r.tre=Math.floor((k-1)/13)+1;r.dia=(k-1)%13+1;}
+ else if(k<=364){r.sol=2;const q=k-182;r.tre=Math.floor((q-1)/13)+1;r.dia=(q-1)%13+1;}
+ else{r.sol=0;r.cenit=k-364;r.cenitDe=largo-364;}
+ const nm=ecLunaNueva(ecFin(J)),nm1=ecLunaNueva(ecFin(e));
+ if(nm!==null&&nm1!==null){r.luna=Math.round((nm-nm1)/EC_SIN)+1;r.diaLuna=J-ecFecha(nm)+1;r.lunaNueva=ecFecha(nm);}
+ return r;}
+function calEcuadorTexto(J,t0){const r=calEcuador(J);if(!r)return "—";
+ const parte=r.sol===1?`<b>Hanan Inti</b> (Sol 1), trecena ${r.tre}, día ${r.dia} (${EC_KICHWA[r.dia-1]})`
+  :r.sol===2?`<b>Urin Inti</b> (Sol 2), trecena ${r.tre}, día ${r.dia} (${EC_KICHWA[r.dia-1]})`
+  :`<b>Chawpi Punlla</b>, día del cenit ${r.cenit} de ${r.cenitDe}`;
+ const luna=r.luna?` · <b>Killa ${r.luna}</b>, día ${r.diaLuna}`:"";
+ const marca=r.k===1?" · día 1: equinoccio de marzo, el Sol pasa por el cenit":r.k===r.sepK?" · equinoccio de septiembre, el Sol pasa por el cenit":"";
+ return `${parte}${luna} · nombre nahua: <b>${nomb(t0)}</b>${marca} · año de ${r.largo} días que empezó el ${fmtJ(r.e)}`;}
+function render(){const J=est.J,D=diaD(J),t=tonal(D),D0=J-584285,t0=tonal(D0),s=surL(J),N=anioE5(J),xe=J-iniE5(N),R0=Math.floor((J-J1E)/RNG),dR=mod(J-J1E,RNG),Om=nodoOm(J);
+ const Jtt=J+deltaT(J)/86400,sol=solGeo(Jtt).lon,dn=Math.min(Math.abs(((sol-Om+540)%360)-180),Math.abs(((sol-Om-180+540)%360)-180)),temporada=dn<15.4;
+ const abierto=Math.cos(Om*RAD)>0,lp=Math.abs(J)<3.9e6?lunaPleyades(J+0.7,-13.52,-71.97):null,juntoPle=lp&&lp.sep<3,dN=584285-constante(J);
+ const prec=mod((J-2451545)/(25772*365.2422),1),W=700,H=700;let g="";
+ const C={x:350,y:335},NW={x:125,y:150},NE={x:575,y:150},S={x:350,y:575};
+ // anillo de la precesión
+ g+=`<circle cx="${C.x}" cy="${C.y}" r="100" fill="none" stroke="var(--q3)" stroke-opacity=".35" stroke-width="10"/>`;
+ {const a=prec*2*Math.PI-Math.PI/2;g+=`<circle cx="${C.x+100*Math.cos(a)}" cy="${C.y+100*Math.sin(a)}" r="7" fill="var(--q3)"/><text x="${C.x-14}" y="${C.y+120}" text-anchor="end" font-size="10" fill="var(--q3)" paint-order="stroke" stroke="var(--card)" stroke-width="3">precesión: 25 772 años</text>`;}
+ // bandas
+ [[NW,"en los eclipses: 6 793.477 días","var(--q2)"],[NE,"contra las estrellas: 6 793.477 días","var(--q1)"],[S,"contra el Sol: 6 798.383 días","var(--jade)"]].forEach(([P,tx,col],i)=>{
+  g+=`<line x1="${C.x}" y1="${C.y}" x2="${P.x}" y2="${P.y}" stroke="${col}" stroke-opacity=".35" stroke-width="12" stroke-linecap="round"/>`;
+  });
+ // ruedas
+ g+=rueda(NW.x,NW.y,92,"var(--q2)",t.p/260,(xe>=365?364:xe)/365.2423,"Norte · días",nomb(t),`${lcTexto(D)} · C = ${miles(constante(J))}`,[[24/365.2423,"var(--ocre)"]],52);
+ g+=rueda(NE.x,NE.y,92,"var(--q1)",s.L/254,s.noche/SID,"Sur · noches",`vuelta ${s.L} de 254`,`noche ${s.noche.toFixed(1)} de 27⅓${lp?` · Luna a ${lp.sep.toFixed(0)}° de las Pléyades`:""}`,[[0,"var(--q1)"]],254/2);
+ g+=rueda(S.x,S.y,82,"var(--jade)",dR/RNG,(xe>=365?364:xe)/365.2423,"Ecuador · cuenta pura",nomb(t0),`vuelta ${R0} de la rueda de 634 140 · E5 día ${xe}`,[[24/365.2423,"var(--ocre)"]],60);
+ // engrane del nodo (gira hacia atrás)
+ g+=engrane(C.x,C.y,50,-Om,abierto?"var(--cinabrio)":"var(--muted)");
+ g+=`<text x="${C.x}" y="${C.y-14}" font-size="11" font-weight="700" text-anchor="middle">el nodo</text><text x="${C.x}" y="${C.y+2}" font-size="10" text-anchor="middle">Ω = ${Om.toFixed(0)}°</text><text x="${C.x}" y="${C.y+16}" font-size="9" text-anchor="middle" fill-opacity=".75">18.6 años</text><text x="${C.x}" y="${C.y+29}" font-size="8.5" text-anchor="middle" fill-opacity=".75">${abierto?"hueco abierto":"hueco cerrado"}</text>`;
+ g+=`<text x="${W/2}" y="24" font-size="12" text-anchor="middle" font-weight="700">${fmtJ(J)}</text>`;
+ $("mecanismo").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Mecanismo de las tres ecuaciones">${g}</svg>`;
+ const chip=(on,tx,col)=>`<span style="opacity:${on?1:.35};font-weight:${on?700:400}"><span class="pt" style="background:${on?col:"var(--line)"}"></span>${tx}</span>`;
+ $("bandas").innerHTML=[["var(--q2)","norte: el nodo en los eclipses, 6 793.477 días"],["var(--q1)","sur: el nodo contra las estrellas, 6 793.477 días"],["var(--jade)","ecuador: el nodo contra el Sol, 6 798.383 días"],["var(--q3)","anillo: la precesión, 25 772 años (la diferencia)"]].map(([c,t])=>`<span><span class="pt" style="background:${c}"></span>${t}</span>`).join("");
+ $("senales").innerHTML=[chip(temporada,"temporada de eclipses: el Sol pasa por el nodo","var(--q2)"),chip(juntoPle,"la Luna junto a las Pléyades","var(--q1)"),chip(abierto,"hueco de la Luna abierto en el ecuador","var(--jade)"),chip(xe===23||xe===24,"cenit del ecuador (E5, día 23–24)","var(--ocre)"),chip(t0.n===4&&t0.s===13,"4 Océlotl en la cuenta pura","var(--jade)"),chip(dN===0,"norte y ecuador dan el mismo nombre","var(--cinabrio)")].join("");
+ const es=espejo(anioDe(J));
+ $("ecTres").innerHTML=`<tr><th>Cuenta</th><th>Ecuación</th><th>En esta fecha</th></tr>
+ <tr><td><b>Norte</b></td><td>D = J − C(J)</td><td>D = ${miles(D)} · <b>${nomb(t)}</b> · ${lcTexto(D)} · C(J) = ${miles(constante(J))}</td></tr>
+ <tr><td><b>Sur</b></td><td>L = ⌊(J − J<sub>P</sub>) / 27.321 661⌋ mod 254</td><td><b>vuelta ${s.L}</b> · noche ${s.noche.toFixed(1)} · año ${mod(s.k,19)+1} de 19</td></tr>
+ <tr><td><b>Ecuador</b></td><td>D = J − 584 285; R = ⌊(J − 468 039) / 634 140⌋ + 1</td><td><b>${nomb(t0)}</b> · vuelta ${R0+1} · E5: año ${miles(N)}, día ${xe}</td></tr>
+ <tr><td><b>Calendario del ecuador</b> [P]</td><td>día 1 = equinoccio de marzo (Pedernales); 2 soles × 14 trecenas + día del cenit; lunas desde la luna nueva</td><td>${calEcuadorTexto(J,t0)}</td></tr>
+ <tr><td><b>Nodo</b></td><td>Ω = 125.04452° − 1 934.136261° T</td><td>Ω = ${Om.toFixed(1)}° · Sol a ${dn.toFixed(0)}° del nodo · hueco ${abierto?"abierto":"cerrado"}</td></tr>
+ <tr><td><b>Norte − ecuador</b></td><td>584 285 − C(J)</td><td>${dN>0?"+":""}${dN} día${Math.abs(dN)===1?"":"s"}</td></tr>
+ <tr><td><b>Espejo</b></td><td>260 días ↔ 9 lunaciones</td><td>${es.n!==null?`${es.n.toFixed(2)}° N y ${es.s.toFixed(2)}° S · punto medio ${Math.abs(es.medio).toFixed(2)}° ${es.medio>=0?"N":"S"}`:"—"}</td></tr>`;
+ unionRender();}
+MESES.forEach((m,i)=>$("mes").add(new Option(m,i+1)));
+["dia","mes","anio","era"].forEach(id=>$(id).addEventListener("change",leer));
+$("ahora").onclick=()=>{const n=new Date();est.J=jdn(n.getFullYear(),n.getMonth()+1,n.getDate());escribir();render();};
+$("d4").onclick=()=>{est.J=468039;escribir();render();};$("d1521").onclick=()=>{est.J=jdn(1521,2,9);escribir();render();};$("d2024").onclick=()=>{est.J=jdn(2024,6,5);escribir();render();};
+let timer=null;$("play").onclick=()=>{if(timer){clearInterval(timer);timer=null;$("play").textContent="▶ Correr";return;}$("play").textContent="■ Detener";timer=setInterval(()=>{est.J+=+$("paso").value;if(anioDe(est.J)>9000){$("play").click();return;}escribir();render();},120);};
+
+escribir();render();
+</script>
+</body>
+</html>

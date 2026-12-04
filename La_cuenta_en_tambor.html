@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La cuenta en tambor</title>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ritual, sobria, de noche junto al fuego
+   IDEA: un teponaztli que toca la cuenta: la rueda de 13 × 20 como piel del tambor
+   PICTURE: la rueda de 260 golpes, girando, con el golpe actual encendido
+   COLOUR and TYPE: obsidiana, ocre y grana; Alegreya
+   LAYOUT: rueda grande arriba, controles en una columna debajo, notas al final */
+:root{color-scheme:light dark;--bg:light-dark(#f4ece0,#140c0a);--ink:light-dark(#21140f,#f1e6d6);--ocre:#c98a2b;--grana:#b3202a;--tenue:light-dark(#8c7a68,#8a7a6a);--panel:light-dark(#fbf6ee,#1f1411)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1100px;margin:0 auto}
+h1{font:700 clamp(32px,5vw,48px)/1.05 Alegreya,serif;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--tenue);margin:0 0 18px;max-width:62ch}
+.grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;aspect-ratio:1/1;max-width:560px;width:100%}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.dato{font:700 clamp(28px,5vw,44px)/1 Alegreya,serif;margin:4px 0}
+.mini{color:var(--tenue);font-size:14px}
+.panel{background:var(--panel);border-radius:14px;padding:18px}
+label{display:block;font-weight:500;margin:14px 0 6px}
+select,input[type=range]{width:100%;font-size:16px;min-height:44px}
+select{padding:8px;border-radius:10px;border:1px solid var(--tenue);background:var(--bg);color:var(--ink)}
+button{font:700 18px "Alegreya Sans",sans-serif;min-height:48px;padding:0 26px;border-radius:999px;border:0;background:var(--grana);color:#fff;cursor:pointer;margin-top:16px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--ocre);outline-offset:2px}
+.notas{max-width:70ch}.notas p{margin:.6em 0}
+.pat{font-family:Alegreya,serif;font-size:20px;letter-spacing:.02em;margin:8px 0 0}
+.pat span{opacity:.45}.pat span.on{opacity:1;color:var(--grana);font-weight:700}
+@media(prefers-reduced-motion:reduce){.giro{transition:none!important}}
+</style></head><body>
+<section class="band">
+ <h1>La cuenta en tambor</h1>
+ <p class="sub">Propuesta [P]: cómo sonaría la cuenta si cada día fuera un golpe del teponaztli. Golpe grave en cada día; agudo al empezar la trecena (número 1); acento al empezar la veintena (Cipactli).</p>
+ <div class="grid">
+  <div class="fig"><svg id="rueda" viewBox="0 0 400 400" role="img" aria-label="Rueda de la cuenta"></svg></div>
+  <div class="panel">
+   <div class="mini" id="modoTxt">Cuenta de días · 13 × 20 = 260 golpes</div>
+   <div class="dato" id="nombre">1 Cipactli</div>
+   <div class="mini" id="pos">golpe 1 de 260</div>
+   <div class="pat" id="pat" hidden></div>
+   <label for="modo">Qué toca</label>
+   <select id="modo">
+    <option value="t">Cuenta de días: 13 × 20 (260 golpes)</option>
+    <option value="x">Año: 18 veintenas + 5 nemontemi (365 golpes)</option>
+    <option value="v">Venus: 5 contra 8 (vuelven a coincidir cada 40)</option>
+    <option value="c">Fórmulas de tambor de los Cantares Mexicanos</option>
+   </select>
+   <label for="pulso">Pulso: <span id="bpm">60</span> golpes por minuto (un corazón en calma)</label>
+   <input id="pulso" type="range" min="45" max="110" value="60">
+   <button id="tocar">Tocar</button>
+  </div>
+ </div>
+</section>
+<section class="band notas">
+ <p><b>Cuenta de días.</b> Los números del 1 al 13 y los 20 signos avanzan juntos; la frase de 20 golpes se repite con el acento corrido y sólo vuelve igual a los 260 golpes. A 60 golpes por minuto, la cuenta entera dura 4 minutos y 20 segundos.</p>
+ <p><b>Año.</b> 18 frases de 20 golpes y al final 5 golpes sueltos, más suaves: los nemontemi.</p>
+ <p><b>Venus.</b> Dos tambores: uno parte el ciclo en 5 y otro en 8 (5 vueltas de Venus = 8 años). Coinciden al principio de cada ciclo de 40 golpes.</p>
+ <p><b>Cantares.</b> Quince fórmulas de teponaztli recogidas de los Cantares Mexicanos (ti, to, co, qui…). Aquí «ti» suena agudo y «to» grave, como las dos lengüetas del tambor; «co» y «qui», en medio. Duran de 6 a 12 golpes: no son de 13 ni de 20 (registro 232). La relación de sílaba a tono es una lectura moderna, no una regla conocida.</p>
+ <p class="mini">Todo lo de esta página es una propuesta para oír la cuenta, no una reconstrucción de la música antigua.</p>
+</section>
+<p style="text-align:center;font-size:.85em;margin:2em 0">Parte de <em>1 Técpatl · La ecuación unificada de Anáhuac</em>, de Hugo Muñoz Ortiz · edición v29 · DOI general <a href="https://doi.org/10.5281/zenodo.24484100">10.5281/zenodo.24484100</a> · DOI de esta versión (v29): <a href="https://doi.org/10.5281/zenodo.24723921">10.5281/zenodo.24723921</a></p>
+<script>
+{
+const S=["Cipactli","Ehécatl","Calli","Cuetzpalin","Cóatl","Miquiztli","Mázatl","Tochtli","Atl","Itzcuintli","Ozomatli","Malinalli","Ácatl","Océlotl","Cuauhtli","Cozcacuauhtli","Ollin","Técpatl","Quiáhuitl","Xóchitl"];
+const C=[["a","Tico Toco Toco Tiqui Ti"],["b","To To To To Tiqui Tiqui To To To"],["c","Totoco Totoco Totoco To"],["d","To Ticoto Ticoto Titico"],["e","Tocoto Toti Coti Co"],["f","Titiqui Tití Titiqui Titiqui To"],["g","Tinco Tinco Tinti"],["h","Ticon Ticon Ticoton"],["i","Totititi Toti Tihti Tihtiti"],["j","Tocontin Tocontin Toco Toco Toco"],["k","Toti Tihti Tití Tihtiti"],["l","Toco Toco Tiqui Tocón Tiquitín"],["n","Tocóntoco Tóntintón Tintinti"],["ñ","Títitititi Ticón Ticón Ticotón"]];
+const sil=w=>w.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").match(/(?:qu|[^aeiou])*[aeiou]n?h?/g)||[];
+const CS=C.map(([k,t])=>({k,t,s:t.split(" ").flatMap(sil)}));
+const $=id=>document.getElementById(id);
+let ctx=null,on=false,paso=0,next=0,timer=null,pi=0;
+const modo=()=>$("modo").value, bpm=()=>+$("pulso").value;
+const largo=()=>({t:260,x:365,v:40,c:CS[pi].s.length})[modo()];
+function golpe(t,f,g,d=0.18){const o=ctx.createOscillator(),a=ctx.createGain();o.type="sine";o.frequency.setValueAtTime(f*1.6,t);o.frequency.exponentialRampToValueAtTime(f,t+0.03);a.gain.setValueAtTime(0.0001,t);a.gain.exponentialRampToValueAtTime(g,t+0.005);a.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(a).connect(ctx.destination);o.start(t);o.stop(t+d+0.02);}
+function sonar(p,t){const m=modo();
+ if(m==="t"){const n=p%13+1,s=p%20;golpe(t,n===1?330:150,s===0?0.9:0.45);if(n===1)golpe(t,495,0.25,0.1);}
+ else if(m==="x"){if(p<360){const s=p%20;golpe(t,150,s===0?0.9:0.45);if(s===0)golpe(t,330,0.3);}else golpe(t,110,0.2,0.35);}
+ else if(m==="v"){golpe(t,140,0.25,0.08);if(p%8===0)golpe(t,220,0.7);if(p%5===0)golpe(t,330,0.6);}
+ else{const s=CS[pi].s[p];const f=s.startsWith("ti")?300:s.startsWith("to")?150:210;golpe(t,f,0.7);}
+}
+function cuadro(p){const m=modo(),L=largo();
+ if(m==="t"){$("nombre").textContent=`${p%13+1} ${S[p%20]}`;$("pos").textContent=`golpe ${p+1} de 260 · trecena ${Math.floor(p/13)+1} · veintena ${Math.floor(p/20)+1}`;}
+ else if(m==="x"){$("nombre").textContent=p<360?`día ${p%20+1} de la veintena ${Math.floor(p/20)+1}`:`nemontemi ${p-359}`;$("pos").textContent=`golpe ${p+1} de 365`;}
+ else if(m==="v"){$("nombre").textContent=`${p%8===0?"8 ":""}${p%5===0?"5 ":""}${p%40===0?"· juntos":""}`.trim()||"·";$("pos").textContent=`golpe ${p+1} de 40 · el de 5 golpea cada 8 y el de 8 cada 5`;}
+ else{$("nombre").textContent=`Fórmula ${CS[pi].k}`;$("pos").textContent=`golpe ${p+1} de ${L}`;[...$("pat").children].forEach((e,i)=>e.classList.toggle("on",i===p));}
+ const r=$("rueda");const pts=r.querySelectorAll("circle.p");pts.forEach((c,i)=>c.setAttribute("r",i===p?7:i<p?3.2:2.6));pts.forEach((c,i)=>c.style.opacity=i<=p?1:.35);
+}
+function dibujar(){const m=modo(),L=largo(),r=$("rueda");let h=`<circle cx="200" cy="200" r="168" fill="none" stroke="var(--tenue)" stroke-opacity=".35" stroke-width="1"/>`;
+ for(let i=0;i<L;i++){const a=-Math.PI/2+2*Math.PI*i/L,x=200+168*Math.cos(a),y=200+168*Math.sin(a);
+  let col="var(--tenue)";if(m==="t"){if(i%13===0)col="var(--grana)";if(i%20===0)col="var(--ocre)";}if(m==="x"){if(i>=360)col="var(--grana)";else if(i%20===0)col="var(--ocre)";}if(m==="v"){if(i%5===0)col="var(--grana)";if(i%8===0)col="var(--ocre)";}
+  h+=`<circle class="p" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6" fill="${col}"/>`;}
+ const t=m==="t"?"13 × 20":m==="x"?"18 × 20 + 5":m==="v"?"5 : 8":"Cantares";
+ h+=`<text x="200" y="196" text-anchor="middle" font-family="Alegreya,serif" font-size="34" font-weight="700" fill="var(--ink)">${t}</text><text x="200" y="226" text-anchor="middle" font-size="15" fill="var(--tenue)">${L} golpes</text>`;
+ r.innerHTML=h;$("modoTxt").textContent=$("modo").selectedOptions[0].textContent;
+ $("pat").hidden=m!=="c";if(m==="c")$("pat").innerHTML=CS[pi].s.map(s=>`<span>${s}</span>`).join(" ");
+ cuadro(Math.min(paso,L-1));}
+function prog(){const d=60/bpm();while(next<ctx.currentTime+0.12){const p=paso,t=next;sonar(p,t);setTimeout(()=>cuadro(p),Math.max(0,(t-ctx.currentTime)*1000));next+=d;paso++;if(paso>=largo()){paso=0;if(modo()==="c")pi=(pi+1)%CS.length,setTimeout(dibujar,Math.max(0,(next-ctx.currentTime)*1000));}}}
+$("tocar").addEventListener("click",async()=>{try{if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();}catch(e){$("pos").textContent="El navegador no deja tocar sonido aquí.";return;}
+ on=!on;$("tocar").textContent=on?"Parar":"Tocar";if(on){next=ctx.currentTime+0.05;timer=setInterval(prog,25);}else clearInterval(timer);});
+$("modo").addEventListener("change",()=>{paso=0;pi=0;if(ctx)next=ctx.currentTime+0.05;dibujar();});
+$("pulso").addEventListener("input",()=>$("bpm").textContent=bpm());
+dibujar();
+}
+</script>
+</body></html>

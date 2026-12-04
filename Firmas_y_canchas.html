@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1 Técpatl · Firmas y canchas</title>
+<style>
+body{font-family:Georgia,serif;max-width:760px;margin:0 auto;padding:16px;color:#2b2a28;background:#faf8f4}
+h1{color:#D85A30;font-size:1.5em;margin-bottom:.2em}h2{color:#1D9E75;font-size:1.1em;margin-top:1.6em}
+label{display:block;margin:.6em 0 .2em;font-family:Arial,sans-serif;font-size:.9em}
+input,select{font-size:1em;padding:6px;width:100%;box-sizing:border-box}
+.out{background:#fff;border:1px solid #ddd;border-radius:8px;padding:10px 12px;margin-top:10px;font-family:Arial,sans-serif;font-size:.95em;line-height:1.5}
+canvas{width:100%;max-width:520px;height:auto;display:block;margin:10px auto;background:#fff;border:1px solid #ddd;border-radius:8px}
+.nota{font-size:.8em;color:#5F5E5A;font-family:Arial,sans-serif}
+</style></head><body>
+<h1>Firmas y canchas</h1>
+<p class="nota">Calculadora de la v25 (registros 128–166). Horizonte plano, sin refracción. Las firmas y el reloj de la cancha son lectura [P]/[C]: tras corregir por el número de pruebas, las firmas regionales quedan como indicios exploratorios, no como resultados confirmados. Ver la edición maestra, §97–101.</p>
+
+<h2>1 · El giro de una cancha según la latitud</h2>
+<label>Latitud del sitio (grados, sur negativo)</label><input id="lat" type="number" step="0.1" value="17">
+<div class="out" id="o1"></div>
+<canvas id="cv" width="520" height="520"></canvas>
+
+<h2>2 · ¿Qué firma tiene una cancha?</h2>
+<label>Eje del callejón (grados desde el norte, 0–360)</label><input id="eje" type="number" step="0.5" value="342">
+<div class="out" id="o2"></div>
+
+<h2>3 · Quecholli y el cruce del sol por la Vía Láctea</h2>
+<label>Año (negativo = a.C.)</label><input id="anio" type="number" step="1" value="650">
+<label>Inicio de Quecholli</label><select id="ini"><option value="29nov">29 de noviembre (Durán)</option><option value="30oct">30 de octubre (Sahagún)</option></select>
+<div class="out" id="o3"></div>
+
+<h2>4 · El reloj de la cancha (lectura [P])</h2>
+<p class="nota">Usa la latitud del punto 1 y el eje del punto 2. El anillo se toma como mira a lo largo del callejón, con el ojo en la cabecera (§101).</p>
+<label>Fecha</label><input id="fecha" type="date" value="2026-03-20">
+<label>Largo del callejón (m)</label><input id="largo" type="number" step="1" value="51">
+<label>Ancho del callejón (m)</label><input id="ancho" type="number" step="0.5" value="9">
+<label>Agujero del anillo (cm)</label><input id="aguj" type="number" step="1" value="30">
+<div class="out" id="o4"></div>
+
+<p class="nota">Obra: 1 Técpatl, edición v29 · DOI general <a href="https://doi.org/10.5281/zenodo.24484100">10.5281/zenodo.24484100</a> · DOI de esta versión (v29): <a href="https://doi.org/10.5281/zenodo.24723921">10.5281/zenodo.24723921</a> · © 2026 Hugo Muñoz Ortiz · CC BY 4.0</p>
+<script>
+const R=Math.PI/180;
+function giro(phi){const t=Math.tan(Math.abs(phi)*R);return t>=1?null:90-Math.acos(t)/R}
+function zenithDates(phi){ // fechas aprox. en que la declinación solar = phi (año medio)
+  const res=[];for(let d=0;d<365;d++){const dec=23.44*Math.sin(2*Math.PI*(d-80)/365.24),dec2=23.44*Math.sin(2*Math.PI*(d+1-80)/365.24);
+  if((dec-phi)*(dec2-phi)<=0)res.push(d)}return res.map(d=>{const f=new Date(2026,0,1+d);return f.toLocaleDateString('es-MX',{day:'numeric',month:'long'})})}
+function dibuja(phi,r){const c=document.getElementById('cv'),x=c.getContext('2d'),W=520,C=260;x.clearRect(0,0,W,W);
+  x.strokeStyle='#ccc';x.beginPath();x.arc(C,C,220,0,2*Math.PI);x.stroke();
+  x.fillStyle='#5F5E5A';x.font='14px Arial';x.fillText('N',C-5,30);x.fillText('S',C-5,505);x.fillText('E',495,C+5);x.fillText('O',15,C+5);
+  const lin=(az,col,w,dash)=>{x.setLineDash(dash||[]);x.strokeStyle=col;x.lineWidth=w;const a=(az-90)*R;x.beginPath();x.moveTo(C-215*Math.cos(a),C-215*Math.sin(a));x.lineTo(C+215*Math.cos(a),C+215*Math.sin(a));x.stroke();x.setLineDash([])};
+  lin(0,'#3B6EA8',2);lin(90,'#1D9E75',1.5,[6,4]);lin(15.5,'#8E5BA8',1.5,[2,4]);
+  if(r!==null){lin(-r,'#D85A30',3)}
+  x.fillStyle='#3B6EA8';x.fillText('meridiano',C+6,60);x.fillStyle='#8E5BA8';x.fillText('15.5° (red)',C+70,70);
+  if(r!==null){x.fillStyle='#D85A30';x.fillText('giro propio '+r.toFixed(1)+'°',20,60)}}
+function calc1(){const phi=parseFloat(lat.value),r=giro(phi);let s='';
+  if(r===null){s='Fuera del trópico: el sol nunca pasa por el cenit. Firmas posibles: meridiano, red (15.5°) o solsticio.'}
+  else{const az=90-r;s=`Giro propio: <b>${r.toFixed(1)}°</b> (callejón ${phi>=0?'al oeste':'al este'} del norte; eje cruzado a ${az.toFixed(1)}°).<br>Días del cenit: ${zenithDates(phi).join(' y ')}.<br>Firmas posibles aquí: meridiano 0° · red 15.5° · propia ${r.toFixed(1)}° · solsticio.`}
+  o1.innerHTML=s;dibuja(phi,r)}
+function calc2(){const phi=parseFloat(lat.value);let e=parseFloat(eje.value);let d=((e+45)%90+90)%90-45;const r=giro(phi);
+  const c=[['meridiano («somos del origen»)',0],['red 15.5° («somos de la red»)',15.5],['red 15.5°',-15.5]];if(r!==null){c.push(['giro propio («somos de aquí»)',r],['giro propio',-r])}
+  let best=null;for(const[n,t]of c){const dd=Math.abs(d-t);if(best===null||dd<best[1])best=[n,dd]}
+  const sol=giro(23.44);let s=`Desviación respecto del norte: <b>${d.toFixed(1)}°</b>.<br>`;
+  s+= best[1]<=2?`Firma más cercana: <b>${best[0]}</b> (a ${best[1].toFixed(1)}°).`:`No cae a ±2° de ninguna firma de latitud (la más cercana: ${best[0]}, a ${best[1].toFixed(1)}°).`;
+  if(Math.abs(Math.abs(d)-24.5)<=2.5)s+='<br>Cerca de la familia del solsticio («somos de todos», como Cholula).';o2.innerHTML=s}
+function calc3(){const y=parseFloat(anio.value),ini=document.getElementById('ini').value;
+  // aproximación lineal de los registros 151: cruce = inicio de Quecholli hacia 650 d.C. (29 nov) y hacia -1450 (30 oct); ~1 día cada 72 años
+  const y0=ini==='29nov'?650:-1450;const d=(y-y0)/72;
+  o3.innerHTML=`El cruce del sol por la Vía Láctea cae <b>${Math.abs(d).toFixed(1)} días ${d>=0?'después':'antes'}</b> del inicio de Quecholli.<br>Coincidencia exacta hacia el ${y0<0?(-y0)+' a.C.':y0+' d.C.'} (aproximación lineal; el cálculo fino está en 10_Codigo/registro/res_151).`}
+['lat','eje','anio','ini'].forEach(i=>document.getElementById(i).addEventListener('input',()=>{calc1();calc2();calc3()}));calc1();calc2();calc3();
+
+function decl(doy){return 23.44*Math.sin(2*Math.PI*(doy-80)/365.24)}
+function doyOf(d){const s=new Date(d.getFullYear(),0,0);return Math.round((d-s)/864e5)}
+function fdoy(n){const f=new Date(2026,0,n);return f.toLocaleDateString('es-MX',{day:'numeric',month:'short'})}
+function azPuesta(dec,phi){const c=Math.sin(dec*R)/Math.cos(phi*R);if(Math.abs(c)>1)return null;const A=Math.acos(c)/R;return [A,360-A]} // salida, puesta
+function angd(a,b){let d=Math.abs(((a-b)%360+540)%360-180);return d}
+function calc4(){const phi=parseFloat(lat.value),e=parseFloat(eje.value),L=parseFloat(largo.value),W=parseFloat(ancho.value),h=parseFloat(aguj.value)/100;
+  const dt=new Date(document.getElementById('fecha').value+'T12:00');if(isNaN(dt))return;const n=doyOf(dt),dec=decl(n);
+  const H=Math.acos(Math.max(-1,Math.min(1,-Math.tan(phi*R)*Math.tan(dec*R))))/R; const dia=2*H/15*60, noche=1440-dia;
+  let s=`<b>Reloj de 20 horas</b> (§38, §100): de día, 10 horas de sol de <b>${(dia/10).toFixed(1)} min</b>; de noche, 10 horas de <b>${(noche/10).toFixed(1)} min</b> si se cuentan por el sol, o de <b>71.8 min</b> si se cuentan por las estrellas. Cada veintena el cielo de noche se corre una hora de estrellas (18.25 días por hora).<br>`;
+  const az=azPuesta(dec,phi);
+  if(az){const semi=Math.atan(W/2/L)/R;
+    s+=`<b>El sol en el horizonte:</b> sale a ${az[0].toFixed(1)}° y se pone a ${az[1].toFixed(1)}°. Visto de punta, el callejón abarca ±${semi.toFixed(1)}° alrededor de su eje.<br>`;
+    const ends=[((e%360)+360)%360,((e+180)%360+360)%360];
+    const dentro=[];for(let k=1;k<=365;k++){const a=azPuesta(decl(k),phi);if(!a)continue;if(ends.some(x=>angd(x,a[0])<=semi||angd(x,a[1])<=semi))dentro.push(k)}
+    const hoy=ends.some(x=>angd(x,az[0])<=semi||angd(x,az[1])<=semi);
+    // agrupar rachas
+    const rachas=[];for(const k of dentro){const r=rachas[rachas.length-1];if(r&&k===r[1]+1)r[1]=k;else rachas.push([k,k])}
+    s+= rachas.length?`Días del año en que el sol sale o se pone dentro del callejón: ${rachas.map(r=>fdoy(r[0])+'–'+fdoy(r[1])+' ('+(r[1]-r[0]+1)+' d)').join(' · ')}. ${hoy?'<b>Esta fecha cae dentro.</b>':'Esta fecha queda fuera.'}<br>`:'Con este eje el sol nunca sale ni se pone dentro del callejón.<br>';
+    const ap=h/(L/2)/R, vel=0.25*Math.cos(dec*R);
+    s+=`<b>La mira del anillo:</b> un agujero de ${(h*100).toFixed(0)} cm visto desde la cabecera (a ${(L/2).toFixed(1)} m) cubre ${ap.toFixed(2)}°; el sol bajo lo cruza en unos <b>${(ap/vel).toFixed(1)} min</b> (1/20 de hora = 3.6 min).`;
+  } else s+='En esta latitud y fecha el sol no sale o no se pone.';
+  const z=zenithDates(phi);if(z.length===2){const d1=new Date('2026 '+z[0]),d2=new Date('2026 '+z[1]);}
+  o4.innerHTML=s}
+['lat','eje','fecha','largo','ancho','aguj'].forEach(i=>document.getElementById(i).addEventListener('input',calc4));calc4();
+</script></body></html>
