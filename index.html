@@ -387,6 +387,44 @@ html.en-app .ajustes{margin-top:14px;padding-top:12px;border-top:1px dashed #e6d
 html.en-app body.noche .bloque-hora,html.en-app body.noche .ajustes{border-top-color:var(--linea)}
 html.en-app #v-codx{margin:0 0 8px}
 body.noche .todo-tit{color:var(--tinta)}
+/* ---- fase 1b (7 dic): ruedas sin marcos, la obra en «Todo», la cancha inmersiva ---- */
+html.en-app #g-svg .ventana{display:none}
+html.en-app #g-svg .sC.hoy{fill:#9ccbef;stroke:#3f88c9;stroke-width:1.6}
+html.en-app #g-svg .s365.hoy{fill:#f6b8b0;stroke:#cf6d62;stroke-width:1.6}
+html.en-app #g-svg .d13[fill="#f2c14e"],html.en-app #g-svg .d20[fill="#f2c14e"]{stroke:#c98f1a;stroke-width:1.6}
+.todo-obra{margin:16px 2px 4px;padding-top:14px;border-top:1px dashed #e0cfae;display:flex;flex-direction:column;gap:8px;font:13px/1.4 Nunito,system-ui,sans-serif;color:var(--gris)}
+.todo-obra>b{font-size:15px;color:var(--tinta)}
+.todo-obra a{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--linea);border-radius:14px;background:#fffdf8;color:var(--tinta);text-decoration:none}
+.todo-obra a>span:first-child{font-size:24px}
+.todo-obra a b{display:block;font-size:14px}
+.todo-obra a span:last-child{color:var(--gris)}
+body.noche .todo-obra a{background:var(--carta2)}
+.inm-blq{margin:14px 0}
+.inm-tit{font:700 18px/1.3 Literata,Georgia,serif;margin:0 0 4px}
+.inm{position:relative;margin:10px -12px 0;background:#070b1a;overflow:hidden;user-select:none;-webkit-user-select:none}
+.inm canvas{display:block;width:100%;height:min(66vh,560px);touch-action:none;cursor:grab}
+.inm:fullscreen canvas{height:100vh}
+.inm-hud{position:absolute;left:12px;top:10px;right:12px;color:#fff;font:600 12.5px/1.45 Nunito,system-ui,sans-serif;text-shadow:0 1px 3px #000c;pointer-events:none}
+.inm-hud b{font-weight:700}.inm-hud>b:first-child{font:600 15px/1.4 Literata,Georgia,serif}
+.inm-hud span{opacity:.88}
+.inm-ya{display:inline-block;margin-top:4px;padding:2px 10px;border-radius:99px;background:#f2c14ecc;color:#2a1d08;text-shadow:none;animation:pop .5s}
+.inm-info{position:absolute;left:12px;right:12px;bottom:62px;padding:10px 12px;border-radius:12px;background:#0c1226e6;color:#eef;font:13px/1.45 Nunito,system-ui,sans-serif;animation:sube .25s}
+.inm-bot{position:absolute;right:10px;bottom:10px;display:flex;gap:8px}
+.inm-bot button{width:42px;height:42px;border-radius:50%;border:1px solid #ffffff40;background:#0c1226b3;color:#fff;font:600 19px/1 system-ui;backdrop-filter:blur(4px)}
+.inm-bot button[aria-pressed="true"]{background:#f2c14e;color:#2a1d08}
+.inm-ayuda{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);padding:6px 14px;border-radius:99px;background:#0009;color:#fff;font:600 13px Nunito,system-ui;pointer-events:none;transition:opacity .6s}
+.inm-ayuda.fuera{opacity:0}
+.inm-ctl{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.inm-ctl .seg{display:flex;border:1px solid var(--linea);border-radius:99px;overflow:hidden;margin-bottom:6px}
+.inm-ctl .seg button{flex:1;padding:9px 4px;border:0;background:transparent;font:700 13px Nunito,system-ui;color:var(--tinta)}
+.inm-ctl .seg button[aria-checked="true"]{background:#2f5d4a;color:#fff}
+.inm-l{display:flex;justify-content:space-between;font:600 13px Nunito,system-ui;color:var(--gris);margin-top:4px}
+.inm-l b{color:var(--tinta)}
+.inm-ctl input[type=range]{width:100%;accent-color:#b8742a}
+.inm-play{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.inm-antes{margin-top:16px}
+.inm-sel{width:100%;padding:9px 10px;border:1px solid var(--linea);border-radius:12px;background:#fffdf8;color:var(--tinta);font:600 13px Nunito,system-ui;margin-bottom:4px}
+body.noche .inm-sel{background:var(--carta2)}
 :root{--c2:#975e1f}
 h2.o,.b.p,a.b.p,body.noche button.b.p{background:#975e1f;color:#fff}
 :is(table.an td,.anm .c,#y-movil .c)[style*="background"]:not(.nm):not(.fu) .d{color:#463e37}
@@ -684,16 +722,17 @@ body.noche :is(table.an td,.anm .c,#y-movil .c):is(.nm,.fu) .d{color:#e8e2d6}
   <div><label for="ca-lat">Latitud</label><input id="ca-lat" type="number" step="0.01" value="19.69" style="width:90px"></div>
   <div><button class="b" id="ca-gps">📍 Mi ubicación</button></div></div>
   <div class="fila"><div><label for="ca-tipo">¿Hacia dónde la orientas?</label><select id="ca-tipo">
-   <option value="propio">Giro propio: los aros miran a la salida del Sol del paso cenital («somos de aquí»)</option>
+   <option value="propio">Giro propio: el eje cruzado mira a la salida del Sol del paso cenital («somos de aquí»)</option>
    <option value="meridiano">Meridiano: callejón norte–sur («somos del origen»)</option>
    <option value="red">Red: 15.5° al oeste del norte («somos de la red»)</option>
-   <option value="solsticio">Solsticio: los aros miran a la salida del Sol de junio</option>
+   <option value="solsticio">Solsticio: el eje cruzado mira a la salida del Sol de junio</option>
+   <option value="equi">Equinoccio: el callejón va de oriente a poniente (como Xochicalco)</option>
    <option value="libre">Libre: escribo yo el eje</option></select></div>
   <div id="ca-librebox" hidden><label for="ca-eje">Eje del callejón (° desde el norte)</label><input id="ca-eje" type="number" step="0.5" value="345" style="width:90px"></div></div>
   <p class="resp" id="ca-como"></p></div>
  <div class="cancha">
-  <figure><svg id="ca-plano" viewBox="0 0 400 400" role="img" aria-label="La cancha vista desde arriba"></svg><figcaption>Desde arriba: el callejón, los dos aros y por dónde sale (☀️) y se pone (🌇) el Sol ese día.</figcaption></figure>
-  <figure><svg id="ca-vista" viewBox="0 0 400 230" role="img" aria-label="Vista desde un aro hacia el otro"></svg><figcaption id="ca-vtxt">Desde un aro, mirando por el otro hacia el horizonte del oriente.</figcaption></figure>
+  <figure><svg id="ca-plano" viewBox="0 0 400 400" role="img" aria-label="La cancha vista desde arriba"></svg><figcaption>Desde arriba: el callejón, los dos anillos a media cancha (su mira va a lo largo del callejón, en naranja), la ventana del callejón visto de punta (en azul) y por dónde sale (☀️) y se pone (🌇) el Sol ese día.</figcaption></figure>
+  <figure><svg id="ca-vista" viewBox="0 0 400 230" role="img" aria-label="Vista desde la cabecera, por el anillo"></svg><figcaption id="ca-vtxt">Desde la cabecera, en línea con el anillo: el agujero empata con el horizonte.</figcaption></figure>
  </div>
  <div class="panel"><div class="fila" style="align-items:center">
   <button class="b p" id="ca-play">▶ Recorrer el año</button><button class="b" id="ca-hoy">Hoy</button>
@@ -1157,7 +1196,7 @@ const org=c=>'style="transform-origin:'+c[0]+'px '+c[1]+'px"';
 function calRing(Y){const bis=bisiesto(Y),N=bis?366:365,ml=[31,bis?29:28,31,30,31,30,31,31,30,31,30,31];const R=N*G.p/(2*Math.PI),c=[G.c20[0],G.c20[1]-G.r20-R];G.cC=c;
  let s='<g id="gcal" class="rot" '+org(c)+'>';const w=360/N;s+='<path d="'+rueda(c,R,N,9,180)+'" fill="#efe6d4" stroke="#6b5d45" stroke-width="1.2"/>';
  let i=0,t='';for(let m=0;m<12;m++)for(let d=1;d<=ml[m];d++,i++){const a=180+i*w,b29=m===1&&d===29;
-  s+=sec2(c,R-64,R-5,a-w/2,a+w/2,b29?"#1f5f9e":(m%2?"#dcc9a3":"#c9d9e6"),"#a8987a");
+  s+=sec2(c,R-64,R-5,a-w/2,a+w/2,b29?"#1f5f9e":(m%2?"#dcc9a3":"#c9d9e6"),"#a8987a").replace("<path",'<path class="sC" data-i="'+i+'"');
   t+='<g class="dC" data-i="'+i+'">'+tx2(c,R-17,a,d,11,b29?"#fff":"#1f1a16",a-180,'font-family="system-ui"')+'</g>';
   if(d===8||d===23)t+=tx2(c,R-45,a,MES[m],14,"#4a4038",a-180,'font-family="Georgia"');}
  return{s:s+t+'</g>',N};}
@@ -1165,7 +1204,7 @@ function armaG(){let s='';const c13=G.c13,c20=G.c20,c365=G.c365,w13=360/13,w20=1
  s+='<g id="gcalw"></g>';
  // rueda de 365 (abajo): un diente por día; las veintenas a color
  s+='<g id="g365" class="rot" '+org(c365)+'><path d="'+rueda(c365,G.R365,365,9,0)+'" fill="#efe6d4" stroke="#6b5d45" stroke-width="1.2"/>';
- let t365='';for(let i=0;i<365;i++){const a=i*w365,v=i>=360?18:Math.floor(i/20);s+=sec2(c365,G.R365-64,G.R365-5,a-w365/2,a+w365/2,v===18?"#3b3b45":VT[v],(i%20===0)?"#7a3d2e":"#00000022");
+ let t365='';for(let i=0;i<365;i++){const a=i*w365,v=i>=360?18:Math.floor(i/20);s+=sec2(c365,G.R365-64,G.R365-5,a-w365/2,a+w365/2,v===18?"#3b3b45":VT[v],(i%20===0)?"#7a3d2e":"#00000022").replace("<path",'<path class="s365" data-i="'+i+'"');
   t365+='<g class="d365" data-i="'+i+'">'+tx2(c365,G.R365-17,a,i>=360?i-360:i%20,11,v===18?"#fff":"#1f1a16",a,'font-family="system-ui"')+'</g>';
   if(i<360&&(i%20===5||i%20===15))t365+=tx2(c365,G.R365-45,a,VEI[v],14,"#1f1a16",a,'font-family="Georgia"');if(i===362)t365+=tx2(c365,G.R365-45,a,"nemontemi",13,"#fff",a);}
  s+=t365;
@@ -1179,9 +1218,9 @@ function armaG(){let s='';const c13=G.c13,c20=G.c20,c365=G.c365,w13=360/13,w20=1
  for(let i=0;i<13;i++){const a=90+i*w13,[x,y]=pz(c13,G.r13-17,a);s+='<g class="rot it13" style="transform-origin:'+x.toFixed(2)+'px '+y.toFixed(2)+'px"><circle class="d13" data-i="'+i+'" cx="'+x.toFixed(2)+'" cy="'+y.toFixed(2)+'" r="11" fill="#fff" stroke="#b8742a" stroke-width=".8"/><text x="'+x.toFixed(2)+'" y="'+(y+5).toFixed(2)+'" text-anchor="middle" font-family="Georgia" font-size="14" font-weight="bold">'+(i+1)+'</text></g>';}
  s+='</g><circle cx="'+c13[0]+'" cy="'+c13[1]+'" r="24" fill="#fff" stroke="#b8742a" stroke-width="1.5"/><text x="'+c13[0]+'" y="'+(c13[1]+4)+'" text-anchor="middle" font-family="Georgia" font-size="18" font-weight="bold" fill="#b8742a">13</text>';
  // ventanas donde engranan
- const xm=c20[0]-G.r20;s+='<rect x="'+(xm-42)+'" y="'+(c20[1]-24)+'" width="70" height="48" rx="12" fill="none" stroke="#f2c14e" stroke-width="4"/>';
- s+='<rect id="g-v365" x="'+(c20[0]-30)+'" y="'+(c20[1]+G.r20-14)+'" width="60" height="58" rx="10" fill="none" stroke="#f2c14e" stroke-width="4"/>';
- s+='<rect x="'+(c20[0]-30)+'" y="'+(c20[1]-G.r20-44)+'" width="60" height="58" rx="10" fill="none" stroke="#f2c14e" stroke-width="4"/>';
+ const xm=c20[0]-G.r20;s+='<rect class="ventana" x="'+(xm-42)+'" y="'+(c20[1]-24)+'" width="70" height="48" rx="12" fill="none" stroke="#f2c14e" stroke-width="4"/>';
+ s+='<rect id="g-v365" class="ventana" x="'+(c20[0]-30)+'" y="'+(c20[1]+G.r20-14)+'" width="60" height="58" rx="10" fill="none" stroke="#f2c14e" stroke-width="4"/>';
+ s+='<rect class="ventana" x="'+(c20[0]-30)+'" y="'+(c20[1]-G.r20-44)+'" width="60" height="58" rx="10" fill="none" stroke="#f2c14e" stroke-width="4"/>';
  const yT=c20[1]-G.r20-80,yB=c20[1]+G.r20+102;
  s+='<text x="'+c20[0]+'" y="'+yT+'" text-anchor="middle" font-family="system-ui" font-size="13" fill="#6b5d45">◀ mañana · · · ayer ▶</text>';
  s+='<text x="'+c20[0]+'" y="'+yB+'" text-anchor="middle" font-family="system-ui" font-size="13" fill="#6b5d45">◀ ayer · · · mañana ▶</text>';
@@ -1219,7 +1258,7 @@ function textosG(J){const o=dia(J),f=fromJ(J);
  const doyI=doy(f.y,f.m,f.d);
  document.querySelectorAll(".d13").forEach(c=>c.setAttribute("fill",+c.dataset.i===o.n-1?"#f2c14e":"#fff"));
  document.querySelectorAll(".d20").forEach(c=>c.setAttribute("fill",+c.dataset.j===o.s?"#f2c14e":"#fff"));
- document.querySelectorAll(".d365").forEach(g=>g.setAttribute("font-weight",(!o.fuego&&+g.dataset.i===o.x)?"bold":"normal"));
+ document.querySelectorAll(".d365").forEach(g=>g.setAttribute("font-weight",(!o.fuego&&+g.dataset.i===o.x)?"bold":"normal"));document.querySelectorAll(".s365").forEach(p=>p.classList.toggle("hoy",!o.fuego&&+p.dataset.i===o.x));document.querySelectorAll(".sC").forEach(p=>p.classList.toggle("hoy",+p.dataset.i===doyI));document.querySelectorAll(".dC").forEach(g=>g.setAttribute("font-weight",+g.dataset.i===doyI?"bold":"normal"));
  $("g-v365").setAttribute("stroke",o.fuego?"#a33b20":"#f2c14e");
  $("g-r1").textContent=nombre(o)+" "+EMO[o.s];$("g-r2").textContent="Año: "+(o.fuego?"trecena del Fuego Nuevo, día "+o.w:lugarTxt(o));
  $("g-r3").textContent="Nuestro calendario: "+fcorta(J)+" "+anioTxt(f.y);
@@ -1490,63 +1529,76 @@ function marcaNotas(){document.querySelectorAll("#y-grid [data-j],#y-movil [data
  // eje del callejón (acimut, 0–180) según la elección
  function eje(){const phi=CL.lat,t=$c("tipo").value,g=giro(phi);
   if(t==="propio"){if(g===null)return null;return phi>=0?360-g:g;}
-  if(t==="meridiano")return 0;if(t==="red")return 360-15.5;
-  if(t==="solsticio"){const a=azOrto(23.44,phi);return a===null?null:(a+90)%360;}
+  if(t==="meridiano")return 0;if(t==="red")return 360-15.5;if(t==="equi")return 90;
+  if(t==="solsticio"){const a=azOrto(23.44,phi);return a===null?null:(a+270)%360;}
   return ((+$c("eje").value%360)+360)%360;}
- function fechasCruce(cruz){const tol=1.9,res=[];for(let n=1;n<=365;n++){const a=azOrto(declD(n),CL.lat);if(a!==null&&Math.abs(((a-cruz)%360+540)%360-180)<=tol)res.push(n);}
+ /* Lectura de la obra (§101): los anillos van a media cancha, uno en cada muro, con el agujero a lo largo del callejón.
+    El ojo, en la cabecera en línea con el anillo y a su altura: el agujero empata con el horizonte y el Sol, al meterse en él, marca el inicio o el fin del día.
+    Callejón de Xochicalco (51 × 9 m): visto de punta abarca ±5.0°; el agujero de 30 cm a 25.5 m, ±0.34°. */
+ const LC=51,AC=9,SEMI=Math.atan(AC/2/LC)/R,AGU=Math.atan(.15/(LC/2))/R,dAng=(a,b)=>Math.abs(((a-b)%360+540)%360-180);
+ function ventanas(E,tol){const res=[];for(let n=1;n<=365;n++){const a=azOrto(declD(n),CL.lat);if(a===null)continue;
+   if(dAng(a,E)<=tol||dAng(a,(E+180)%360)<=tol||dAng(360-a,E)<=tol||dAng(360-a,(E+180)%360)<=tol)res.push(n);}
   const r=[];res.forEach(n=>{const u=r[r.length-1];if(u&&n===u[1]+1)u[1]=n;else r.push([n,n]);});return r;}
- function pinta(){const phi=CL.lat,E=eje(),n=CL.dia+1,dec=declD(n),ao=azOrto(dec,phi),ap=ao===null?null:360-ao;
+ const fR=r=>r.map(x=>x[0]===x[1]?'el '+fD(x[0]):'del '+fD(x[0])+' al '+fD(x[1])).join(' y ');
+ function pinta(){const phi=CL.lat,E0=eje(),n=CL.dia+1,dec=declD(n),ao=azOrto(dec,phi),ap=ao===null?null:360-ao;
   const Jx=jdn(2026,1,1)+CL.dia,o=dia(Jx);
   $c("fecha").innerHTML='<b>'+fD(n)+'</b> · '+o.n+' '+SIG[o.s]+' '+EMO[o.s]+(ao!==null?' · el Sol sale a '+ao.toFixed(1)+'° y se pone a '+ap.toFixed(1)+'°':'');
-  if(E===null){$c("como").innerHTML="En esta latitud el Sol nunca pasa por el cenit: el giro propio no existe. Prueba el meridiano, la red o el solsticio.";$c("plano").innerHTML="";$c("vista").innerHTML="";$c("lee").textContent="";return;}
-  const cruz=(E+90)%360;                                    // la línea de los aros, hacia el oriente
-  const desv=((E+180)%360)-180, rang=fechasCruce(cruz);
-  $c("como").innerHTML='Para hacer la tuya aquí: traza el callejón con su eje largo a <b>'+Math.abs(desv).toFixed(1)+'° '+(desv<0?'al oeste':'al este')+' del norte</b> (rumbo '+E.toFixed(1)+'° – '+((E+180)%360).toFixed(1)+'°). Pon los dos aros frente a frente, a media cancha: la línea de un aro al otro apunta a <b>'+cruz.toFixed(1)+'°</b> por el oriente y '+((cruz+180)%360).toFixed(1)+'° por el poniente.'+
-   (rang.length?' El Sol sale justo por esa línea '+rang.map(r=>r[0]===r[1]?'el '+fD(r[0]):'del '+fD(r[0])+' al '+fD(r[1])).join(' y ')+'.':' Con este eje el Sol nunca sale por la línea de los aros.');
+  if(E0===null){$c("como").innerHTML="En esta latitud el Sol nunca pasa por el cenit: el giro propio no existe. Prueba el meridiano, la red, el solsticio o el equinoccio.";$c("plano").innerHTML="";$c("vista").innerHTML="";$c("lee").textContent="";return;}
+  // el eje del callejón, con su punta hacia el oriente (E) y hacia el poniente (W)
+  const E=Math.sin(E0*R)<0?(E0+180)%360:E0,W=(E+180)%360,cruz=(E+90)%360,desv=((E0+180)%360)-180;
+  const vV=ventanas(E,SEMI),vA=ventanas(E,AGU+.27);
+  $c("como").innerHTML='Para hacer la tuya aquí: traza el callejón con su eje largo a <b>'+Math.abs(desv).toFixed(1)+'° '+(desv<0?'al oeste':'al este')+' del norte</b> (rumbo '+E.toFixed(1)+'° – '+W.toFixed(1)+'°); el eje cruzado, de un muro al otro, apunta a '+(Math.sin(cruz*R)>0?cruz:(cruz+180)%360).toFixed(1)+'° por el oriente. '+
+   'Pon los dos anillos a media cancha, uno en cada muro, <b>con el agujero a lo largo del callejón</b>. Desde la cabecera, en línea con un anillo y a su altura, el agujero empata con el horizonte. '+
+   (vV.length?'Visto de punta, el Sol sale o se pone dentro del callejón '+fR(vV)+'. ':'Con este eje el Sol nunca sale ni se pone dentro del callejón: de día sirven la sombra del anillo y la del muro, y de noche el callejón es mira de estrellas. ')+
+   (vA.length?'Pasa por el anillo '+fR(vA)+'.':'');
   // ---- planta
   const C=200,P=(r,a)=>[C+r*Math.sin(a*R),C-r*Math.cos(a*R)];let s="";
   s+='<circle cx="200" cy="200" r="178" fill="none" stroke="#c9bfae" stroke-dasharray="3 5"/>';
   [["N",0],["E",90],["S",180],["O",270]].forEach(([t,a])=>{const[x,y]=P(190,a);s+='<text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-size="14" font-family="system-ui" style="fill:var(--gris)">'+t+'</text>';});
-  // abanicos del año: por dónde puede salir y ponerse el Sol
   const aMin=azOrto(23.44,phi),aMax=azOrto(-23.44,phi);
   if(aMin!==null){const arcoA=(a1,a2,col)=>{const[x1,y1]=P(170,a1),[x2,y2]=P(170,a2);s+='<path d="M200,200L'+x1+','+y1+'A170,170 0 0 1 '+x2+','+y2+'Z" fill="'+col+'" opacity=".18"/>';};
    arcoA(aMin,aMax,"#e0a13a");arcoA(360-aMax,360-aMin,"#c0603a");}
-  // la cancha (forma de I) girada al eje
-  s+='<g transform="rotate('+E+' 200 200)">'+
+  // la ventana del callejón visto de punta, en los dos extremos
+  [E,W].forEach(a=>{const[x1,y1]=P(172,a-SEMI),[x2,y2]=P(172,a+SEMI);s+='<path d="M200,200L'+x1+','+y1+'A172,172 0 0 1 '+x2+','+y2+'Z" fill="#7aa7c7" opacity=".22"/>';});
+  // la cancha en I, con los anillos a media cancha y el agujero a lo largo del callejón
+  s+='<g transform="rotate('+E0+' 200 200)">'+
    '<rect x="182" y="96" width="36" height="208" rx="3" fill="#d9c9a6" stroke="#7a5d3a" stroke-width="2"/>'+
    '<rect x="146" y="70" width="108" height="34" rx="3" fill="#cdb98f" stroke="#7a5d3a" stroke-width="2"/>'+
    '<rect x="146" y="296" width="108" height="34" rx="3" fill="#cdb98f" stroke="#7a5d3a" stroke-width="2"/>'+
    '<line x1="182" y1="200" x2="218" y2="200" stroke="#7a5d3a" stroke-dasharray="2 3"/>'+
-   '<circle cx="180" cy="200" r="7" fill="none" stroke="#1f1a16" stroke-width="3"/><circle cx="220" cy="200" r="7" fill="none" stroke="#1f1a16" stroke-width="3"/></g>';
-  // línea de los aros
-  {const[x1,y1]=P(175,cruz),[x2,y2]=P(175,cruz+180);s+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#b8742a" stroke-width="1.5" stroke-dasharray="6 4"/>';}
-  if(ao!==null){const al=Math.abs(((ao-cruz)%360+540)%360-180)<=1.9;
+   '<rect x="174" y="196.5" width="8" height="7" rx="1.5" fill="#1f1a16"/><rect x="218" y="196.5" width="8" height="7" rx="1.5" fill="#1f1a16"/>'+
+   '<line x1="178" y1="104" x2="178" y2="296" stroke="#b8742a" stroke-width="1.2" stroke-dasharray="5 4"/><line x1="222" y1="104" x2="222" y2="296" stroke="#b8742a" stroke-width="1.2" stroke-dasharray="5 4"/>'+
+   '<circle cx="178" cy="300" r="4" fill="#b8742a"/><circle cx="222" cy="100" r="4" fill="#b8742a"/></g>';
+  let al=false,dentro=false,fin=E;
+  if(ao!==null){const dS=Math.min(dAng(ao,E),dAng(ao,W)),dP=Math.min(dAng(ap,E),dAng(ap,W));fin=dS<=dP?(dAng(ao,E)<dAng(ao,W)?E:W):(dAng(ap,E)<dAng(ap,W)?E:W);
+   al=Math.min(dS,dP)<=AGU+.27;dentro=Math.min(dS,dP)<=SEMI;
    const[x,y]=P(165,ao),[x2,y2]=P(165,ap);
-   s+='<line x1="200" y1="200" x2="'+x+'" y2="'+y+'" stroke="'+(al?"#e0a13a":"#e0a13a88")+'" stroke-width="'+(al?5:2.5)+'"/>';
-   s+='<line x1="200" y1="200" x2="'+x2+'" y2="'+y2+'" stroke="#c0603a88" stroke-width="2.5"/>';
+   s+='<line x1="200" y1="200" x2="'+x+'" y2="'+y+'" stroke="#e0a13a" stroke-width="'+(dentro?4:2.5)+'"/>';
+   s+='<line x1="200" y1="200" x2="'+x2+'" y2="'+y2+'" stroke="#c0603a" stroke-width="'+(dentro?4:2.5)+'"/>';
    s+='<text x="'+x+'" y="'+(y+8)+'" font-size="24" text-anchor="middle">☀️</text><text x="'+x2+'" y="'+(y2+8)+'" font-size="22" text-anchor="middle">🌇</text>';
    if(al)s+='<circle cx="200" cy="200" r="30" fill="#f2c14e" opacity=".35"><animate attributeName="r" values="20;40;20" dur="1.6s" repeatCount="indefinite"/></circle>';}
   $c("plano").innerHTML=s;
-  // ---- vista desde un aro, mirando al oriente por la línea de los aros
-  let v="",W=400,H0=170,k=9; // 9 px por grado
-  const X=az=>W/2+((((az-cruz)%360)+540)%360-180)*k,Y=alt=>H0-alt*k;
-  v+='<rect x="0" y="0" width="400" height="'+H0+'" style="fill:#cfe3f1"/><rect x="0" y="'+H0+'" width="400" height="60" style="fill:#b9a27a"/>';
-  for(let g=-20;g<=20;g+=5){const x=W/2+g*k;v+='<line x1="'+x+'" y1="'+H0+'" x2="'+x+'" y2="'+(H0+6)+'" stroke="#6b5a3a"/><text x="'+x+'" y="'+(H0+20)+'" font-size="10" text-anchor="middle" font-family="system-ui" fill="#4a3d2a">'+(g===0?cruz.toFixed(0)+'°':(g>0?'+':'')+g+'°')+'</text>';}
-  // el aro de enfrente, del tamaño angular real (agujero 30 cm a 9 m: ±1.9°)
-  const ra=1.9*k;v+='<circle cx="200" cy="'+H0+'" r="'+(ra+9)+'" fill="none" stroke="#3a2f26" stroke-width="9"/>';
-  if(ao!==null){ // el Sol del amanecer, del horizonte a 3° de altura
-   let H=-Math.acos(Math.max(-1,Math.min(1,-Math.tan(phi*R)*Math.tan(dec*R))))/R/15,cam="",pos=null;
-   for(let i=0;i<=40;i++){const q=sol(dec,phi,H+i*0.01);if(q.alt>8)break;cam+=(cam?"L":"M")+X(q.az).toFixed(1)+","+Y(q.alt).toFixed(1);}
+  // ---- vista: desde la cabecera, por el anillo, al extremo del callejón donde hoy el Sol sale o se pone más cerca
+  let v="",Wd=400,H0=150,k=26;const X=az=>Wd/2+((((az-fin)%360)+540)%360-180)*k,Y=alt=>H0-alt*k;
+  v+='<rect x="0" y="0" width="400" height="'+H0+'" style="fill:#cfe3f1"/><rect x="0" y="'+H0+'" width="400" height="80" style="fill:#b9a27a"/>';
+  // los dos taludes vistos de punta (el callejón abarca ±'+SEMI+'°)
+  const xl=X(fin-SEMI),xr=X(fin+SEMI);v+='<path d="M0,230L0,'+(H0-40)+'L'+xl+','+(H0-8)+'L'+xl+',230Z" fill="#a8916a"/><path d="M400,230L400,'+(H0-40)+'L'+xr+','+(H0-8)+'L'+xr+',230Z" fill="#a8916a"/>';
+  for(let g=-6;g<=6;g+=2){const x=Wd/2+g*k;v+='<line x1="'+x+'" y1="'+H0+'" x2="'+x+'" y2="'+(H0+5)+'" stroke="#6b5a3a"/><text x="'+x+'" y="'+(H0+18)+'" font-size="10" text-anchor="middle" font-family="system-ui" fill="#4a3d2a">'+(g===0?fin.toFixed(0)+'°':(g>0?'+':'')+g+'°')+'</text>';}
+  if(ao!==null){const sube=dAng(ao,fin)<=dAng(ap,fin);let H=Math.acos(Math.max(-1,Math.min(1,-Math.tan(phi*R)*Math.tan(dec*R))))/R/15;H=sube?-H:H;let cam="";
+   for(let i=-30;i<=30;i++){const q=sol(dec,phi,H+i*.008);if(q.alt<-1||q.alt>6)continue;cam+=(cam?"L":"M")+X(q.az).toFixed(1)+","+Y(q.alt).toFixed(1);}
    v+='<path d="'+cam+'" fill="none" stroke="#e0a13a" stroke-width="1.5" stroke-dasharray="3 3"/>';
-   const t0=(performance.now()/4000)%1,q=sol(dec,phi,H+t0*0.25);
-   v+='<circle cx="'+X(q.az).toFixed(1)+'" cy="'+Y(q.alt).toFixed(1)+'" r="'+(0.53*k/2+3)+'" fill="#f2b632" stroke="#e07a1f"/>';
-   const off=(((ao-cruz)%360)+540)%360-180,al=Math.abs(off)<=1.9;
-   $c("vtxt").innerHTML=al?'<b>☀️ ¡Hoy el Sol sale por el aro!</b> Visto desde un aro, el disco aparece dentro del otro al asomarse.':'Desde un aro, mirando por el otro: hoy el Sol sale <b>'+Math.abs(off).toFixed(1)+'° '+(off<0?'a la izquierda (más al norte)':'a la derecha (más al sur)')+'</b> del aro.';
-   const prox=(()=>{for(let i=1;i<=366;i++){const m=((CL.dia+i)%365)+1,a=azOrto(declD(m),phi);if(a!==null&&Math.abs(((a-cruz)%360+540)%360-180)<=1.9)return [i,m];}return null;})();
-   $c("lee").innerHTML='<b>Cómo se lee:</b> '+(al?'el Sol sale por la línea de los aros: '+( $c("tipo").value==="propio"?'es un día del paso cenital, y a mediodía las cosas no darán sombra.':'es el día que marca la orientación que elegiste.'):
-    'si el Sol sale a la izquierda del aro, va hacia el norte (los días se alargan o estás en el verano); a la derecha, va hacia el sur.')+(prox&&!al?' Faltan <b>'+prox[0]+' días</b>: el '+fD(prox[1])+' saldrá por el aro.':'')+' <span class="nota">Horizonte plano, sin refracción; tolerancia de ±1.9° (un aro de 30 cm visto a través del otro a 9 m). Lectura propuesta por la obra; las firmas de las canchas reales son indicios, no resultados confirmados.</span>';
-  }
-  $c("vista").innerHTML=v;}
+   const t0=(performance.now()/5000)%1,q=sol(dec,phi,H+(sube?1:-1)*(t0*.12-.02));
+   if(q.alt>-.3)v+='<circle cx="'+X(q.az).toFixed(1)+'" cy="'+Y(q.alt).toFixed(1)+'" r="'+(0.27*k).toFixed(1)+'" fill="#f2b632" stroke="#e07a1f"/>';}
+  // el anillo, de frente, con el agujero sobre el horizonte
+  v+='<circle cx="200" cy="'+H0+'" r="'+(.79*k).toFixed(1)+'" fill="none" stroke="#5a4a38" stroke-width="'+(.9*k).toFixed(1)+'" opacity=".93"/><circle cx="200" cy="'+H0+'" r="'+(AGU*k).toFixed(1)+'" fill="none" stroke="#3a2f26" stroke-width="1"/>';
+  $c("vista").innerHTML=v;
+  const off=ao===null?null:(dAng(ao,fin)<=dAng(ap,fin)?((ao-fin+540)%360-180):((ap-fin+540)%360-180));
+  $c("vtxt").innerHTML=off===null?'En esta latitud y fecha el Sol no sale o no se pone.':al?'<b>☀️ ¡Hoy el Sol pasa por el anillo!</b> Desde la cabecera, el disco se mete en el agujero justo en el horizonte: ese día se arregla el reloj.':
+   dentro?'Desde la cabecera, por el anillo: hoy el Sol '+(dAng(ao,fin)<=dAng(ap,fin)?'sale':'se pone')+' <b>dentro del callejón</b>, a '+Math.abs(off).toFixed(1)+'° del anillo.':
+   'Desde la cabecera, por el anillo: hoy el Sol '+(dAng(ao,fin)<=dAng(ap,fin)?'sale':'se pone')+' a <b>'+Math.abs(off).toFixed(1)+'° '+(off<0?'a la izquierda':'a la derecha')+'</b> del anillo, fuera del callejón.';
+  const prox=(()=>{const vs=new Set();vV.forEach(r=>{for(let d=r[0];d<=r[1];d++)vs.add(d);});if(vs.has(n))return 0;for(let i=1;i<=366;i++){const m=((CL.dia+i)%365)+1;if(vs.has(m))return i;}return null;})();
+  $c("lee").innerHTML='<b>Cómo se lee</b> (obra, §101): párate en la cabecera, en línea con el anillo; cuando el Sol se mete en él, empieza o se acaba el día, y el día que entra justo al centro se arregla el reloj. Visto de punta, el Sol se pone dentro del callejón unos días al año: la cuenta regresiva. '+
+   (prox===0?'<b>Hoy el Sol está dentro del callejón.</b> ':prox!=null?'Faltan <b>'+prox+' días</b> para que entre al callejón. ':'')+'De día, la sombra del anillo camina por el talud y marca las horas. <span class="nota">Callejón de Xochicalco (51 × 9 m): de punta abarca ±'+SEMI.toFixed(1)+'°; el agujero de 30 cm desde la cabecera, '+(2*AGU).toFixed(2)+'°, y el Sol lo cruza en unos '+(2*AGU/(.25*Math.cos(dec*R))).toFixed(1)+' min. Horizonte plano, sin refracción. Lectura propuesta por la obra; las firmas de las canchas reales son indicios, no resultados confirmados.</span>';}
  function leeLugar(){const v=$c("l").value;if(v!=="x"){CL.lat=LUGARES[+v][1];$c("lat").value=CL.lat.toFixed(2);}else CL.lat=+$c("lat").value||0;pinta();}
  $c("l").onchange=leeLugar;$c("lat").oninput=()=>{$c("l").value="x";CL.lat=+$c("lat").value||0;pinta();};
  $c("tipo").onchange=()=>{$c("librebox").hidden=$c("tipo").value!=="libre";pinta();};$c("eje").oninput=pinta;
@@ -1557,6 +1609,7 @@ function marcaNotas(){document.querySelectorAll("#y-grid [data-j],#y-movil [data
   $c("play").textContent="⏸ Pausa";CL.play=setInterval(()=>{CL.dia=(CL.dia+1)%365;$c("dia").value=CL.dia;pinta();},120);};
  $c("gps").onclick=()=>{if(!navigator.geolocation){$c("como").textContent="Este aparato no da la ubicación.";return;}
   navigator.geolocation.getCurrentPosition(p=>{$c("l").value="x";CL.lat=p.coords.latitude;$c("lat").value=CL.lat.toFixed(2);pinta();},()=>{$c("como").textContent="No se pudo leer tu ubicación; escribe la latitud.";});};
+ window.CANCHA={lat:()=>CL.lat,eje,lugar:()=>$c("l").value};
  let anim=null;const p0=PINTA.canchas;PINTA.canchas=function(){p0&&p0();if(!anim){CL.dia=hoyN();$c("dia").value=CL.dia;leeLugar();anim=setInterval(()=>{if(!$("t-canchas").hidden&&!CL.play)pinta();},120);}};
 })();
 /* ========================= TU DÍA EN NUESTROS LIBROS =========================
@@ -1651,7 +1704,10 @@ codices=function(J){const o=dia(J),p=o.p,k=Math.floor((p-1)/13),s0=(13*k)%20,g=m
  document.body.appendChild(bar);
  const menu=document.createElement("div");menu.id="todo";menu.setAttribute("role","dialog");menu.setAttribute("aria-label","Todas las secciones");menu.hidden=true;
  menu.innerHTML='<div class="todo-caja"><div class="todo-tit"><b>Todas las secciones</b><button class="cerrar" aria-label="Cerrar">✕</button></div><div class="mosaicos">'+
-  TABS.filter(t=>t[0]!=="|").map(([k,n])=>{const i=n.indexOf(" "),e=n.slice(0,i),t=n.slice(i+1);return '<button class="mos" data-t="'+k+'"><span class="ico" aria-hidden="true">'+e+'</span><b>'+t+'</b><span>'+(DESC[k]||"")+'</span></button>';}).join("")+'</div></div>';
+  TABS.filter(t=>t[0]!=="|").map(([k,n])=>{const i=n.indexOf(" "),e=n.slice(0,i),t=n.slice(i+1);return '<button class="mos" data-t="'+k+'"><span class="ico" aria-hidden="true">'+e+'</span><b>'+t+'</b><span>'+(DESC[k]||"")+'</span></button>';}).join("")+'</div>'+
+  '<div class="todo-obra"><b>Leer la obra</b><span>De uso libre (CC BY 4.0): se puede leer, copiar y compartir citando al autor.</span>'+
+  '<a href="https://doi.org/10.5281/zenodo.24484100" target="_blank" rel="noopener"><span aria-hidden="true">📜</span><span><b>La ecuación unificada de Anáhuac</b>La obra completa, el resumen y todas las pruebas (Zenodo) ›</span></a>'+
+  '<a href="https://doi.org/10.5281/zenodo.24941830" target="_blank" rel="noopener"><span aria-hidden="true">📚</span><span><b>Los libros</b>Los cuatro libros de lectura, en español y en inglés (Zenodo) ›</span></a></div></div>';
  document.body.appendChild(menu);
  const abreMenu=()=>{menu.hidden=false;requestAnimationFrame(()=>menu.classList.add("ab"));history.pushState({capa:"todo"},"");};
  const cierraMenu=(sinHist)=>{menu.classList.remove("ab");setTimeout(()=>menu.hidden=true,MOV?220:0);if(!sinHist&&history.state&&history.state.capa==="todo")history.back();};
@@ -1726,6 +1782,383 @@ codices=function(J){const o=dia(J),p=o.p,k=Math.floor((p-1)/13),s0=(13*k)%20,g=m
  let hy0=null;
  document.addEventListener("touchstart",e=>{const d=e.target.closest("#y-dia");hy0=(d&&document.documentElement.classList.contains("hoja-ab")&&d.scrollTop<=0)?e.touches[0].clientY:null;},{passive:true});
  document.addEventListener("touchend",e=>{if(hy0!==null&&e.changedTouches[0].clientY-hy0>90)cierraHoja();hy0=null;},{passive:true});
+})();
+/* ========================= LA CANCHA, DE PIE EN ELLA =========================
+   Sólo en la app (html.en-app). Una vista inmersiva, como un planetario de bolsillo:
+   uno se para en la cancha y ve el cielo, el Sol y las estrellas moverse con la hora y con el año.
+   Arrastrar para mirar, pellizcar para acercar; con el teléfono se puede mirar moviéndolo.
+   Cielo calculado: Sol por la fórmula de baja precisión (±0.01°), estrellas J2000 sin precesión,
+   horizonte plano y sin refracción, como en el resto de la sección. La hora es la hora del Sol del lugar. */
+(function(){
+ if(!document.documentElement.classList.contains("en-app"))return;
+ const SEC=$("t-canchas");if(!SEC||!window.CANCHA)return;
+ const R=Math.PI/180,clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),w180=a=>((a%360)+540)%360-180;
+ /* ---- estrellas brillantes: [nombre, AR (h), dec (°), magnitud] ---- */
+ const EST={sirio:["Sirio",6.752,-16.72,-1.46],canopo:["Canopo",6.399,-52.70,-.74],arturo:["Arturo",14.261,19.18,-.05],acen:["Alfa del Centauro",14.660,-60.83,-.27],
+  vega:["Vega",18.616,38.78,.03],capella:["Capella",5.278,46.00,.08],rigel:["Rigel",5.242,-8.20,.13],procion:["Proción",7.655,5.22,.34],achernar:["Achernar",1.629,-57.24,.46],
+  betel:["Betelgeuse",5.919,7.41,.5],hadar:["Hadar",14.064,-60.37,.61],altair:["Altair",19.846,8.87,.76],acrux:["Ácrux",12.443,-63.10,.77],aldeb:["Aldebarán",4.599,16.51,.85],
+  antares:["Antares",16.490,-26.43,.96],espiga:["Espiga",13.420,-11.16,.97],polux:["Pólux",7.755,28.03,1.14],fomal:["Fomalhaut",22.961,-29.62,1.16],deneb:["Deneb",20.690,45.28,1.25],
+  mimosa:["Mimosa",12.795,-59.69,1.25],regulo:["Régulo",10.140,11.97,1.35],adhara:["Adhara",6.977,-28.97,1.5],castor:["Cástor",7.577,31.89,1.58],shaula:["Shaula",17.560,-37.10,1.62],
+  gacrux:["Gácrux",12.519,-57.11,1.63],bellat:["Bellatrix",5.419,6.35,1.64],elnath:["Elnath",5.438,28.61,1.65],alnilam:["Alnilam",5.604,-1.20,1.69],alnitak:["Alnitak",5.679,-1.94,1.77],
+  mintaka:["Mintaka",5.533,-.30,2.23],alioth:["Alioth",12.900,55.96,1.77],dubhe:["Dubhe",11.062,61.75,1.79],mirfak:["Mirfak",3.405,49.86,1.79],wezen:["Wezen",7.140,-26.39,1.83],
+  kaus:["Kaus Australis",18.403,-34.38,1.85],alkaid:["Alkaid",13.792,49.31,1.86],sargas:["Sargas",17.622,-43.00,1.86],avior:["Avior",8.375,-59.51,1.86],menk:["Menkalinan",5.992,44.95,1.9],
+  alhena:["Alhena",6.629,16.40,1.93],polar:["Polar",2.530,89.26,1.98],mirzam:["Mirzam",6.378,-17.96,1.98],alfard:["Alfard",9.460,-8.66,1.98],hamal:["Hamal",2.120,23.46,2],
+  nunki:["Nunki",18.921,-26.30,2.05],saiph:["Saiph",5.796,-9.67,2.06],alpher:["Alpheratz",.140,29.09,2.06],mizar:["Mizar",13.399,54.93,2.23],merak:["Merak",11.031,56.38,2.37],
+  phecda:["Phecda",11.897,53.69,2.44],megrez:["Megrez",12.257,57.03,3.31],kochab:["Kochab",14.845,74.16,2.08],rasalh:["Rasalhague",17.582,12.56,2.08],denebola:["Denébola",11.818,14.57,2.13],
+  algieba:["Algieba",10.333,19.84,2],schedar:["Schedar",.675,56.54,2.24],caph:["Caph",.153,59.15,2.27],navi:["Navi",.945,60.72,2.47],ruchbah:["Ruchbah",1.430,60.24,2.68],segin:["Segin",1.907,63.67,3.37],
+  dschubba:["Dschubba",16.006,-22.62,2.29],acrab:["Acrab",16.091,-19.81,2.62],epssco:["ε del Escorpión",16.836,-34.29,2.29],lesath:["Lesath",17.530,-37.30,2.7],kapsco:["κ del Escorpión",17.708,-39.03,2.39],
+  iotsco:["ι del Escorpión",17.793,-40.13,3],musco:["μ del Escorpión",16.864,-38.05,3],tausco:["τ del Escorpión",16.598,-28.22,2.8],sigsco:["σ del Escorpión",16.353,-25.59,2.9],
+  alcyone:["Alcíone",3.791,24.11,2.87],atlas:["Atlas",3.819,24.05,3.6],electra:["Electra",3.747,24.11,3.7],maia:["Maia",3.763,24.37,3.9],merope:["Mérope",3.772,23.95,4.2],taygeta:["Taygeta",3.754,24.47,4.3],
+  meissa:["Meissa",5.585,9.93,3.4],sadr:["Sadr",20.370,40.26,2.23],gienah:["Gienah",20.770,33.97,2.48],delcyg:["δ del Cisne",19.750,45.13,2.87],albireo:["Albireo",19.512,27.96,3.05],
+  tarazed:["Tarazed",19.771,10.61,2.72],delcru:["δ de la Cruz",12.252,-58.75,2.8],kmedia:["Kaus Media",18.350,-29.83,2.7],kbor:["Kaus Borealis",18.466,-25.42,2.8],ascella:["Ascella",19.044,-29.88,2.6],
+  phisgr:["φ de Sagitario",18.761,-26.99,3.2],tausgr:["τ de Sagitario",19.116,-27.67,3.3],alnasl:["Alnasl",18.097,-30.42,2.98]};
+ const LIN=[["betel","bellat"],["bellat","mintaka"],["mintaka","alnilam"],["alnilam","alnitak"],["alnitak","saiph"],["saiph","rigel"],["rigel","mintaka"],["betel","alnitak"],["meissa","betel"],["meissa","bellat"],
+  ["dubhe","merak"],["merak","phecda"],["phecda","megrez"],["megrez","dubhe"],["megrez","alioth"],["alioth","mizar"],["mizar","alkaid"],
+  ["caph","schedar"],["schedar","navi"],["navi","ruchbah"],["ruchbah","segin"],
+  ["acrab","dschubba"],["dschubba","sigsco"],["sigsco","antares"],["antares","tausco"],["tausco","epssco"],["epssco","musco"],["musco","sargas"],["sargas","iotsco"],["iotsco","kapsco"],["kapsco","shaula"],["shaula","lesath"],
+  ["acrux","gacrux"],["mimosa","delcru"],["deneb","sadr"],["sadr","albireo"],["gienah","sadr"],["sadr","delcyg"],
+  ["alnasl","kmedia"],["kmedia","kaus"],["kaus","alnasl"],["kmedia","kbor"],["kbor","phisgr"],["phisgr","kmedia"],["phisgr","nunki"],["nunki","tausgr"],["tausgr","ascella"],["ascella","phisgr"],["ascella","kaus"],
+  ["castor","polux"],["regulo","algieba"],["algieba","denebola"],["regulo","denebola"],["sirio","mirzam"],["sirio","wezen"],["wezen","adhara"],["altair","tarazed"]];
+ const GRUPOS=[["Tianquiztli · las Pléyades",["alcyone","atlas","electra","maia","merope","taygeta"],"Tianquiztli, «el mercado»: las Pléyades. Su paso por lo alto a medianoche se esperaba en la ceremonia del Fuego Nuevo (Sahagún)."],
+  ["Citlalcólotl · el Escorpión",["antares","shaula","sargas","epssco","dschubba"],"Citlalcólotl, «el alacrán de estrellas», en las listas de Sahagún; coincide con nuestro Escorpión."],
+  ["Orión",["betel","rigel","alnilam"],"Orión. Su cinturón sale casi por el oriente exacto."],
+  ["Osa Mayor",["dubhe","alioth","alkaid","megrez"],"La Osa Mayor gira alrededor del norte."],
+  ["Cruz del Sur",["acrux","gacrux","mimosa"],"La Cruz del Sur: desde el centro de México se ve baja, al sur, en las noches de primavera."],
+  ["Cisne",["deneb","sadr"],"El Cisne, sobre la Vía Láctea."],["Sagitario",["kaus","nunki","kmedia"],"Sagitario: por ahí está el centro de la Vía Láctea."]];
+ const NOMBRE_SIEMPRE=new Set(["sirio","arturo","vega","capella","rigel","procion","betel","altair","aldeb","antares","espiga","polux","fomal","deneb","regulo","canopo","acen","polar"]);
+ /* ---- el Sol ---- */
+ const sol=JD=>{const n=JD-2451545,L=280.460+.9856474*n,g=(357.528+.9856003*n)*R,lam=(L+1.915*Math.sin(g)+.02*Math.sin(2*g))*R,e=23.439*R;
+  const ra=(Math.atan2(Math.cos(e)*Math.sin(lam),Math.cos(lam))/R+360)%360;return{ra,dec:Math.asin(Math.sin(e)*Math.sin(lam))/R,eot:4*w180(L-ra)};};
+ const altaz=(H,dec,phi)=>{const d=dec*R,f=phi*R,h=H*R,sa=Math.sin(f)*Math.sin(d)+Math.cos(f)*Math.cos(d)*Math.cos(h);
+  const az=Math.atan2(-Math.sin(h)*Math.cos(d),Math.cos(f)*Math.sin(d)-Math.sin(f)*Math.cos(d)*Math.cos(h))/R;return{alt:Math.asin(clamp(sa,-1,1))/R,az:(az+360)%360};};
+ const sale=(dec,phi)=>{const c=-Math.tan(phi*R)*Math.tan(dec*R);return c<=-1?12:c>=1?0:Math.acos(c)/R/15;}; // medio día de luz, en horas
+ /* Vía Láctea: el ecuador galáctico (b = 0) en AR y dec */
+ const VIA=[];for(let l=0;l<360;l+=4){const aG=192.85948*R,dG=27.12825*R,q=(122.93192-l)*R;
+  VIA.push({ra:(aG/R+Math.atan2(Math.sin(q),-Math.sin(dG)*Math.cos(q))/R+360)%360,dec:Math.asin(Math.cos(dG)*Math.cos(q))/R});}
+
+ /* ---- el estado ---- */
+ const Y=fromJ(hoyJ).y,J1=jdn(Y,1,1),NA=(jdn(Y+1,1,1)-J1);
+ const S={n:hoyJ-J1,t:12,yaw:90,pitch:8,fov:80,vista:"callejon",lado:1,juego:null,rastro:[],tel:false,sucio:true,toque:null,
+  geo:null,E:null,phi:19.69};
+ const VISTAS={callejon:["En el callejón","De pie en el callejón, entre los dos taludes."],cabecera:["En la cabecera","En un extremo, mirando el callejón de punta."],aro:["Por el anillo","En la cabecera, en línea con el anillo: la mira."],rayas:["Las rayas","Frente al talud del anillo, donde su sombra marca las horas."]};
+
+ /* ---- el bloque ---- */
+ const blq=document.createElement("div");blq.className="inm-blq";
+ blq.innerHTML='<h4 class="inm-tit">🏟️ Párate en la cancha</h4><p class="nota inm-sub">Arrastra para mirar alrededor y pellizca para acercar. Mueve la hora y el día: verás la sombra del anillo marcar las horas sobre el talud y, desde la cabecera, al Sol meterse en el anillo al empezar y al acabar el día.</p>'+
+  '<div class="inm" id="inm"><canvas id="inm-cv" aria-label="Vista inmersiva de la cancha: el cielo, el Sol y las estrellas" role="img"></canvas>'+
+  '<div class="inm-hud" id="inm-hud" aria-live="polite"></div><div class="inm-info" id="inm-info" hidden></div>'+
+  '<div class="inm-bot"><button id="inm-menos" aria-label="Alejar">−</button><button id="inm-mas" aria-label="Acercar">+</button><button id="inm-tel" aria-label="Mirar moviendo el teléfono" aria-pressed="false">📱</button><button id="inm-full" aria-label="Pantalla completa">⛶</button></div>'+
+  '<div class="inm-ayuda" id="inm-ayuda">☝️ arrastra para mirar</div></div>'+
+  '<div class="inm-ctl"><div class="seg" role="radiogroup" aria-label="Dónde estás">'+Object.entries(VISTAS).map(([k,v])=>'<button role="radio" data-v="'+k+'">'+v[0]+'</button>').join("")+'</div>'+
+  '<label class="inm-l" for="inm-or"><span>El callejón mira a</span></label><select id="inm-or" class="inm-sel"><option value="equi">El equinoccio: oriente y poniente (como Xochicalco)</option><option value="cenit">La salida del Sol del paso cenital</option><option value="junio">La salida del Sol de junio (y el ocaso de diciembre)</option><option value="dic">La salida del Sol de diciembre (y el ocaso de junio)</option><option value="arriba">La orientación elegida arriba</option></select>'+
+  '<label class="inm-l" for="inm-h"><span>Hora del Sol</span><b id="inm-ht"></b></label><input id="inm-h" type="range" min="0" max="1439" step="1">'+
+  '<label class="inm-l" for="inm-d"><span>Día del año</span><b id="inm-dt"></b></label><input id="inm-d" type="range" min="0" max="'+(NA-1)+'" step="1">'+
+  '<div class="inm-play"><button class="b" data-j="dia">▶ Un día</button><button class="b" data-j="alba">▶ Los amaneceres del año</button><button class="b" data-j="ocho">▶ Un año a la misma hora</button><button class="b p" id="inm-ahora">Ahora</button></div>'+
+  '<p class="resp" id="inm-mira"></p><p class="nota" id="inm-nota"></p></div>';
+ const pan=SEC.querySelector(".panel");pan.after(blq);
+ /* lo de antes (la planta y el recorrido del año), plegado debajo */
+ {const viejo=SEC.querySelector(".cancha"),anio=viejo&&viejo.nextElementSibling;if(viejo){const d=document.createElement("details");d.className="calc inm-antes";d.innerHTML="<summary>La cancha vista desde arriba</summary>";
+  blq.after(d);d.appendChild(viejo);if(anio&&anio.classList.contains("panel"))d.appendChild(anio);}}
+ const cv=$("inm-cv"),cx=cv.getContext("2d"),hud=$("inm-hud"),info=$("inm-info");
+ let Wc=0,Hc=0,DPR=1;
+ const mide=()=>{const r=cv.getBoundingClientRect();DPR=Math.min(2,devicePixelRatio||1);Wc=r.width;Hc=r.height;cv.width=Math.round(Wc*DPR);cv.height=Math.round(Hc*DPR);S.sucio=true;};
+ new ResizeObserver(mide).observe(cv);
+
+ /* ---- la cancha en 3D (metros; u a lo largo del callejón, v a lo ancho, z arriba) ---- */
+ /* Medidas de la obra (§101, Xochicalco): callejón de 51 × 9 m; anillos a unos 3 m sobre el callejón, en el talud, con el agujero a lo largo del callejón */
+ const L=51,AN=9,HM=4.6,TA=5.5,GR=3,ZA=3,GA=.3,vT=z=>AN/2+TA*(z-.3)/(HM-.3),VC=vT(ZA)-.9;   // largo, ancho, alto, talud, grueso de arriba, altura del anillo, grueso del anillo; v del talud a la altura z; centro del anillo
+ function arma(E,cruz){const a=[Math.sin(E*R),Math.cos(E*R),0],c=[Math.sin(cruz*R),Math.cos(cruz*R),0];
+  // v positivo = hacia la línea de los aros por el oriente
+  const W=(u,v,z)=>[a[0]*u+c[0]*v,a[1]*u+c[1]*v,z],obs=[],lineas=[];
+  /* cada cara con su normal hacia afuera de su cuerpo (centro dado), para la luz y las sombras */
+  const cara=(pts,col,cen,tipo,cu,o)=>{const P=pts.map(q=>W(...q)),C=W(...cen);
+   const e1=[P[1][0]-P[0][0],P[1][1]-P[0][1],P[1][2]-P[0][2]],e2=[P[2][0]-P[0][0],P[2][1]-P[0][1],P[2][2]-P[0][2]];
+   let n=[e1[1]*e2[2]-e1[2]*e2[1],e1[2]*e2[0]-e1[0]*e2[2],e1[0]*e2[1]-e1[1]*e2[0]];const m=Math.hypot(...n)||1;n=n.map(x=>x/m);
+   const g=P.reduce((s,p)=>[s[0]+p[0]/P.length,s[1]+p[1]/P.length,s[2]+p[2]/P.length],[0,0,0]);
+   if(dot(n,[g[0]-C[0],g[1]-C[1],g[2]-C[2]])<0)n=n.map(x=>-x);
+   const ob=Object.assign({p:P,g,col,n,tipo,cu,recibe:true,proyecta:tipo!=="piso"},o||{});if(ob.h)ob.h=ob.h.map(q=>W(...q));obs.push(ob);return ob;};
+  // la explanada, el callejón, las cabeceras y los tres marcadores del piso
+  cara([[-90,-90,-.01],[90,-90,-.01],[90,90,-.01],[-90,90,-.01]],[176,160,120],[0,0,-1],"piso","plaza",{fondo:2,k:"plaza"});
+  cara([[-L/2,-AN/2,0],[L/2,-AN/2,0],[L/2,AN/2,0],[-L/2,AN/2,0]],[222,206,176],[0,0,-1],"piso","p0",{fondo:1,k:"p0"});
+  [-1,1].forEach(k=>{const u0=k*L/2,u1=k*(L/2+14);cara([[u0,-17,0],[u1,-17,0],[u1,17,0],[u0,17,0]],[214,198,166],[0,0,-1],"piso","p"+k,{fondo:1,k:"p"+k});});
+  [-L/4,0,L/4].forEach((u,i)=>{const o=[];for(let t=0;t<20;t++){const q=t/20*2*Math.PI;o.push([u+.55*Math.cos(q),.55*Math.sin(q),.01]);}cara(o,[186,160,124],[u,0,-1],"piso","mk"+i,{fondo:.5});});
+  lineas.push([[0,-AN/2,.01],[0,AN/2,.01],"rgba(120,90,60,.35)","p0"]);
+  // los dos muros: un zoclo, el talud, la parte de arriba y el talud de afuera
+  const sec=[[AN/2,0],[AN/2,.3],[AN/2+TA,HM],[AN/2+TA+GR,HM],[AN/2+TA+GR+2,0]],col=[[206,182,142],[220,200,162],[200,176,134],[190,164,124]];
+  [-1,1].forEach(s=>{const P=sec.map(([v,z])=>[s*v,z]),cen=[0,s*(AN/2+TA),HM/3],cu="m"+s;
+   for(let i=0;i<P.length-1;i++){const[v1,z1]=P[i],[v2,z2]=P[i+1];cara([[-L/2,v1,z1],[L/2,v1,z1],[L/2,v2,z2],[-L/2,v2,z2]],col[i],cen,"muro",cu,{k:cu+"_"+i});}
+   [-1,1].forEach(k=>cara(P.map(([v,z])=>[k*L/2,v,z]),[182,156,116],cen,"muro",cu));
+   const vt=z=>s*vT(z);   // hiladas de piedra en el talud
+   for(let z=.7;z<HM;z+=.4)lineas.push([[-L/2,vt(z),z],[L/2,vt(z),z],"rgba(90,64,40,.26)",cu+"_1"]);
+   for(let z=.3,f=0;z<HM-.1;z+=.4,f++)for(let u=-L/2+(f%2?.45:0);u<L/2;u+=.9){const z2=Math.min(HM,z+.4);lineas.push([[u,vt(z),z],[u,vt(z2),z2],"rgba(90,64,40,.16)",cu+"_1"]);}
+   lineas.push([[-L/2,vt(HM-.03),HM-.03],[L/2,vt(HM-.03),HM-.03],"rgba(255,240,210,.4)",cu+"_1"]);});
+  // muretes de las cabeceras
+  let nc=0;const caja=(u0,u1,v0,v1,z0,h,cl)=>{const cen=[(u0+u1)/2,(v0+v1)/2,z0+h/2],cu="c"+(nc++);
+   cara([[u0,v0,z0+h],[u1,v0,z0+h],[u1,v1,z0+h],[u0,v1,z0+h]],cl,cen,"muro",cu);
+   cara([[u0,v0,z0],[u1,v0,z0],[u1,v0,z0+h],[u0,v0,z0+h]],cl,cen,"muro",cu);cara([[u0,v1,z0],[u1,v1,z0],[u1,v1,z0+h],[u0,v1,z0+h]],cl,cen,"muro",cu);
+   cara([[u0,v0,z0],[u0,v1,z0],[u0,v1,z0+h],[u0,v0,z0+h]],cl,cen,"muro",cu);cara([[u1,v0,z0],[u1,v1,z0],[u1,v1,z0+h],[u1,v0,z0+h]],cl,cen,"muro",cu);};
+  [-1,1].forEach(k=>{const e=k*(L/2+14),cl=[198,172,130];caja(Math.min(e,e+k*2),Math.max(e,e+k*2),-19,19,0,1.8,cl);
+   caja(Math.min(k*L/2,e),Math.max(k*L/2,e),-19,-17,0,1.8,cl);caja(Math.min(k*L/2,e),Math.max(k*L/2,e),17,19,0,1.8,cl);});
+  // los aros: de piedra, sobre la orilla de cada muro, de frente al callejón (agujero de 30 cm, a 9 m uno del otro)
+  const aros=[-1,1].map(s=>{const cu="a"+s,vc=s*VC,cl=[182,164,132],N=28,R1=.55,R0=.15;
+   caja(-.17,.17,Math.min(s*(VC+.4),s*(vT(ZA)+.3)),Math.max(s*(VC+.4),s*(vT(ZA)+.3)),ZA-.2,.4,[168,148,116]);   // la espiga que lo empotra en el talud
+   const anillo=(u,r)=>{const o=[];for(let i=0;i<32;i++){const t=i/32*2*Math.PI;o.push([u,vc+r*Math.cos(t),ZA+r*Math.sin(t)]);}return o;};
+   [-1,1].forEach(k=>cara(anillo(k*GA/2,R1),cl,[0,vc,ZA],"aro",cu,{h:anillo(k*GA/2,R0),recibe:false,proyecta:true,talla:true}));
+   for(let i=0;i<N;i++){const t1=i/N*2*Math.PI,t2=(i+1)/N*2*Math.PI;
+    [[R1,1],[R0,-1]].forEach(([r,dir])=>cara([[-GA/2,vc+r*Math.cos(t1),ZA+r*Math.sin(t1)],[-GA/2,vc+r*Math.cos(t2),ZA+r*Math.sin(t2)],[GA/2,vc+r*Math.cos(t2),ZA+r*Math.sin(t2)],[GA/2,vc+r*Math.cos(t1),ZA+r*Math.sin(t1)]],
+     dir>0?[166,148,118]:[124,108,86],dir>0?[0,vc,ZA]:[0,vc+r*1.6*Math.cos((t1+t2)/2),ZA+r*1.6*Math.sin((t1+t2)/2)],"aro",cu,{recibe:false,proyecta:false}));}
+   return{c:W(0,vc,ZA),s};});
+  return{obs,aros,a,c,lineas:lineas.map(([p,q,col,k])=>[W(...p),W(...q),col,k])};}
+ /* ---- la cámara ---- */
+ let cam=null;
+ function camara(){const y=S.yaw*R,p=S.pitch*R;
+  const f=[Math.sin(y)*Math.cos(p),Math.cos(y)*Math.cos(p),Math.sin(p)],r=[Math.cos(y),-Math.sin(y),0],u=[-Math.sin(y)*Math.sin(p),-Math.cos(y)*Math.sin(p),Math.cos(p)];
+  const F=(Wc/2)/Math.tan(S.fov*R/2);cam={f,r,u,F};}
+ const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+ const vdir=(alt,az)=>[Math.cos(alt*R)*Math.sin(az*R),Math.cos(alt*R)*Math.cos(az*R),Math.sin(alt*R)];
+ const proyD=d=>{const z=dot(d,cam.f);if(z<=.02)return null;return[Wc/2+cam.F*dot(d,cam.r)/z,Hc/2-cam.F*dot(d,cam.u)/z];};
+ const ojo=()=>{const g=S.geo,P=(u,v,z)=>[g.a[0]*u+g.c[0]*v,g.a[1]*u+g.c[1]*v,z];
+  if(S.vista==="callejon")return P(-S.lado*19,0,1.6);
+  if(S.vista==="cabecera")return P(-S.lado*(L/2+9),0,1.6);
+  if(S.vista==="rayas"){const s=aroSombra(sol(J1+S.n+.5).dec).s;return P(-S.lado*3,s*.5,1.6);}
+  return P(-S.lado*L/2,-VC,ZA);};   // en la cabecera, en línea con el anillo y a su altura: el agujero empata con el horizonte
+ /* hacia dónde apunta la mira (el callejón visto de punta) y su tolerancia: medio agujero visto desde la cabecera */
+ /* el anillo cuya sombra camina por su propio talud: el del lado contrario al Sol del mediodía (ese talud mira al Sol) */
+ const aroSombra=dec=>{const g=S.geo,sur=dec<S.phi?-1:1,d=g.c[1]*sur;return g.aros.find(x=>x.s===(Math.abs(d)<1e-6?1:(d>0?-1:1)));};
+ const mira=()=>S.vista==="aro"?{az:S.lado>0?S.E:(S.E+180)%360,tol:Math.atan(.15/(L/2))/R}:null;
+ function linea(p1,p2,O){const f=p=>{const d=[p[0]-O[0],p[1]-O[1],p[2]-O[2]];return[dot(d,cam.r),dot(d,cam.u),dot(d,cam.f)];};let A=f(p1),B=f(p2);const N=.05;
+  if(A[2]<N&&B[2]<N)return null;if(A[2]<N){const t=(N-A[2])/(B[2]-A[2]);A=[A[0]+t*(B[0]-A[0]),A[1]+t*(B[1]-A[1]),N];}else if(B[2]<N){const t=(N-B[2])/(A[2]-B[2]);B=[B[0]+t*(A[0]-B[0]),B[1]+t*(A[1]-B[1]),N];}
+  const P=q=>[Wc/2+cam.F*q[0]/q[2],Hc/2-cam.F*q[1]/q[2]];return[P(A),P(B)];}
+ /* sombra de un polígono sobre el plano de otra cara, en la dirección de la luz */
+ function proyecta(pts,n,d,sv,ns){const out=[],di=pts.map(X=>dot(n,X)-d);
+  for(let i=0;i<pts.length;i++){const j=(i+1)%pts.length,A=pts[i],B=pts[j],a=di[i],b=di[j];if(a>=0)out.push(A);
+   if((a>=0)!==(b>=0)){const t=a/(a-b);out.push([A[0]+t*(B[0]-A[0]),A[1]+t*(B[1]-A[1]),A[2]+t*(B[2]-A[2])]);}}
+  if(out.length<3)return null;return out.map(X=>{const k=(dot(n,X)-d)/ns;return[X[0]-sv[0]*k,X[1]-sv[1]*k,X[2]-sv[2]*k];});}
+ function poli(pts,O){ // recorta contra el plano de cerca y proyecta
+  const cs=pts.map(p=>{const d=[p[0]-O[0],p[1]-O[1],p[2]-O[2]];return[dot(d,cam.r),dot(d,cam.u),dot(d,cam.f)];});const N=.05,out=[];
+  for(let i=0;i<cs.length;i++){const A=cs[i],B=cs[(i+1)%cs.length],ia=A[2]>N,ib=B[2]>N;if(ia)out.push(A);
+   if(ia!==ib){const t=(N-A[2])/(B[2]-A[2]);out.push([A[0]+t*(B[0]-A[0]),A[1]+t*(B[1]-A[1]),N]);}}
+  return out.length<3?null:out.map(q=>[Wc/2+cam.F*q[0]/q[2],Hc/2-cam.F*q[1]/q[2]]);}
+
+ /* ---- colores del cielo según la altura del Sol ---- */
+ const mezcla=(a,b,t)=>a.map((x,i)=>Math.round(x+(b[i]-x)*t));
+ const rgb=c=>"rgb("+c.join(",")+")";
+ function cielo(h){const pares=[[-18,[5,8,22],[16,22,44]],[-8,[14,22,56],[70,60,100]],[-2,[34,52,104],[214,120,86]],[3,[60,104,170],[246,178,112]],[12,[56,118,196],[178,210,236]],[90,[40,104,190],[170,206,236]]];
+  for(let i=0;i<pares.length-1;i++){const[a0,t0,h0]=pares[i],[a1,t1,h1]=pares[i+1];if(h<=a1){const t=clamp((h-a0)/(a1-a0),0,1);return[mezcla(t0,t1,t),mezcla(h0,h1,t)];}}
+  return[pares[5][1],pares[5][2]];}
+
+ /* ---- dibujar ---- */
+ const RUMB=az=>["norte","noreste","este","sureste","sur","suroeste","oeste","noroeste"][Math.round(az/45)%8];
+ const fH=t=>{const m=Math.round(((t%24)+24)%24*60);return Math.floor(m/60)+":"+String(m%60).padStart(2,"0");};
+ const fDia=n=>{const f=fromJ(J1+n);return f.d+" de "+MES[f.m-1].toLowerCase();};
+ function estado(){const JD=J1+S.n+(S.t-12)/24;const so=sol(JD);const H=(S.t-12)*15,phi=S.phi;
+  const sp=altaz(H,so.dec,phi),lst=so.ra+H;return{so,sp,lst};}
+ /* hacia dónde mira el callejón (y el anillo): el punto del horizonte donde sale el Sol en la fecha elegida; del otro lado, el ocaso que le corresponde */
+ function ejeInm(Earr){const o=$("inm-or").value,phi=S.phi,az=d=>{const c=Math.sin(d*R)/Math.cos(phi*R);return Math.abs(c)>1?null:Math.acos(c)/R;};
+  let E=o==="equi"?90:o==="cenit"?(Math.abs(phi)<23.44?az(phi):null):o==="junio"?az(23.44):o==="dic"?az(-23.44):Earr;
+  if(E==null)E=Earr==null?90:Earr;if(Math.sin(E*R)<0)E=(E+180)%360;return E;}
+ function dibuja(){if(!Wc)return;let E=CANCHA.eje();S.phi=CANCHA.lat();const sinEje=E===null;if(sinEje)E=0;
+  E=ejeInm(E);const cruz=(E+90)%360;
+  if(S.E!==E||!S.geo){S.E=E;S.cruz=cruz;S.geo=arma(E,cruz);calcMira();}
+  camara();const{so,sp,lst}=estado(),c=cx;c.setTransform(DPR,0,0,DPR,0,0);
+  const[top,hor]=cielo(sp.alt),yH=Hc/2+cam.F*Math.tan(S.pitch*R);
+  // el cielo
+  let g=c.createLinearGradient(0,Math.min(yH,Hc)-Hc*1.2,0,Math.min(yH,Hc+40));g.addColorStop(0,rgb(top));g.addColorStop(1,rgb(hor));c.fillStyle=g;c.fillRect(0,0,Wc,Hc);
+  const pS=proyD(vdir(Math.max(sp.alt,-2),sp.az));
+  if(pS&&sp.alt>-14){const k=clamp(1-Math.abs(sp.alt)/14,0,1),rg=c.createRadialGradient(pS[0],pS[1],0,pS[0],pS[1],Math.max(Wc,Hc)*.6);
+   rg.addColorStop(0,"rgba(255,200,130,"+(.55*k)+")");rg.addColorStop(1,"rgba(255,200,130,0)");c.fillStyle=rg;c.fillRect(0,0,Wc,Hc);}
+  // noche: la Vía Láctea y las estrellas
+  const noche=clamp((-sp.alt-3)/10,0,1),zoom=clamp(80/S.fov,1,6);
+  if(noche>0){const pv=VIA.map(q=>{const a=altaz(lst-q.ra,q.dec,S.phi);return a.alt>-5?proyD(vdir(a.alt,a.az)):null;});
+   c.lineCap="round";[[.3,.022],[.2,.026],[.12,.03],[.05,.035]].forEach(([w,al])=>{c.lineWidth=cam.F*w;c.strokeStyle="rgba(196,206,255,"+(al*noche)+")";c.beginPath();
+    for(let i=0;i<=pv.length;i++){const p=pv[i%pv.length],q=pv[(i+pv.length-1)%pv.length];if(p&&q&&Math.hypot(p[0]-q[0],p[1]-q[1])<Wc*.8){c.moveTo(q[0],q[1]);c.lineTo(p[0],p[1]);}}c.stroke();});
+   const P={};for(const k in EST){const[,ra,dec]=EST[k],a=altaz(lst-ra*15,dec,S.phi);if(a.alt>-1){const p=proyD(vdir(a.alt,a.az));if(p)P[k]=p;}}
+   c.strokeStyle="rgba(150,180,255,"+(.28*noche)+")";c.lineWidth=1;c.beginPath();LIN.forEach(([x,y])=>{if(P[x]&&P[y]){c.moveTo(...P[x]);c.lineTo(...P[y]);}});c.stroke();
+   for(const k in P){const m=EST[k][3],r=Math.max(.7,(2.9-.55*m))*Math.sqrt(zoom);c.fillStyle="rgba(255,250,235,"+noche*clamp(1.25-m*.18,.35,1)+")";c.beginPath();c.arc(P[k][0],P[k][1],r,0,7);c.fill();
+    if(m<.6){c.fillStyle="rgba(255,250,235,"+(.12*noche)+")";c.beginPath();c.arc(P[k][0],P[k][1],r*3,0,7);c.fill();}}
+   c.font="600 11px Nunito,system-ui";c.textAlign="left";c.fillStyle="rgba(220,228,255,"+(.75*noche)+")";
+   for(const k in P)if(NOMBRE_SIEMPRE.has(k)||S.fov<30)c.fillText(EST[k][0],P[k][0]+6,P[k][1]-5);
+   c.fillStyle="rgba(255,214,150,"+(.85*noche)+")";c.font="700 12px Nunito,system-ui";c.textAlign="center";
+   GRUPOS.forEach(([n,ks])=>{const ps=ks.map(k=>P[k]).filter(Boolean);if(ps.length===ks.length){const x=ps.reduce((s,p)=>s+p[0],0)/ps.length,y=ps.reduce((s,p)=>s+p[1],0)/ps.length;c.fillText(n,x,y+22);}});
+   S.P=P;}else S.P={};
+  // el camino del Sol: hoy, los solsticios y el paso por el cenit
+  const camino=(dec,col,w,dash,et)=>{c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash);c.beginPath();let on=false,top=null;
+   for(let H=-180;H<=180;H+=1.5){const a=altaz(H,dec,S.phi);if(a.alt<-1){on=false;continue;}const p=proyD(vdir(a.alt,a.az));if(!p){on=false;continue;}
+    if(on)c.lineTo(p[0],p[1]);else c.moveTo(p[0],p[1]);on=true;if(H===0)top=p;}c.stroke();c.setLineDash([]);
+   if(et&&top){c.fillStyle=col;c.font="700 11px Nunito,system-ui";c.textAlign="center";c.fillText(et,top[0],top[1]-8);}};
+  const luzD=clamp(1-noche*.6,.3,1);
+  camino(23.44,"rgba(255,170,80,"+.45*luzD+")",1.2,[2,5],"junio");camino(-23.44,"rgba(130,190,255,"+.5*luzD+")",1.2,[2,5],"diciembre");camino(0,"rgba(255,255,255,"+.3*luzD+")",1,[1,6],"equinoccio");
+  if(Math.abs(S.phi)<23.44)camino(S.phi,"rgba(255,255,255,"+.55*luzD+")",1,[6,4],"cenit");
+  camino(so.dec,"rgba(255,214,90,.95)",2.2,[7,5],null);
+  // rastro (amaneceres o el ocho)
+  if(S.rastro.length){c.fillStyle="rgba(255,220,120,.9)";S.rastro.forEach(q=>{const p=proyD(vdir(q.alt,q.az));if(p){c.beginPath();c.arc(p[0],p[1],2,0,7);c.fill();}});}
+  // el Sol
+  if(pS&&sp.alt>-1){const r=Math.max(7,cam.F*Math.tan(.27*R));const rg=c.createRadialGradient(pS[0],pS[1],r*.3,pS[0],pS[1],r*3.4);
+   rg.addColorStop(0,"rgba(255,236,170,.95)");rg.addColorStop(.3,"rgba(255,210,110,.45)");rg.addColorStop(1,"rgba(255,190,90,0)");c.fillStyle=rg;c.beginPath();c.arc(pS[0],pS[1],r*3.4,0,7);c.fill();
+   c.fillStyle=sp.alt<4?"#ffb35c":"#fff3c4";c.beginPath();c.arc(pS[0],pS[1],r,0,7);c.fill();}
+  // la tierra
+  const luzS=vdir(sp.alt,sp.az),dl=clamp((sp.alt+4)/14,0,1),amb=.32+.26*dl,tinte=[24,28,50],solA=clamp(sp.alt/6,0,1);
+  const tono=(col,n,somb)=>{const di=somb?0:Math.max(0,dot(n,luzS))*.6*solA,k=Math.min(1.04,amb+di);let r=mezcla(tinte,col.map(x=>Math.min(255,x*k)),dl*.85+.15);
+   if(somb||dot(n,luzS)<=0)r=mezcla(r,[70,92,150],.1*dl);return rgb(r);};
+  if(yH<Hc){const gg=c.createLinearGradient(0,yH,0,Hc);gg.addColorStop(0,tono([170,156,118],[0,0,1]));gg.addColorStop(1,tono([140,124,90],[0,0,1]));c.fillStyle=gg;c.fillRect(0,Math.max(0,yH),Wc,Hc-Math.max(0,yH));
+   const hz=c.createLinearGradient(0,yH-30,0,yH+26);hz.addColorStop(0,"rgba("+hor.join(",")+",0)");hz.addColorStop(.55,"rgba("+hor.join(",")+",.55)");hz.addColorStop(1,"rgba("+hor.join(",")+",0)");c.fillStyle=hz;c.fillRect(0,yH-30,Wc,56);}
+  // rumbos en el horizonte y la línea de los aros
+  c.font="700 12px Nunito,system-ui";c.textAlign="center";
+  [["N",0],["NE",45],["E",90],["SE",135],["S",180],["SO",225],["O",270],["NO",315]].forEach(([t,az])=>{const p=proyD(vdir(0,az));if(p){c.fillStyle="rgba(255,255,255,.85)";c.fillText(t,p[0],p[1]+16);}});
+  for(let az=0;az<360;az+=15){const p=proyD(vdir(0,az));if(p){c.fillStyle="rgba(255,255,255,.45)";c.fillRect(p[0]-.5,p[1]+2,1,az%45?3:5);}}
+  [[S.E,"mira · salida"],[(S.E+180)%360,"mira · puesta"]].forEach(([az,t])=>{const p=proyD(vdir(0,az));if(p){c.fillStyle="#f2c14e";c.beginPath();c.moveTo(p[0],p[1]-7);c.lineTo(p[0]+5,p[1]);c.lineTo(p[0],p[1]+7);c.lineTo(p[0]-5,p[1]);c.fill();
+   if(S.vista!=="aro"){c.font="700 11px Nunito,system-ui";c.fillText(t,p[0],p[1]+30);}}});
+  // la cancha, con sus sombras
+  const O=ojo(),G=S.geo,lst2=[],hayS=sp.alt>.3;
+  // el jugador: una silueta que mira a la cámara, y su sombra (un cuerpo delgado de 1.7 m)
+  const Pj=[G.a[0]*6-G.c[0]*1.4,G.a[1]*6-G.c[1]*1.4,0];let rh=[cam.r[0],cam.r[1],0];{const m=Math.hypot(rh[0],rh[1])||1;rh=[rh[0]/m,rh[1]/m,0];}
+  const J=(x,z)=>[Pj[0]+rh[0]*x,Pj[1]+rh[1]*x,z];
+  const cuerpo=[[-.2,0],[-.08,0],[-.02,.78],[.02,.78],[.08,0],[.2,0],[.17,.86],[.26,.95],[.22,1.38],[.36,1.12],[.4,1.16],[.27,1.5],[.12,1.52],[-.12,1.52],[-.27,1.5],[-.4,1.16],[-.36,1.12],[-.22,1.38],[-.26,.95],[-.17,.86]].map(([x,z])=>J(x,z));
+  const cabeza=[];for(let i=0;i<14;i++){const t=i/14*2*Math.PI;cabeza.push(J(.11*Math.cos(t),1.64+.13*Math.sin(t)));}
+  const yugo=[J(-.27,.95),J(.27,.95),J(.26,1.08),J(-.26,1.08)];
+  const ppj=[-Math.cos(sp.az*R),Math.sin(sp.az*R),0],JS=(x,z)=>[Pj[0]+ppj[0]*x,Pj[1]+ppj[1]*x,z];
+  const occJ={p:[JS(-.2,0),JS(.2,0),JS(.22,1.5),JS(.1,1.77),JS(-.1,1.77),JS(-.22,1.5)],cu:"j",proyecta:true};
+  const occ=G.obs.filter(o=>o.proyecta).concat([occJ]);
+  G.obs.forEach(f=>{const q=poli(f.p,O);if(!q)return;const d=Math.hypot(f.g[0]-O[0],f.g[1]-O[1],f.g[2]-O[2]);
+   const it={q,h:f.h?poli(f.h,O):null,d:f.fondo?f.fondo*1e6+d:d,col:tono(f.col,f.n),f};
+   if(f.h&&!it.h)return;
+   if(hayS&&f.recibe&&dot(f.n,luzS)>.02){const n=f.n,dd=dot(n,f.p[0]),ns=dot(n,luzS),sh=[];
+    occ.forEach(o=>{if(o.cu===f.cu)return;const a=proyecta(o.p,n,dd+.002,luzS,ns);if(!a)return;const qa=poli(a,O);if(!qa)return;
+     let qh=null;if(o.h){const b=proyecta(o.h,n,dd+.002,luzS,ns);qh=b&&poli(b,O);}sh.push([qa,qh]);});
+    if(sh.length){it.sh=sh;it.colS=tono(f.col,f.n,true);}}
+   lst2.push(it);});
+  const dj=Math.hypot(Pj[0]-O[0],Pj[1]-O[1],.9-O[2]);
+  {const a=poli(cuerpo,O),b=poli(cabeza,O),y=poli(yugo,O);if(a&&b)lst2.push({q:a,extra:[b],yugo:y,d:dj,col:rgb(mezcla(tinte,[78,50,34].map(x=>x*(amb+.4*solA)),dl*.85+.15)),jug:true});}
+  lst2.sort((x,y)=>y.d-x.d);
+  /* las rayas: la sombra del anillo del lado + al empezar cada hora de sol; la 5 es la raya del mediodía (§101) */
+  const MAR={},ETQ=[];{const ar=aroSombra(so.dec),Cc=ar.c,h0=sale(so.dec,S.phi),tr=12-h0,du=2*h0;
+   const caras=G.obs.filter(f=>f.k&&f.recibe);
+   const dentro=(f,X)=>{const n=f.n.map(Math.abs),ax=n[0]>n[1]&&n[0]>n[2]?0:n[1]>n[2]?1:2,i1=ax===0?1:0,i2=ax===2?1:2;let ins=false;
+    for(let i=0,j=f.p.length-1;i<f.p.length;j=i++){const A=f.p[i],B=f.p[j];if((A[i2]>X[i2])!==(B[i2]>X[i2])&&X[i1]<(B[i1]-A[i1])*(X[i2]-A[i2])/(B[i2]-A[i2])+A[i1])ins=!ins;}return ins;};
+   if(du>0&&du<24)for(let k=1;k<10;k++){const q=altaz((tr+k*du/10-12)*15,so.dec,S.phi);if(q.alt<3)continue;const sv=vdir(q.alt,q.az);let best=null;
+    caras.forEach(f=>{const d=dot(f.n,f.p[0]),ns=dot(f.n,sv);if(ns<=1e-3)return;const t=(dot(f.n,Cc)-d)/ns;if(t<=0||(best&&t>=best.t))return;const X=[Cc[0]-sv[0]*t,Cc[1]-sv[1]*t,Cc[2]-sv[2]*t];if(dentro(f,X))best={t,f,X};});
+    if(best){const w=k===5?.5:.28,X=best.X,n=best.f.n,ga=G.a;let e=[n[1]*ga[2]-n[2]*ga[1],n[2]*ga[0]-n[0]*ga[2],n[0]*ga[1]-n[1]*ga[0]];const m=Math.hypot(...e)||1;e=e.map(x=>x/m);
+     (MAR[best.f.k]=MAR[best.f.k]||[]).push([[X[0]-e[0]*w,X[1]-e[1]*w,X[2]-e[2]*w],[X[0]+e[0]*w,X[1]+e[1]*w,X[2]+e[2]*w],k===5?"mediodía":String(k),X.map((x,i)=>x+e[i]*(w+.15)*(e[2]>=0?1:-1))]);}}}
+  const camino2=(q)=>{c.beginPath();q.forEach((v,i)=>i?c.lineTo(v[0],v[1]):c.moveTo(v[0],v[1]));c.closePath();};
+  lst2.forEach(p=>{c.fillStyle=p.col;camino2(p.q);
+   if(p.h){p.h.forEach((v,i)=>i?c.lineTo(v[0],v[1]):c.moveTo(v[0],v[1]));c.closePath();c.fill("evenodd");}
+   else{c.fill();if(!p.jug){c.strokeStyle="rgba(60,45,30,.16)";c.lineWidth=.6;c.stroke();}}
+   if(p.sh){c.save();camino2(p.q);c.clip();c.fillStyle=p.colS;
+    p.sh.forEach(([a,b])=>{camino2(a);if(b){b.forEach((v,i)=>i?c.lineTo(v[0],v[1]):c.moveTo(v[0],v[1]));c.closePath();c.fill("evenodd");}else c.fill();});c.restore();}
+   if(p.f&&p.f.k){const ls=G.lineas.filter(l=>l[3]===p.f.k);if(ls.length){c.save();camino2(p.q);c.clip();c.lineWidth=p.f.k==="p0"?2:1;
+    ls.forEach(([a,b,col])=>{const l=linea(a,b,O);if(!l)return;c.strokeStyle=col;c.beginPath();c.moveTo(...l[0]);c.lineTo(...l[1]);c.stroke();});c.restore();}}
+   if(p.f&&p.f.k&&MAR[p.f.k]){c.save();camino2(p.q);c.clip();c.strokeStyle="rgba(150,48,26,.85)";c.fillStyle="rgba(150,48,26,.95)";c.font="800 11px Nunito,system-ui";c.textAlign="center";
+    MAR[p.f.k].forEach(([a,b,t,X])=>{const l=linea(a,b,O);if(!l)return;c.lineWidth=t==="mediodía"?3:2;c.beginPath();c.moveTo(...l[0]);c.lineTo(...l[1]);c.stroke();
+     const pp=poli([X,X,X],O);if(pp&&!ETQ.some(q=>Math.hypot(q[0]-pp[0][0],q[1]-pp[0][1])<16)){ETQ.push(pp[0]);c.fillText(t,pp[0][0],pp[0][1]-7);}});c.restore();}
+   if(p.f&&p.f.talla&&p.h){c.strokeStyle="rgba(70,52,34,.45)";c.lineWidth=1.2;const r1=poli(p.f.p.map((X,i)=>{const H=p.f.h[i];return[(X[0]+H[0])/2,(X[1]+H[1])/2,(X[2]+H[2])/2];}),O);if(r1){camino2(r1);c.stroke();}}
+   if(p.jug){c.fillStyle=p.col;p.extra.forEach(e=>{camino2(e);c.fill();});if(p.yugo){c.fillStyle="#c9a35a";camino2(p.yugo);c.fill();}}});
+  S.sombra=hayS?{largo:1.7/Math.tan(sp.alt*R),az:(sp.az+180)%360}:null;
+  // textos
+  const o=dia(J1+S.n),rise=sale(so.dec,S.phi),tr=12-rise,ts=12+rise,dur=2*rise;let hora="";
+  if(dur>0&&dur<24){const de=S.t>=tr&&S.t<ts;const lar=de?dur/10:(24-dur)/10,t0=de?tr:ts,dt=((S.t-t0)%24+24)%24,k=Math.floor(dt/lar)+1;
+   hora=(de?"hora <b>"+k+"</b> de 10 del día":"hora <b>"+k+"</b> de 10 de la noche")+" · cada una de "+Math.round(lar*60)+" min";}
+  hud.innerHTML='<b>'+fDia(S.n)+' · '+o.n+' '+SIG[o.s]+' '+EMO[o.s]+'</b><br>'+fH(S.t)+' del Sol · '+hora+'<br><span>Sol: '+(sp.alt<-.5?'bajo el horizonte':'a '+sp.alt.toFixed(0)+'° de altura, rumbo '+sp.az.toFixed(0)+'°')+(sinEje?' · aquí el Sol no pasa por el cenit: la cancha va al norte':'')+'</span>';
+  if(S.sombra&&S.vista==="callejon")hud.innerHTML+='<br><span>Sombra del jugador: '+(S.sombra.largo>60?'muy larga':S.sombra.largo.toFixed(1)+' m')+' hacia el '+RUMB(S.sombra.az)+'</span>';
+  if(dur>0&&dur<24&&S.t>=tr&&S.t<ts&&sp.alt>3){const k=Math.floor((S.t-tr)/(dur/10));hud.innerHTML+='<br><span>La sombra del anillo va '+(k===0?'antes de la raya 1':k>=9?'después de la raya 9':'entre la raya '+k+' y la '+(k+1))+'</span>';}
+  if(noche>.3&&S.vista!=="callejon"){const fin=S.lado>0?S.E:(S.E+180)%360;for(const k in EST){const[n,ra,dec,m]=EST[k];if(m>2.2)continue;const a=altaz(lst-ra*15,dec,S.phi);
+   if(a.alt>2&&Math.abs(w180(a.az-fin))<.5){hud.innerHTML+='<br><b class="inm-ya">✦ '+n+' pasa sobre la otra cabecera</b>';break;}}}
+  const M=mira();if(M){const sep=(alt,az)=>Math.hypot(w180(az-M.az)*Math.cos(alt*R),alt);
+   if(sp.alt>-1&&sep(sp.alt,sp.az)<M.tol+.27)hud.innerHTML+='<br><b class="inm-ya">☀️ ¡El Sol está en la mira!</b>';
+   else if(noche>.3){for(const k in EST){const[n,ra,dec,m]=EST[k];if(m>2.5)continue;const a=altaz(lst-ra*15,dec,S.phi);if(a.alt>-1&&sep(a.alt,a.az)<M.tol+.15){hud.innerHTML+='<br><b class="inm-ya">✦ '+n+' está en la mira</b>';break;}}}}
+  $("inm-ht").textContent=fH(S.t);$("inm-dt").textContent=fDia(S.n);$("inm-h").value=Math.round(S.t*60)%1440;$("inm-d").value=S.n;
+  S.sucio=false;}
+
+ /* ---- lo que pasa por la mira: el Sol en el año, las estrellas cada noche ---- */
+ const SEMI=Math.atan(AN/2/L)/R,AGU=Math.atan(.15/(L/2))/R;   // medio ancho del callejón visto de punta; medio agujero del aro visto desde la cabecera
+ const rachasDe=ns=>{const r=[];ns.forEach(n=>{const u=r[r.length-1];if(u&&n===u[1]+1)u[1]=n;else r.push([n,n]);});return r;};
+ const fR=r=>r.map(x=>x[0]===x[1]?'el '+fDia(x[0]):'del '+fDia(x[0])+' al '+fDia(x[1])).join(' y ');
+ function calcMira(){if(S.E==null)return;const phi=CANCHA.lat(),E=S.E,W=(E+180)%360,dV=[],dA=[],dS=[];
+  for(let n=0;n<NA;n++){const d=sol(J1+n+.5).dec,c=Math.sin(d*R)/Math.cos(phi*R);if(Math.abs(c)>1)continue;const A=Math.acos(c)/R,ds=Math.abs(w180(A-E)),dp=Math.abs(w180(360-A-W));
+   if(ds<=SEMI||dp<=SEMI)dV.push(n);if(ds<=AGU+.27||dp<=AGU+.27)dA.push(n);if(Math.min(ds,dp)<=.25)dS.push(n);}
+  S.mira={dV:rachasDe(dV),dA:rachasDe(dA),dS:rachasDe(dS),sV:new Set(dV)};pintaMira();}
+ function pintaMira(){if(!S.mira)return;const{dV,dA,dS,sV}=S.mira,phi=CANCHA.lat(),so=sol(J1+S.n+.5),vel=.25*Math.cos(so.dec*R);
+  let cuenta='';if(sV.has(S.n)){let a=S.n,b=S.n;while(sV.has((a-1+NA)%NA)&&S.n-a<NA)a--;while(sV.has((b+1)%NA)&&b-S.n<NA)b++;cuenta='Hoy el Sol sale o se pone <b>dentro del callejón</b>: día '+(S.n-a+1)+' de '+(b-a+1)+'. ';}
+  else{for(let i=1;i<=NA;i++)if(sV.has((S.n+i)%NA)){cuenta='Faltan <b>'+i+' días</b> para que el Sol salga o se ponga dentro del callejón. ';break;}}
+  const lst0=so.ra,h0=sale(so.dec,phi),ts=12+h0,pasos=[];
+  for(const k in EST){const[n,ra,dec,m]=EST[k];if(m>2.2)continue;let prev=null;
+   for(let t=ts;t<=ts+24-2*h0;t+=1/30){const a=altaz(lst0+(t-12)*15-ra*15,dec,phi),ds=[S.E,(S.E+180)%360].map(fin=>w180(a.az-fin));
+    ds.forEach((d,i)=>{if(prev&&Math.sign(d)!==Math.sign(prev[i])&&Math.abs(d-prev[i])<20&&a.alt>3)pasos.push([n,t%24,i?'poniente':'oriente']);});prev=ds;}}
+  pasos.sort((x,y)=>((x[1]-12+24)%24)-((y[1]-12+24)%24));
+  let t='<b>Cómo se lee esta cancha</b> (obra, §101). El callejón mira a '+S.E.toFixed(1)+'° por donde sale el Sol y a '+((S.E+180)%360).toFixed(1)+'° por donde se pone.<br>'+
+   '• <b>La mira:</b> en la cabecera, en línea con el anillo, el agujero de 30 cm a '+(L/2).toFixed(1)+' m mide '+(2*AGU).toFixed(2)+'°. Cuando el Sol se mete en él, empieza o se acaba el día; su centro lo cruza en unos '+(2*AGU/vel).toFixed(1)+' minutos (1/20 de hora son 3.6). '+
+   (dA.length?'Pasa por el anillo '+fR(dA)+'. ':'Con esta orientación el Sol no pasa por el anillo. ')+(dS.length?'Justo al centro, '+fR(dS)+': ese día se arregla el reloj. ':'')+'<br>'+
+   '• <b>La cuenta regresiva:</b> visto de punta, el callejón abarca '+SEMI.toFixed(1)+'° a cada lado. '+(dV.length?'El Sol sale o se pone dentro de él '+fR(dV)+'. ':'')+cuenta+'<br>'+
+   '• <b>Las rayas de las horas</b> (en rojo): la sombra del anillo camina por el talud y el piso; las rayas parten el día en diez horas, cinco de mañana y cinco de tarde, y la del centro es la del mediodía. Se mueven con las estaciones: están calculadas para el día elegido.<br>'+
+   '• <b>De noche:</b> diez horas de estrellas. Desde una cabecera, la estrella que pasa sobre la otra da la hora. '+(pasos.length?'Esta noche: '+pasos.slice(0,8).map(([n,h,lado])=>'<b>'+n+'</b> a las '+fH(h)+' (sobre la cabecera del '+lado+')').join(', ')+'.':'');
+  $("inm-mira").innerHTML=t;
+  $("inm-nota").innerHTML='Lectura propuesta por la obra [P]. Cancha con las medidas de Xochicalco que da la obra (callejón de '+L+' × '+AN+' m, anillos a unos 3 m en el talud); el ojo, en la cabecera a la altura del anillo, para que el agujero empate con el horizonte. Cielo calculado para '+S.phi.toFixed(2)+'° de latitud, con horizonte plano y sin refracción; la hora es la del Sol del lugar (las 12, mediodía), no la del reloj; estrellas sin precesión. Nombres en náhuatl: los de Sahagún.';}
+ /* ---- tocar, arrastrar, pellizcar ---- */
+ const pts=new Map();let dist0=0,fov0=0,mov=0;
+ cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);mov=0;$("inm-ayuda").classList.add("fuera");
+  if(pts.size===2){const[a,b]=[...pts.values()];dist0=Math.hypot(a[0]-b[0],a[1]-b[1]);fov0=S.fov;}});
+ cv.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId),dx=e.clientX-p[0],dy=e.clientY-p[1];pts.set(e.pointerId,[e.clientX,e.clientY]);mov+=Math.abs(dx)+Math.abs(dy);
+  if(pts.size===1&&!S.tel){const k=S.fov/Wc;S.yaw=(S.yaw-dx*k+360)%360;S.pitch=clamp(S.pitch+dy*k,-30,89);S.sucio=true;}
+  else if(pts.size===2){const[a,b]=[...pts.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(dist0)S.fov=clamp(fov0*dist0/d,2,110);S.sucio=true;}});
+ const suelta=e=>{if(pts.size===1&&mov<8)toca(e);pts.delete(e.pointerId);};
+ cv.addEventListener("pointerup",suelta);cv.addEventListener("pointercancel",e=>pts.delete(e.pointerId));
+ cv.addEventListener("wheel",e=>{e.preventDefault();S.fov=clamp(S.fov*Math.exp(e.deltaY*.001),2,110);S.sucio=true;},{passive:false});
+ const zm=k=>{S.fov=clamp(S.fov*k,2,110);S.sucio=true;};$("inm-mas").onclick=()=>zm(.7);$("inm-menos").onclick=()=>zm(1/.7);
+ function toca(e){const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null,bd=26;
+  const{sp}=estado(),pS=sp.alt>-1&&proyD(vdir(sp.alt,sp.az));
+  if(pS){const d=Math.hypot(pS[0]-x,pS[1]-y);if(d<bd){bd=d;best=["Tonatiuh, el Sol","Hoy sale a las "+fH(12-sale(sol(J1+S.n+.5).dec,S.phi))+" y se pone a las "+fH(12+sale(sol(J1+S.n+.5).dec,S.phi))+" (hora del Sol)."];}}
+  for(const k in (S.P||{})){const p=S.P[k],d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;const g=GRUPOS.find(q=>q[1].includes(k));best=[EST[k][0],(g?g[2]+" ":"")+"Brillo (magnitud): "+EST[k][3]+"."];}}
+  if(best){info.innerHTML='<b>'+best[0]+'</b><br>'+best[1];info.hidden=false;$("inm-ayuda").classList.add("fuera");clearTimeout(toca.t);toca.t=setTimeout(()=>info.hidden=true,6000);}else info.hidden=true;}
+
+ /* ---- mirar moviendo el teléfono ---- */
+ const orienta=e=>{if(e.alpha==null)return;let A=e.alpha,B=e.beta*R,Gm=(e.gamma||0)*R;if(e.webkitCompassHeading!=null)A=360-e.webkitCompassHeading;A*=R;
+  const b=[-Math.cos(A)*Math.sin(Gm)-Math.sin(A)*Math.sin(B)*Math.cos(Gm),-Math.sin(A)*Math.sin(Gm)+Math.cos(A)*Math.sin(B)*Math.cos(Gm),-Math.cos(B)*Math.cos(Gm)];
+  const yaw=(Math.atan2(b[0],b[1])/R+360)%360,pit=Math.asin(clamp(b[2],-1,1))/R;S.yaw=(S.yaw+w180(yaw-S.yaw)*.25+360)%360;S.pitch=S.pitch+(pit-S.pitch)*.25;S.sucio=true;};
+ const evO="ondeviceorientationabsolute" in window?"deviceorientationabsolute":"deviceorientation";
+ $("inm-tel").onclick=async()=>{const b=$("inm-tel");if(S.tel){removeEventListener(evO,orienta);S.tel=false;b.setAttribute("aria-pressed","false");return;}
+  try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission){const r=await DeviceOrientationEvent.requestPermission();if(r!=="granted")return;}}catch(x){return;}
+  addEventListener(evO,orienta);S.tel=true;b.setAttribute("aria-pressed","true");S.fov=Math.max(S.fov,60);
+  info.innerHTML="Levanta el teléfono y apúntalo al cielo, como si fuera una ventana. Toca 📱 otra vez para soltarlo.";info.hidden=false;$("inm-ayuda").classList.add("fuera");setTimeout(()=>info.hidden=true,5000);};
+ $("inm-full").onclick=()=>{const el=$("inm");if(document.fullscreenElement)document.exitFullscreen();else if(el.requestFullscreen)el.requestFullscreen().catch(()=>{});};
+
+ /* ---- dónde estás, la hora, el día ---- */
+ const ponVista=v=>{S.vista=v;blq.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-checked",b.dataset.v===v));
+  if(!S.geo)dibuja();const fin=S.lado>0?S.E:(S.E+180)%360;if(v==="aro"){S.yaw=fin;S.pitch=0;S.fov=16;}
+  else if(v==="rayas"){const O=ojo(),C=aroSombra(sol(J1+S.n+.5).dec).c,d=[C[0]-O[0],C[1]-O[1],C[2]-.7-O[2]];S.yaw=(Math.atan2(d[0],d[1])/R+360)%360;S.pitch=Math.atan2(d[2],Math.hypot(d[0],d[1]))/R;S.fov=46;}
+  else{S.yaw=fin;S.pitch=v==="callejon"?10:6;S.fov=v==="callejon"?96:80;}S.sucio=true;};
+ blq.querySelector(".seg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(S.vista===b.dataset.v){S.lado=-S.lado;}ponVista(b.dataset.v);
+  const T={aro:["Estás en la cabecera del poniente, en línea con el anillo y a su altura: el agujero empata con el horizonte del oriente. Cuando el Sol se mete en él, empieza el día.","Estás en la cabecera del oriente, mirando por el anillo al poniente: cuando el Sol se mete en él, se acaba el día."],
+   callejon:["Miras el callejón hacia el oriente.","Miras el callejón hacia el poniente."],rayas:["Estás frente al talud del anillo. Mueve la hora: su sombra camina por las rayas rojas, cinco de mañana y cinco de tarde.","Lo mismo, desde el otro lado."],cabecera:["Desde la cabecera del poniente, el callejón de punta.","Desde la cabecera del oriente, el callejón de punta."]}[S.vista];
+  info.innerHTML=T[S.lado>0?0:1]+" Toca el mismo botón para pasar al otro extremo.";info.hidden=false;$("inm-ayuda").classList.add("fuera");setTimeout(()=>info.hidden=true,6000);});
+ $("inm-h").oninput=e=>{para();S.t=+e.target.value/60;S.sucio=true;};
+ $("inm-d").oninput=e=>{para();S.n=+e.target.value;pintaMira();S.sucio=true;};
+ const ahora=()=>{const d=new Date(),i=CANCHA.lugar(),lon=i!=="x"&&LUGARES[+i]?LUGARES[+i][2]:-d.getTimezoneOffset()/4;
+  const so=sol(jdn(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate())+.5);let t=d.getUTCHours()+d.getUTCMinutes()/60+lon/15+so.eot/60;
+  const f=fromJ(hoyJ);S.n=clamp(hoyJ-J1,0,NA-1);S.t=((t%24)+24)%24;void f;pintaMira();S.sucio=true;};
+ $("inm-ahora").onclick=()=>{para();ahora();};
+ /* las tres maneras de jugar con el tiempo */
+ let ult=0;const botJ=blq.querySelectorAll("[data-j]");
+ function para(){if(!S.juego)return;S.juego=null;S.rastro=[];botJ.forEach(b=>b.textContent=b.textContent.replace("⏸","▶"));S.sucio=true;}
+ botJ.forEach(b=>b.onclick=()=>{const j=b.dataset.j,ya=S.juego===j;para();if(ya)return;S.juego=j;S.rastro=[];b.textContent=b.textContent.replace("▶","⏸");
+  if(j==="alba"){S.vista="aro";S.lado=1;blq.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-checked",x.dataset.v==="aro"));S.yaw=S.E;S.pitch=2;S.fov=48;}
+  if(j==="ocho"){if(estado().sp.alt<10)S.t=9;S.reloj=S.t-sol(J1+S.n+.5).eot/60;const sp=estado().sp;S.yaw=sp.az;S.pitch=clamp(sp.alt-10,0,60);S.fov=100;
+   info.innerHTML="A la misma hora del reloj, día tras día, el Sol dibuja un ocho en el cielo: sube y baja con las estaciones y se adelanta o se atrasa unos minutos.";info.hidden=false;setTimeout(()=>info.hidden=true,6000);}
+  S.geo=null;ult=performance.now();});
+ function paso(now){const dt=Math.min(.1,(now-ult)/1000);ult=now;
+  if(S.juego==="dia"){S.t+=dt*.8;if(S.t>=24){S.t-=24;S.n=(S.n+1)%NA;pintaMira();}S.sucio=true;}
+  else if(S.juego&&(S.acc=(S.acc||0)+dt)>.09){S.acc=0;S.n=(S.n+1)%NA;
+   if(S.juego==="alba"){const so=sol(J1+S.n+.5);S.t=12-sale(so.dec,S.phi)+.12;}
+   else S.t=((S.reloj+sol(J1+S.n+.5).eot/60)%24+24)%24;
+   const sp=estado().sp;S.rastro.push({alt:sp.alt,az:sp.az});if(S.rastro.length>NA)S.rastro.shift();pintaMira();S.sucio=true;}}
+ /* ---- el ciclo ---- */
+ const vis=()=>!SEC.hidden&&document.visibilityState==="visible";
+ function ciclo(now){if(vis()){paso(now);if(S.sucio)dibuja();}requestAnimationFrame(ciclo);}
+ ["ca-l","ca-lat","ca-tipo","ca-eje"].forEach(id=>{const el=$(id);if(el){el.addEventListener("input",()=>{S.geo=null;S.sucio=true;});el.addEventListener("change",()=>{S.geo=null;S.sucio=true;});}});
+ $("inm-or").onchange=()=>{S.geo=null;S.E=null;S.sucio=true;dibuja();ponVista(S.vista);};
+ {const g=$("ca-gps");if(g)g.addEventListener("click",()=>setTimeout(()=>{S.geo=null;S.sucio=true;},1500));}
+ let ya=false;const p0=PINTA.canchas;PINTA.canchas=function(){p0&&p0.apply(this,arguments);
+  if(!ya){ya=true;mide();ahora();dibuja();ponVista("callejon");requestAnimationFrame(ciclo);setTimeout(()=>$("inm-ayuda").classList.add("fuera"),4000);}else{S.geo=null;S.sucio=true;}};
+ addEventListener("fullscreenchange",()=>setTimeout(mide,50));
 })();
 
 /* ========================= ARRANQUE ========================= */
