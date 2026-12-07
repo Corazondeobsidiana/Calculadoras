@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#2f5d4a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Cuenta">
+<meta name="apple-mobile-web-app-title" content="Tonalli">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="author" content="Hugo Muñoz Ortiz (ORCID 0009-0005-7502-0414)">
 <meta name="description" content="Cuaderno de la cuenta de los días de Anáhuac, que acompaña a «1 Técpatl · La ecuación unificada de Anáhuac» (v30), doi:10.5281/zenodo.24941988. © 2026 Hugo Muñoz Ortiz · CC BY 4.0">
@@ -284,6 +284,14 @@ body.noche .obra svg [stroke="#b8322a"]{stroke:#ef7a6a}body.noche .obra svg [fil
 body.noche .obra svg [stroke="#2f7a4f"]{stroke:#6cc995}body.noche .obra svg [fill="#2f7a4f"]:not(rect){fill:#8fd9ad}
 body.noche .obra svg [stroke="#e6d7bd"]{stroke:#3a4a66}
 body.noche .obra svg [fill="#8a5418"]{fill:#f0b96a}body.noche .obra svg [stroke="#8a5418"]{stroke:#f0b96a}
+/* ---- botón de apoyo ---- */
+.apoya{position:absolute;top:14px;right:96px;font:700 13px Nunito,system-ui,sans-serif;background:#975e1f;color:#fff;border-radius:16px;padding:6px 12px;text-decoration:none;line-height:1.2}
+.apoya:hover{background:#7c4a14}
+body.noche .apoya{background:#c98a3e;color:#1b1206}
+.codx .apoyo{margin:12px 0 0;padding-top:10px;border-top:1px dashed #e6d7bd;font:600 14px/1.5 Nunito,system-ui,sans-serif;color:#5b4f44}
+.codx .apoyo a{color:#8a5418;font-weight:700;text-decoration:none;border-bottom:1px solid #e0c08f}
+body.noche .codx .apoyo{border-top-color:var(--linea);color:var(--gris)}body.noche .codx .apoyo a{color:#f0b96a}
+@media (max-width:480px){header h1{padding-right:150px}}
 :root{--c2:#975e1f}
 h2.o,.b.p,a.b.p,body.noche button.b.p{background:#975e1f;color:#fff}
 :is(table.an td,.anm .c,#y-movil .c)[style*="background"]:not(.nm):not(.fu) .d{color:#463e37}
@@ -296,6 +304,7 @@ body.noche :is(table.an td,.anm .c,#y-movil .c):is(.nm,.fu) .d{color:#e8e2d6}
 </head><body>
 <header>
  <h1>Tonalli</h1>
+ <a class="apoya" href="https://www.corazondeobsidiana.com/apoya" target="_blank" rel="noopener" title="Apoya la libre lectura y descarga los libros">🌱 Apoya</a>
  <button class="tema" id="tema" title="Día o noche">🌗 auto</button>
  <p>La cuenta de los días de Anáhuac, en vivo: el nombre de hoy, sus ruedas, su año y su reloj.</p>
 </header>
@@ -1518,6 +1527,7 @@ codices=function(J){const o=dia(J),p=o.p,k=Math.floor((p-1)/13),s0=(13*k)%20,g=m
  // la noche
  h+='<details><summary>🌙 Noche de <b>'+N.senor+'</b>: '+N.consejo+'</summary><p>'+corta(N.practica,170)+'</p>'+
   nota('✦ <i>El lugar donde uno se vuelve divino</i>, «Las Nueve Noches», p. '+N.pag+' · '+leer("lugar",N.pag,"seguir leyendo"))+'</details>';
+ h+='<p class="apoyo">🌱 Los cuatro libros son libres. <a href="https://www.corazondeobsidiana.com/apoya" target="_blank" rel="noopener">Descárgalos o apoya la libre lectura ›</a></p>';
  return h+'</div>';};
 /* ========================= PASO CENITAL CORREGIDO =========================
    Los pasos cenitales del cuaderno v29 salen un día tarde (comprobado contra PyEphem, 1583–2100:
