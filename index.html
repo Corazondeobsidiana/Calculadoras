@@ -8,6 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tonalli">
+<script>try{var A=/[?&]app=1/.test(location.search)||document.referrer.indexOf("android-app://")===0||sessionStorage.getItem("enApp")==="1"||matchMedia("(display-mode: standalone)").matches||navigator.standalone;if(A){sessionStorage.setItem("enApp","1");document.documentElement.classList.add("en-app");}}catch(e){}</script>
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="author" content="Hugo Muñoz Ortiz (ORCID 0009-0005-7502-0414)">
 <meta name="description" content="Cuaderno de la cuenta de los días de Anáhuac, que acompaña a «1 Técpatl · La ecuación unificada de Anáhuac» (v30), doi:10.5281/zenodo.24941988. © 2026 Hugo Muñoz Ortiz · CC BY 4.0">
@@ -292,6 +293,8 @@ body.noche .apoya{background:#c98a3e;color:#1b1206}
 .codx .apoyo a{color:#8a5418;font-weight:700;text-decoration:none;border-bottom:1px solid #e0c08f}
 body.noche .codx .apoyo{border-top-color:var(--linea);color:var(--gris)}body.noche .codx .apoyo a{color:#f0b96a}
 @media (max-width:480px){header h1{padding-right:150px}}
+/* dentro de la app (Google Play o instalada) no se muestran los enlaces de donación */
+html.en-app .apoya,html.en-app .codx .apoyo,html.en-app .apoyo-mas{display:none!important}
 :root{--c2:#975e1f}
 h2.o,.b.p,a.b.p,body.noche button.b.p{background:#975e1f;color:#fff}
 :is(table.an td,.anm .c,#y-movil .c)[style*="background"]:not(.nm):not(.fu) .d{color:#463e37}
@@ -715,7 +718,7 @@ body.noche :is(table.an td,.anm .c,#y-movil .c):is(.nm,.fu) .d{color:#e8e2d6}
    <p style="font-size:14px">In English:</p>
    <p style="font-size:14px;line-height:1.9"><a href="libros/El_lugar_donde_uno_se_vuelve_divino_EN.pdf" download>The Place Where One Becomes Divine ↓</a><br><a href="libros/In_tlilli_in_tlapalli_EN.pdf" download>In tlilli in tlapalli. The Word of the Elders ↓</a><br><a href="libros/Ce_Acatl_El_camino_de_la_serpiente_emplumada_EN.pdf" download>Ce Ácatl. The Path of the Feathered Serpent ↓</a><br><a href="libros/U_kaajlai_katunob_La_memoria_de_los_katunes_EN.pdf" download>U k’aajlai k’atunob. The Memory of the Katuns ↓</a></p>
    <p class="nota">Todas las ediciones, con su cita, en <a href="https://doi.org/10.5281/zenodo.24941830" target="_blank" rel="noopener">Zenodo</a>.</p></div>
-  <div class="panel" style="margin:0"><b style="font:16px Georgia,serif">🌱 Apoya los libros</b>
+  <div class="panel apoyo-mas" style="margin:0"><b style="font:16px Georgia,serif">🌱 Apoya los libros</b>
    <p style="font-size:14px">La app, la investigación y los cuatro libros de Corazón de Obsidiana son libres y lo seguirán siendo. Si te sirven y quieres apoyar el trabajo que viene (el siguiente libro, la investigación de la cuenta y la escuela), puedes dejar un aporte voluntario.</p>
    <div class="fila"><a class="b p" href="https://www.corazondeobsidiana.com/apoya" target="_blank" rel="noopener">Dejar un aporte ↗</a></div></div>
  </div>
