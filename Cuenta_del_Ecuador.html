@@ -136,7 +136,7 @@ select,input{max-width:100%}
 </section>
 
 </main>
-<p class="nota" style="text-align:center;margin:20px 0">Las calculadoras: <a href="Cuenta_de_Anahuac_completa.html">Cuenta de Anáhuac (norte)</a> · <a href="Cuenta_del_Sur.html">Cuenta del Sur</a> · <a href="Cuenta_del_Ecuador.html">Cuenta del Ecuador</a> · <a href="Las_tres_ecuaciones.html">Las tres ecuaciones</a>. Ábrelas desde la misma carpeta para que los enlaces funcionen.<br>Obra completa, código y datos: edición v30 · DOI general: <a href="https://doi.org/10.5281/zenodo.24484100">doi.org/10.5281/zenodo.24484100</a> (v30: 10.5281/zenodo.24941988; v29: 10.5281/zenodo.24723921; v28: 10.5281/zenodo.24694695; v27: 10.5281/zenodo.24688523; v25: 10.5281/zenodo.24484101; v24: 10.5281/zenodo.24442174; anterior: v20, <a href="https://doi.org/10.5281/zenodo.24397561">doi.org/10.5281/zenodo.24397561</a>) · Hugo Muñoz Ortiz, Corazón de Obsidiana · CC BY 4.0</p>
+<p class="nota" style="text-align:center;margin:20px 0">Las calculadoras: <a href="Cuenta_de_Anahuac_completa.html">Cuenta de Anáhuac (norte)</a> · <a href="Cuenta_del_Sur.html">Cuenta del Sur</a> · <a href="Cuenta_del_Ecuador.html">Cuenta del Ecuador</a> · <a href="Las_tres_ecuaciones.html">Las tres ecuaciones</a> · <a href="La_Piedra_del_Sol.html">La Piedra del Sol por capas</a>. Ábrelas desde la misma carpeta para que los enlaces funcionen.<br>Obra completa, código y datos: edición v31 · DOI general: <a href="https://doi.org/10.5281/zenodo.24484100">doi.org/10.5281/zenodo.24484100</a> (v31: 10.5281/zenodo.24975592; v30: 10.5281/zenodo.24941988; v29: 10.5281/zenodo.24723921; v28: 10.5281/zenodo.24694695; v27: 10.5281/zenodo.24688523; v25: 10.5281/zenodo.24484101; v24: 10.5281/zenodo.24442174; anterior: v20, <a href="https://doi.org/10.5281/zenodo.24397561">doi.org/10.5281/zenodo.24397561</a>) · Hugo Muñoz Ortiz, Corazón de Obsidiana · CC BY 4.0</p>
 <script>
 // ===== Núcleo de la cuenta: las mismas fórmulas de la calculadora principal (E1–E7) =====
 const NAH=["Cipactli","Ehécatl","Calli","Cuetzpalin","Cóatl","Miquiztli","Mázatl","Tochtli","Atl","Itzcuintli","Ozomatli","Malinalli","Ácatl","Océlotl","Cuauhtli","Cozcacuauhtli","Ollin","Técpatl","Quiáhuitl","Xóchitl"];
@@ -181,7 +181,7 @@ const nomb=t=>`${t.n} ${NAH[t.s]}`;
 const miles=n=>n.toLocaleString("es-MX");
 const $=id=>document.getElementById(id);
 function lcTexto(D){if(D===0)return "13.0.0.0.0";const c=cuentaLarga(D);return c[0]<-13?c.join("."):c[0]<0?`${c[0]+13}.${c.slice(1).join(".")}`:c[0]>=20?`${Math.floor(c[0]/20)}.${c[0]%20}.${c.slice(1).join(".")}`:c.join(".");}
-function vtxt(x){return x.nem?`nemontemi ${x.nem}`:`${x.dia===0?"asiento":"día "+x.dia} de ${XIUH[x.vein]}`;}
+function vtxt(x){return x.nem?`nemontemi ${x.nem} de 5`:`${x.dia===0?"asiento":"lugar "+x.dia} de ${XIUH[x.vein]}`;}
 // ===== Luna, Sol y Pléyades en vivo (teoría abreviada de Meeus; ΔT = −20 + 32u² s) =====
 const RAD=Math.PI/180, DEG=180/Math.PI;
 const norm360=x=>((x%360)+360)%360;
@@ -355,7 +355,7 @@ function calEcuadorTexto(J,t0){const r=calEcuador(J);if(!r)return "—";
 function render(){const J=est.J,D0=J-584285,t=tonal(D0),hb=haab(D0),x=xiuh(D0),N=anioE5(J),ini=iniE5(N),xe=J-ini,R=Math.floor((J-J_DIA1)/RUEDA),dR=mod(J-J_DIA1,RUEDA),C=constante(J),y=anioDe(J);
  $("ecNombre").textContent=nomb(t);
  $("ecGlosa").textContent=`${t.n} ${GLOSA[t.s]} · en maya ${t.n} ${MAYA[t.s]} · ${fmtJ(J)}`;
- const ve=xe>=360?`nemontemi ${xe-359}`:`${xe%20===0?"asiento":"día "+(xe%20)} de ${XIUH[Math.floor(xe/20)]}`;
+ const ve=xe>=360?`nemontemi ${xe-359} de 5`:`${xe%20===0?"asiento":"lugar "+(xe%20)} de ${XIUH[Math.floor(xe/20)]}`;
  const cz=Math.abs(y)<=4000?cenitE5(N):null,sig=J_DIA1+RUEDA*(R+1),dN=584285-C;
  const fil=[["Cuenta pura",`D = J − 584 285 = ${miles(D0)} · trecena 1 ${NAH[mod(Math.floor(t.p/13)*13,20)]} · señor de la noche G${senorNoche(D0)}`],
   ["Cuenta larga pura",lcTexto(D0)],["Haab' maya",`${hb.dia} ${HAAB[hb.mes]}`],["Veintena de la cuenta corrida",vtxt(x)],
