@@ -388,10 +388,10 @@ html.en-app body.noche .bloque-hora,html.en-app body.noche .ajustes{border-top-c
 html.en-app #v-codx{margin:0 0 8px}
 body.noche .todo-tit{color:var(--tinta)}
 /* ---- fase 1b (7 dic): ruedas sin marcos, la obra en «Todo», la cancha inmersiva ---- */
-html.en-app #g-svg .ventana{display:none}
-html.en-app #g-svg .sC.hoy{fill:#f2c14e;stroke:#c98f1a;stroke-width:1.6}
-html.en-app #g-svg .s365.hoy{fill:#f2c14e;stroke:#c98f1a;stroke-width:1.6}
-html.en-app #g-svg .d13[fill="#f2c14e"],html.en-app #g-svg .d20[fill="#f2c14e"]{stroke:#c98f1a;stroke-width:1.6}
+#g-svg .ventana{display:none}
+#g-svg .sC.hoy{fill:#f2c14e;stroke:#c98f1a;stroke-width:1.6}
+#g-svg .s365.hoy{fill:#f2c14e;stroke:#c98f1a;stroke-width:1.6}
+#g-svg .d13[fill="#f2c14e"],#g-svg .d20[fill="#f2c14e"]{stroke:#c98f1a;stroke-width:1.6}
 .todo-obra{margin:16px 2px 4px;padding-top:14px;border-top:1px dashed #e0cfae;display:flex;flex-direction:column;gap:8px;font:13px/1.4 Nunito,system-ui,sans-serif;color:var(--gris)}
 .todo-obra>b{font-size:15px;color:var(--tinta)}
 .todo-obra a{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--linea);border-radius:14px;background:#fffdf8;color:var(--tinta);text-decoration:none}
@@ -469,6 +469,8 @@ body.noche .lect .lect-nota textarea{background:#121b29}
 .lect .lect-tu{font-size:14px;color:#776a5c}
 .lect details.lect-mas ul{margin:6px 0 0;padding-left:18px}
 .lect details.lect-mas li{margin:6px 0;font-size:15px}
+.kat-svg .k20s.hoy,.kat-svg .k24s.hoy{fill:#f2c14e;stroke:#c98f1a;stroke-width:1.6}
+.kat-svg{max-width:900px;display:block;margin:0 auto}
 :root{--c2:#975e1f}
 h2.o,.b.p,a.b.p,body.noche button.b.p{background:#975e1f;color:#fff}
 :is(table.an td,.anm .c,#y-movil .c)[style*="background"]:not(.nm):not(.fu) .d{color:#463e37}
@@ -1753,24 +1755,60 @@ const KAT_LIB={2020:{t:"Los katunes que se traslapan",q:["¿De dónde viene el a
 function katunes(Y){const f20=Math.floor((Y-1540)/20),f24=Math.floor((Y-1512)/24),i20=mod(f20,13),i24=mod(f24,13),a20=1540+20*f20,a24=1512+24*f24;
  return {k20:KAT_SEQ[i20],i20,a20,b20:a20+20,k24:KAT_SEQ[i24],i24,a24,b24:a24+24,lib:KAT_LIB[a20]||null};}
 const katTxt=k=>k+" Ajaw ("+KAT_MAY[k]+" Ajaw)";
-/* en «Ruedas»: las dos ruedas de katunes */
+/* en «Ruedas»: las ruedas de los katunes, engranadas como las de arriba y vistas sólo donde se tocan.
+   Arriba la rueda de 260 dientes (13 katunes de 20 años), abajo la de 312 (13 katunes de 24). Cada diente es un año;
+   engranan diente con diente, así que avanzan un año a la vez. Sus katunes cambian juntos cada 120 años
+   (1800, 1920, 2040) y las dos ruedas vuelven a quedar igual cada 1560 años (6 × 260 = 5 × 312). Los tunes, desde el asiento 0. */
 (function(){const sec=$("t-ruedas");if(!sec)return;
  const caja=document.createElement("div");caja.className="codx katunes";caja.id="katunes";sec.appendChild(caja);
- function pinta(){const Y=fromJ(hoyJ).y,K=katunes(Y),R=150,C=170,ang=i=>i/13*360-90;
-  const anillo=(r1,r2,act,col,ini,dur)=>KAT_SEQ.map((k,i)=>{const a1=ang(i)+0.6,a2=ang(i+1)-0.6,p=(r,a)=>[C+r*Math.cos(a*Math.PI/180),C+r*Math.sin(a*Math.PI/180)];
-   const [x1,y1]=p(r2,a1),[x2,y2]=p(r2,a2),[x3,y3]=p(r1,a2),[x4,y4]=p(r1,a1),[tx,ty]=p((r1+r2)/2,(a1+a2)/2);
-   return '<path d="M'+x1+','+y1+'A'+r2+','+r2+' 0 0 1 '+x2+','+y2+'L'+x3+','+y3+'A'+r1+','+r1+' 0 0 0 '+x4+','+y4+'Z" fill="'+col+'" fill-opacity="'+(i===act?1:.18)+'" stroke="var(--papel,#fffaf0)" stroke-width="1.5"/>'+
-    '<text x="'+tx+'" y="'+(ty+5)+'" text-anchor="middle" font-size="'+(i===act?15:12)+'" font-weight="'+(i===act?700:600)+'" fill="'+(i===act?"#fffaf0":"var(--tinta,#3d3128)")+'">'+k+'</text>';}).join("");
-  const svg='<svg viewBox="0 0 340 340" width="100%" style="max-width:340px" role="img" aria-label="Las dos ruedas de katunes">'+
-   anillo(112,150,K.i24,"#6a3d9a")+anillo(68,106,K.i20,"#a8561c")+
-   '<text x="170" y="164" text-anchor="middle" font-size="13" font-weight="700" fill="var(--tinta,#3d3128)">'+Y+'</text>'+
-   '<text x="170" y="182" text-anchor="middle" font-size="10.5" fill="#8a7a66">katunes de años solares</text></svg>';
-  caja.innerHTML='<b>🪶 Las ruedas de los katunes</b><div style="text-align:center">'+svg+'</div>'+
-   '<p><span style="color:#a8561c">●</span> <b>Rueda de 20 años</b> (adentro): corre el katún <b>'+katTxt(K.k20)+'</b>, de '+K.a20+' a '+K.b20+'. Trece katunes de 20 años hacen 260 años: la cuenta de los días, con cada día de veinte años.</p>'+
-   '<p><span style="color:#6a3d9a">●</span> <b>Rueda de 24 años</b> (afuera): corre el katún <b>'+katTxt(K.k24)+'</b>, de '+K.a24+' a '+K.b24+'. Trece katunes de 24 años hacen 312 años.</p>'+
-   '<p>Los katunes se nombran por el día Ajaw (Xóchitl) en que terminan y van bajando de dos en dos: 11, 9, 7, 5, 3, 1, 12, 10, 8, 6, 4, 2, 13. Las dos ruedas cierran juntas cada 120 años: en 1800, en 1920 y en 2040.'+(K.lib?' En el libro, este tiempo se llama <i>«'+K.lib.t+'»</i>.':'')+'</p>'+
-   '<p class="nota">De <i>U k’aajlai k’atunob. La memoria de los katunes</i>, siguiendo las ruedas K20 y K24 de Frank Díaz. Se cuentan por años, como en el libro.</p>';}
- const p0=PINTA.ruedas;PINTA.ruedas=function(){if(p0)p0.apply(this,arguments);try{pinta();}catch(e){}};try{pinta();}catch(e){}})();
+ const PK=26,W=760,H=400,CY=200,
+  A={L:20,a0:1540,col:"#a8561c",f1:"#f3dfc4",f2:"#e6c8a2",id:"k20",ac:180,dir:-1},
+  B={L:24,a0:1512,col:"#6a3d9a",f1:"#e8dff2",f2:"#d4c5e8",id:"k24",ac:0,dir:1},NS=[A,B];
+ NS.forEach(n=>{n.N=13*n.L;n.R=n.N*PK/(2*Math.PI);n.w=360/n.N;});
+ A.c=[W/2,CY-A.R];B.c=[W/2,CY+B.R];
+ let armado=false,KY=null;
+ function arma(){let s='<svg class="kat-svg" viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Las ruedas de los katunes, donde engranan">';
+  NS.forEach(n=>{const c=n.c,rt=a=>n===A?a-180:a;
+   s+='<g id="'+n.id+'B"><path d="'+rueda(c,n.R,n.N,12,n.ac+(n===B?n.w/2:0))+'" fill="'+n.f1+'" stroke="'+n.col+'" stroke-width="1.4"/>';
+   let t='';for(let i=0;i<n.N;i++){const a=n.ac+n.dir*i*n.w,k=Math.floor(i/n.L),j=i%n.L;
+    s+=sec2(c,n.R-66,n.R-6,a-n.w/2,a+n.w/2,k%2?n.f2:n.f1,j===0?n.col:"#00000022").replace("<path",'<path class="'+n.id+'s" data-i="'+i+'"');
+    t+=tx2(c,n.R-20,a,j,12,"#3d3128",rt(a),'font-family="system-ui" class="'+n.id+'d" data-i="'+i+'"');
+    if(j===Math.floor(n.L/2))t+=tx2(c,n.R-48,a-n.dir*n.w/2,KAT_SEQ[k]+" Ajaw",16,n.col,rt(a),'font-family="Georgia" font-weight="bold"');}
+   s+=t+'</g>';});
+  s+='<rect x="0" y="0" width="'+W+'" height="46" fill="#fffaf0" opacity=".9"/><rect x="0" y="'+(H-46)+'" width="'+W+'" height="46" fill="#fffaf0" opacity=".9"/>';
+  s+='<text id="k20t1" x="'+(W/2)+'" y="22" text-anchor="middle" font-family="Georgia" font-size="18" font-weight="bold" fill="#a8561c"></text>';
+  s+='<text id="k20t2" x="'+(W/2)+'" y="40" text-anchor="middle" font-family="system-ui" font-size="12.5" fill="#4a4038"></text>';
+  s+='<text id="k24t1" x="'+(W/2)+'" y="'+(H-26)+'" text-anchor="middle" font-family="Georgia" font-size="18" font-weight="bold" fill="#6a3d9a"></text>';
+  s+='<text id="k24t2" x="'+(W/2)+'" y="'+(H-8)+'" text-anchor="middle" font-family="system-ui" font-size="12.5" fill="#4a4038"></text>';
+  s+='<text class="kat-lado" x="14" y="'+(CY+5)+'" font-family="system-ui" font-size="13" fill="#6b5d45">◀ antes</text><text class="kat-lado" x="'+(W-14)+'" y="'+(CY+5)+'" text-anchor="end" font-family="system-ui" font-size="13" fill="#6b5d45">después ▶</text>';
+  s+='</svg>';
+  caja.innerHTML='<b>🪶 Las ruedas de los katunes</b><div style="text-align:center">'+s+'</div>'+
+   '<div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0"><button data-ky="-20">◀ 20 años</button><button data-ky="-1">◀ 1 año</button><button data-ky="0">Hoy</button><button data-ky="1">1 año ▶</button><button data-ky="20">20 años ▶</button><button data-ky="120">120 años ▶</button></div>'+
+   '<div id="kat-txt"></div>'+
+   '<p class="nota">Así engranan: cada diente es un año. Arriba, la rueda de 260 años: 13 katunes de 20. Abajo, la de 312: 13 katunes de 24. Se tocan diente con diente, así que avanzan un año a la vez; donde se tocan se lee el año. Sus katunes cambian juntos cada 120 años (1800, 1920, 2040), y las dos ruedas vuelven a quedar como hoy cada 1560 años (6 vueltas de 260 = 5 de 312). Los tunes se cuentan desde el asiento 0. Giran con la fecha de los engranes de arriba: prueba «+1 atado» o «que caminen».</p>'+
+   '<p class="nota">De <i>U k’aajlai k’atunob. La memoria de los katunes</i>, siguiendo las ruedas K20 y K24 de Frank Díaz. Se cuentan por años, como en el libro.</p>';
+  caja.querySelectorAll("[data-ky]").forEach(b=>b.onclick=()=>{if(typeof G!=="object"||typeof giraG!=="function")return;const n=+b.dataset.ky;
+   G.J=n===0?hoyJ:G.J+Math.round(n*365.2425);giraG(true);});
+  const ajusta=()=>{const v=caja.querySelector(".kat-svg"),m=innerWidth<=700;if(v)v.setAttribute("viewBox",m?(W/2-200)+" 0 400 "+H:"0 0 "+W+" "+H);
+   caja.querySelectorAll(".kat-lado").forEach(e=>e.style.display=m?"none":"");};ajusta();addEventListener("resize",ajusta);
+  armado=true;}
+ const rot=(el,a,cx,cy)=>{if(el)el.setAttribute("transform","rotate("+a.toFixed(3)+" "+cx+" "+cy+")");};
+ function textos(Y){const K=katunes(Y);
+  NS.forEach(n=>{const a=n===A?K.a20:K.a24,k=n===A?K.k20:K.k24,ki=n===A?K.i20:K.i24,i=mod(Y-n.a0,n.N),j=Y-a;
+   $(n.id+"t1").textContent=Y+" · "+k+" Ajaw · tun "+j;$(n.id+"t2").textContent="Rueda de "+n.N+" años (13 katunes de "+n.L+") · este katún: "+a+"–"+(a+n.L);
+   caja.querySelectorAll("."+n.id+"s").forEach(p=>{const ii=+p.dataset.i,on=ii===i;p.classList.toggle("hoy",on);p.setAttribute("fill-opacity",Math.floor(ii/n.L)===ki||on?1:.5);});
+   caja.querySelectorAll("."+n.id+"d").forEach(e=>e.setAttribute("font-weight",+e.dataset.i===i?"bold":"normal"));});
+  $("kat-txt").innerHTML='<p><span style="color:#a8561c">●</span> <b>Rueda de 20 años</b>: en '+Y+' corre el katún <b>'+katTxt(K.k20)+'</b>, de '+K.a20+' a '+K.b20+'. Trece katunes de 20 años hacen 260 años: la cuenta de los días, con cada día de veinte años.</p>'+
+   '<p><span style="color:#6a3d9a">●</span> <b>Rueda de 24 años</b>: corre el katún <b>'+katTxt(K.k24)+'</b>, de '+K.a24+' a '+K.b24+'. Trece katunes de 24 años hacen 312 años.</p>'+
+   '<p>Los katunes se nombran por el día Ajaw (Xóchitl) en que terminan y van bajando de dos en dos: 11, 9, 7, 5, 3, 1, 12, 10, 8, 6, 4, 2, 13.'+(K.lib?' En el libro, este tiempo se llama <i>«'+K.lib.t+'»</i>.':'')+'</p>';}
+ function pon(Jf){if(!armado)arma();const J=Math.floor(Jf),fr=Jf-J,f=fromJ(J),Nd=bisiesto(f.y)?366:365,Yf=f.y+(doy(f.y,f.m,f.d)+fr)/Nd;
+  NS.forEach(n=>{const t=Yf-n.a0-0.5;rot($(n.id+"B"),-n.dir*t*n.w,n.c[0],n.c[1]);});   // a medio año el diente queda justo donde se tocan
+  const Y=Math.floor(Yf);if(KY!==Y){KY=Y;textos(Y);}}
+ if(typeof ponG==="function"){const p0=ponG;ponG=function(J,fr){p0.apply(this,arguments);try{pon(J+(fr||0));}catch(e){}};}
+ let entro=false;   // al abrir «Ruedas», llegan girando desde un katún atrás
+ const p0=PINTA.ruedas;PINTA.ruedas=function(){if(p0)p0.apply(this,arguments);try{const J=typeof G==="object"&&G.Jv!=null?G.Jv:hoyJ;
+   if(!entro&&typeof tween==="function"){entro=true;tween("kat",J-7305,J,(Ji,x)=>pon(Ji+x));}else pon(J);}catch(e){}};
+ try{pon(hoyJ);}catch(e){}})();
 /* el katún, resumido, en «Tu día en nuestros libros» (los desplegables del día) */
 {const c0=codices;codices=function(J){const h=c0(J),K=katunes(fromJ(J).y);
  let d='<details><summary>🪶 <b>Katún '+katTxt(K.k20)+'</b> · '+K.a20+'–'+K.b20+' · y '+K.k24+' Ajaw de la rueda de 24 ('+K.a24+'–'+K.b24+')</summary>';
