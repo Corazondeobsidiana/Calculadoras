@@ -81,8 +81,8 @@ function sonar(p,t){const m=modo();
  else{const s=CS[pi].s[p];const f=s.startsWith("ti")?300:s.startsWith("to")?150:210;golpe(t,f,0.7);}
 }
 function cuadro(p){const m=modo(),L=largo();
- if(m==="t"){$("nombre").textContent=`${p%13+1} ${S[p%20]}`;$("pos").textContent=`golpe ${p+1} de 260 · trecena ${Math.floor(p/13)+1} · veintena ${Math.floor(p/20)+1}`;}
- else if(m==="x"){$("nombre").textContent=p<360?`día ${p%20+1} de la veintena ${Math.floor(p/20)+1}`:`nemontemi ${p-359}`;$("pos").textContent=`golpe ${p+1} de 365`;}
+ if(m==="t"){$("nombre").textContent=`${p%13+1} ${S[p%20]}`;$("pos").textContent=`lugar ${p} de 260 (golpe ${p+1}) · trecena ${Math.floor(p/13)+1} · veintena ${Math.floor(p/20)+1}`;}
+ else if(m==="x"){$("nombre").textContent=p<360?`${p%20===0?"asiento (lugar 0)":"lugar "+(p%20)} de la veintena ${Math.floor(p/20)+1}`:`nemontemi ${p-359} de 5`;$("pos").textContent=`golpe ${p+1} de 365`;}
  else if(m==="v"){$("nombre").textContent=`${p%8===0?"8 ":""}${p%5===0?"5 ":""}${p%40===0?"· juntos":""}`.trim()||"·";$("pos").textContent=`golpe ${p+1} de 40 · el de 5 golpea cada 8 y el de 8 cada 5`;}
  else{$("nombre").textContent=`Fórmula ${CS[pi].k}`;$("pos").textContent=`golpe ${p+1} de ${L}`;[...$("pat").children].forEach((e,i)=>e.classList.toggle("on",i===p));}
  const r=$("rueda");const pts=r.querySelectorAll("circle.p");pts.forEach((c,i)=>c.setAttribute("r",i===p?7:i<p?3.2:2.6));pts.forEach((c,i)=>c.style.opacity=i<=p?1:.35);

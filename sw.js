@@ -1,9 +1,9 @@
 // Tonalli · La cuenta de los días: guarda el sitio para usarlo sin internet.
 // Primero intenta la red (para recibir cambios); si no hay conexión, usa lo guardado.
-const VERSION = "cuenta-v14";
+const VERSION = "cuenta-v19";
 const ARCHIVOS = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "fuentes/literata-latin-400-normal.woff2", "fuentes/literata-latin-400-italic.woff2", "fuentes/literata-latin-600-normal.woff2", "fuentes/nunito-latin-600-normal.woff2", "fuentes/nunito-latin-700-normal.woff2",
   "Cuenta_de_Anahuac_cuaderno_v30.html", "Las_tres_ecuaciones.html", "Cuenta_del_Sur.html",
-  "Cuenta_del_Ecuador.html", "Cuenta_de_Anahuac_completa.html", "privacidad.html", "icon-maskable-512.png"];
+  "Cuenta_del_Ecuador.html", "Cuenta_de_Anahuac_completa.html", "privacidad.html", "icon-maskable-512.png", "La_Piedra_del_Sol.html"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => Promise.all(ARCHIVOS.map(a => c.add(a).catch(() => null)))).then(() => self.skipWaiting()));
 });

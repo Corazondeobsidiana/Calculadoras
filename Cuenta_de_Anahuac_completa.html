@@ -376,9 +376,9 @@ function posDe(n,s){for(let p=0;p<260;p++)if(p%13===n-1&&p%20===s)return p;}
 function cuentaLarga(D){const b=Math.floor(D/144000);let r=D-b*144000;const k=Math.floor(r/7200);r-=k*7200;
  const t=Math.floor(r/360);r-=t*360;const w=Math.floor(r/20);return [b,k,t,w,r-w*20];}      // E3
 function haab(D){const h=mod(D+348,365);return {dia:h%20,mes:Math.floor(h/20)};}       // E4
-function xiuh(D){const x=mod(D+142,365);return x>=360?{x,nem:x-359}:{x,vein:Math.floor(x/20),dia:x%20};}  // día 0 = asiento
+function xiuh(D){const x=mod(D+142,365);return x>=360?{x,nem:x-359,lnem:x-360}:{x,vein:Math.floor(x/20),dia:x%20};}  // día 0 = asiento
 const NF0=2271798,BT=18993; // Fuego Nuevo de 1507 (5 nov, juliano) y atadura de 52 × 365 + 13 días
-function xiuhT(J,D){const k=Math.floor((J-NF0)/BT),w=J-NF0-k*BT;if(w<13)return {tre:w};const x=mod(D+142-13*k,365);return x>=360?{x,nem:x-359}:{x,vein:Math.floor(x/20),dia:x%20};}  // propuesta: una trecena en cada Fuego Nuevo
+function xiuhT(J,D){const k=Math.floor((J-NF0)/BT),w=J-NF0-k*BT;if(w<13)return {tre:w};const x=mod(D+142-13*k,365);return x>=360?{x,nem:x-359,lnem:x-360}:{x,vein:Math.floor(x/20),dia:x%20};}  // propuesta: una trecena en cada Fuego Nuevo
 function anioCorrido(D){const x=mod(D+142,365);return tonal(D-x+80);}                   // E7: primero de Tóxcatl
 function anioSol(J){const N=4629+Math.floor((J-2271535)*260/94963);                      // E5–E6 (marco propuesto)
  const sol=Math.floor((N-1)/5200)+5, aS=mod(N-1,5200)+1, at=Math.floor((aS-1)/52)+1;
@@ -476,8 +476,8 @@ function render(){try{tres()}catch(e){console.log(e)};const J=est.J,D=diaD(J),t=
  let nota="";if(J===J1||J===J1-1)nota=" · día doble: el nombre se repite";else if(J>=JS&&J<J1)nota=" · después del salto de Venus";
  const sa=ECL?solActual(J):"cargando eclipses…";
  const filas=[["Cuenta larga",(cl[0]<0?`${cl[0]+13}.${cl.slice(1).join(".")} (era anterior)`:cl.join("."))],
-  ["Veintena náhuatl, con la trecena del Fuego Nuevo (propuesta)",xt.tre!==undefined?`día ${xt.tre} de la trecena del Fuego Nuevo`:xt.nem?`nemontemi ${xt.nem}`:`${xt.dia===0?"asiento":"día "+xt.dia} de ${XIUH[xt.vein]}`],
-  ["Veintena náhuatl de la cuenta corrida",x.nem?`nemontemi ${x.nem}`:`${x.dia===0?"asiento":"día "+x.dia} de ${XIUH[x.vein]}`],
+  ["Veintena náhuatl, con la trecena del Fuego Nuevo (propuesta)",xt.tre!==undefined?`día ${xt.tre+1} de 13 de la trecena del Fuego Nuevo`:xt.nem?`nemontemi ${xt.nem} de 5`:`${xt.dia===0?"asiento":"día "+xt.dia} de ${XIUH[xt.vein]}`],
+  ["Veintena náhuatl de la cuenta corrida",x.nem?`nemontemi ${x.nem} de 5`:`${x.dia===0?"asiento":"lugar "+x.dia} de ${XIUH[x.vein]}`],
   ["Haab' maya",`${hb.dia} ${HAAB[hb.mes]}`],
   ["Año de la cuenta corrida",`${ac.n} ${NAH[ac.s]}`],
   ["Señor de la noche",`G${senorNoche(D)}`],
@@ -566,7 +566,7 @@ let timer=null;$("play").onclick=()=>{if(timer){clearInterval(timer);timer=null;
  $("play").textContent="Detener";timer=setInterval(()=>{if(anioDe(est.J)>7500){$("play").click();return;}anios(10);},140);};
 // ===== Anclajes, modelos y bisiesto =====
 const D790=1425516,VENUS=[["23 nov 934",-1],["9 dic 1129",-1],["17 jun 1227",0],["23 dic 1324",1]];
-const vtxt=x=>x.nem?`nemontemi ${x.nem}`:`${x.dia===0?"asiento":"día "+x.dia} de ${XIUH[x.vein]}`;
+const vtxt=x=>x.nem?`nemontemi ${x.nem} de 5`:`${x.dia===0?"asiento":"lugar "+x.dia} de ${XIUH[x.vein]}`;
 const chk=(D,n,s)=>{const t=tonal(D);return [(n===0||t.n===n)&&t.s===s,nomb(t)];};
 const FUERTES=[0,4,5,6,7,8,9],DEBILES=[1,2,3,10,11],RELOJ=[12,13,14,15];
 const FINURA=["nombre exacto: 1 día de 260","veintena y año: 20 días","fiesta, fecha aproximada: 20 días","fiesta: 20 días","nombre exacto y año","nombre exacto: 1 día de 260","nombre exacto: 1 día de 260","nombre exacto: 1 día de 260","sólo el signo: 1 día de 20","nombre exacto: 1 día de 260","signo del año nuevo: 1 de 20","día del año nuevo","día exacto de la veintena","día exacto, con la hora","día exacto de 365 y de 260","día exacto de la veintena"];
@@ -583,8 +583,8 @@ const ANCLAS=[
  ["Día de San Francisco, en lunes","4 oct 1557","7 Kame, que es 7 Miquiztli",[1557,10,4],D=>chk(D,7,5)],
  ["Calendario de Francisco de las Navas","1551","el año empieza en un día Ácatl",[1551,3,1],(D,J)=>{const x=xiuh(D).x,t=tonal(D-x);return [t.s===12,`empieza el ${fmtJ(J-x)}, ${nomb(t)}`];}],
  ["Sahagún","hacia 1563","el año empieza el 2 de febrero",[1563,3,1],(D,J)=>{const x=xiuh(D).x,f=fromJdn(J-x);return [f.m===2&&f.d===2,`empieza el ${fmtJ(J-x)}`];}],
- ["Matanza de Tóxcatl (reloj y asiento)","22 may 1520, de día","el último día de Tóxcatl",[1520,5,22],D=>{const x=xiuh(D);return [x.vein===5&&x.dia===0,`${x.dia===0?"asiento":"día "+x.dia} de ${XIUH[x.vein]}${x.vein===5&&x.dia===0?", que cierra Tóxcatl":""}`];}],
- ["Noche Triste (reloj y asiento)","30 jun 1520, de noche","último día de Tecuilhuitontli",[1520,7,1],D=>{const x=xiuh(D);return [x.vein===7&&x.dia===0,`después del ocaso: ${x.dia===0?"asiento":"día "+x.dia} de ${XIUH[x.vein]}${x.vein===7&&x.dia===0?", que cierra Tecuilhuitontli":""}`];}],
+ ["Matanza de Tóxcatl (reloj y asiento)","22 may 1520, de día","el último día de Tóxcatl",[1520,5,22],D=>{const x=xiuh(D);return [x.vein===5&&x.dia===0,`${x.dia===0?"asiento":"lugar "+x.dia} de ${XIUH[x.vein]}${x.vein===5&&x.dia===0?", que cierra Tóxcatl":""}`];}],
+ ["Noche Triste (reloj y asiento)","30 jun 1520, de noche","último día de Tecuilhuitontli",[1520,7,1],D=>{const x=xiuh(D);return [x.vein===7&&x.dia===0,`después del ocaso: ${x.dia===0?"asiento":"lugar "+x.dia} de ${XIUH[x.vein]}${x.vein===7&&x.dia===0?", que cierra Tecuilhuitontli":""}`];}],
  ["Landa, año 12 K'an (asiento)","15-16 jul 1553","12 K'an empezó el domingo 16 de julio",[1553,7,15],(D,J)=>{const t=tonal(D);return [t.n===12&&t.s===3&&(J+1)%7===6,`el sábado 15 es ${t.n} ${MAYA[t.s]} (${NAH[t.s]})${t.n===12&&t.s===3?": el asiento del año 12 K'an; su primer día es el domingo 16":""}`];}],
  ["Entrada de Cortés, día de la veintena (asiento)","8 nov 1519","noveno día de Quecholli",[1519,11,8],D=>{const x=xiuh(D);return [x.vein===13&&x.dia===9,`día ${x.dia} de ${XIUH[x.vein]}`];}]];
 function aciertos(Dm,ix){return ix.map(i=>ANCLAS[i]).filter(a=>{const J=jdn(...a[3]);return a[4](Dm(J),J)[0];}).length;}
@@ -641,7 +641,7 @@ function ciclos(){const J=est.J,D=diaD(J),t=tonal(D),x=xiuh(D),as=anioSol(J),f=f
  const fmtF=JJ=>{const g=fromJdn(JJ);return `${g.d} ${MESES[g.m-1]} ${g.y}`;};
  const filas=[
   ["Cuenta de días (tonalpohualli)","260 días = 13 × 20","engrana con todo: es el eje",`día ${t.p+1} de 260 (${t.n} ${NAH[t.s]})`],
-  ["Año corrido y veintenas","365 días; veintenas de 0 a 19","con el 260 cada 52 años (18 980 = 73 × 260)",x.nem?`nemontemi ${x.nem}`:`día ${x.dia} de la veintena ${x.vein+1}`],
+  ["Año corrido y veintenas","365 días; veintenas de 0 a 19","con el 260 cada 52 años (18 980 = 73 × 260)",x.nem?`nemontemi ${x.nem} de 5`:`${x.dia===0?"asiento":"lugar "+x.dia} de la veintena ${x.vein+1}`],
   ["Atadura de años (Fuego Nuevo)","52 años","dos ataduras cierran Venus",`año ${as.aAt} de 52`],
   ["Venus (lucero)","584 días; 5 vueltas = 8 años","65 vueltas = 104 años = 146 × 260",`día ${Math.floor(v)} de 584: ${fase}`],
   ["Corrección de Venus, 61 vueltas","35 620 días = 137 × 260 (97.5 años)","quita 4 días; es el salto de 1422","se aplicó el 28 jun 1422 (juliano)"],
