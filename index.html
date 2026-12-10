@@ -8,7 +8,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tonalli">
-<script>try{var A=/[?&]app=1/.test(location.search)||document.referrer.indexOf("android-app://")===0||sessionStorage.getItem("enApp")==="1"||matchMedia("(display-mode: standalone)").matches||navigator.standalone;if(A){sessionStorage.setItem("enApp","1");document.documentElement.classList.add("en-app");}}catch(e){}</script>
+<script>
+const APP_VER="66 · 10 dic 2026";
+/* Tonalli+: mientras no haya cobro, todo abierto. Con ?gratis=1 se ve como alguien sin suscripción (prueba del autor); ?gratis=0 lo quita. */
+window.TPLUS=(()=>{let g=false;try{const q=new URLSearchParams(location.search).get("gratis");if(q==="1")sessionStorage.setItem("tpGratis","1");if(q==="0")sessionStorage.removeItem("tpGratis");g=sessionStorage.getItem("tpGratis")==="1";}catch(e){}return {modo:g?"gratis":"abierto",activo:()=>!g};})();
+try{var A=/[?&]app=1/.test(location.search)||document.referrer.indexOf("android-app://")===0||sessionStorage.getItem("enApp")==="1"||matchMedia("(display-mode: standalone)").matches||navigator.standalone;if(A){sessionStorage.setItem("enApp","1");document.documentElement.classList.add("en-app");}}catch(e){}</script>
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="author" content="Hugo Muñoz Ortiz (ORCID 0009-0005-7502-0414)">
 <meta name="description" content="Cuaderno de la cuenta de los días de Anáhuac, que acompaña a «1 Técpatl · La ecuación unificada de Anáhuac» (v32), doi:10.5281/zenodo.25029753. © 2026 Hugo Muñoz Ortiz · CC BY 4.0">
@@ -2417,7 +2421,8 @@ const katTxt=k=>k+" Ajaw ("+KAT_MAY[k]+" Ajaw)";
   TABS.filter(t=>t[0]!=="|").map(([k,n])=>{const i=n.indexOf(" "),e=n.slice(0,i),t=n.slice(i+1);return '<button class="mos" data-t="'+k+'"><span class="ico" aria-hidden="true">'+e+'</span><b>'+t+'</b><span>'+(DESC[k]||"")+'</span></button>';}).join("")+'</div>'+
   '<div class="todo-obra"><b>Leer la obra</b><span>De uso libre (CC BY 4.0): se puede leer, copiar y compartir citando al autor.</span>'+
   '<a href="https://doi.org/10.5281/zenodo.24484100" target="_blank" rel="noopener"><span aria-hidden="true">📜</span><span><b>La ecuación unificada de Anáhuac</b>La obra completa, el resumen y todas las pruebas (Zenodo) ›</span></a>'+
-  '<a href="https://doi.org/10.5281/zenodo.25029756" target="_blank" rel="noopener"><span aria-hidden="true">📚</span><span><b>Los libros</b>Los cuatro libros de lectura, en español y en inglés (Zenodo) ›</span></a></div></div>';
+  '<a href="https://doi.org/10.5281/zenodo.25029756" target="_blank" rel="noopener"><span aria-hidden="true">📚</span><span><b>Los libros</b>Los cuatro libros de lectura, en español y en inglés (Zenodo) ›</span></a></div>'+
+  '<p class="nota" id="app-ver" style="text-align:center;margin:14px 0 4px;opacity:.7">Versión '+APP_VER+(window.TPLUS&&TPLUS.modo==="gratis"?' · viendo como gratis (<a href="./?app=1&gratis=0">volver a la completa</a>)':'')+'</p></div>';
  document.body.appendChild(menu);
  const abreMenu=()=>{menu.hidden=false;requestAnimationFrame(()=>menu.classList.add("ab"));history.pushState({capa:"todo"},"");};
  const cierraMenu=(sinHist)=>{menu.classList.remove("ab");setTimeout(()=>menu.hidden=true,MOV?220:0);if(!sinHist&&history.state&&history.state.capa==="todo")history.back();};
