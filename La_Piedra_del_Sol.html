@@ -466,8 +466,72 @@ $("real").addEventListener("click",e=>{const sv=$("real").querySelector("svg");i
 function dePieza(){const m=/pieza=([\w-]+)/.exec(location.hash);if(m&&PZID[m[1]])eligePieza(m[1]);}
 addEventListener("hashchange",dePieza);addEventListener("message",e=>{if(e.data&&e.data.pieza&&PZID[e.data.pieza])eligePieza(e.data.pieza);});
 
+/* En el sitio web, las ligas a los libros llevan a la página de donativo. En la app (?app=1) no hay PDF: «saber más ›»
+   le pide a la app que abra el texto de esa página, y desde ahí se va a los libros completos (10 dic 2026, Hugo). */
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[href]");if(!a)return;const h=a.getAttribute("href")||"";
+ if(!/(^|\/)libros\/[^?#]*\.pdf/i.test(h))return;e.preventDefault();
+ if(!/[?&]app=1/.test(location.search))window.open("https://www.corazondeobsidiana.com/apoya","_blank","noopener");
+ else if(parent!==window){try{parent.postMessage({libro:h},"*");}catch(x){}}},true);
+if(/[?&]app=1/.test(location.search)){const lim=()=>document.querySelectorAll('#ficha a[href*="libros/"]:not(.lp-a)').forEach(a=>{a.classList.add("lp-a");a.removeAttribute("target");a.textContent=a.textContent.replace(/\s*›\s*$/,"")+" · saber más ›";});
+ lim();new MutationObserver(lim).observe(document.getElementById("ficha"),{childList:true,subtree:true});}
 armaCapas();ficha();pinta();addEventListener("resize",()=>{if(capas)pinta();});
 dePieza();
+/* ===== En la app (?app=1): la piedra primero y la explicación abajo; y se mueve, se acerca y se gira con los dedos
+   (10 dic 2026, Hugo). Dos dedos: acercar, mover y girar. Un dedo: mover cuando está acercada (entera, se desliza la página). */
+if(/[?&]app=1/.test(location.search)){
+ document.documentElement.classList.add("en-app");
+ (function(){const B=document.body,h1=B.querySelector("h1");if(h1)h1.style.display="none";
+  const info=document.createElement("div");info.id="info-abajo";info.style.cssText="margin-top:22px;padding-top:12px;border-top:1px dashed var(--linea)";
+  ["bienvenida","cred-real","cred-dibujo"].forEach(id=>{const e=$(id);if(e)info.appendChild(e);});
+  const v32=[...B.children].find(e=>e.tagName==="P"&&e.classList.contains("nota")&&/Calculadora de la v32/.test(e.textContent));if(v32)info.insertBefore(v32,info.children[1]||null);
+  const grupos=[];let g=null;[...B.children].forEach(e=>{if(e.tagName==="H2"){g=[e];grupos.push(g);}else if(g&&e.tagName!=="SCRIPT"&&e.id!=="info-abajo")g.push(e);});
+  const fin=B.querySelector("script");const pon=x=>fin?B.insertBefore(x,fin):B.appendChild(x);
+  const inter=x=>x.some(e=>e.matches("input,select,button,textarea")||e.querySelector("input,select,button,textarea"));
+  grupos.filter(inter).forEach(x=>x.forEach(pon));pon(info);grupos.filter(x=>!inter(x)).forEach(x=>x.forEach(e=>info.appendChild(e)));
+  const tip=document.createElement("p");tip.className="nota";tip.id="tip-dedos";tip.style.textAlign="center";
+  tip.textContent="✋ Toca una parte y se acerca para explicártela. Con dos dedos la acercas, la mueves y la giras.";$("escena").after(tip);})();
+ /* --- el giro: todo el dibujo va dentro de un grupo que gira sobre el centro de la piedra --- */
+ let giro=0,movido=false;
+ const R=(x,y,a)=>{const c=Math.cos(a*Math.PI/180),s=Math.sin(a*Math.PI/180),u=x-CX,v=y-CY;return [CX+u*c-v*s,CY+u*s+v*c];};
+ const ponGiro=()=>{const gg=document.getElementById("giro-g");if(gg)gg.setAttribute("transform","rotate("+giro.toFixed(2)+" "+CX+" "+CY+")");$("endereza").hidden=!(Math.abs(giro)>.5||(!pz&&vb[2]<VBR[2]*.98));};
+ {const pr1=pintaReal;pintaReal=function(){pr1();const sv=$("real").querySelector("svg");if(!sv)return;
+  const gg=document.createElementNS("http://www.w3.org/2000/svg","g");gg.id="giro-g";[...sv.childNodes].forEach(n=>{if(n.nodeName!=="defs")gg.appendChild(n);});sv.appendChild(gg);ponGiro();};}
+ {const pe=piezaEn;piezaEn=function(x,y){const q=R(x,y,-giro);return pe(q[0],q[1]);};}
+ {const cd=cajaDe;cajaDe=function(p){const b=cd(p),q=R(b[0]+b[2]/2,b[1]+b[3]/2,giro);return [q[0]-b[2]/2,q[1]-b[3]/2,b[2],b[3]];};}
+ const bt=document.createElement("button");bt.id="endereza";bt.hidden=true;bt.textContent="⟲ Enderezar";bt.setAttribute("aria-label","Enderezar la piedra");
+ bt.style.cssText="position:absolute;right:6px;top:6px;z-index:5;min-height:32px;padding:5px 10px;font-size:13px;box-shadow:0 2px 8px #0003";
+ $("escena").appendChild(bt);
+ bt.addEventListener("click",e=>{e.stopPropagation();const g0=giro,t0=performance.now();
+  const paso=t=>{const f=Math.min(1,(t-t0)/450),k=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2;giro=g0*(1-k);ponGiro();if(f<1)requestAnimationFrame(paso);else{giro=0;ponGiro();vista(pz?cajaDe(pz):VBR);setTimeout(ponGiro,700);}};
+  requestAnimationFrame(paso);});
+ /* --- los dedos --- */
+ const es=$("escena");let T=null;
+ const pts=e=>[...e.touches].map(t=>[t.clientX,t.clientY]);
+ const caja=()=>{const sv=$("real").querySelector("svg");return sv?sv.getBoundingClientRect():null;};
+ function empieza(e){const p=pts(e),b=caja();if(capas){if(p.length===2){T={capas:1,a0:Math.atan2(p[1][1]-p[0][1],p[1][0]-p[0][0])*180/Math.PI,g0:+$("r-gir").value};}return;}
+  if(!b||!p.length)return;cancelAnimationFrame(anim);
+  const m=p.length>1?[(p[0][0]+p[1][0])/2,(p[0][1]+p[1][1])/2]:p[0],s=vb[2]/b.width;
+  const V=[vb[0]+(m[0]-b.left)*s,vb[1]+(m[1]-b.top)*s],P=R(V[0],V[1],-giro);
+  T={n:p.length,P:P,s0:s,g0:giro,m0:m,d0:p.length>1?Math.hypot(p[1][0]-p[0][0],p[1][1]-p[0][1]):0,a0:p.length>1?Math.atan2(p[1][1]-p[0][1],p[1][0]-p[0][0])*180/Math.PI:0,activo:p.length>1||vb[2]<VBR[2]*.98};}
+ es.addEventListener("touchstart",e=>{empieza(e);if(e.touches.length>1)e.preventDefault();},{passive:false});
+ es.addEventListener("touchmove",e=>{if(!T)return;const p=pts(e);
+  if(T.capas){if(p.length<2)return;e.preventDefault();movido=true;const a=Math.atan2(p[1][1]-p[0][1],p[1][0]-p[0][0])*180/Math.PI;let g=T.g0+(a-T.a0);g=((g+180)%360+360)%360-180;$("r-gir").value=g;pinta();return;}
+  if(p.length!==T.n){empieza(e);return;}
+  if(!T.activo)return;const b=caja();if(!b)return;
+  const m=p.length>1?[(p[0][0]+p[1][0])/2,(p[0][1]+p[1][1])/2]:p[0];
+  if(!movido&&Math.hypot(m[0]-T.m0[0],m[1]-T.m0[1])<6&&p.length===1)return;
+  e.preventDefault();movido=true;
+  let s=T.s0;if(p.length>1){const d=Math.hypot(p[1][0]-p[0][0],p[1][1]-p[0][1]);s=T.s0*T.d0/Math.max(d,1);
+   const a=Math.atan2(p[1][1]-p[0][1],p[1][0]-p[0][0])*180/Math.PI;giro=T.g0+(a-T.a0);giro=((giro+180)%360+360)%360-180;}
+  s=Math.max(110/b.width,Math.min(VBR[2]/b.width,s));const w=b.width*s;
+  const V=R(T.P[0],T.P[1],giro);let x=V[0]-(m[0]-b.left)*s,y=V[1]-(m[1]-b.top)*s;
+  const cx=Math.max(CX-560,Math.min(CX+560,x+w/2)),cy=Math.max(CY-560,Math.min(CY+560,y+w/2));
+  vb=[cx-w/2,cy-w/2,w,w];const sv=$("real").querySelector("svg");if(sv)sv.setAttribute("viewBox",vb.map(n=>n.toFixed(1)).join(" "));ponGiro();},{passive:false});
+ es.addEventListener("touchend",e=>{if(e.touches.length){empieza(e);return;}
+  if(T&&!T.capas&&Math.abs(giro)<3&&Math.abs(giro)>0){giro=0;ponGiro();}T=null;if(movido)setTimeout(()=>{movido=false;},350);},{passive:false});
+ es.addEventListener("click",e=>{if(movido){e.stopImmediatePropagation();e.preventDefault();movido=false;}},true);
+ pintaReal();
+}
 /* altura para el sitio que la incrusta */
 (function(){let u=0;setInterval(()=>{const h=document.documentElement.scrollHeight;if(h!==u){u=h;try{parent.postMessage({piedraAltura:h},"*");}catch(e){}}},600);})();
 </script>
