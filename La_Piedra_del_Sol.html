@@ -90,7 +90,7 @@ body>*:not(.escena){position:relative;z-index:2}
 <p class="nota">Calculadora de la v32 (edición maestra, §21–22, Lámina 5 y el apartado «La Piedra del Sol: lectura y explicación»). Elige qué ver: el <b>dibujo de la tesis</b> (línea propia, a escala de la piedra: disco de 3.60 m, medido y ajustado por secciones sobre la foto del original), la <b>piedra real</b> (render en relieve a partir de una foto del original) o el <b>esquema</b> de lectura. Cualquiera de las tres se puede <b>separar por capas</b>, como una tomografía: cada anillo sube con su ficha, que dice qué hay, cómo se lee, qué dicen sus números y qué significa.</p>
 
 <div class="barra" role="group" aria-label="Qué se ve"><span class="et">Ver:</span>
- <button id="f-dibujo" class="on">Dibujo de la tesis</button> <button id="f-real">Piedra real</button> <button id="f-plano">Esquema</button> <button id="f-sobre">Líneas sobre la real</button>
+ <button id="f-dibujo">Dibujo de la tesis</button> <button id="f-real">Piedra real</button> <button id="f-plano">Esquema</button> <button id="f-sobre" class="on">Líneas sobre la real</button>
  <label id="l-lin" hidden>Líneas <input id="r-lin" type="range" min="0" max="100" value="85"></label></div>
 <div class="barra" role="group" aria-label="Entera o por capas"><span class="et">Cómo:</span>
  <button id="a-entera" class="on">Entera</button> <button id="a-capas">Separar por capas</button>
@@ -100,7 +100,7 @@ body>*:not(.escena){position:relative;z-index:2}
 </div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="flin" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 1  0 0 0 0 0.82  0 0 0 0 0.25  -0.33 -0.33 -0.33 0 1" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in"/></filter></defs></svg>
 <div class="barra" id="vis" role="group" aria-label="Quitar o poner capas"><span class="et">Capas:</span></div>
-<div class="escena ver-real ver-dibujo f-dibujo" id="escena"><div class="pila" id="pila" aria-label="La Piedra del Sol en seis capas"></div><div class="real" id="real"></div></div>
+<div class="escena ver-real f-real f-dibujo" id="escena"><div class="pila" id="pila" aria-label="La Piedra del Sol en seis capas"></div><div class="real" id="real"></div></div>
 <p class="nota" id="cred-real">Render: relieve reiluminado en basalto a partir de la foto «Piedra del Sol» de INAH / Canon (2014), <a href="https://commons.wikimedia.org/wiki/File:Piedra_del_Sol.png" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Este render se comparte bajo la misma licencia. Toca un anillo para leerlo.</p>
 <p class="nota" id="cred-dibujo">Dibujo: línea propia de la obra, a escala de la piedra (1 unidad = 3.42 mm; disco de 3.60 m), marcada y ajustada sección por sección sobre la foto frontal del original «Piedra del Sol» de INAH / Canon (2014), <a href="https://commons.wikimedia.org/wiki/File:Piedra_del_Sol.png" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>; el grosor de cada surco se midió en la foto. Los dibujos de Vargas, Georgiev y Dreamstime se consultaron como referencia. Se comparte bajo la misma licencia. Toca un anillo para leerlo.</p>
 <div class="barra" id="chips" role="group" aria-label="Capas"></div>
@@ -211,7 +211,7 @@ const UNO={"serpientes": "Dos serpientes de fuego (Xiuhcóatl) que rodean la pie
 const NOMBRE={serpientes:"Serpientes",rayos:"Rayos y casitas",quincunces:"Quincunces",dias:"Días",ollin:"Ollin",rostro:"Rostro"};
 const $=id=>document.getElementById(id);
 const pila=$("pila");
-let fondo="dibujo",capas=false,sel=null,casCapa=null;
+let fondo="sobre",capas=false,sel=null,casCapa=null;
 const VBR=[205,180,1240,1240],CX=825,CY=800;
 /* Cortes entre capas: los límites de sección del dibujo de la tesis (09_Dibujo_de_la_piedra/LEEME.md):
    rostro y su medallón hasta 116.5; Ollin hasta 236; banda, días y banda lisa hasta 300;
@@ -268,7 +268,16 @@ $("chips").innerHTML='<button data-k="">Todas</button>'+ORDEN.slice().reverse().
 $("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;elige(b.dataset.k||null);});
 function limpia(){document.querySelectorAll(".brilla").forEach(x=>x.classList.remove("brilla"));}
 function elige(k){sel=k;limpia();ficha();pinta();
- $("chips").querySelectorAll("button").forEach(b=>b.classList.toggle("on",(b.dataset.k||null)===k));}
+ $("chips").querySelectorAll("button").forEach(b=>b.classList.toggle("on",(b.dataset.k||null)===k));
+ acercaAnillo(k);}
+/* Acercar el anillo elegido: la vista se cierra sobre su borde de afuera, con un poco de aire.
+   Sólo con la piedra entera; separada por capas la vista no se mueve. */
+function acercaAnillo(k){
+ if(typeof vista!=="function"||capas)return;
+ if(!k){if(!pz)vista(VBR.slice());return;}
+ pz=null;
+ const R=Math.min(rF(ANI[k][1])*1.18,VBR[2]/2);
+ vista([CX-R,CY-R,2*R,2*R]);}
 function li(arr){return arr.map(x=>'<li>'+x+'</li>').join("");}
 function ficha(){const f=$("ficha");
  if(!sel){f.innerHTML='<h3>Cómo leer la piedra</h3><p>La piedra se lee por anillos, de afuera hacia adentro. Son seis capas; toca una (en la piedra o aquí) para ver qué hay en ella, cómo se lee, qué dicen sus números y qué significa. Con «Separar por capas» cada anillo sube aparte, como en una tomografía; con «Lectura guiada» la piedra se recorre paso a paso.</p>'+
@@ -286,7 +295,7 @@ function ficha(){const f=$("ficha");
  f.querySelectorAll("button[data-ir]").forEach(b=>{const d=+b.dataset.ir,n=ORDEN.indexOf(sel)+d;
   if(d&&(n<0||n>=ORDEN.length))b.disabled=true;b.onclick=()=>elige(d?ORDEN[n]:null);});
  f.querySelectorAll("button[data-s]").forEach(b=>b.onclick=()=>{const on=!b.classList.contains("on");f.querySelectorAll("button[data-s]").forEach(x=>x.classList.remove("on"));limpia();
-  if(on){b.classList.add("on");document.querySelectorAll("."+b.dataset.s).forEach(x=>x.classList.add("brilla"));}});}
+  if(on){b.classList.add("on");document.querySelectorAll("."+b.dataset.s).forEach(x=>x.classList.add("brilla"));acercaAnillo(sel);}});}
 /* ---- 1 · serpiente ---- */
 const V=583.9214,V0=584,L=29.530589,E=346.620075/2,S=6585.3211,A=18980;
 function serp(){const cu=$("ch-cuerpo").checked,cs=$("ch-csb").checked;
@@ -474,7 +483,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
  else if(parent!==window){try{parent.postMessage({libro:h},"*");}catch(x){}}},true);
 if(/[?&]app=1/.test(location.search)){const lim=()=>document.querySelectorAll('#ficha a[href*="libros/"]:not(.lp-a)').forEach(a=>{a.classList.add("lp-a");a.removeAttribute("target");a.textContent=a.textContent.replace(/\s*›\s*$/,"")+" · saber más ›";});
  lim();new MutationObserver(lim).observe(document.getElementById("ficha"),{childList:true,subtree:true});}
-armaCapas();ficha();pinta();addEventListener("resize",()=>{if(capas)pinta();});
+verFondo("sobre");addEventListener("resize",()=>{if(capas)pinta();});
 dePieza();
 /* ===== En la app (?app=1): la piedra primero y la explicación abajo; y se mueve, se acerca y se gira con los dedos
    (10 dic 2026, Hugo). Dos dedos: acercar, mover y girar. Un dedo: mover cuando está acercada (entera, se desliza la página). */
