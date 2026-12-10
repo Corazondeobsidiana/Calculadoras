@@ -900,7 +900,7 @@ body.noche :is(table.an td,.anm .c,#y-movil .c):is(.nm,.fu) .d{color:#e8e2d6}
 <!-- ===================== PIEDRA DEL SOL (v31) ===================== -->
 <section id="t-piedra" hidden>
  <h3>La Piedra del Sol por capas</h3>
- <p class="nota">La piedra leída como contador de ciclos largos: sus seis capas se separan como en una tomografía, con lo que se ve [R], lo que se calcula [C] y lo que se lee [P]. La vista «Piedra real» la muestra en relieve, a partir de una foto del original (INAH / Canon, CC BY-SA 4.0); el esquema y las capas son de lectura, con los anillos en los radios medidos sobre esa foto (edición maestra v32, §21–22).</p>
+ <p class="nota">El dibujo de la tesis, la piedra real o el esquema, enteros o separados por capas. Cada capa explica qué hay, cómo se lee, qué dicen sus números y qué significa.</p>
  <iframe class="marco" id="pi-marco" title="La Piedra del Sol por capas" loading="lazy"></iframe>
  <p class="nota"><a href="La_Piedra_del_Sol.html" target="_blank" rel="noopener">Abrir la piedra en su propia página ›</a></p>
 </section>
@@ -942,9 +942,9 @@ body.noche :is(table.an td,.anm .c,#y-movil .c):is(.nm,.fu) .d{color:#e8e2d6}
   </ul>
  </div>
  <div class="codx"><b>🌞 La Piedra del Sol, por capas</b>
-  <p>Leída con la cuenta, la piedra pone los dos correctores en su lugar: el eclipse en el centro y Venus en la orilla. Las dos serpientes de fuego cuentan atados: cada atado son 32.5 vueltas de Venus, así que cada serpiente voltea a Venus y las dos juntas lo cierran, como el lucero de la mañana y el de la tarde. Es una lectura ◇, no una prueba.</p>
-  <p>Leída por capas, como una pirámide vista desde arriba, los eclipses no viven en un solo anillo: casi todos los números de la piedra son múltiplos de 4, y 4 ruedas de 260 días son 3 años de eclipses, con menos de un día de diferencia. ✦ Abajo, junto a una de las cabezas, hay una caña pequeña con su cuentita: 1 Ácatl, que abre la trecena de años que 13 Ácatl, arriba, cierra. ◇</p>
-  <p class="nota">Sobre la foto del original, las terrazas de sus anillos se repiten; la escalera de √2 que proponía la versión anterior, no. Nada en la piedra muestra que midiera horas: se lee como contador de ciclos largos. Las pruebas de la piedra (registros 254 a 258) se escribieron antes de contar, y las que fallaron también se publican.</p>
+  <p><b>Lo firme.</b> Los conteos, hechos sobre la foto de alta resolución del original, y su aritmética: un atado son 73 vueltas de 260 y 32.5 de Venus; 520 años cierran a la vez el año, el 260 y Venus; 64 años son 40 vueltas de Venus. Sobre la foto frontal, las terrazas de los anillos se repiten; la escalera de √2 que proponía la v30, no. Con un gnomon al centro, las sombras no caen en los surcos más que al azar (registro 254): se lee como contador de ciclos largos, no como reloj de horas.</p>
+  <p><b>Lo abierto ◇.</b> Lecturas hechas después de ver la piedra, que no cuentan como prueba: las dos serpientes como Venus de la mañana y de la tarde; las casitas en dos capas, Luna y Venus; la cañita de 1 Ácatl abajo, que abriría la trecena de años que 13 Ácatl cierra arriba.</p>
+  <p class="nota">Las pruebas de la piedra (registros 254 a 259) se publican con su resultado, también las que fallaron: el nodo de la Luna no apareció (257) y las tres fechas del centro no caen juntas en el cielo (259). La 255, la 256, la 257 y la 259 se sellaron antes de contar; la 254 no es ciega y la 258 es exploratoria.</p>
   <p><button class="b p" onclick="ir('piedra')">Ver la piedra por capas ›</button></p>
  </div>
  <div class="codx"><b>🤝 Una invitación</b>
@@ -1400,6 +1400,17 @@ PINTA.ruedas=function(){if(!$("g13"))armaG();giraG(false);};
    Los archivos están en glifos/00.webp … glifos/19.webp (0 Cipactli … 19 Xóchitl). */
 const GLIFO=i=>"glifos/"+String(i).padStart(2,"0")+".webp";
 const GLIMG=EMO.map((e,i)=>{const im=new Image();im.decoding="async";im.src=GLIFO(i);return im;});
+/* 10 dic: si la carpeta glifos/ no está en el servidor, la página vuelve a los emoji en vez de dejar imágenes rotas */
+let GL_FALLA=false;
+GLIMG.forEach(im=>im.addEventListener("error",()=>{GL_FALLA=true;}));
+document.addEventListener("error",e=>{const t=e.target;if(!t||!t.getAttribute)return;
+ const h=t.getAttribute("src")||t.getAttribute("href")||"",m=h.match(/glifos\/(\d\d)\.webp/);if(!m)return;
+ GL_FALLA=true;const i=+m[1];
+ if(t.tagName==="IMG"){t.replaceWith(document.createTextNode(EMO[i]));return;}
+ if(t.tagName==="image"){if(!/glsvg/.test(t.getAttribute("class")||"")){t.style.display="none";return;}
+  const w=+t.getAttribute("width")||16,x=+t.getAttribute("x")+w/2,y=+t.getAttribute("y")+w/2,tx=document.createElementNS("http://www.w3.org/2000/svg","text");
+  tx.setAttribute("x",x.toFixed(2));tx.setAttribute("y",y.toFixed(2));tx.setAttribute("font-size",(w/1.3).toFixed(2));tx.setAttribute("text-anchor","middle");tx.setAttribute("dominant-baseline","central");
+  const tr=t.getAttribute("transform");if(tr)tx.setAttribute("transform",tr);tx.textContent=EMO[i];tx.dataset.sinGlifo=1;tx.setAttribute("data-sin-glifo","1");t.replaceWith(tx);}},true);
 const glifoHTML=(i,cls)=>'<img class="gl'+(cls?" "+cls:"")+'" src="'+GLIFO(i)+'" alt="'+SIG[i]+'" title="'+SIG[i]+'" loading="lazy" decoding="async">';
 /* dibuja el glifo en un canvas; si todavía no carga, deja el emoji */
 function glifoCanvas(x,i,cx,cy,tam,emojiFont){const im=GLIMG[i];
@@ -1435,7 +1446,7 @@ function glifoCanvas(x,i,cx,cy,tam,emojiFont){const im=GLIMG[i];
   while((m=RE.exec(v))){if(m.index>u)f.appendChild(document.createTextNode(v.slice(u,m.index)));
    const i=IDX.get(m[1]);const s=document.createElement("span");s.innerHTML=glifoHTML(i);f.appendChild(s.firstChild);u=m.index+m[0].length;}
   if(u<v.length)f.appendChild(document.createTextNode(v.slice(u)));n.replaceWith(f);}
- function recorre(raiz){if(!raiz)return;
+ function recorre(raiz){if(!raiz||GL_FALLA)return;
   if(raiz.nodeType===3){const p=raiz.parentNode;if(!p||p.closest&&p.closest("[data-sin-glifo]"))return;
    if(p.namespaceURI===NS){if(p.tagName==="text"||p.tagName==="tspan")enSvg(p.tagName==="tspan"?p.closest("text")||p:p);return;}
    if(SALTA.has(p.nodeName))return;enTexto(raiz);return;}

@@ -54,27 +54,58 @@ body>*:not(.escena){position:relative;z-index:2}
 .real .sobre .brilla *,.real .sobre .brilla{fill:#ffd54a!important;fill-opacity:.42!important;stroke:#ffe28a!important;stroke-opacity:1}
 .real .sobre .luna *{fill:#9fd0f0!important;fill-opacity:.45!important;stroke:#cde9fb!important;stroke-opacity:1}
 .real .sobre .venus *{fill:#ffb347!important;fill-opacity:.45!important;stroke:#ffd29a!important;stroke-opacity:1}
-#cred-real,#cred-dibujo{display:none;text-align:center}.ver-real:not(.ver-dibujo)~#cred-real{display:block}.ver-dibujo~#cred-dibujo{display:block}
+#cred-real,#cred-dibujo{display:none;text-align:center}.f-real~#cred-real{display:block}.f-dibujo~#cred-dibujo{display:block}
 .ver-dibujo .real .sobre *{stroke:#b05a00!important;stroke-opacity:.55}.ver-dibujo .real .velo{fill:#f3ead8;fill-opacity:.72}.ver-dibujo .real .aro{stroke:#b05a00}
+/* ---- 10 dic: las capas salen del dibujo o de la foto; la ficha explica ---- */
+.barra .et{font:bold 13px Arial,sans-serif;color:var(--gris);margin-right:2px}
+.capa{pointer-events:none}.capa svg>*{pointer-events:visiblePainted}.capa svg .sobre,.capa svg defs,.capa svg .filo{pointer-events:none}
+.pila.img .sobre *{fill:none;stroke:none}
+.pila.img .capa.sel .sobre *{stroke:#e8a400;stroke-opacity:.35;stroke-width:1.2}
+.pila.img .capa .filo{fill:none;stroke:#7a4b00;stroke-opacity:.55;stroke-width:2}
+.pila.img .capa .fondo{fill:#f3ead8}
+.pila.img.capas .capa{filter:none}
+.pila.img.capas .capa.sel{filter:drop-shadow(0 0 8px #e8a400)}
+.ficha h4{margin:.8em 0 .25em;font:bold 1em Georgia,serif;color:var(--verde)}
+.ficha h4 .nota{font-weight:normal}
+.ficha p{margin:.2em 0 .4em}
+.ficha .capas6{list-style:none;margin:.3em 0 .6em;padding:0}
+.ficha .capas6 li{margin:.25em 0}
+.ficha .capas6 button{min-height:30px;padding:4px 10px;margin-right:6px}
+.ficha .leyenda{border-top:1px solid var(--linea);margin-top:.6em;padding-top:.4em}
 </style></head><body>
 <h1>La Piedra del Sol por capas</h1>
-<p class="nota">Calculadora de la v31 (edición maestra, §21–22, y Lámina 5). La vista «Piedra real» es un render de la piedra hecho a partir de una foto del original; «Dibujo» es el dibujo de línea propio, a escala de la piedra (disco de 3.60 m), medido y ajustado por secciones sobre esa foto; el «Esquema» y las capas son de lectura: no reproducen la piedra, pero sus anillos van a los radios medidos en la foto frontal del original. <span class="R">[R]</span> se ve en la piedra · <span class="C">[C]</span> calculado · <span class="P">[P]</span> lectura del autor, que puede caer sin tocar lo demás.</p>
+<p class="nota">Calculadora de la v32 (edición maestra, §21–22, Lámina 5 y el apartado «La Piedra del Sol: lectura y explicación»). Elige qué ver: el <b>dibujo de la tesis</b> (línea propia, a escala de la piedra: disco de 3.60 m, medido y ajustado por secciones sobre la foto del original), la <b>piedra real</b> (render en relieve a partir de una foto del original) o el <b>esquema</b> de lectura. Cualquiera de las tres se puede <b>separar por capas</b>, como una tomografía: cada anillo sube con su ficha, que dice qué hay, cómo se lee, qué dicen sus números y qué significa.</p>
 
-<div class="barra" role="group" aria-label="Vista">
- <button id="v-real" class="on">Piedra real</button> <button id="v-dibujo">Dibujo</button>
- <button id="v-plano">Esquema</button>
- <button id="v-capas">Por capas</button>
+<div class="barra" role="group" aria-label="Qué se ve"><span class="et">Ver:</span>
+ <button id="f-dibujo" class="on">Dibujo de la tesis</button> <button id="f-real">Piedra real</button> <button id="f-plano">Esquema</button></div>
+<div class="barra" role="group" aria-label="Entera o por capas"><span class="et">Cómo:</span>
+ <button id="a-entera" class="on">Entera</button> <button id="a-capas">Separar por capas</button>
  <label>Separar <input id="r-sep" type="range" min="0" max="120" value="70"></label>
  <label>Inclinar <input id="r-inc" type="range" min="0" max="75" value="58"></label>
  <label>Girar <input id="r-gir" type="range" min="-180" max="180" value="-25"></label>
 </div>
-<div class="escena ver-real" id="escena"><div class="pila" id="pila" aria-label="La Piedra del Sol en seis capas"></div><div class="real" id="real"></div></div>
+<div class="escena ver-real ver-dibujo f-dibujo" id="escena"><div class="pila" id="pila" aria-label="La Piedra del Sol en seis capas"></div><div class="real" id="real"></div></div>
 <p class="nota" id="cred-real">Render: relieve reiluminado en basalto a partir de la foto «Piedra del Sol» de INAH / Canon (2014), <a href="https://commons.wikimedia.org/wiki/File:Piedra_del_Sol.png" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Este render se comparte bajo la misma licencia. Toca un anillo para leerlo.</p>
-<p class="nota" id="cred-dibujo">Dibujo: línea propia de la obra, a escala de la piedra (1 unidad = 3.42 mm; disco de 3.60 m), marcada y ajustada sección por sección sobre la foto frontal del original «Piedra del Sol» de INAH / Canon (2014), <a href="https://commons.wikimedia.org/wiki/File:Piedra_del_Sol.png" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>; el grosor de cada surco se midió en la foto. Los dibujos de Vargas, Georgiev y Dreamstime se consultaron como referencia. Se comparte bajo la misma licencia. Toca un anillo para leerlo.</p>
+<p class="nota" id="cred-dibujo">Dibujo: línea propia de la obra, a escala de la piedra (1 unidad = 3.42 mm; disco de 3.60 m), marcada y ajustada sección por sección sobre la foto frontal del original «Piedra del Sol» de INAH / Canon (2014), <a href="https://commons.wikimedia.org/wiki/File:Piedra_del_Sol.png" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>; el grosor de cada surco se midió en la foto. Los dibujos de Vargas, Georgiev y Dreamstime se consultaron como referencia. Se comparte bajo la misma licencia. Toca un anillo para leerlo. <b>Pendiente:</b> el interior del signo 1 Técpatl, junto al rayo de arriba, es provisional y falta rehacerlo con las marcas del autor.</p>
 <div class="barra" id="chips" role="group" aria-label="Capas"></div>
 <div class="ficha" id="ficha" aria-live="polite"></div>
 <div class="barra" role="group" aria-label="Lectura guiada"><button id="g-ini">▶ Lectura guiada</button><button id="g-ant" disabled>◀</button><span id="g-paso" class="nota"></span><button id="g-sig" disabled>▶</button></div>
 <div class="out" id="o-guia" aria-live="polite" hidden></div>
+
+<h2>Lo firme y lo abierto</h2>
+<div class="lista2"><div class="out"><b>Lo firme</b> <span class="R">[R]</span> <span class="C">[C]</span><ul>
+<li>Los conteos, sobre la foto de alta resolución del original: 10 cajas por serpiente, 64 bolitas por fuera, la caja del cascabel con 17 y su media bolita, 40 quincunces, 70 «u», 20 signos, 8 rayos.</li>
+<li>Su aritmética: un atado son 73 vueltas de 260 y 32.5 de Venus; 520 años cierran a la vez el año, el 260 y Venus; 64 años son 40 vueltas de Venus; 104 años cierran Venus y los eclipses.</li>
+<li>Los anillos, medidos en la foto frontal: las terrazas se repiten (0.8 %); la escalera de √2 de la v30, no.</li>
+<li>Las sombras de un gnomon no caen en los surcos más que al azar (registro 254, no ciego): se lee como contador de ciclos, no como reloj de horas.</li>
+<li>Lo que se probó y no salió también cuenta: el nodo de la Luna no aparece (257), la piedra como número en base veinte no da señal (258), las tres fechas del centro no caen juntas en el cielo (259).</li></ul></div>
+<div class="out"><b>Lo abierto</b> <span class="P">[P]</span><ul>
+<li>Las dos serpientes como Venus de la mañana y de la tarde, si la bolita de más cuenta igual en las dos partes.</li>
+<li>Las casitas en dos capas: la visible con la Luna y la completa con Venus.</li>
+<li>La cañita de 1 Ácatl abajo, que abriría la trecena de años que 13 Ácatl cierra arriba.</li>
+<li>Las columnas de los símbolos del espacio grande como barras de cinco; la piedra como pirámide de tiempos; la cuentita como asiento cero.</li>
+<li>Los 4 amarres y las 12 bolitas de las colas siguen sin lectura.</li></ul>
+<p class="nota">Todas salieron después de ver la piedra: leer unas bolitas como atados y otras como años es una elección, y cada capa suma maneras de que algo cierre. No cuentan como prueba. Lo decidiría un escaneo 3D del original y predicciones escritas antes de contar lo que falta.</p></div></div>
 
 <h2>1 · La cuenta de una serpiente</h2>
 <p>Cada Xiuhcóatl tiene 10 cajas en el cuerpo, con 10 bolitas en L de cabeza y, a la mitad del lado de la cabeza, una media bolita (un chalchihuite, la bolita 11) con un signo como flor (xóchitl), y una caja de 17 bolitas en forma de «[» con una media bolita y su flor (18) en el cascabel <span class="R">[R]</span>. Si las bolitas se leen como atados de 52 años, un atado son 18 980 días = 73 × 260 = 32.5 vueltas de Venus de 584 <span class="C">[C]</span>: un número par de atados cierra con Venus y uno non lo voltea, de mañana a tarde.</p>
@@ -159,43 +190,77 @@ const INFO={
   R:["Rostro con diadema y orejeras; la lengua es un técpatl, que se dibuja siempre con ojo y dientes."],
   C:["Rostro hasta 0.19 del radio; su marco, hasta 0.22."],
   P:["El cero del contador: el eclipse, el Sol oscurecido que corrige. El cuchillo con ojos: un corte que mira."],sub:[]}};
+const COMO={"serpientes": "Empieza arriba, en la cartela de 13 Ácatl, entre las dos colas. De ahí baja por un lado y luego por el otro: primero la cola (el triángulo de 12 bolitas en «V» y la columna de 5), luego los 4 amarres del cascabel y su caja de 17 bolitas en «[», y después el cuerpo, caja por caja, hasta la cabeza. Las dos cabezas se encuentran abajo, cara a cara; junto a la derecha hay un signo con una cuentita, que se lee como 1 Ácatl. Las 64 bolitas corren por fuera del cuerpo. En cada caja busca la media bolita a la mitad del lado de la cabeza, con su flor: decide si la caja cuenta 10 u 11, y la del cascabel 17 o 18. La lectura cuenta esas bolitas como atados de 52 años.", "rayos": "Ubica primero el rayo de arriba, que sube entre las colas hasta 13 Ácatl, y el de abajo, que baja entre las cabezas; los otros seis se reparten entre ellos. Entre rayo y rayo, de adentro hacia afuera: la banda rayada con sus rosetas, la franja de casitas y, encima, las almenas. Las casitas se cuentan por cuarto, de voluta a voluta: 25 a la vista, 30 si se suman las que quedarían bajo el rayo y las volutas. En el espacio grande, a los lados de cada rayo, hay 6 símbolos por lado.", "quincunces": "Van justo encima del anillo de los días. Cada quincunce es un recuadro de cinco puntos, como el cinco de un dado. Se cuentan por cuarto, entre volutas: 5 y 5, 10 por cuarto y 40 en toda la piedra. Bajo cada rayo diagonal hay una bolita sola, que no es quincunce. Encima corre la fila de 70 «u»: 10 por sector entre los rayos grandes y 5 por lado abajo, junto a las caras.", "dias": "Empieza junto a lo alto, en Cipactli, y sigue hacia la izquierda: Cipactli, Ehécatl, Calli, Cuetzpalin… hasta Xóchitl, el vigésimo, que cierra la vuelta. Es el orden de la cuenta: cada signo es un día, y con los números del 1 al 13 forman los 260 nombres.", "ollin": "La figura en aspa que rodea el rostro es el signo Ollin, «movimiento». En sus cuatro brazos están los cuatro Soles que ya pasaron, cada uno con su fecha (4 Ehécatl, 4 Océlotl, 4 Quiáhuitl y 4 Atl); la figura entera es 4 Ollin. Junto a la punta de arriba está 1 Técpatl con el xiuhuitzolli; abajo, 1 Quiáhuitl y 7 Ozomatli. A los lados del rostro, las garras, con 3 cuentas en el cuello entre dos chalchihuites.", "rostro": "Al centro, el rostro, con diadema y orejeras. La lengua sale como un cuchillo de pedernal (técpatl): búscale el ojo y los dientes, que el técpatl lleva siempre. Es el final de la lectura de afuera hacia adentro."};
+const UNO={"serpientes": "Dos serpientes de fuego (Xiuhcóatl) que rodean la piedra y se encuentran abajo; arriba, 13 Ácatl.", "rayos": "Ocho rayos con sus almenas, rosetas y la franja de casitas.", "quincunces": "Cuarenta recuadros de cinco puntos y la fila de 70 «u».", "dias": "Los 20 signos de los días, desde Cipactli.", "ollin": "4 Ollin, «movimiento», con los cuatro Soles que ya pasaron.", "rostro": "El rostro del centro, con la lengua de pedernal."};
 const NOMBRE={serpientes:"Serpientes",rayos:"Rayos y casitas",quincunces:"Quincunces",dias:"Días",ollin:"Ollin",rostro:"Rostro"};
 const $=id=>document.getElementById(id);
 const pila=$("pila");
-ORDEN.forEach((k,i)=>{const d=document.createElement("div");d.className="capa";d.dataset.k=k;d.dataset.i=i;
- d.innerHTML='<svg viewBox="'+CAPAS.viewBox+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+NOMBRE[k]+'">'+CAPAS[k]+'</svg>';
- d.addEventListener("click",e=>{e.stopPropagation();elige(k);});pila.appendChild(d);});
-let modo="real",sel=null;
+let fondo="dibujo",capas=false,sel=null,casCapa=null;
 const VBR=[205,180,1240,1240],CX=825,CY=800;
-const ANI={rostro:[0,117],ollin:[117,234],dias:[234,282],quincunces:[282,340],rayos:[340,436],serpientes:[436,527]};
+/* Cortes entre capas: los límites de sección del dibujo de la tesis (09_Dibujo_de_la_piedra/LEEME.md):
+   rostro y su medallón hasta 116.5; Ollin hasta 236; banda, días y banda lisa hasta 300;
+   quincunces y fila de «u» hasta 349; rayos y casitas hasta 442; serpientes y canto hasta 527. */
+const ANI={rostro:[0,116.5],ollin:[116.5,236],dias:[236,300],quincunces:[300,349],rayos:[349,442],serpientes:[442,530]};
 const aro=r=>"M"+(CX-r)+" "+CY+"a"+r+" "+r+" 0 1 0 "+(2*r)+" 0a"+r+" "+r+" 0 1 0 "+(-2*r)+" 0z";
 const IMG={real:["piedra_relieve.webp",VBR[0],VBR[1],VBR[2],VBR[3],"La Piedra del Sol: render en relieve a partir de una foto del original"],dibujo:["piedra_dibujo.webp",CX-528,CY-528,1056,1056,"La Piedra del Sol: dibujo de línea propio, a escala de la piedra"]};
-function pintaReal(){const I=IMG[modo]||IMG.real;const im='<image href="'+I[0]+'" x="'+I[1]+'" y="'+I[2]+'" width="'+I[3]+'" height="'+I[4]+'"/>';let h='<svg viewBox="'+VBR.join(" ")+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+I[5]+'"><defs><mask id="mpie" style="mask-type:alpha">'+im+'</mask></defs>'+im;
+function pintaReal(){const I=IMG[fondo]||IMG.real;const im='<image href="'+I[0]+'" x="'+I[1]+'" y="'+I[2]+'" width="'+I[3]+'" height="'+I[4]+'"/>';let h='<svg viewBox="'+VBR.join(" ")+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+I[5]+'"><defs><mask id="mpie" style="mask-type:alpha">'+im+'</mask></defs>'+im;
  if(sel){const [a,b]=ANI[sel];h+='<path class="velo" mask="url(#mpie)" d="M'+VBR[0]+" "+VBR[1]+"h"+VBR[2]+"v"+VBR[3]+"h"+(-VBR[2])+"z"+aro(b)+(a?aro(a):"")+'"/>'+'<g class="sobre">'+CAPAS[sel]+'</g>'+'<path class="aro" d="'+aro(b)+(a?aro(a):"")+'"/>';}
- $("real").innerHTML=h+"</svg>";}
+ $("real").innerHTML=h+"</svg>";if(casCapa)document.querySelectorAll("#real .cas").forEach(x=>x.classList.add(casCapa));}
+/* Las seis capas: con el dibujo o la foto, cada capa es su anillo recortado de la imagen; con el esquema, el dibujo de lectura. */
+function armaCapas(){pila.innerHTML="";const im=fondo!=="plano";pila.classList.toggle("img",im);
+ ORDEN.forEach((k,i)=>{const d=document.createElement("div");d.className="capa";d.dataset.k=k;d.dataset.i=i;let h=CAPAS[k];
+  if(im){const I=IMG[fondo],[a,b]=ANI[k],an=aro(b)+(a?aro(a):"");
+   h='<defs><clipPath id="cl-'+k+'"><path clip-rule="evenodd" d="'+an+'"/></clipPath></defs>'+
+    (fondo==="dibujo"?'<path class="fondo" fill-rule="evenodd" d="'+an+'"/>':'')+
+    '<image class="foto" href="'+I[0]+'" x="'+I[1]+'" y="'+I[2]+'" width="'+I[3]+'" height="'+I[4]+'" clip-path="url(#cl-'+k+')"/>'+
+    '<path class="filo" d="'+an+'"/><g class="sobre">'+CAPAS[k]+'</g>';}
+  d.innerHTML='<svg viewBox="'+CAPAS.viewBox+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+NOMBRE[k]+'">'+h+'</svg>';
+  d.addEventListener("click",e=>{e.stopPropagation();elige(k===sel?null:k);});pila.appendChild(d);});
+ if(casCapa)pila.querySelectorAll(".cas").forEach(x=>x.classList.add(casCapa));}
 $("real").addEventListener("click",e=>{e.stopPropagation();const sv=$("real").querySelector("svg");if(!sv)return;const b=sv.getBoundingClientRect();
  const x=VBR[0]+(e.clientX-b.left)/b.width*VBR[2],y=VBR[1]+(e.clientY-b.top)/b.height*VBR[3],r=Math.hypot(x-CX,y-CY);
  const k=Object.keys(ANI).find(k=>r>=ANI[k][0]&&r<ANI[k][1]);elige(k&&k!==sel?k:null);});
-function pinta(){const sep=+$("r-sep").value,inc=+$("r-inc").value,gir=+$("r-gir").value;
- $("escena").classList.toggle("ver-real",modo==="real"||modo==="dibujo");$("escena").classList.toggle("ver-dibujo",modo==="dibujo");if(modo==="real"||modo==="dibujo")pintaReal();
- pila.classList.toggle("capas",modo==="capas");
- pila.style.transform=modo==="capas"?"rotateX("+inc+"deg) rotateZ("+gir+"deg) scale(.78)":"none";
- pila.querySelectorAll(".capa").forEach(c=>{const i=+c.dataset.i;c.style.transform=modo==="capas"?"translateZ("+(i*sep)+"px)":"none";
+function pinta(){const sep=+$("r-sep").value*Math.min(1,$("escena").clientWidth/600),inc=+$("r-inc").value,gir=+$("r-gir").value,es=$("escena"),verReal=!capas&&fondo!=="plano";
+ es.classList.toggle("ver-real",verReal);es.classList.toggle("ver-dibujo",fondo==="dibujo");
+ es.classList.toggle("f-real",fondo==="real");es.classList.toggle("f-dibujo",fondo==="dibujo");if(verReal)pintaReal();
+ pila.classList.toggle("capas",capas);
+ /* la pila se baja la mitad de lo que sube, para que la capa de arriba no se salga del cuadro */
+ pila.style.transform=capas?"translateY("+(2.5*sep*Math.sin(inc*Math.PI/180)*.8).toFixed(1)+"px) rotateX("+inc+"deg) rotateZ("+gir+"deg) scale(.72)":"none";
+ pila.querySelectorAll(".capa").forEach(c=>{const i=+c.dataset.i;c.style.transform=capas?"translateZ("+(i*sep)+"px)":"none";
   c.classList.toggle("apagada",!!sel&&c.dataset.k!==sel);c.classList.toggle("sel",c.dataset.k===sel);});}
-const vista=m=>{modo=m;["real","dibujo","plano","capas"].forEach(v=>$("v-"+v).classList.toggle("on",v===m));pinta();};
-$("v-real").onclick=()=>vista("real");$("v-dibujo").onclick=()=>vista("dibujo");$("v-plano").onclick=()=>vista("plano");$("v-capas").onclick=()=>vista("capas");
-["r-sep","r-inc","r-gir"].forEach(id=>$(id).addEventListener("input",()=>{if(modo!=="capas")$("v-capas").click();else pinta();}));
-$("escena").addEventListener("click",()=>{sel=null;ficha();pinta();});
+/* Dos controles independientes: qué se ve (dibujo, foto o esquema) y cómo (entera o por capas).
+   Mover un deslizador separa las capas, pero no cambia lo que se ve. */
+const verFondo=f=>{fondo=f;["real","dibujo","plano"].forEach(v=>$("f-"+v).classList.toggle("on",v===f));armaCapas();pinta();ficha();};
+const verCapas=c=>{capas=c;$("a-entera").classList.toggle("on",!c);$("a-capas").classList.toggle("on",c);pinta();};
+$("f-real").onclick=()=>verFondo("real");$("f-dibujo").onclick=()=>verFondo("dibujo");$("f-plano").onclick=()=>verFondo("plano");
+$("a-entera").onclick=()=>verCapas(false);$("a-capas").onclick=()=>verCapas(true);
+["r-sep","r-inc","r-gir"].forEach(id=>$(id).addEventListener("input",()=>{if(!capas)verCapas(true);else pinta();}));
+/* Con la piedra entera y el esquema, el toque elige el anillo por su radio (como en la foto) */
+$("escena").addEventListener("click",e=>{if(!capas&&fondo==="plano"){const b=$("escena").getBoundingClientRect(),vb=CAPAS.viewBox.split(" ").map(Number);
+  const x=vb[0]+(e.clientX-b.left)/b.width*vb[2],y=vb[1]+(e.clientY-b.top)/b.height*vb[3],r=Math.hypot(x-CX,y-CY);
+  const k=Object.keys(ANI).find(k=>r>=ANI[k][0]&&r<ANI[k][1]);elige(k&&k!==sel?k:null);return;}
+ elige(null);});
 $("chips").innerHTML='<button data-k="">Todas</button>'+ORDEN.slice().reverse().map(k=>'<button data-k="'+k+'">'+NOMBRE[k]+'</button>').join("");
 $("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;elige(b.dataset.k||null);});
 function limpia(){document.querySelectorAll(".brilla").forEach(x=>x.classList.remove("brilla"));}
 function elige(k){sel=k;limpia();ficha();pinta();
  $("chips").querySelectorAll("button").forEach(b=>b.classList.toggle("on",(b.dataset.k||null)===k));}
-function li(arr,c){return arr.map(x=>'<li><span class="marca '+c+'">['+c+']</span> '+x+'</li>').join("");}
+function li(arr){return arr.map(x=>'<li>'+x+'</li>').join("");}
 function ficha(){const f=$("ficha");
- if(!sel){f.innerHTML='<h3>Seis capas</h3>De afuera hacia adentro: las serpientes, los rayos con sus almenas y casitas, los quincunces, los días, el Ollin con los cuatro Soles y el rostro. Toca una capa (o su nombre) para ver lo que se ve, lo que se calcula y lo que se lee. En «Por capas» la piedra se separa como en una tomografía.';return;}
+ if(!sel){f.innerHTML='<h3>Cómo leer la piedra</h3><p>La piedra se lee por anillos, de afuera hacia adentro. Son seis capas; toca una (en la piedra o aquí) para ver qué hay en ella, cómo se lee, qué dicen sus números y qué significa. Con «Separar por capas» cada anillo sube aparte, como en una tomografía; con «Lectura guiada» la piedra se recorre paso a paso.</p>'+
+  '<ol class="capas6">'+ORDEN.map((k,i)=>'<li><button data-k="'+k+'">'+(i+1)+' · '+NOMBRE[k]+'</button>'+UNO[k]+'</li>').join("")+'</ol>'+
+  '<div class="leyenda nota"><b>Las marcas.</b> <span class="R">[R]</span> se ve en la piedra (conteos sobre la foto de alta resolución del original). <span class="C">[C]</span> se calcula y cualquiera lo repite. <span class="P">[P]</span> es la lectura del autor: puede caer sin tocar lo demás.<br><b>Qué tan firme es.</b> Lo firme son los conteos y la aritmética. La lectura pesa poco como prueba: los conteos salen de fotos de una piedra gastada, leer unas bolitas como atados y otras como años se decidió después de ver los números, y cada capa suma maneras de que algo cierre. Lo decidiría un escaneo 3D del original.</div>';
+  f.querySelectorAll("button[data-k]").forEach(b=>b.onclick=()=>elige(b.dataset.k));return;}
  const I=INFO[sel];
- f.innerHTML='<h3>'+I.t+'</h3><ul>'+li(I.R,"R")+li(I.C,"C")+li(I.P,"P")+'</ul>'+(I.sub.length?'<div class="barra">'+I.sub.map(([c,n])=>'<button data-s="'+c+'">'+n+'</button>').join("")+'</div>':'');
+ f.innerHTML='<h3>'+(ORDEN.indexOf(sel)+1)+' · '+I.t+'</h3>'+
+  '<h4>Qué hay <span class="R">[R]</span></h4><ul>'+li(I.R)+'</ul>'+
+  '<h4>Cómo se lee</h4><p>'+COMO[sel]+'</p>'+
+  (I.sub.length?'<div class="barra"><span class="et">Enciéndelo en la piedra:</span>'+I.sub.map(([c,n])=>'<button data-s="'+c+'">'+n+'</button>').join("")+'</div>':'')+
+  '<h4>Qué dicen sus números <span class="C">[C]</span></h4><ul>'+li(I.C)+'</ul>'+
+  '<h4>Qué significa <span class="P">[P]</span> <span class="nota">· lectura del autor, no prueba</span></h4><ul>'+li(I.P)+'</ul>'+
+  '<div class="barra"><button data-ir="-1">◀ capa de afuera</button><button data-ir="0">Todas</button><button data-ir="1">capa de adentro ▶</button></div>';
+ f.querySelectorAll("button[data-ir]").forEach(b=>{const d=+b.dataset.ir,n=ORDEN.indexOf(sel)+d;
+  if(d&&(n<0||n>=ORDEN.length))b.disabled=true;b.onclick=()=>elige(d?ORDEN[n]:null);});
  f.querySelectorAll("button[data-s]").forEach(b=>b.onclick=()=>{const on=!b.classList.contains("on");f.querySelectorAll("button[data-s]").forEach(x=>x.classList.remove("on"));limpia();
   if(on){b.classList.add("on");document.querySelectorAll("."+b.dataset.s).forEach(x=>x.classList.add("brilla"));}});}
 /* ---- 1 · serpiente ---- */
@@ -209,13 +274,13 @@ function serp(){const cu=$("ch-cuerpo").checked,cs=$("ch-csb").checked;
   '<br><span class="nota">Falta decidir si la bolita de más cuenta igual en las dos partes. Y otra elección: el 18 del cascabel se lee también en años (casi un saros).</span>';}
 $("ch-cuerpo").onchange=serp;$("ch-csb").onchange=serp;serp();
 /* ---- 2 · casitas ---- */
-function cas(capa){document.querySelectorAll(".cas").forEach(x=>{x.classList.remove("luna","venus");if(capa)x.classList.add(capa);});
+function cas(capa){casCapa=capa;document.querySelectorAll(".cas").forEach(x=>{x.classList.remove("luna","venus");if(capa)x.classList.add(capa);});
  $("c-luna").classList.toggle("on",capa==="luna");$("c-venus").classList.toggle("on",capa==="venus");
  const r=(n,c)=>{const d=n*365,m=d/c;return [m,(m-Math.round(m))*c];};
  if(capa==="luna"){const [m,e]=r(25,L),[m4,e4]=r(100,L);$("o-cas").innerHTML='<b>Capa visible: 25 por cuarto.</b> 25 años = '+m.toFixed(2)+' lunas ('+(e>=0?"+":"")+e.toFixed(2)+' días). Los cuatro cuartos, 100 años = '+m4.toFixed(2)+' lunas ('+(e4>=0?"+":"")+e4.toFixed(2)+' días) <span class="C">[C]</span>. La Luna.';}
  else if(capa==="venus"){const [v,e]=r(120,V);$("o-cas").innerHTML='<b>Capa completa: 30 por cuarto</b> (25 a la vista y 5 bajo el rayo y las volutas). 30 años no cierra con la Luna ('+r(30,L)[1].toFixed(1)+' días), pero los cuatro cuartos, 120 años = '+v.toFixed(3)+' vueltas de Venus ('+(e>=0?"+":"")+e.toFixed(1)+' días) <span class="C">[C]</span>. Venus.';}
  else $("o-cas").textContent='Elige una capa para pintarla sobre la piedra.';
- if(capa&&(modo==="capas"||modo==="real")&&sel!=="rayos")elige("rayos");if(capa&&modo==="real")document.querySelectorAll("#real .cas").forEach(x=>x.classList.add(capa));}
+ if(capa&&sel!=="rayos")elige("rayos");}
 $("c-luna").onclick=()=>cas("luna");$("c-venus").onclick=()=>cas("venus");$("c-nada").onclick=()=>cas(null);cas(null);
 /* ---- 3 · ¿con qué cierra? ---- */
 function cierra(){let n=+$("n-num").value||0;const ata=$("n-uni").value==="t";const anios=ata?n*52:n,d=anios*365;
@@ -279,7 +344,7 @@ function guia(i){gi=Math.max(0,Math.min(GUIA.length-1,i));const [k,sub,t]=GUIA[g
  elige(k);if(sub){document.querySelectorAll("."+sub).forEach(x=>x.classList.add("brilla"));
   const b=$("ficha").querySelector('button[data-s="'+sub+'"]');if(b)b.classList.add("on");}}
 $("g-ini").onclick=()=>guia(0);$("g-ant").onclick=()=>guia(gi-1);$("g-sig").onclick=()=>guia(gi+1);
-ficha();pinta();
+armaCapas();ficha();pinta();addEventListener("resize",()=>{if(capas)pinta();});
 /* altura para el sitio que la incrusta */
 (function(){let u=0;setInterval(()=>{const h=document.documentElement.scrollHeight;if(h!==u){u=h;try{parent.postMessage({piedraAltura:h},"*");}catch(e){}}},600);})();
 </script>

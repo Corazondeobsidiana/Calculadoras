@@ -1,3 +1,19 @@
+# Subir al repositorio Calculadoras (10 de diciembre de 2026, segunda entrega)
+
+Cuatro archivos (los de la carpeta `subir_a_GitHub`), a la raíz del repo, reemplazando los que están: `La_Piedra_del_Sol.html`, `index.html`, `sw.js` y este `LEEME.md`.
+
+**Piedra.** «Ver» (dibujo de la tesis, piedra real o esquema) y «Cómo» (entera o separada por capas) son ahora dos controles aparte: las capas salen de lo que estás viendo, y mover un deslizador ya no regresa al esquema. Con el dibujo o la foto, cada capa es su anillo recortado de la imagen, con los cortes en los límites de sección del dibujo (rostro 116.5, Ollin 236, días 300, quincunces 349, rayos 442, serpientes 527 unidades). La ficha de cada capa dice qué hay [R], cómo se lee (por dónde empezar y qué contar), qué dicen sus números [C] y qué significa [P], con botones para pasar a la capa de afuera o de adentro; sin capa elegida, explica cómo leer la piedra, las marcas y qué tan firme es. El texto sale del apartado «La Piedra del Sol: lectura y explicación» de la v32; no hay datos nuevos.
+
+**Ruedas (y todo el sitio): falta la carpeta `glifos/` en el repo.** El sitio pone los glifos de los códices donde antes iban los emoji y los busca en `glifos/00.webp` … `glifos/19.webp`, pero esa carpeta nunca se subió a GitHub: por eso en las ruedas, en las tarjetas de las correcciones y en «Hoy» salían imágenes rotas. Ahora, si no los encuentra, la página vuelve a los emoji. Para ver los glifos hay que subir la carpeta `glifos/` (20 archivos) de la entrega del 8 de diciembre.
+
+**Lo firme y lo abierto.** La calculadora de la piedra suma el bloque «Lo firme y lo abierto»: los conteos, la aritmética, los anillos y las pruebas, también las que no salieron, separados de las lecturas [P], que no cuentan como prueba. La tarjeta de la piedra en «La obra» empieza ahora por lo firme y corrige una frase: decía que las pruebas 254 a 258 «se escribieron antes de contar», pero la 254 no es ciega y la 258 es exploratoria. El crédito del dibujo avisa que el interior del 1 Técpatl es provisional.
+
+`sw.js` sube a `cuenta-v30`.
+
+Lo que no va al repo (tesis, generador de la calculadora y lista para subir) está en la carpeta `no_subir_siguiente_version/` del zip.
+
+---
+
 # Subir al repositorio Calculadoras (9 de diciembre de 2026, con los DOI de la v32)
 
 **Ya está hecho el cambio de DOI** (abajo se deja la tabla como registro): `index.html` y las seis calculadoras
