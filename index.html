@@ -707,6 +707,11 @@ body.noche :is(table.an td,.anm .c,#y-movil .c):is(.nm,.fu) .d{color:#e8e2d6}
 <section id="t-ruedas" hidden>
  <h3>Las ruedas: el mecanismo</h3>
  <p class="nota">Así funciona por dentro, como el mecanismo de un reloj. Las cuatro ruedas tienen dientes del mismo tamaño y engranan; cada día todas avanzan un diente. Como tienen distinto número de dientes, dan la vuelta a distinto paso: la de 13 en 13 días, la de 20 en 20, la de 365 en un año. Donde engranan, en los marcos dorados, se lee el día: a la izquierda el número y el signo; abajo, el lugar del año; arriba, nuestra fecha.</p>
+ <div class="codx-piedra" id="ru-piedra" style="border:1px solid var(--linea);border-left:4px solid #c98f1a;border-radius:10px;padding:10px 14px;margin:10px 0">
+  <b>🌞 La Piedra del Sol: las ruedas talladas en piedra</b>
+  <p class="nota" style="margin:.4em 0">Estas mismas cuentas están talladas en la Piedra del Sol: los 20 signos de los días en su anillo, 4 Ollin con los cuatro Soles al centro, y alrededor los quincunces, los rayos y las dos serpientes de fuego con 13 Ácatl arriba. Tócala por partes: cada una se acerca y explica qué es, cómo se lee, qué dicen sus números y qué significa.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="b p" data-pzr="">Explorar la piedra ›</button><button class="b" data-pzr="hoy">El signo de hoy en la piedra ›</button><button class="b" data-pzr="sel">El signo del día de las ruedas ›</button></div>
+ </div>
  <div class="panel"><div class="fila"><div><label for="g-d">Día</label><input id="g-d" type="number" min="1" max="31"></div><div><label for="g-m">Mes</label><select id="g-m"></select></div><div><label for="g-y">Año</label><input id="g-y" type="number" min="1"></div><div><label for="g-era">Era</label><select id="g-era"><option>d. C.</option><option>a. C.</option></select></div><div><button class="b" id="g-hoy">Hoy</button></div></div>
  <div class="ctl" style="margin-top:8px"><button class="b" data-g="-1">◀ 1 día</button><button class="b p" data-g="1">1 día ▶</button><button class="b" data-g="13">+13 (una trecena)</button><button class="b" data-g="20">+20 (una veintena)</button><button class="b" data-g="260">+260</button><button class="b" data-g="365">+365</button><button class="b" data-g="1461">+4 años</button><button class="b" data-g="18993">+1 atado (52 años)</button><button class="b" id="g-and">⏵ que caminen</button></div></div>
  <div class="ruedas" style="max-width:1000px"><svg id="g-svg" viewBox="0 0 900 900"></svg></div>
@@ -3164,5 +3169,39 @@ document.addEventListener("click",function(e){
   try{ir("mas");}catch(_){}
   setTimeout(function(){var i=document.getElementById("ins-txt");if(i)i.scrollIntoView({behavior:"smooth",block:"center"});},350);
 },true);
+</script>
+<script>
+addEventListener("message",function(e){var f=document.getElementById("pi-marco");if(f&&e.source===f.contentWindow&&e.data&&typeof e.data.piedraY==="number"){var y=e.data.piedraY,va=function(){scrollTo({top:f.getBoundingClientRect().top+scrollY+y-70,behavior:"smooth"});};va();setTimeout(va,800);}});
+/* Ruedas → Piedra (10 dic 2026): abre la pestaña «Piedra» acercada a una pieza (#pieza=…) */
+(function(){var c=document.getElementById("ru-piedra");if(!c)return;
+ c.addEventListener("click",function(e){var b=e.target.closest("button[data-pzr]");if(!b)return;var q=b.dataset.pzr,pz="";
+  try{if(q==="hoy")pz="dia-"+dia(jHoyDia()).s;
+   else if(q==="sel"){var d=+document.getElementById("g-d").value,m=document.getElementById("g-m").selectedIndex+1,y=+document.getElementById("g-y").value;
+    if(document.getElementById("g-era").selectedIndex===1)y=1-y;pz="dia-"+dia(jdn(y,m,d)).s;}}catch(x){}
+  try{ir("piedra");}catch(x){}
+  setTimeout(function(){var f=document.getElementById("pi-marco");if(!f)return;var base="La_Piedra_del_Sol.html"+(document.documentElement.classList.contains("en-app")?"?app=1":"");
+   f.src=base+(pz?"#pieza="+pz:"");if(!pz)f.scrollIntoView({behavior:"smooth",block:"start"});},60);});
+ function jHoyDia(){var t=new Date();return jdn(t.getFullYear(),t.getMonth()+1,t.getDate());}})();
+</script>
+<script>
+/* Ruedas que se jalan con el dedo (10 dic 2026): toma cualquier rueda (13, 20, 365 o la de nuestro calendario) y gírala;
+   las demás la siguen porque engranan. Al soltar, se queda en el día más cercano y la fecha de arriba se actualiza. */
+(function(){var sv=document.getElementById("g-svg");if(!sv||typeof G!=="object")return;
+ var st=document.createElement("style");st.textContent="#g-svg #g13,#g-svg #g20,#g-svg #g365,#g-svg #gcal{cursor:grab;touch-action:none}#g-svg.jalando,#g-svg.jalando *{cursor:grabbing!important}";document.head.appendChild(st);
+ var W={g13:["c13","a13"],g20:["c20","a20"],g365:["c365","a365"],gcal:["cC","acal"]},D=null;
+ function pt(e){var m=sv.getScreenCTM();if(!m)return null;var p=sv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(m.inverse());}
+ function ang(c,p){return Math.atan2(p.y-c[1],p.x-c[0])*180/Math.PI;}
+ sv.addEventListener("pointerdown",function(e){var g=e.target.closest&&e.target.closest("#g13,#g20,#g365,#gcal");if(!g)return;
+  var w=W[g.id],c=G[w[0]],p=pt(e);if(!c||!p)return;
+  var A0=angG(G.J),A1=angG(G.J+10),paso=(A1[w[1]]-A0[w[1]])/10;if(!paso)return;
+  if(typeof TW==="object"&&TW.g){cancelAnimationFrame(TW.g.raf);delete TW.g;}
+  D={c:c,paso:paso,J0:G.J,a:ang(c,p),acu:0,id:e.pointerId};try{sv.setPointerCapture(e.pointerId);}catch(x){}sv.classList.add("jalando");e.preventDefault();});
+ sv.addEventListener("pointermove",function(e){if(!D||e.pointerId!==D.id)return;var p=pt(e);if(!p)return;var a=ang(D.c,p),d=a-D.a;
+  if(d>180)d-=360;if(d<-180)d+=360;D.a=a;D.acu+=d;var dias=D.acu/D.paso,Jf=D.J0+dias,J=Math.floor(Jf);ponG(J,Jf-J);e.preventDefault();});
+ function suelta(e){if(!D||(e&&e.pointerId!==D.id))return;var J=Math.round(D.J0+D.acu/D.paso);D=null;sv.classList.remove("jalando");
+  G.J=J;G.Jv=J;ponG(J,0);}
+ sv.addEventListener("pointerup",suelta);sv.addEventListener("pointercancel",suelta);
+ var info=document.getElementById("g-info");if(info&&!document.getElementById("g-jala"))info.insertAdjacentHTML("beforebegin",'<p class="nota" id="g-jala">✋ También puedes girar cualquier rueda con el dedo (o con el ratón): las demás la siguen y al soltarla queda en ese día.</p>');
+})();
 </script>
 </body></html>

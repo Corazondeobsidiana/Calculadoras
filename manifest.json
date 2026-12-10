@@ -1,169 +1,190 @@
 {
-  "id": "/Calculadoras/",
-  "name": "Tonalli · La cuenta de los días",
-  "short_name": "Tonalli",
-  "description": "Tonalli, la cuenta de los días de Anáhuac: el nombre de hoy, su reloj de veinte horas, sus ruedas, su año y su cielo, con una probada de los libros para cada día. 1 Técpatl · Hugo Muñoz Ortiz · Corazón de Obsidiana.",
-  "lang": "es",
-  "dir": "ltr",
-  "start_url": "./?app=1",
-  "scope": "./",
-  "display": "standalone",
-  "display_override": [
-    "standalone",
-    "minimal-ui"
-  ],
-  "orientation": "any",
-  "background_color": "#f7f2e8",
-  "theme_color": "#2f5d4a",
-  "categories": [
-    "education",
-    "books",
-    "lifestyle"
-  ],
-  "icons": [
+ "id": "/Calculadoras/",
+ "name": "Tonalli · La cuenta de los días",
+ "short_name": "Tonalli",
+ "description": "Tonalli, la cuenta de los días de Anáhuac: el nombre de hoy, su reloj de veinte horas, sus ruedas, su año, su cielo y la Piedra del Sol pieza por pieza, con una probada de los libros para cada día. 1 Técpatl · Hugo Muñoz Ortiz · Corazón de Obsidiana.",
+ "lang": "es",
+ "dir": "ltr",
+ "start_url": "./?app=1",
+ "scope": "./",
+ "display": "standalone",
+ "display_override": [
+  "standalone",
+  "minimal-ui"
+ ],
+ "orientation": "any",
+ "background_color": "#f7f2e8",
+ "theme_color": "#2f5d4a",
+ "categories": [
+  "education",
+  "books",
+  "lifestyle"
+ ],
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Hoy",
+   "short_name": "Hoy",
+   "description": "El nombre de hoy",
+   "url": "./?app=1#empieza",
+   "icons": [
     {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icon-maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
     }
-  ],
-  "shortcuts": [
+   ]
+  },
+  {
+   "name": "Reloj de los rumbos",
+   "short_name": "Reloj",
+   "description": "Las veinte horas del día",
+   "url": "./?app=1#reloj",
+   "icons": [
     {
-      "name": "Hoy",
-      "short_name": "Hoy",
-      "description": "El nombre de hoy",
-      "url": "./?app=1#empieza",
-      "icons": [
-        {
-          "src": "icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
-    },
-    {
-      "name": "Reloj de los rumbos",
-      "short_name": "Reloj",
-      "description": "Las veinte horas del día",
-      "url": "./?app=1#reloj",
-      "icons": [
-        {
-          "src": "icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
-    },
-    {
-      "name": "El año",
-      "short_name": "El año",
-      "description": "El año día por día",
-      "url": "./?app=1#anio",
-      "icons": [
-        {
-          "src": "icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
-    },
-    {
-      "name": "El cielo",
-      "short_name": "Cielo",
-      "description": "El cielo de esta noche",
-      "url": "./?app=1#cielo",
-      "icons": [
-        {
-          "src": "icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
     }
-  ],
-  "screenshots": [
+   ]
+  },
+  {
+   "name": "El año",
+   "short_name": "El año",
+   "description": "El año día por día",
+   "url": "./?app=1#anio",
+   "icons": [
     {
-      "src": "capturas/telefono_1_hoy.png",
-      "sizes": "1080x1920",
-      "type": "image/png",
-      "form_factor": "narrow",
-      "label": "El nombre de hoy"
-    },
-    {
-      "src": "capturas/telefono_7_libros.png",
-      "sizes": "1080x1920",
-      "type": "image/png",
-      "form_factor": "narrow",
-      "label": "Tu día en nuestros libros"
-    },
-    {
-      "src": "capturas/telefono_2_reloj.png",
-      "sizes": "1080x1920",
-      "type": "image/png",
-      "form_factor": "narrow",
-      "label": "El reloj de los rumbos"
-    },
-    {
-      "src": "capturas/telefono_3_ruedas.png",
-      "sizes": "1080x1920",
-      "type": "image/png",
-      "form_factor": "narrow",
-      "label": "Las ruedas"
-    },
-    {
-      "src": "capturas/telefono_4_anio.png",
-      "sizes": "1080x1920",
-      "type": "image/png",
-      "form_factor": "narrow",
-      "label": "El año día por día"
-    },
-    {
-      "src": "capturas/telefono_5_atado.png",
-      "sizes": "1080x1920",
-      "type": "image/png",
-      "form_factor": "narrow",
-      "label": "El atado de 52 años"
-    },
-    {
-      "src": "capturas/telefono_8_obra.png",
-      "sizes": "1080x1920",
-      "type": "image/png",
-      "form_factor": "narrow",
-      "label": "La obra en pocas palabras"
-    },
-    {
-      "src": "capturas/ancha_1_hoy.png",
-      "sizes": "1920x1080",
-      "type": "image/png",
-      "form_factor": "wide",
-      "label": "El nombre de hoy"
-    },
-    {
-      "src": "capturas/ancha_2_atado.png",
-      "sizes": "1920x1080",
-      "type": "image/png",
-      "form_factor": "wide",
-      "label": "El atado de 52 años"
-    },
-    {
-      "src": "capturas/ancha_3_ruedas.png",
-      "sizes": "1920x1080",
-      "type": "image/png",
-      "form_factor": "wide",
-      "label": "Las ruedas"
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
     }
-  ]
+   ]
+  },
+  {
+   "name": "El cielo",
+   "short_name": "Cielo",
+   "description": "El cielo de esta noche",
+   "url": "./?app=1#cielo",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "capturas/telefono_1_hoy.png",
+   "sizes": "1080x1920",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "El nombre de hoy"
+  },
+  {
+   "src": "capturas/telefono_7_libros.png",
+   "sizes": "1080x1920",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Tu día en nuestros libros"
+  },
+  {
+   "src": "capturas/telefono_2_reloj.png",
+   "sizes": "1080x1920",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "El reloj de los rumbos"
+  },
+  {
+   "src": "capturas/telefono_3_ruedas.png",
+   "sizes": "1080x1920",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Las ruedas"
+  },
+  {
+   "src": "capturas/telefono_4_anio.png",
+   "sizes": "1080x1920",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "El año día por día"
+  },
+  {
+   "src": "capturas/telefono_5_atado.png",
+   "sizes": "1080x1920",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "El atado de 52 años"
+  },
+  {
+   "src": "capturas/telefono_8_obra.png",
+   "sizes": "1080x1920",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "La obra en pocas palabras"
+  },
+  {
+   "src": "capturas/ancha_1_hoy.png",
+   "sizes": "1920x1080",
+   "type": "image/png",
+   "form_factor": "wide",
+   "label": "El nombre de hoy"
+  },
+  {
+   "src": "capturas/ancha_2_atado.png",
+   "sizes": "1920x1080",
+   "type": "image/png",
+   "form_factor": "wide",
+   "label": "El atado de 52 años"
+  },
+  {
+   "src": "capturas/ancha_3_ruedas.png",
+   "sizes": "1920x1080",
+   "type": "image/png",
+   "form_factor": "wide",
+   "label": "Las ruedas"
+  },
+  {
+   "src": "capturas/telefono_6_tonal.png",
+   "sizes": "1080x1920",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Tu tonalli"
+  },
+  {
+   "src": "capturas/telefono_9_piedra.png",
+   "sizes": "1080x1920",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "La Piedra del Sol, pieza por pieza"
+  },
+  {
+   "src": "capturas/telefono_10_cancha.png",
+   "sizes": "1080x1920",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Párate en la cancha"
+  }
+ ]
 }
