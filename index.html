@@ -549,7 +549,7 @@ body.noche :is(table.an td,.anm .c,#y-movil .c):is(.nm,.fu) .d{color:#e8e2d6}
  <button class="tema" id="tema" title="Día o noche">🌗 auto</button>
  <p>La cuenta de los días de Anáhuac, en vivo: el nombre de hoy, sus ruedas, su año y su reloj.</p>
 </header>
-<nav id="nav"><button data-t="empieza" class="on">☀️ Hoy</button><button data-t="reloj">🕰️ Reloj</button><button data-t="anio">🗓️ El año</button><button data-t="ruedas">⚙️ Ruedas</button><button data-t="tonal">🔢 Los 260</button><button data-t="atado">🔥 Atado</button><button data-t="mil">📜 Mil años</button><button data-t="canchas">🏟️ Canchas</button><button data-t="tambor">🥁 Tambor</button><button data-t="piedra">🌞 Piedra</button><button data-t="cielo">🌌 Cielo</button><button data-t="obra">📖 La obra</button><button data-t="mas">➕ Más</button></nav>
+<nav id="nav"><button data-t="empieza" class="on">☀️ Hoy</button><button data-t="reloj">🕰️ Reloj</button><button data-t="anio">🗓️ El año</button><button data-t="ruedas">⚙️ Ruedas</button><button data-t="tonal">🔢 Los 260</button><button data-t="atado">🔥 Atado</button><button data-t="mil">📜 Mil años</button><button data-t="canchas">🏟️ Canchas</button><button data-t="tambor">🥁 Tambor</button><button data-t="piedra">🌞 Piedra</button><button data-t="cielo">🌌 Cielo</button><button data-t="obra">📖 La obra</button><button data-t="glosario">📚 Glosario</button><button data-t="practicas">🎯 Prácticas</button><button data-t="mas">➕ Más</button></nav>
 <main>
 <!-- ===================== EMPIEZA AQUÍ ===================== -->
 <section id="t-empieza">
@@ -696,9 +696,11 @@ body.noche :is(table.an td,.anm .c,#y-movil .c):is(.nm,.fu) .d{color:#e8e2d6}
 <!-- ===================== EL AÑO ===================== -->
 <section id="t-anio" hidden>
  <h3>El año · día por día, a colores</h3>
+ <p class="solo-app" style="margin:6px 0 10px"><button class="b p" onclick="ir('cuaderno')">📓 Mi cuaderno ›</button></p>
  <p class="nota">Cada renglón es un mes y cada casilla un día: arriba el nombre del día, en medio la veintena y su lugar (0 = asiento), abajo las marcas del día. Cada color es una veintena. Toca un día para ver qué pasa.</p>
- <div class="panel"><div class="fila"><div><label for="y-y">Año</label><input id="y-y" type="number"></div><div><label for="y-era">Era</label><select id="y-era"><option>d. C.</option><option>a. C.</option></select></div><div><button class="b" id="y-ant">◀</button> <button class="b" id="y-sig">▶</button></div></div><p class="resp" id="y-info"></p><p class="dia-info" id="y-dia"></p></div>
+ <div class="panel"><div class="fila"><div><label for="y-y">Año</label><input id="y-y" type="number"></div><div><label for="y-era">Era</label><select id="y-era"><option>d. C.</option><option>a. C.</option></select></div><div><button class="b" id="y-ant">◀</button> <button class="b" id="y-sig">▶</button></div></div><p class="resp" id="y-info"></p></div>
  <div class="tw" tabindex="0"><table class="an" id="y-grid"></table></div><div class="anm" id="y-movil"></div>
+ <div class="dia-info" id="y-dia"></div>
  <div class="ley" id="y-ley"></div>
  <h2>Lo que pasa este año</h2><div class="lista" id="y-lista"></div>
  <p class="nota">Lunas, eclipses, estaciones, cenit, Pléyades y Venus están calculados de 500 a 2100, en la hora local de Teotihuacan; pueden variar un día cerca de la medianoche. Los eclipses de Sol son los visibles en alguna parte del mundo, no sólo aquí. Cómo se calcularon: «Datos».</p>
@@ -816,6 +818,11 @@ body.noche :is(table.an td,.anm .c,#y-movil .c):is(.nm,.fu) .d{color:#e8e2d6}
 <section id="t-reloj" hidden>
  <h3>Reloj de los rumbos · veinte horas</h3>
  <p class="nota">Propuesta de la obra (sección 10.6): el día se parte en veinte horas, en cuatro cuartos. <span id="rj-nota-corte"></span> En los textos nahuas de Sahagún el día va de medianoche a medianoche, y así cuenta toda esta página; el día al ocaso queda como propuesta para Yucatán (Landa). Las horas tienen el mismo nombre con los dos cortes. Arriba el mediodía y abajo la medianoche. Los bordes (alba, mediodía, ocaso, medianoche) se calculan para la fecha y el lugar, así que las horas de luz se alargan en junio y se acortan en diciembre.</p>
+ <details class="codx" id="reloj-como" style="margin:8px 0"><summary><b>¿Cómo se lee y para qué sirve moverle?</b></summary>
+ <p>Cada cuarto del día (de medianoche al alba, del alba al mediodía, del mediodía al ocaso y del ocaso a medianoche) se parte en 5 horas: son 20 horas, y cada una lleva <b>siempre el mismo signo</b>, en su lugar fijo de la rueda. Los <b>números</b> del 1 al 13 corren sin parar, hora tras hora, como en la cuenta de los días.</p>
+ <p>Como un día tiene 20 horas y 20 = 13 + 7, al día siguiente <b>la misma hora tiene el mismo signo con 7 números más</b>: si hoy la hora 9 es 12 Ácatl, mañana es 6 Ácatl (12 + 7 = 19, menos 13), pasado mañana 13 Ácatl… A los 13 días, una trecena, cada hora ya pasó por los 13 números: 13 días × 20 horas = 260 nombres de hora. La cuenta de 260 vive también dentro de las horas.</p>
+ <p><b>Para qué moverle:</b> pon una fecha, una hora y un lugar (por ejemplo, cuando naciste) y te dice el nombre de esa hora y su rumbo. Mueve la fecha de diciembre a junio y verás que las horas no miden siempre lo mismo: el alba y el ocaso se calculan para el día y el lugar, así que en junio las horas de luz se estiran y las de la noche se encogen. El selector «a medianoche» o «al ocaso» cambia dónde empieza el día; los nombres de las horas no cambian.</p>
+ <p class="nota">Propuesta de la obra (sección 10.6) <span style="color:#a0522d">[P]</span>.</p></details>
  <div class="panel"><div class="fila">
   <div><label for="rj-d">Día</label><input id="rj-d" type="number" min="1" max="31"></div><div><label for="rj-m">Mes</label><select id="rj-m"></select></div>
   <div><label for="rj-y">Año</label><input id="rj-y" type="number" min="1"></div><div><label for="rj-era">Era</label><select id="rj-era"><option>d. C.</option><option>a. C.</option></select></div>
@@ -956,8 +963,22 @@ body.noche :is(table.an td,.anm .c,#y-movil .c):is(.nm,.fu) .d{color:#e8e2d6}
   <p>No hay una cuenta «real» esperando a ser descubierta. La razón no la da quien propone: la dan las fuentes de los propios pueblos, el cielo que miraban y las pruebas que cualquiera puede repetir. Si quieres proponer otra cuenta o corregir ésta, hazlo desde las fuentes, y registra tus predicciones antes de mirar los datos.</p>
   <p class="nota"><a href="https://doi.org/10.5281/zenodo.25029753" target="_blank" rel="noopener">La obra completa, con el resumen y todas las pruebas (Zenodo) ›</a><br><a href="Cuenta_de_Anahuac_cuaderno_v32.html#fund" target="_blank" rel="noopener">Los fundamentos en el cuaderno ›</a></p>
  </div>
+
 </section>
 <!-- ===================== MÁS ===================== -->
+<section id="t-glosario" hidden>
+ <h3>Glosario · las palabras de la cuenta</h3>
+ <div class="codx" id="glosario"><p><b>Anáhuac</b> <span class="nota">· náhuatl, «junto al agua»</span><br>En esta obra, el nombre de la civilización que compartió la cuenta de los días. No es una lengua: en Anáhuac se hablaban muchas (náhuatl, maya, purépecha, otomí, zapoteco, mixteco y otras), y cada palabra de este glosario dice de qué lengua viene.</p><p><b>Tonalli</b> <span class="nota">· náhuatl</span><br>El día; el calor del Sol; el signo con que uno nace y la fuerza que, según los nahuas, vive en la cabeza de cada persona. Da nombre a la app.</p><p><b>Tonalpohualli</b> <span class="nota">· náhuatl, «cuenta de los días»</span><br>La cuenta de 260 días: los números del 1 al 13 con los 20 signos (13 × 20 = 260). En maya hoy se le llama tzolk’in, un nombre moderno.</p><p><b>Tonalpouhqui (plural tonalpouhqueh)</b> <span class="nota">· náhuatl, «el que cuenta los días»</span><br>El sabio que llevaba y leía la cuenta de los días y el libro de los días: daba nombre a los recién nacidos y elegía los días para las fiestas y los trabajos. También se escribe tonalpohuque.</p><p><b>Tonalámatl</b> <span class="nota">· náhuatl, «papel de los días»</span><br>El libro pintado de la cuenta de 260 días, como el Códice Borbónico.</p><p><b>Xiuhpohualli</b> <span class="nota">· náhuatl, «cuenta del año»</span><br>El año de 365 días: 18 veintenas de 20 días y 5 nemontemi. En maya, ha’ab’.</p><p><b>Veintena</b> <span class="nota">· en náhuatl, metztli; en maya, winal</span><br>Cada uno de los 18 periodos de 20 días del año, con su fiesta y su nombre (Atlcahualo, Tlacaxipehualiztli… Izcalli).</p><p><b>Trecena</b> <span class="nota">· palabra de los cronistas españoles</span><br>Los 13 días que van del número 1 al 13; 20 trecenas forman los 260 días. Cada trecena toma el nombre de su primer día (la trecena de 1 Ácatl).</p><p><b>Nemontemi</b> <span class="nota">· náhuatl</span><br>Los cinco días del final del año, fuera de las veintenas; días de detenerse. En maya, wayeb’.</p><p><b>Portador del año</b> <span class="nota">· —</span><br>El signo que da nombre al año. Sólo pueden ser cuatro: Ácatl, Técpatl, Calli y Tochtli, cada uno con su número (1 Tochtli, 2 Ácatl…).</p><p><b>Xiuhmolpilli</b> <span class="nota">· náhuatl, «atadura de años»</span><br>El ciclo de 52 años en que la cuenta de 260 y el año de 365 vuelven a empezar juntos. En la app, el «atado».</p><p><b>Fuego Nuevo</b> <span class="nota">· en náhuatl, toxiuhmolpilia, «se atan nuestros años»</span><br>La ceremonia con que se cerraba un atado de 52 años y se encendía el fuego otra vez. La última de los mexicas fue en 1507, año 2 Ácatl. Que se haga cuando las Pléyades cruzan lo alto del cielo a medianoche, y la trecena del Fuego Nuevo, son propuesta de la obra.</p><p><b>Huehuetlahtolli</b> <span class="nota">· náhuatl, «palabra antigua»</span><br>Los discursos de los padres, las madres, las parteras y los maestros nahuas, recogidos en el siglo XVI por Olmos, Sahagún y Viseo. De ahí salen los consejos de las veintenas.</p><p><b>Tlacuilo</b> <span class="nota">· náhuatl</span><br>El que pinta y escribe los códices.</p><p><b>Rumbos</b> <span class="nota">· náhuatl</span><br>Las cuatro direcciones: Tlapcopa (oriente), Mictlampa (norte), Cihuatlampa (poniente) y Huitztlampa (sur). Cada signo pertenece a un rumbo.</p><p><b>Ollin</b> <span class="nota">· náhuatl, «movimiento»</span><br>El signo 17. En el centro de la Piedra del Sol, 4 Ollin, con los cuatro Soles que ya pasaron: 4 Océlotl, 4 Ehécatl, 4 Quiáhuitl y 4 Atl.</p><p><b>Xiuhcóatl</b> <span class="nota">· náhuatl, «serpiente de fuego» o «de turquesa»</span><br>Las dos serpientes que rodean la Piedra del Sol y se encuentran abajo, cara a cara.</p><p><b>Xiuhuitzolli</b> <span class="nota">· náhuatl</span><br>La diadema de turquesa de los señores; en la Piedra del Sol, junto a 1 Técpatl.</p><p><b>Chalchihuitl (chalchihuite)</b> <span class="nota">· náhuatl</span><br>Piedra verde preciosa; en los dibujos, un círculo, signo de lo precioso.</p><p><b>Quincunce</b> <span class="nota">· del latín</span><br>Cinco puntos acomodados como el cinco de un dado. En la Piedra del Sol hay 40.</p><p><b>Tianquiztli</b> <span class="nota">· náhuatl, «mercado»</span><br>Las Pléyades.</p><p><b>Venus</b> <span class="nota">· en náhuatl, Citlalpol o Hueycitlalin, «la gran estrella»</span><br>El lucero de la mañana y de la tarde. Vuelve al mismo lugar cada 584 días, y cinco vueltas son ocho años.</p><p><b>K’atun</b> <span class="nota">· maya</span><br>Periodo de 20 años de 360 días (tunes), que se nombra por el día Ajaw en que termina. En U k’aajlai k’atunob se cuentan dos ruedas, una de 20 y otra de 24 años.</p><p><b>Ajaw</b> <span class="nota">· maya, «señor»</span><br>El signo 20 de los mayas, el que en náhuatl es Xóchitl.</p><p><b>Cuenta larga</b> <span class="nota">· maya</span><br>La cuenta corrida de días que los mayas escribían en sus estelas, desde la fecha 13.0.0.0.0, 4 Ajaw 8 Kumk’u.</p><p><b>Correlación 584 283</b> <span class="nota">· —</span><br>El número que une la cuenta de los días con nuestro calendario. La obra la usa desde el 9 de febrero de 1521; antes de 1521, toda correlación es una inferencia.</p><p><b>Asiento</b> <span class="nota">· regla de la obra</span><br>El lugar 0: el primer día de una veintena o de la cuenta de 260 se cuenta como lugar 0 (1 Cipactli = lugar 0). Los nemontemi van del 1 al 5.</p><p><b>Se sabe · se calcula · pensamos</b> <span class="nota">· marcas de la obra</span><br>Lo que dicen las fuentes; lo que sale de la cuenta y cualquiera puede repetir; y lo que propone esta obra, que puede caer sin tocar lo demás.</p><p><b>Quetzalcóatl</b> <span class="nota">· náhuatl, «serpiente de plumas preciosas»</span><br>La serpiente emplumada: el que une la tierra (la serpiente) y el cielo (las plumas del quetzal). Se le asocia con Venus como lucero, con el viento (Ehécatl), con el saber y con Tollan. En maya yucateco, K’uk’ulkan. Es el camino de Ce Ácatl, uno de los cuatro libros.</p><p><b>Tezcatlipoca</b> <span class="nota">· náhuatl, «espejo humeante»</span><br>El del espejo de obsidiana que humea: el que todo lo ve, el de la noche y el norte, el que pone a prueba. En los mitos de los Soles es el rival y el complemento de Quetzalcóatl.</p><p class="nota">Cada palabra dice de qué lengua viene. Anáhuac no es una lengua: es la civilización que compartió la cuenta.</p></div>
+</section>
+<section id="t-cuaderno" hidden>
+ <h3>Mi cuaderno</h3>
+ <p class="nota">Tu camino de veintenas, lo que vas haciendo y tu bitácora. Se guarda sólo en este teléfono.</p>
+</section>
+<section id="t-practicas" hidden>
+ <h3>Prácticas · para agilizar la cuenta</h3>
+ <p class="nota">Cuatro juegos, como los que haría un tonalpouhqui para no perder la cuenta: contar días hacia adelante o hacia atrás, leer y escribir números en puntos, barras y conchas, reconocer los veinte signos y su orden, y asociar cada signo con lo que quiere decir y su rumbo, y cada veintena con su sentido. Elige antes de que se acabe el tiempo; si fallas, te explico cómo se hace.</p>
+ <div id="pq"></div>
+</section>
 <section id="t-mas" hidden>
  <h3>📲 La app y el calendario</h3>
  <div class="mas">
@@ -969,7 +990,7 @@ body.noche :is(table.an td,.anm .c,#y-movil .c):is(.nm,.fu) .d{color:#e8e2d6}
    <p style="font-size:14px">Cada día con su nombre, las veintenas, el año nuevo y los eclipses, hasta 2100. Se actualiza solo.</p>
    <div class="fila"><a class="b" id="cal-apple" href="#">iPhone / Mac</a><a class="b" id="cal-google" target="_blank" rel="noopener" href="#">Google Calendar</a><a class="b" id="cal-ics" href="cuenta.ics" download>Descargar .ics</a></div>
    <p class="nota">En Google Calendar, si no se abre solo: «Otros calendarios» → «+» → «Desde URL» y pega la dirección: <span id="cal-url" style="word-break:break-all"></span></p></div>
-  <div class="panel" style="margin:0"><b style="font:16px Georgia,serif">📚 Los cuatro libros</b>
+  <div class="panel solo-web" style="margin:0"><b style="font:16px Georgia,serif">📚 Los cuatro libros</b>
    <p style="font-size:14px">Libres para leer y compartir (CC BY-NC-ND 4.0). En PDF, en español:</p>
    <p style="font-size:14px;line-height:1.9"><a href="libros/El_lugar_donde_uno_se_vuelve_divino.pdf" download>El lugar donde uno se vuelve divino ↓</a><br><a href="libros/In_tlilli_in_tlapalli.pdf" download>In tlilli in tlapalli ↓</a><br><a href="libros/Ce_Acatl_El_camino_de_la_serpiente_emplumada.pdf" download>Ce Ácatl ↓</a><br><a href="libros/U_kaajlai_katunob_La_memoria_de_los_katunes.pdf" download>U k’aajlai k’atunob ↓</a></p>
    <p style="font-size:14px">In English:</p>
@@ -1096,7 +1117,7 @@ function bdBig(v){const d=[];let r=v;do{d.unshift(r%20);r=Math.floor(r/20);}whil
  d.forEach((x,i)=>{const lvl=d.length-1-i;h+='<div style="display:flex;align-items:center;gap:8px">'+bdSVG(x,34)+'<span style="font:12px system-ui;color:var(--gris)">'+x+' × '+[1,20,400,8000,160000][lvl]+'</span></div>';if(i<d.length-1)h+='<div style="width:60px;border-top:1px dashed var(--linea)"></div>';});
  return h+'<div style="font:13px system-ui;margin-top:3px">= <b>'+v.toLocaleString("es-MX")+'</b></div></div>';}
 /* ========================= NAVEGACIÓN ========================= */
-const TABS=[["empieza","☀️ Hoy"],["reloj","🕰️ Reloj"],["anio","🗓️ El año"],["ruedas","⚙️ Ruedas"],["tonal","🔢 Los 260"],["atado","🔥 Atado"],["mil","📜 Mil años"],["canchas","🏟️ Canchas"],["tambor","🥁 Tambor"],["piedra","🌞 Piedra"],["cielo","🌌 Cielo"],["obra","📖 La obra"],["mas","➕ Más"]];
+const TABS=[["empieza","☀️ Hoy"],["reloj","🕰️ Reloj"],["anio","🗓️ El año"],["ruedas","⚙️ Ruedas"],["tonal","🔢 Los 260"],["atado","🔥 Atado"],["mil","📜 Mil años"],["canchas","🏟️ Canchas"],["tambor","🥁 Tambor"],["piedra","🌞 Piedra"],["cielo","🌌 Cielo"],["obra","📖 La obra"],["glosario","📚 Glosario"],["practicas","🎯 Prácticas"],["cuaderno","📓 Cuaderno","solo-app"],["mas","➕ Más"]];
 const OCULTAS=["midia","instr","buscar","dirA","dirB","dirC","dirD","fund","datos"];const CUAD="Cuenta_de_Anahuac_cuaderno_v32.html";
 const S={eJ:hoyJ,wOff:0,kJ:hoyJ,bJ:hoyJ,aaY:null,dY:null,dN:5,dS:0,yY:null,ySel:null,oN:4,oS:16,aY:null,m0:1039,mY:1521};
 const PINTA={};
@@ -2315,7 +2336,8 @@ const katTxt=k=>k+" Ajaw ("+KAT_MAY[k]+" Ajaw)";
 {const c0=codices;codices=function(J){const h=c0(J),K=katunes(fromJ(J).y);
  let d='<details><summary>🪶 <b>Katún '+katTxt(K.k20)+'</b> · '+K.a20+'–'+K.b20+' · y '+K.k24+' Ajaw de la rueda de 24 ('+K.a24+'–'+K.b24+')</summary>';
  if(K.lib){const q=K.lib.q[mod(J,K.lib.q.length)];d+='<p><i>«'+K.lib.t+'»</i>. '+q+'</p>';}
- d+='<p class="nota">Rueda de 20 años y rueda de 24, de <i>U k’aajlai k’atunob</i>. Las ruedas completas están en «Ruedas».</p></details>';
+ const KPAG={2020:226,2040:261,2060:275,2080:288,2100:299,2120:310,2140:320,2160:330,2180:339,2200:348,2220:358,2240:366,2260:375},kp=KPAG[K.a20]||439;
+ d+='<p class="nota">Rueda de 20 años y rueda de 24, de <i>U k’aajlai k’atunob</i>. Las ruedas completas están en «Ruedas».</p><p class="nota">✦ <i>U k’aajlai k’atunob</i>, p. '+kp+' · <a href="libros/U_kaajlai_katunob_La_memoria_de_los_katunes.pdf#page='+kp+'" target="_blank" rel="noopener">seguir leyendo ›</a></p></details>';
  const i=h.lastIndexOf('</div>');return i<0?h+d:h.slice(0,i)+d+h.slice(i);};}
 /* ========================= TONALLI COMO APP =========================
    Todo esto sólo corre cuando la página se abre como app (Google Play, instalada o con ?app=1):
@@ -2326,8 +2348,8 @@ const katTxt=k=>k+" Ajaw ("+KAT_MAY[k]+" Ajaw)";
  if(!document.documentElement.classList.contains("en-app"))return;
  const MOV=!matchMedia("(prefers-reduced-motion: reduce)").matches;
  const ORDEN=TABS.map(t=>t[0]);
- const BARRA=[["empieza","☀️","Hoy"],["anio","🗓️","El año"],["reloj","🕰️","Reloj"],["obra","📖","La obra"]];
- const DESC={empieza:"El nombre de hoy y su hora.",reloj:"Las veinte horas del día en cuatro rumbos.",anio:"El año día por día, a colores.",ruedas:"Las ruedas de 13, 20 y 365, engranadas.",tonal:"Los 260 nombres en un tablero.",atado:"Los 52 años de un atado.",mil:"Cómo se llamó cada año.",canchas:"Las canchas de pelota y su firma en el cielo.",tambor:"La cuenta como golpes de teponaztli.",piedra:"La Piedra del Sol por capas: sus cuentas y sus ciclos.",cielo:"Las tres cuentas, los eclipses y los Soles.",obra:"La regla y sus pruebas, en pocas palabras.",mas:"Los libros, el calendario y más."};
+ const BARRA=[["empieza","☀️","Hoy"],["reloj","🕰️","Reloj"],["anio","🗓️","El año"],["cuaderno","📓","Cuaderno"]];
+ const DESC={empieza:"El nombre de hoy y su hora.",reloj:"Las veinte horas del día en cuatro rumbos.",anio:"El año día por día, a colores.",ruedas:"Las ruedas de 13, 20 y 365, engranadas.",tonal:"Los 260 nombres en un tablero.",atado:"Los 52 años de un atado.",mil:"Cómo se llamó cada año.",canchas:"Las canchas de pelota y su firma en el cielo.",tambor:"La cuenta como golpes de teponaztli.",piedra:"La Piedra del Sol por capas: sus cuentas y sus ciclos.",cielo:"Las tres cuentas, los eclipses y los Soles.",obra:"La regla y sus pruebas, en pocas palabras.",glosario:"Las palabras de la cuenta, cada una con su lengua.",practicas:"Juegos para agilizar la cuenta: días, barras y puntos, signos y asociaciones.",cuaderno:"Tu camino de veintenas y tu bitácora.",mas:"Los libros, el calendario y más."};
  const rumboDe=s=>RUMBOS.findIndex(r=>r.s.includes(s));
  const vibra=()=>{try{navigator.vibrate&&navigator.vibrate(8);}catch(e){}};
 
@@ -2385,11 +2407,11 @@ const katTxt=k=>k+" Ajaw ("+KAT_MAY[k]+" Ajaw)";
   ajustes.classList.add("ajustes");col.appendChild(ajustes);}
  let diaVisto=null;
  const vivo0=vivo;
- vivo=function(){vivo0();try{const cx=$("v-codx"),card=document.querySelector("#t-empieza .ahora");if(cx&&card&&cx.previousElementSibling!==card)card.after(cx);}catch(e){}try{const {J,t}=ahoraJt(V.lon),h=esfera(J,t,V.lat,false).h,n=mod(h.D+3,13)+1,sg=mod(h.D+19,20),q=rumboDe(sg);
+ vivo=function(){vivo0();try{const cx=$("v-codx"),card=document.querySelector("#t-empieza .ahora");const an=document.getElementById("lectura")||card;if(cx&&an&&cx.previousElementSibling!==an)an.after(cx);}catch(e){}try{const {J,t}=ahoraJt(V.lon),h=esfera(J,t,V.lat,false).h,n=mod(h.D+3,13)+1,sg=mod(h.D+19,20),q=rumboDe(sg);
   if(h.D!==diaVisto){const nuevo=diaVisto!==null;diaVisto=h.D;
    med.querySelector(".sig").textContent=EMO[sg];
    med.querySelector(".disco").style.setProperty("--rc",RUMBOS[q].c);
-   med.querySelector(".puntos").innerHTML='<i></i>'.repeat(n);
+   med.querySelector(".puntos").innerHTML=bdSVG(n,46);
    med.querySelector(".rumbo").textContent=SIG[sg]+" mira al "+RUMBOS[q].d;
    if(nuevo&&MOV){med.classList.remove("pop");void med.offsetWidth;med.classList.add("pop");}}
  }catch(e){}};
@@ -2473,8 +2495,11 @@ const katTxt=k=>k+" Ajaw ("+KAT_MAY[k]+" Ajaw)";
    x.beginPath();x.arc(cx,cy,242,0,Math.PI*2);x.fillStyle=T.bg?"#fffaf0":"rgba(255,250,240,.9)";x.fill();
    x.beginPath();x.arc(cx,cy,226,0,Math.PI*2);x.fillStyle=rg;x.fill();
    x.beginPath();x.arc(cx,cy,196,0,Math.PI*2);x.fillStyle="rgba(255,250,240,.92)";x.fill();glifoCanvas(x,sg,cx,cy+4,330,"220px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif");x.textBaseline="alphabetic";
-   const fila=n>7?[Math.ceil(n/2),Math.floor(n/2)]:[n];fila.forEach((k,j)=>{for(let i=0;i<k;i++){x.beginPath();x.arc(cx+(i-(k-1)/2)*44,840+j*44,15,0,Math.PI*2);x.fillStyle=T.tinta;x.fill();}});
-   const yN=fila.length>1?1020:985;
+   /* el número en puntos y barras (punto = 1, barra = 5), como en el resto de la app */
+   {const b=Math.floor(n/5),d=n%5;let y=818;x.fillStyle=T.tinta;
+    if(d){for(let i=0;i<d;i++){x.beginPath();x.arc(cx+(i-(d-1)/2)*46,y+15,15,0,Math.PI*2);x.fill();}y+=44;}
+    for(let i=0;i<b;i++){const w=230,h=22,x0=cx-w/2;x.beginPath();x.moveTo(x0+11,y);x.arcTo(x0+w,y,x0+w,y+h,11);x.arcTo(x0+w,y+h,x0,y+h,11);x.arcTo(x0,y+h,x0,y,11);x.arcTo(x0,y,x0+w,y,11);x.fill();y+=32;}}
+   const yN=n>=10?1020:985;
    x.fillStyle=T.tinta;x.font="600 124px Literata, Georgia, serif";x.fillText(n+" "+SIG[sg],cx,yN);
    x.fillStyle=T.suave;x.font="600 37px Nunito, system-ui, sans-serif";x.fillText(n+" "+CAS[sg]+" · mira al "+RUMBOS[q].d,cx,yN+62);
    x.fillStyle=T.tinta;x.font="italic 400 46px Literata, Georgia, serif";
@@ -2500,7 +2525,7 @@ const katTxt=k=>k+" Ajaw ("+KAT_MAY[k]+" Ajaw)";
    const J=jdn(+m[1],+m[2],+m[3]),o=dia(J),n=o.n,sg=o.s,q=rumboDe(sg);
    const s0=mod(sg-(n-1),20),Yc=anioDe(J),an=nomAnio(Yc).txt;
    const H=hoyJ,vividos=H-J,vueltas=Math.floor(vividos/260),prox=J+260*(vueltas+1),falta=prox-H,esHoy=mod(vividos,260)===0&&vividos>=0;
-   $("tt-res").innerHTML='<div class="medallon tt-med"><div class="disco" style="--rc:'+RUMBOS[q].c+'"><span class="sig">'+EMO[sg]+'</span></div><div class="puntos">'+'<i></i>'.repeat(n)+'</div><div class="rumbo">'+SIG[sg]+' mira al '+RUMBOS[q].d+'</div></div>'+
+   $("tt-res").innerHTML='<div class="medallon tt-med"><div class="disco" style="--rc:'+RUMBOS[q].c+'"><span class="sig">'+EMO[sg]+'</span></div><div class="puntos">'+bdSVG(n,46)+'</div><div class="rumbo">'+SIG[sg]+' mira al '+RUMBOS[q].d+'</div></div>'+
     '<div class="tt-nom">'+n+' '+SIG[sg]+'</div><div class="q">'+n+' '+CAS[sg]+' · en maya '+n+' '+MAY[sg]+'</div>'+
     '<p class="tt-frase"><i>«'+FRASE[sg]+'»</i><br>✦ '+CONSEJO[sg]+'</p>'+
     (esHoy?'<p class="tt-hoy">✨ ¡Hoy se cumple una vuelta de tu tonalli! ('+vueltas+' vueltas de 260 días)</p>':'')+
@@ -3185,23 +3210,623 @@ addEventListener("message",function(e){var f=document.getElementById("pi-marco")
 </script>
 <script>
 /* Ruedas que se jalan con el dedo (10 dic 2026): toma cualquier rueda (13, 20, 365 o la de nuestro calendario) y gírala;
-   las demás la siguen porque engranan. Al soltar, se queda en el día más cercano y la fecha de arriba se actualiza. */
+   las demás la siguen porque engranan. Al soltar, se queda en el día más cercano y la fecha de arriba se actualiza.
+   Mientras se arrastra sólo giran las ruedas (los textos se ponen al soltar) y el gesto no deja que la página se mueva. */
 (function(){var sv=document.getElementById("g-svg");if(!sv||typeof G!=="object")return;
- var st=document.createElement("style");st.textContent="#g-svg #g13,#g-svg #g20,#g-svg #g365,#g-svg #gcal{cursor:grab;touch-action:none}#g-svg.jalando,#g-svg.jalando *{cursor:grabbing!important}";document.head.appendChild(st);
- var W={g13:["c13","a13"],g20:["c20","a20"],g365:["c365","a365"],gcal:["cC","acal"]},D=null;
- function pt(e){var m=sv.getScreenCTM();if(!m)return null;var p=sv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(m.inverse());}
+ var st=document.createElement("style");st.textContent="#g-svg #g13,#g-svg #g20,#g-svg #g365,#g-svg #gcal{cursor:grab}#g-svg.jalando,#g-svg.jalando *{cursor:grabbing!important}";document.head.appendChild(st);
+ var W={g13:["c13","a13"],g20:["c20","a20"],g365:["c365","a365"],gcal:["cC","acal"]},D=null,raf=0,pend=null;
+ function rueda(t){return t&&t.closest?t.closest("#g13,#g20,#g365,#gcal"):null;}
+ function pt(x,y){var m=sv.getScreenCTM();if(!m)return null;var p=sv.createSVGPoint();p.x=x;p.y=y;return p.matrixTransform(m.inverse());}
  function ang(c,p){return Math.atan2(p.y-c[1],p.x-c[0])*180/Math.PI;}
- sv.addEventListener("pointerdown",function(e){var g=e.target.closest&&e.target.closest("#g13,#g20,#g365,#gcal");if(!g)return;
-  var w=W[g.id],c=G[w[0]],p=pt(e);if(!c||!p)return;
-  var A0=angG(G.J),A1=angG(G.J+10),paso=(A1[w[1]]-A0[w[1]])/10;if(!paso)return;
+ function pinta(){raf=0;if(!D||!pend)return;var Jf=D.J0+D.acu/D.paso,J=Math.floor(Jf);G.txtJ=J;ponG(J,Jf-J);}
+ function empieza(t,x,y,id){var g=rueda(t);if(!g)return false;var w=W[g.id],c=G[w[0]],p=pt(x,y);if(!c||!p)return false;
+  var A0=angG(G.J),A1=angG(G.J+10),paso=(A1[w[1]]-A0[w[1]])/10;if(!paso)return false;
   if(typeof TW==="object"&&TW.g){cancelAnimationFrame(TW.g.raf);delete TW.g;}
-  D={c:c,paso:paso,J0:G.J,a:ang(c,p),acu:0,id:e.pointerId};try{sv.setPointerCapture(e.pointerId);}catch(x){}sv.classList.add("jalando");e.preventDefault();});
- sv.addEventListener("pointermove",function(e){if(!D||e.pointerId!==D.id)return;var p=pt(e);if(!p)return;var a=ang(D.c,p),d=a-D.a;
-  if(d>180)d-=360;if(d<-180)d+=360;D.a=a;D.acu+=d;var dias=D.acu/D.paso,Jf=D.J0+dias,J=Math.floor(Jf);ponG(J,Jf-J);e.preventDefault();});
- function suelta(e){if(!D||(e&&e.pointerId!==D.id))return;var J=Math.round(D.J0+D.acu/D.paso);D=null;sv.classList.remove("jalando");
-  G.J=J;G.Jv=J;ponG(J,0);}
- sv.addEventListener("pointerup",suelta);sv.addEventListener("pointercancel",suelta);
+  D={c:c,paso:paso,J0:G.J,a:ang(c,p),acu:0,id:id};sv.classList.add("jalando");return true;}
+ function mueve(x,y){if(!D)return;var p=pt(x,y);if(!p)return;var a=ang(D.c,p),d=a-D.a;if(d>180)d-=360;if(d<-180)d+=360;D.a=a;D.acu+=d;pend=1;if(!raf)raf=requestAnimationFrame(pinta);}
+ function suelta(){if(!D)return;var J=Math.round(D.J0+D.acu/D.paso);D=null;pend=null;sv.classList.remove("jalando");G.J=J;G.Jv=J;G.txtJ=null;ponG(J,0);}
+ /* dedo: eventos táctiles, para poder impedir que la página se desplace mientras se gira */
+ sv.addEventListener("touchstart",function(e){if(e.touches.length!==1)return;var t=e.touches[0];if(empieza(e.target,t.clientX,t.clientY,"t"))e.preventDefault();},{passive:false});
+ sv.addEventListener("touchmove",function(e){if(!D||D.id!=="t")return;e.preventDefault();var t=e.touches[0];mueve(t.clientX,t.clientY);},{passive:false});
+ sv.addEventListener("touchend",function(e){if(D&&D.id==="t")suelta();});sv.addEventListener("touchcancel",function(e){if(D&&D.id==="t")suelta();});
+ /* ratón o lápiz */
+ sv.addEventListener("pointerdown",function(e){if(e.pointerType==="touch")return;if(empieza(e.target,e.clientX,e.clientY,"p"+e.pointerId)){try{sv.setPointerCapture(e.pointerId);}catch(x){}e.preventDefault();}});
+ sv.addEventListener("pointermove",function(e){if(!D||D.id!=="p"+e.pointerId)return;mueve(e.clientX,e.clientY);e.preventDefault();});
+ sv.addEventListener("pointerup",function(e){if(D&&D.id==="p"+e.pointerId)suelta();});sv.addEventListener("pointercancel",function(e){if(D&&D.id==="p"+e.pointerId)suelta();});
  var info=document.getElementById("g-info");if(info&&!document.getElementById("g-jala"))info.insertAdjacentHTML("beforebegin",'<p class="nota" id="g-jala">✋ También puedes girar cualquier rueda con el dedo (o con el ratón): las demás la siguen y al soltarla queda en ese día.</p>');
+})();
+</script>
+<style>
+html:not(.en-app) .solo-app{display:none!important}
+#td-capa{position:fixed;inset:0;z-index:9999;background:rgba(10,8,6,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:14px}
+#td-capa[hidden]{display:none}
+#td-capa canvas{max-width:min(92vw,46vh);height:auto;border-radius:16px;box-shadow:0 8px 30px #000a}
+#td-capa .td-bt{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#despertador .fila{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
+#despertador input[type=time]{font-size:18px;padding:6px 10px;border-radius:10px;border:1px solid var(--linea)}
+</style>
+<div id="td-capa" hidden role="dialog" aria-label="La tarjeta del día"><canvas id="td-cv" width="1080" height="1920"></canvas>
+ <div class="td-bt"><button class="b p" id="td-comp">↗ Compartir la tarjeta</button><button class="b" id="td-cierra">Cerrar</button></div></div>
+<script>
+/* ===== La tarjeta del día y el despertador (10 dic 2026). Sólo en la app.
+   La tarjeta: el nombre del día con su signo, su lugar del año, el consejo de los libros, la pregunta y el cielo.
+   El despertador: una página web no puede sonar con la app cerrada; por eso se agrega al calendario del teléfono un
+   evento diario a la hora elegida, con aviso y sonido. Al tocar el aviso, su liga abre Tonalli en la tarjeta del día. ===== */
+(function(){
+ const URLT="https://corazondeobsidiana.github.io/Calculadoras/?app=1#tarjeta";
+ const hoyD=()=>{const t=new Date();return jdn(t.getFullYear(),t.getMonth()+1,t.getDate());};
+ const VEIN=typeof VEI!=="undefined"?VEI:[];
+ function datos(J){const o=dia(J);let d=null;try{d=o.fuego?null:(o.v===18?(LECT.nem&&LECT.nem.dias[o.dv]):(LECT.vein[o.v]&&LECT.vein[o.v].dias[o.dv]));}catch(e){}
+  const lug=o.fuego?"Trecena del Fuego Nuevo, día "+(o.w+1):o.v===18?"Nemontemi "+(o.dv+1)+" de 5":(o.dv===0?"Asiento":"Lugar "+o.dv)+" de "+(VEIN[o.v]||"");
+  let cie="";try{cie=cieloTxt(J,true);}catch(e){}
+  return {o,lug,cons:d&&d.consejo?d.consejo:(typeof FRASE!=="undefined"?FRASE[o.s]:""),preg:d&&d.pregunta?d.pregunta:"",cie};}
+ function envuelve(x,t,w){const p=String(t).split(" ");let l="",r=[];p.forEach(q=>{const z=(l?l+" ":"")+q;if(x.measureText(z).width>w&&l){r.push(l);l=q;}else l=z;});if(l)r.push(l);return r;}
+ const may=t=>t?String(t).replace(/^([¿¡«"]*)(\p{L})/u,(m,p,l)=>p+l.toUpperCase()):t;
+ function dibuja(J){const cv=document.getElementById("td-cv"),x=cv.getContext("2d"),W=1080,H=1920,D=datos(J),o=D.o,sg=o.s;
+  const q=RUMBOS.findIndex(r=>r.s.includes(sg)),rc=q>=0?RUMBOS[q].c:"#2f5d4a";
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#f7f2e8");g.addColorStop(1,"#efe4cf");x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.fillStyle=rc;x.fillRect(0,0,W,16);x.fillRect(0,H-16,W,16);
+  x.textAlign="center";x.textBaseline="alphabetic";x.fillStyle="#7a5a2e";x.font="700 34px Nunito, system-ui, sans-serif";x.fillText("TU DÍA · "+fecha(J).toUpperCase(),540,110);
+  x.beginPath();x.arc(540,430,230,0,Math.PI*2);x.fillStyle=rc;x.fill();x.beginPath();x.arc(540,430,205,0,Math.PI*2);x.fillStyle="#fffaf0";x.fill();
+  try{glifoCanvas(x,sg,540,434,300,"200px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif");}catch(e){}
+  x.textBaseline="alphabetic";x.fillStyle="#1f1a16";x.font="600 120px Literata, Georgia, serif";x.fillText(nombre(o),540,800);
+  x.fillStyle="#5a524a";x.font="600 38px Nunito, system-ui, sans-serif";x.fillText(o.n+" "+CAS[sg]+" · "+D.lug,540,865);
+  let y=980;x.textAlign="left";
+  x.fillStyle=rc;x.font="700 40px Nunito, system-ui, sans-serif";x.fillText("🚩 Consejo",110,y);y+=64;
+  x.fillStyle="#1f1a16";x.font="400 46px Literata, Georgia, serif";envuelve(x,may(D.cons),860).slice(0,7).forEach(l=>{x.fillText(l,110,y);y+=64;});
+  if(D.preg){y+=24;x.fillStyle="#7a5a2e";x.font="italic 400 42px Literata, Georgia, serif";envuelve(x,"❔ "+may(D.preg),860).slice(0,3).forEach(l=>{x.fillText(l,110,y);y+=58;});}
+  if(D.cie){y+=34;x.fillStyle="#2f5d8a";x.font="600 36px Nunito, system-ui, sans-serif";envuelve(x,"🌌 "+D.cie,860).slice(0,3).forEach(l=>{x.fillText(l,110,y);y+=50;});}
+  x.textAlign="center";x.fillStyle="#5a524a";x.font="600 34px Nunito, system-ui, sans-serif";x.fillText("Tonalli · La cuenta de los días",540,1820);
+  x.font="400 28px Nunito, system-ui, sans-serif";x.fillText("corazondeobsidiana.github.io/Calculadoras",540,1862);}
+ function abre(J){J=J||hoyD();const c=document.getElementById("td-capa");c.hidden=false;dibuja(J);
+  const im=GLIMG&&GLIMG[dia(J).s];if(im&&!im.complete)im.onload=()=>dibuja(J);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>dibuja(J));c.dataset.j=J;}
+ window.tarjetaDelDia=abre;
+ document.getElementById("td-cierra").onclick=()=>{document.getElementById("td-capa").hidden=true;if(location.hash==="#tarjeta")try{history.replaceState(null,"",location.pathname+location.search);}catch(e){}};
+ document.getElementById("td-comp").onclick=()=>{const J=+document.getElementById("td-capa").dataset.j,o=dia(J);document.getElementById("td-cv").toBlob(bl=>{const f=new File([bl],"tonalli-"+o.n+"-"+SIG[o.s]+".png",{type:"image/png"});
+  const t="Hoy es "+nombre(o)+". Tonalli · La cuenta de los días: https://corazondeobsidiana.github.io/Calculadoras/";
+  if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:t}).catch(()=>{});
+  else{const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=f.name;a.click();}},"image/png");};
+ /* el despertador, en «Hoy», debajo de la lectura */
+ const lec=document.getElementById("lectura");
+ const caja=document.createElement("div");caja.className="codx solo-app";caja.id="despertador";
+ let hv="07:00";try{hv=localStorage.getItem("tonalliDesp")||hv;}catch(e){}
+ caja.innerHTML='<b>⏰ Tu despertador de Tonalli</b><p class="nota">Elige la hora y agrégalo al calendario de tu teléfono: cada día, a esa hora, te avisa con sonido. Toca el aviso (o la liga del evento) y Tonalli se abre en la tarjeta del día, con su consejo.</p>'+
+  '<div class="fila"><input type="time" id="desp-h" value="'+hv+'" aria-label="Hora del despertador"><button class="b p" id="desp-ok">Agregar a mi calendario</button><button class="b" id="desp-ver">Ver la tarjeta de hoy</button></div>'+
+  '<p class="nota"><b>Cómo funciona:</b> esta app está hecha desde el sitio y no puede sonar sola con la app cerrada; por eso la alarma la pone el calendario de tu teléfono. Suena con el aviso del calendario, no con el sonido de la alarma del reloj. Al tocar el aviso, en algunos teléfonos se abre primero el evento: toca su liga y Tonalli se abre en la tarjeta del día. Para cambiar la hora, borra el evento «Tonalli · tu día» del calendario y agrega otro.</p>';
+ if(lec&&lec.parentNode)lec.parentNode.insertBefore(caja,lec.nextSibling);else{const h=document.getElementById("t-empieza");h&&h.appendChild(caja);}
+ const p2=n=>String(n).padStart(2,"0");
+ document.getElementById("desp-ver").onclick=()=>abre();
+ document.getElementById("desp-ok").onclick=()=>{const v=document.getElementById("desp-h").value||"07:00";try{localStorage.setItem("tonalliDesp",v);}catch(e){}
+  const [hh,mm]=v.split(":").map(Number),t=new Date(),st=t.getFullYear()+p2(t.getMonth()+1)+p2(t.getDate())+"T"+p2(hh)+p2(mm)+"00";
+  const now=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
+  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Corazon de Obsidiana//Tonalli//ES","CALSCALE:GREGORIAN","METHOD:PUBLISH","BEGIN:VEVENT",
+   "UID:tonalli-despertador-"+now+"@corazondeobsidiana","DTSTAMP:"+now,"DTSTART:"+st,"DURATION:PT5M","RRULE:FREQ=DAILY",
+   "SUMMARY:Tonalli · tu día","DESCRIPTION:Abre tu tarjeta del día\\, con su consejo: "+URLT,"URL:"+URLT,
+   "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:Tonalli · tu día","TRIGGER:PT0M","END:VALARM",
+   "BEGIN:VALARM","ACTION:AUDIO","TRIGGER:PT0M","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const bl=new Blob([ics],{type:"text/calendar"}),a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download="tonalli-despertador.ics";document.body.appendChild(a);a.click();a.remove();
+  document.getElementById("desp-ok").textContent="Listo: ábrelo y agrégalo ✓";};
+ function deHash(){if(location.hash==="#tarjeta")abre();}
+ addEventListener("hashchange",deHash);setTimeout(deHash,600);
+})();
+</script>
+<script>
+/* En el sitio web (no en la app), toda liga a un libro («seguir leyendo ›», «el signo ›», «los trece números ›»…) lleva a la
+   página de donativo, donde se descargan los libros (10 dic 2026, Hugo). En la app siguen abriendo el PDF: Google Play no
+   permite ligas de donativo dentro de la app. */
+document.addEventListener("click",function(e){if(document.documentElement.classList.contains("en-app"))return;
+ var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href")||"";
+ if(/(^|\/)libros\/[^?#]*\.pdf/i.test(h)){e.preventDefault();e.stopPropagation();window.open("https://www.corazondeobsidiana.com/apoya","_blank","noopener");}},true);
+</script>
+<style>
+#lb-capa{position:fixed;inset:0;z-index:9998;background:#f7f2e8;display:flex;flex-direction:column}
+#lb-capa[hidden]{display:none}
+#lb-cab{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #e0cfae;background:#fffdf8;font:600 14px/1.3 Nunito,system-ui,sans-serif;color:#3d3128}
+#lb-tit{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#lb-hoja{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:10px;text-align:center}
+#lb-hoja canvas{max-width:100%;height:auto;box-shadow:0 2px 12px #0003;background:#fff;margin:0 auto 10px;display:block}
+#lb-pie{display:flex;flex-direction:column;text-align:center;justify-content:center;align-items:center;gap:4px;padding:8px;border-top:1px solid #e0cfae;background:#fffdf8;color:#3d3128;font:600 14px Nunito,system-ui,sans-serif}
+#lb-capa .b{min-height:38px}
+</style>
+<div id="lb-capa" hidden role="dialog" aria-label="Leer en el libro"><div id="lb-cab"><span id="lb-tit"></span><button class="b" id="lb-cierra">✕ Cerrar</button></div>
+<div id="lb-hoja"><p class="nota" id="lb-msg">Abriendo el libro…</p></div>
+<div id="lb-pie"><span id="lb-pag"></span><span id="lb-mas"></span></div></div>
+<script>
+/* En la app, «seguir leyendo ›» y las demás ligas a los libros abren sólo la página citada, en una ventana dentro
+   de la app, sin el PDF a la mano: para leer más hay que conseguir el libro (10 dic 2026, Hugo). Los PDF se dibujan con pdf.js (Mozilla, Apache 2.0), guardado en pdfjs/. */
+(function(){
+ const TIT={"In_tlilli_in_tlapalli":"In tlilli in tlapalli","El_lugar_donde_uno_se_vuelve_divino":"El lugar donde uno se vuelve divino","Ce_Acatl_El_camino_de_la_serpiente_emplumada":"Ce Ácatl. El camino de la serpiente emplumada","U_kaajlai_katunob_La_memoria_de_los_katunes":"U k’aajlai k’atunob. La memoria de los katunes"};
+ let lib=null,doc=null,pag=1,carga=null,url="";
+ const $l=id=>document.getElementById(id);
+ function pdfjs(){if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);if(carga)return carga;
+  carga=new Promise((ok,mal)=>{const s=document.createElement("script");s.src="pdfjs/pdf.min.js";s.onload=()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc="pdfjs/pdf.worker.min.js";ok(window.pdfjsLib);};s.onerror=mal;document.head.appendChild(s);});return carga;}
+ async function pinta(){const h=$l("lb-hoja");$l("lb-pag").textContent="Página "+pag+" del libro";if(!doc)return;
+  const p=await doc.getPage(pag),w=Math.min(h.clientWidth-20,900),v0=p.getViewport({scale:1}),esc=w/v0.width,dpr=Math.min(2.5,window.devicePixelRatio||1),v=p.getViewport({scale:esc*dpr});
+  const cv=document.createElement("canvas");cv.width=v.width;cv.height=v.height;cv.style.width=(v.width/dpr)+"px";
+  await p.render({canvasContext:cv.getContext("2d"),viewport:v}).promise;h.innerHTML="";h.appendChild(cv);h.scrollTop=0;}
+ async function abre(href){const m=/libros\/([^?#]+)\.pdf(?:#page=(\d+))?/i.exec(href);if(!m)return false;
+  const nom=m[1],base=nom.replace(/_EN$/,"");$l("lb-tit").textContent="📖 "+(TIT[base]||nom.replace(/_/g," "))+(/_EN$/.test(nom)?" (English)":"");
+  pag=+(m[2]||1);$l("lb-mas").innerHTML='Para seguir leyendo, consigue el libro completo: <i>'+(TIT[base]||nom.replace(/_/g," "))+'</i>, de Corazón de Obsidiana.';$l("lb-capa").hidden=false;document.body.style.overflow="hidden";
+  try{const L=await pdfjs();const u="libros/"+nom+".pdf";if(u!==url||!doc){$l("lb-hoja").innerHTML='<p class="nota">Abriendo el libro…</p>';doc=null;
+    doc=await L.getDocument({url:u,disableAutoFetch:true,disableStream:false}).promise;url=u;}
+   pag=Math.max(1,Math.min(pag,doc.numPages));await pinta();}
+  catch(e){$l("lb-hoja").innerHTML='<p class="nota">No se pudo abrir el libro aquí (¿sin conexión?). Inténtalo de nuevo con internet.</p>';}
+  return true;}
+ window.abreLibro=abre;
+ $l("lb-cierra").onclick=()=>{$l("lb-capa").hidden=true;document.body.style.overflow="";};
+ 
+ document.addEventListener("click",function(e){if(!document.documentElement.classList.contains("en-app"))return;
+  const a=e.target.closest&&e.target.closest("a[href]");if(!a)return;const h=a.getAttribute("href")||"";
+  if(/(^|\/)libros\/[^?#]*\.pdf/i.test(h)){e.preventDefault();e.stopPropagation();abre(h);}},true);
+ addEventListener("message",e=>{const f=document.getElementById("pi-marco");if(f&&e.source===f.contentWindow&&e.data&&e.data.libro)abre(String(e.data.libro));});
+})();
+</script>
+<style>
+#cuaderno .cq-cel{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:8px 0}
+#cuaderno .cq-cel span{aspect-ratio:1/1;border-radius:6px;border:1px solid #d9c9a8;background:#fffdf8;display:flex;align-items:center;justify-content:center;font:600 12px Nunito,system-ui,sans-serif;color:#7a6a55}
+#cuaderno .cq-cel span.ok{background:#2f5d4a;color:#fff;border-color:#2f5d4a}
+#cuaderno .cq-cel span.medio{background:#c9dccf;color:#2f5d4a;border-color:#2f5d4a}
+#cuaderno .cq-cel span.falta{background:#eee6d6;color:#b0a28a;text-decoration:line-through}
+#cuaderno .cq-cel span.hoy{outline:3px solid #f2c14e;outline-offset:1px}
+#cuaderno .cq-tramo{border-left:4px solid #c98f1a;padding:4px 10px;margin:8px 0;background:rgba(242,193,78,.08);border-radius:6px}
+#cuaderno textarea{width:100%;min-height:64px;border-radius:10px;border:1px solid var(--linea);padding:8px;font:15px/1.45 Literata,Georgia,serif;background:#fffdf8;color:#1f1a16;margin:2px 0 8px}
+#cuaderno .cq-bt{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+#cuaderno .cq-mov{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+#cuaderno .cq-mov label{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border:1px solid var(--linea);border-radius:10px;font:14px/1.3 Nunito,system-ui,sans-serif;cursor:pointer}
+#cuaderno .cq-mov input{width:20px;height:20px;accent-color:#2f5d4a;flex:none;margin:0}
+#cuaderno .cq-mov small{display:block;color:var(--gris);font-size:12px}
+#cuaderno details{border-top:1px dashed #e0cfae;margin-top:10px;padding-top:6px}
+#cuaderno details>summary{cursor:pointer;font:700 15px Nunito,system-ui,sans-serif;padding:4px 0}
+#cuaderno .cq-lista{max-height:380px;overflow:auto}
+#cuaderno .cq-lista p{margin:6px 0;font-size:14px}
+#cuaderno .cq-anio{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;margin:6px 0}
+#cuaderno .cq-anio div{border:1px solid var(--linea);border-radius:10px;padding:6px;font:12px/1.3 Nunito,system-ui,sans-serif}
+#cuaderno .cq-anio div b{display:block;font-size:12.5px}
+#cuaderno .cq-anio .barra{height:6px;border-radius:3px;background:#eee6d6;margin-top:4px;overflow:hidden}
+#cuaderno .cq-anio .barra i{display:block;height:100%;background:#2f5d4a}
+#cuaderno .cq-anio div.ahora{outline:2px solid #f2c14e}
+#cuaderno select{font-size:15px;padding:6px;border-radius:8px}
+#cq-dlg{position:fixed;inset:0;z-index:9997;background:rgba(10,8,6,.55);display:flex;align-items:center;justify-content:center;padding:18px}
+#cq-dlg[hidden]{display:none}
+#cq-dlg .caja{background:#fffaf0;color:#1f1a16;border-radius:18px;max-width:420px;padding:18px;box-shadow:0 10px 40px #0006;font:15px/1.45 Nunito,system-ui,sans-serif}
+#cq-dlg .caja b{font-size:17px}
+#cq-dlg .cq-bt{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+</style>
+<div id="cq-dlg" hidden role="dialog" aria-modal="true" aria-label="Repetir la veintena"><div class="caja"><b>¿Seguro que deseas repetir la veintena?</b>
+<p>Vuelves al día 1 de <span id="cq-dlg-v"></span>. Lo que escribiste no se borra: se queda en tu bitácora. Si quieres empezar con la bitácora limpia, tus notas y observaciones de esta vuelta pasan a «Mis notas», archivadas por veintena.</p>
+<div class="cq-bt"><button class="b p" id="cq-dlg-si">Sí, repetir y conservar mi bitácora</button><button class="b" id="cq-dlg-limpia">Sí, repetir y limpiar (pasar a «Mis notas»)</button><button class="b" id="cq-dlg-no">Cancelar</button></div></div></div>
+<script>
+/* ===== Mi cuaderno (10 dic 2026, Hugo). Sólo en la app, en su pestaña «Cuaderno».
+   Sigue el método de «In tlilli in tlapalli» (Cómo usar este libro, p. 90): cada veintena trae una práctica de veinte
+   días en cuatro tramos de cinco y un cierre; cada práctica tiene cuatro movimientos que se repiten (mirar lo que hay,
+   soltar lo que sobra, sembrar lo nuevo y dar algo a otros); se puede empezar hoy con la veintena que llame y seguir
+   en orden; lo que importa es hacer los veinte días completos y luego pasar a la siguiente; al final de cada veintena
+   se escribe una página. Aquí: el camino propio (veintena y día), las casillas del día y de los cuatro movimientos,
+   la bitácora y las observaciones, la página, el año de veintenas, repetir, y «Mis notas» archivadas por veintena.
+   Todo se guarda sólo en este teléfono. ===== */
+(function(){
+ const sec=document.getElementById("t-cuaderno");if(!sec||typeof LIBRO!=="object")return;
+ const K="tonalliCuaderno",VN=LIBRO.vein.map(v=>v.n).concat(["Nemontemi"]),LARGO=i=>i===18?5:20;
+ const MOV=[["mirar","Mirar","lo que hay"],["soltar","Soltar","lo que sobra"],["sembrar","Sembrar","lo nuevo"],["dar","Dar","algo a otros"]];
+ const hoyD=()=>{const t=new Date();return jdn(t.getFullYear(),t.getMonth()+1,t.getDate());};
+ let C=null;try{C=JSON.parse(localStorage.getItem(K)||"null");}catch(e){}
+ const guarda=()=>{try{localStorage.setItem(K,JSON.stringify(C));}catch(e){}};
+ const esc=t=>String(t||"").replace(/[<>&]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]));
+ const br=t=>esc(t).replace(/\n/g,"<br>");
+ const may=t=>t?String(t).replace(/^([¿¡«"]*)(\p{L})/u,(m,p,l)=>p+l.toUpperCase()):t;
+ const fch=J=>fcorta(+J)+" "+fromJ(+J).y+" · "+nombre(dia(+J));
+ function base(){C=C||{};C.notas=C.notas||{};C.obs=C.obs||{};C.mov=C.mov||{};C.hist=C.hist||[];C.archivo=C.archivo||[];C.hechos=C.hechos||{};}
+ base();
+ const caja=document.createElement("div");caja.className="codx solo-app";caja.id="cuaderno";sec.appendChild(caja);
+ function veinHoy(){try{const o=dia(hoyD());return o.fuego?0:Math.min(o.v,18);}catch(e){return 0;}}
+ /* lo escrito en la vuelta actual pasa a «Mis notas», archivado por veintena */
+ function archiva(){const desde=C.ini,hasta=hoyD(),n={},o={};
+  Object.keys(C.notas).forEach(j=>{if(+j>=desde&&+j<=hasta&&C.notas[j]&&C.notas[j].trim()){n[j]=C.notas[j];delete C.notas[j];}});
+  Object.keys(C.obs).forEach(j=>{if(+j>=desde&&+j<=hasta&&C.obs[j]&&C.obs[j].trim()){o[j]=C.obs[j];delete C.obs[j];}});
+  if(Object.keys(n).length||Object.keys(o).length||(C.pagina||"").trim())C.archivo.unshift({v:C.v,ini:C.ini,fin:hasta,notas:n,obs:o,pagina:C.pagina||"",hechos:Object.keys(C.hechos).length});
+  C.pagina="";}
+ function cierraVuelta(){if(C.ini!=null)C.hist.unshift({v:C.v,ini:C.ini,fin:Math.max(C.ini,hoyD()-1),hechos:Object.keys(C.hechos).length,largo:LARGO(C.v),pagina:C.pagina||""});}
+ function empieza(v,limpiar){if(C.ini!=null){if(limpiar)archiva();cierraVuelta();}
+  C.v=v;C.ini=hoyD();C.hechos={};C.mov={};C.pagina="";guarda();pinta();try{caja.scrollIntoView({behavior:"smooth",block:"start"});}catch(e){}}
+ function practica(v,d){if(v===18){const N=LIBRO.nem||{};return {tit:"Nemontemi · día "+d+" de 5",txt:(N.dias||[])[d-1]||N.intro||"",cuad:N.cuaderno||""};}
+  const L=LIBRO.vein[v],T=L.tramos.find(t=>d>=t[0]&&d<=t[1]);
+  return {tit:T?"Días "+T[0]+" a "+T[1]+" · "+may(T[2]):"",txt:T?T[3]:"",cierre:L.cierre,cuad:L.cuaderno};}
+ /* el año de veintenas: cuántos días se hicieron, la mejor vuelta de cada una */
+ function anio(){const mejor={};C.hist.forEach(x=>{const r=x.hechos/(x.largo||LARGO(x.v));if(!(x.v in mejor)||r>mejor[x.v])mejor[x.v]=r;});
+  if(C.ini!=null){const r=Object.keys(C.hechos).length/LARGO(C.v);if(!(C.v in mejor)||r>mejor[C.v])mejor[C.v]=r;}
+  const comp=Object.values(mejor).filter(r=>r>=1).length;
+  return '<details><summary>🗓️ Mi año de veintenas · '+comp+' de 19 completas</summary><p class="nota">Cada recuadro es una veintena (y los nemontemi); la barra muestra tu mejor vuelta. En un año se recorre el ciclo entero.</p><div class="cq-anio">'+
+   VN.map((n,i)=>{const r=mejor[i]||0;return '<div class="'+(C.ini!=null&&i===C.v?'ahora':'')+'"><b>'+n+'</b>'+(r>=1?'✓ completa':r>0?Math.round(r*LARGO(i))+' de '+LARGO(i):'—')+'<div class="barra"><i style="width:'+Math.round(Math.min(1,r)*100)+'%"></i></div></div>';}).join("")+'</div></details>';}
+ function misNotas(){const A=C.archivo;
+  return '<details><summary>🗂️ Mis notas · '+A.length+' veintena'+(A.length===1?'':'s')+' archivada'+(A.length===1?'':'s')+'</summary>'+(A.length?'':'<p class="nota">Aquí llegan las notas, observaciones y páginas cuando limpias tu bitácora o repites una veintena limpiándola.</p>')+
+   A.map((x,i)=>{const js=[...new Set(Object.keys(x.notas||{}).concat(Object.keys(x.obs||{})))].sort((a,b)=>a-b);
+    return '<details style="border-top:0;margin-top:4px"><summary>📜 '+VN[x.v]+' · del '+fcorta(x.ini)+' al '+fcorta(x.fin)+' '+fromJ(x.fin).y+' · '+x.hechos+' días hechos</summary><div class="cq-lista">'+
+     js.map(j=>'<p><b>'+fch(j)+'</b>'+((x.notas||{})[j]?'<br>📝 '+br(x.notas[j]):'')+((x.obs||{})[j]?'<br>👁️ '+br(x.obs[j]):'')+'</p>').join("")+(x.pagina?'<p><b>Mi página</b><br><i>'+br(x.pagina)+'</i></p>':'')+'</div></details>';}).join("")+'</details>';}
+ function bitacora(){const js=[...new Set(Object.keys(C.notas).filter(j=>(C.notas[j]||"").trim()).concat(Object.keys(C.obs).filter(j=>(C.obs[j]||"").trim())))].sort((a,b)=>b-a);
+  return '<details><summary>📖 Mi bitácora · '+js.length+' día'+(js.length===1?'':'s')+' con notas</summary><div class="cq-lista">'+
+   js.map(j=>'<p><b>'+fch(j)+'</b>'+(C.notas[j]?'<br>📝 '+br(C.notas[j]):'')+(C.obs[j]?'<br>👁️ '+br(C.obs[j]):'')+'</p>').join("")+
+   C.hist.map(x=>'<p>📜 <b>'+VN[x.v]+'</b> · del '+fcorta(x.ini)+' al '+fcorta(x.fin)+' · '+x.hechos+' de '+(x.largo||LARGO(x.v))+' días hechos'+(x.pagina?'<br><i>'+br(x.pagina)+'</i>':'')+'</p>').join("")+'</div>'+
+   '<div class="cq-bt">'+(C.ini!=null?'<button class="b" id="cq-limpia">🧹 Limpiar mi bitácora (pasar a «Mis notas»)</button>':'')+'<button class="b" id="cq-dl">Descargar mi cuaderno</button></div></details>';}
+ function pinta(){base();
+  if(C.ini==null){const vh=veinHoy();
+   caja.innerHTML='<b>📓 Mi cuaderno</b><p class="nota">Cada veintena trae una práctica de veinte días, en cuatro tramos de cinco y un cierre, y cada día tiene cuatro movimientos: mirar lo que hay, soltar lo que sobra, sembrar lo nuevo y dar algo a otros. Puedes empezar hoy con la veintena que te llame y seguir en orden: lo que importa es hacer los veinte días completos y luego pasar a la siguiente. Al final de cada veintena se escribe una página. (<i>In tlilli in tlapalli</i>, «Cómo usar este libro».)</p>'+
+    '<div class="cq-bt"><select id="cq-sel">'+VN.map((n,i)=>'<option value="'+i+'"'+(i===vh?' selected':'')+'>'+n+(i===vh?' (la de hoy)':'')+'</option>').join("")+'</select><button class="b p" id="cq-ini">Empezar hoy</button></div>'+anio()+bitacora()+misNotas();
+   caja.querySelector("#cq-ini").onclick=()=>empieza(+caja.querySelector("#cq-sel").value,false);enlaza();return;}
+  const J=hoyD(),n=LARGO(C.v),d=J-C.ini+1,dd=Math.min(d,n),P=practica(C.v,dd),H=C.hechos,nh=Object.keys(H).length,terminado=d>n;
+  const faltas=[];for(let i=1;i<Math.min(d,n+1);i++)if(!H[i])faltas.push(i);
+  let cel='';for(let i=1;i<=n;i++){const m=C.mov[i]||{},nm=Object.values(m).filter(Boolean).length,cls=H[i]?"ok":nm?"medio":(i<d?"falta":"");cel+='<span class="'+cls+(i===d?' hoy':'')+'" title="Día '+i+'">'+(H[i]?"✓":i)+'</span>';}
+  let h='<b>📓 Mi cuaderno · '+VN[C.v]+'</b><p class="nota">'+(terminado?'Terminaste los '+n+' días de esta veintena':'Día <b>'+d+' de '+n+'</b> de tu veintena')+' · '+nh+' de '+n+' hechos'+(faltas.length&&!terminado?' · '+faltas.length+' sin marcar':'')+'</p>'+
+   '<div class="cq-cel" style="grid-template-columns:repeat('+(n===5?5:10)+',1fr)">'+cel+'</div>';
+  if(!terminado){const m=C.mov[d]||{};
+   h+='<div class="cq-tramo"><b>'+esc(P.tit)+'</b><p style="margin:.3em 0">'+esc(P.txt)+'</p>'+(dd===n&&P.cierre?'<p style="margin:.3em 0"><b>Cierre:</b> '+esc(may(P.cierre))+'</p>':'')+'</div>'+
+    (C.v===18?'':'<p class="nota" style="margin:8px 0 0">Los cuatro movimientos de hoy:</p><div class="cq-mov">'+MOV.map(([k,t,s])=>'<label><input type="checkbox" data-mov="'+k+'"'+(m[k]?' checked':'')+'><span><b>'+t+'</b><small>'+s+'</small></span></label>').join("")+'</div>')+
+    '<div class="cq-bt"><button class="b'+(H[d]?' p':'')+'" id="cq-ok">'+(H[d]?'✓ Hecho hoy':'✓ Lo hice hoy')+'</button></div>'+
+    '<label class="nota" for="cq-nota">📝 Mi bitácora de hoy: qué hice</label><textarea id="cq-nota" placeholder="Qué hiciste hoy de la práctica…">'+esc(C.notas[J])+'</textarea>'+
+    '<label class="nota" for="cq-obs">👁️ Observaciones: qué noté, qué se movió, sueños, señales</label><textarea id="cq-obs" placeholder="Lo que observaste…">'+esc(C.obs[J])+'</textarea>';}
+  else{h+='<div class="cq-tramo"><b>La página de '+VN[C.v]+'</b><p style="margin:.3em 0">'+esc(P.cuad||"Escribe una página: qué te dejó esta veintena.")+'</p></div><textarea id="cq-pag" placeholder="Mi página de esta veintena…">'+esc(C.pagina)+'</textarea>';}
+  h+='<div class="cq-bt">'+(terminado||nh>=n?'<button class="b p" id="cq-sig">Pasar a '+VN[(C.v+1)%19]+' ›</button>':'')+'<button class="b" id="cq-rep">↺ Repetir la veintena</button><button class="b" id="cq-otra">Elegir otra</button></div>'+
+   (faltas.length>=3&&!terminado?'<p class="nota">El libro pide hacer los veinte días completos. Si se te fueron varios, puedes repetir la veintena desde el día 1.</p>':'')+
+   anio()+bitacora()+misNotas();
+  caja.innerHTML=h;
+  const q=id=>caja.querySelector("#"+id);
+  if(q("cq-ok"))q("cq-ok").onclick=()=>{if(H[d])delete H[d];else H[d]=1;guarda();try{navigator.vibrate&&navigator.vibrate(8);}catch(e){}pinta();};
+  caja.querySelectorAll("input[data-mov]").forEach(x=>x.onchange=()=>{const m=C.mov[d]=C.mov[d]||{};m[x.dataset.mov]=x.checked;
+   if(MOV.every(([k])=>m[k]))H[d]=1;guarda();pinta();});
+  if(q("cq-nota"))q("cq-nota").addEventListener("input",e=>{C.notas[J]=e.target.value;guarda();});
+  if(q("cq-obs"))q("cq-obs").addEventListener("input",e=>{C.obs[J]=e.target.value;guarda();});
+  if(q("cq-pag"))q("cq-pag").addEventListener("input",e=>{C.pagina=e.target.value;guarda();});
+  if(q("cq-sig"))q("cq-sig").onclick=()=>empieza((C.v+1)%19,false);
+  q("cq-rep").onclick=()=>{document.getElementById("cq-dlg-v").textContent=VN[C.v];document.getElementById("cq-dlg").hidden=false;};
+  q("cq-otra").onclick=()=>{cierraVuelta();C.ini=null;guarda();pinta();};
+  enlaza();}
+ function enlaza(){const q=id=>caja.querySelector("#"+id);
+  if(q("cq-limpia"))q("cq-limpia").onclick=()=>{const b=q("cq-limpia");if(!b.dataset.seguro){b.dataset.seguro=1;b.textContent="¿Seguro? Tus notas de esta veintena pasan a «Mis notas». Toca otra vez";return;}archiva();guarda();pinta();};
+  if(q("cq-dl"))q("cq-dl").onclick=()=>{let t="Mi cuaderno · Tonalli\n\n";
+   const js=[...new Set(Object.keys(C.notas).concat(Object.keys(C.obs)))].sort((a,b)=>a-b);
+   js.forEach(j=>{if((C.notas[j]||"").trim()||(C.obs[j]||"").trim())t+=fch(j)+"\n"+(C.notas[j]?"Hice: "+C.notas[j]+"\n":"")+(C.obs[j]?"Observé: "+C.obs[j]+"\n":"")+"\n";});
+   C.archivo.slice().reverse().forEach(x=>{t+="=== "+VN[x.v]+" (del "+fcorta(x.ini)+" al "+fcorta(x.fin)+" "+fromJ(x.fin).y+") ===\n";
+    Object.keys(Object.assign({},x.notas,x.obs)).sort((a,b)=>a-b).forEach(j=>{t+=fch(j)+"\n"+((x.notas||{})[j]?"Hice: "+x.notas[j]+"\n":"")+((x.obs||{})[j]?"Observé: "+x.obs[j]+"\n":"")+"\n";});
+    if(x.pagina)t+="Mi página:\n"+x.pagina+"\n\n";});
+   C.hist.slice().reverse().forEach(x=>{if(x.pagina)t+="Página de "+VN[x.v]+":\n"+x.pagina+"\n\n";});
+   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/plain"}));a.download="mi-cuaderno-tonalli.txt";document.body.appendChild(a);a.click();a.remove();};}
+ const dlg=document.getElementById("cq-dlg"),cierra=()=>{dlg.hidden=true;};
+ document.getElementById("cq-dlg-no").onclick=cierra;dlg.addEventListener("click",e=>{if(e.target===dlg)cierra();});
+ document.getElementById("cq-dlg-si").onclick=()=>{cierra();empieza(C.v,false);};
+ document.getElementById("cq-dlg-limpia").onclick=()=>{cierra();empieza(C.v,true);};
+ pinta();
+ const p0=typeof PINTA==="object"?PINTA.cuaderno:null;if(typeof PINTA==="object")PINTA.cuaderno=function(){if(p0)p0.apply(this,arguments);pinta();};
+})();
+</script>
+<style>
+/* 10 dic 2026 (Hugo): en la app, «El año» igual que en el sitio: los días pegados al selector y la información del día abajo, sin hoja encima. */
+html.en-app:not(.hoja-ab) #y-dia{display:block!important;position:static!important;max-height:none!important;overflow:visible!important;box-shadow:none!important;border-radius:0!important;animation:none!important;padding:6px 0 0!important;background:transparent!important;z-index:auto!important}
+html.en-app:not(.hoja-ab) #y-dia::before,html.en-app:not(.hoja-ab) #y-dia .cerrar-hoja{display:none!important}
+</style>
+<script>
+(function(){try{window.irDiaHoja=irDia;irDia=function(){const d=document.getElementById("y-dia");if(!d)return;try{navigator.vibrate&&navigator.vibrate(8);}catch(e){}
+ document.documentElement.classList.remove("hoja-ab");setTimeout(()=>d.scrollIntoView({behavior:"smooth",block:"start"}),40);};}catch(e){}})();
+</script>
+<style>
+/* ===== 10 dic 2026 (Hugo): Hoy más corto y Reloj con el reloj vivo arriba ===== */
+#hoy-cielo{margin:10px 0 2px;font:15px/1.45 Literata,Georgia,serif;color:#4a5a78;text-align:center}
+body.noche #hoy-cielo{color:#a9bfe0}#hoy-cielo a{color:#2f5d8a;font-weight:600}body.noche #hoy-cielo a{color:#9cc2ea}
+#lectura .lect-cielo{display:none}
+#t-empieza #fuego-hoy .fa-cielo{display:none}
+html.en-app #t-empieza .no-app{display:none!important}
+#t-empieza #v-dial,#t-empieza .medallon,#t-empieza .nm{cursor:pointer}
+#rj-vivo{text-align:center;margin:4px 0 14px}
+#rj-vivo #rjv-dial{max-width:380px;margin:0 auto}
+#rj-vivo #rjv-dial svg{width:100%;height:auto;display:block}
+#rjv-nom{font:700 22px/1.25 Literata,Georgia,serif;margin:4px 0 2px}
+#rjv-hora{font:600 14px/1.4 Nunito,system-ui,sans-serif;color:var(--gris)}
+#rjv-falta{font:700 40px/1.1 Nunito,system-ui,sans-serif;margin:8px 0 0;font-variant-numeric:tabular-nums}
+#rjv-barra{height:8px;border-radius:4px;background:rgba(150,130,100,.25);max-width:340px;margin:6px auto 0;overflow:hidden}#rjv-barra i{display:block;height:100%;background:#b8742a}
+#rj-vivo .q{margin:12px 0 0;font:14px Nunito,system-ui,sans-serif;color:var(--gris)}
+#rj-vivo .q select{font-size:15px;padding:4px 6px;border-radius:8px;margin:2px}
+</style>
+<script>
+(function(){
+ const $=id=>document.getElementById(id),hoy=$("t-empieza"),rel=$("t-reloj");if(!hoy||!rel)return;
+ const hoyD=()=>{const t=new Date();return jdn(t.getFullYear(),t.getMonth()+1,t.getDate());};
+ /* --- Hoy: el orden y el cielo en la tarjeta --- */
+ const ahora=hoy.querySelector(".ahora"),sel=$("v-lugar")?$("v-lugar").closest(".q"):null;
+ const cielo=document.createElement("div");cielo.id="hoy-cielo";cielo.setAttribute("data-sin-glifo","1");
+ if(sel)sel.replaceWith(cielo);else if(ahora)ahora.appendChild(cielo);
+ function pintaCielo(){try{const J=hoyD(),ct=cieloTxt(J,false);cielo.innerHTML=ct?'🌌 <b>En el cielo:</b> '+ct+'<span class="vc-sep"> · </span><a href="#" class="ver-cancha" data-j="'+J+'">verlo desde la cancha ›</a>':"";}catch(e){}}
+ pintaCielo();setInterval(pintaCielo,60000);
+ function ordena(){const vc=$("v-codx"),lec=$("lectura"),tt=$("tu-tonalli"),fu=$("fuego-hoy");if(!vc)return;
+  if(lec&&vc.previousElementSibling!==lec)lec.after(vc);if(tt&&vc.nextElementSibling!==tt)vc.after(tt);if(fu&&tt&&tt.nextElementSibling!==fu)tt.after(fu);}
+ ordena();[300,1000,2500].forEach(ms=>setTimeout(ordena,ms));
+ {const pe=PINTA.empieza;PINTA.empieza=function(){if(pe)pe.apply(this,arguments);ordena();};}
+ /* en la app, de «Escribe una fecha» sólo queda buscar el día (① y ②) */
+ const h2=[...hoy.querySelectorAll("h2.o")].find(h=>/③/.test(h.textContent));
+ if(h2){let e=h2;while(e){e.classList.add("no-app");e=e.nextElementSibling;}}
+ /* tocar el reloj lleva a Reloj; tocar el día lleva a ese día en «El año» */
+ if(ahora)ahora.addEventListener("click",ev=>{if(ev.target.closest("a,select,button"))return;
+  if(ev.target.closest("#v-dial")){ir("reloj");if(document.documentElement.classList.contains("en-app"))setTimeout(()=>{const d=$("al-dlg");if(d){$("al-h").value=($("desp-h")||{}).value||"07:00";d.hidden=false;}},250);return;}
+  if(ev.target.closest(".medallon,.nm,#v-glo")){const J=hoyD();try{S.yY=fromJ(J).y;S.ySel=J;}catch(e){}ir("anio");setTimeout(()=>{try{diaInfo(J);document.querySelectorAll("#y-dia details").forEach(d=>d.open=true);(document.documentElement.classList.contains("en-app")&&window.irDiaHoja?window.irDiaHoja:irDia)();}catch(e){}},120);}});
+ /* --- Reloj: el reloj vivo arriba, la alarma, los cuadrantes y abajo para moverle --- */
+ const h3=rel.querySelector("h3"),viv=document.createElement("div");viv.id="rj-vivo";
+ viv.innerHTML='<div id="rjv-dial"></div><div id="rjv-nom"></div><div id="rjv-hora"></div><div id="rjv-falta"></div><div class="nota">para la siguiente hora del reloj de los rumbos</div><div id="rjv-barra"><i></i></div>';
+ h3.after(viv);if(sel)viv.appendChild(sel);
+ const des=$("despertador");if(des)viv.after(des);
+ const cu=$("rj-cu");if(cu)(des||viv).after(cu);
+ function manecillas(svg,fr){const C=170,[mx,my]=pol(C,C,64,fr*360),d=new Date(),sg=(d.getSeconds()+d.getMilliseconds()/1000)/60,[sx,sy]=pol(C,C,72,sg*360);
+  let ticks="";for(let k=0;k<20;k++){const [a,b]=pol(C,C,73,k*18),[c,e]=pol(C,C,66,k*18);ticks+='<line x1="'+a.toFixed(1)+'" y1="'+b.toFixed(1)+'" x2="'+c.toFixed(1)+'" y2="'+e.toFixed(1)+'" style="stroke:var(--gris)" stroke-width="1"/>';}
+  const hands=ticks+'<line x1="'+C+'" y1="'+C+'" x2="'+mx.toFixed(1)+'" y2="'+my.toFixed(1)+'" stroke="#b8742a" stroke-width="5" stroke-linecap="round"/>'+
+   '<line x1="'+C+'" y1="'+C+'" x2="'+sx.toFixed(1)+'" y2="'+sy.toFixed(1)+'" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><circle cx="'+C+'" cy="'+C+'" r="5" fill="#c0392b"/>';
+  const i=svg.indexOf('<circle cx="170" cy="170" r="74"');if(i<0)return svg.replace("</svg>",hands+"</svg>");
+  const j=svg.indexOf("/>",i)+2;return svg.slice(0,j)+hands+"</svg>";}
+ function vivoRj(){if(rel.hidden)return;try{const {J,t}=ahoraJt(V.lon),E=esfera(J,t,V.lat,true),h=E.h,seg=E.seg,ttt=h.tt,g=seg.find(z=>ttt>=z.a&&ttt<z.b)||seg[0],fr=(ttt-g.a)/(g.b-g.a),falta=Math.max(0,(g.b-ttt)*3600);
+  $("rjv-dial").innerHTML=manecillas(E.svg,fr);
+  $("rjv-nom").innerHTML="Hora "+(h.i+1)+" de 20 · "+h.num+" "+SIG[h.s]+" "+EMO[h.s];
+  $("rjv-hora").textContent=RUMBOS[h.q].r+" ("+RUMBOS[h.q].d+") · "+hhmm(t)+" hora solar en "+V.lugar;
+  $("rjv-falta").textContent=Math.floor(falta/60)+":"+String(Math.floor(falta%60)).padStart(2,"0");
+  $("rjv-barra").firstChild.style.width=(fr*100).toFixed(1)+"%";}catch(e){}}
+ setInterval(vivoRj,1000);
+ const p0=PINTA.reloj;PINTA.reloj=function(){if(p0)p0.apply(this,arguments);vivoRj();};
+ ["v-lugar","v-corte"].forEach(id=>{const e=$(id);if(e)e.addEventListener("change",()=>setTimeout(vivoRj,50));});
+})();
+</script>
+<style>
+.hoy-frase .hf{margin:10px 0 0;font:italic 400 17px/1.45 Literata,Georgia,serif}
+.hoy-frase .hf-t{display:block;font:700 13px/1.3 Nunito,system-ui,sans-serif;font-style:normal;color:#c98f1a;margin-bottom:2px;text-decoration:none}
+</style>
+<script>
+/* «Tu día en nuestros libros» en «Hoy»: sólo una frase emblemática del día, de los libros (10 dic 2026, Hugo).
+   La frase es la del signo del día en «El lugar donde uno se vuelve divino»; la lectura completa queda en «El año». */
+(function(){const $=id=>document.getElementById(id);
+ function compacta(){const vc=$("v-codx");if(!vc)return;const c=vc.querySelector(".codx[data-j]");if(!c)return;
+  const J=+c.dataset.j,o=dia(J),G=(LIBRO.signo||[])[o.s],e=t=>String(t||"").replace(/[<>&]/g,x=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[x]));
+  const una=t=>{t=String(t||"").trim();return ((t.match(/^[^.!?…]+[.!?…]+[»”]?/)||[t])[0]).trim();};
+  /* breve: una sola idea, de unas quince palabras; si es más larga, se corta en la última pausa (coma, punto y coma, dos puntos) */
+  const breve=t=>{t=una(t);const cita=/^«/.test(t);let u=t.replace(/^«|»$/g,"");if(u.length>95){const c=u.slice(0,95),k=Math.max(c.lastIndexOf(", "),c.lastIndexOf("; "),c.lastIndexOf(": "));u=(k>35?c.slice(0,k):c.slice(0,c.lastIndexOf(" ")))+"…";}return cita?"«"+u+"»":u;};
+  const fila=(ico,tit,txt)=>txt?'<p class="hf"><a href="#" class="hf-t ir-dia" data-j="'+J+'">'+ico+' '+tit+' ›</a>'+e(txt)+'</p>':'';
+  let h='';
+  try{if(G)h+=fila(EMO[o.s],o.n+" "+SIG[o.s],breve(G.ens[0]));}catch(x){}
+  try{if(o.fuego)h+=fila("🔥","Día "+(o.w+1)+" de la trecena del Fuego Nuevo","El año se ata y se enciende el fuego nuevo.");
+   else if(o.x>=360){const M=LIBRO.nem;h+=fila("⏳","Nemontemi "+(o.x-359)+" de 5",breve("«"+M.consejo+"»"));}
+   else{const V=LIBRO.vein[o.v];h+=fila("🗓️",(o.dv===0?"Asiento":"Lugar "+o.dv)+" de "+V.n,breve("«"+V.consejo+"»"));}}catch(x){}
+  try{const g=mod(o.D+8,9)+1,N=LIBRO.noches[g-1];h+=fila("🌙","Noche de "+N.senor,breve(may1(N.consejo)+"."));}catch(x){}
+  try{const K=katunes(fromJ(J).y),KT=LECT.kat[K.k20];if(KT)h+=fila("🪶","Katún "+K.k20+" Ajaw",breve(KT.augurio));}catch(x){}
+  vc.innerHTML='<div class="codx hoy-frase"><b>📜 Tu día en nuestros libros</b>'+h+'</div>';}
+ function may1(t){t=String(t||"");return t.charAt(0).toUpperCase()+t.slice(1);}
+ const v0=vivo;vivo=function(){v0();try{compacta();}catch(e){}};try{compacta();}catch(e){}
+ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a.ir-dia");if(!a)return;e.preventDefault();const J=+a.dataset.j;
+  try{S.yY=fromJ(J).y;S.ySel=J;}catch(x){}ir("anio");setTimeout(()=>{try{diaInfo(J);document.querySelectorAll("#y-dia details").forEach(d=>d.open=true);(document.documentElement.classList.contains("en-app")&&window.irDiaHoja?window.irDiaHoja:irDia)();}catch(x){}},120);});
+})();
+</script>
+<style>
+.comp-sec{all:unset;position:absolute;top:10px;right:10px;z-index:3;cursor:pointer;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(241,227,200,.9);color:#5b4f44;font:700 16px system-ui;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+body.noche .comp-sec{background:#2e3d55;color:var(--tinta)}
+.comp-sec:active{transform:scale(.92)}
+#t-empieza .ahora,#t-empieza #lectura,#t-empieza #v-codx .codx,#t-empieza #tu-tonalli,#t-empieza #fuego-hoy{position:relative}
+</style>
+<script>
+/* Compartir las secciones de «Hoy» tal como se ven, como imagen (10 dic 2026, Hugo). html2canvas (MIT) en lib/. */
+(function(){const $=id=>document.getElementById(id);let carga=null;
+ const lib=()=>window.html2canvas?Promise.resolve(window.html2canvas):(carga=carga||new Promise((ok,mal)=>{const s=document.createElement("script");s.src="lib/html2canvas.min.js";s.onload=()=>ok(window.html2canvas);s.onerror=mal;document.head.appendChild(s);}));
+ const SEL=[".ahora","#lectura","#v-codx .codx","#tu-tonalli","#fuego-hoy"];
+ function botones(){SEL.forEach(q=>{const e=document.querySelector("#t-empieza "+q);if(e&&!e.querySelector(":scope > .comp-sec")){const b=document.createElement("button");b.className="comp-sec";b.type="button";b.title="Compartir como imagen";b.setAttribute("aria-label","Compartir esta sección como imagen");b.textContent="↗";e.appendChild(b);}});}
+ async function comparte(el,btn){btn.textContent="…";try{const h2c=await lib();const fondo=getComputedStyle(document.body).backgroundColor;
+   const cv=await h2c(el,{backgroundColor:fondo,scale:Math.min(3,Math.max(2,window.devicePixelRatio||2)),useCORS:true,logging:false,
+    ignoreElements:n=>n.classList&&(n.classList.contains("comp-sec")||n.classList.contains("lect-bt")||n.classList.contains("lect-mas")||n.classList.contains("lect-nota")||n.tagName==="TEXTAREA"),
+    onclone:(doc,c)=>{c.style.margin="0";c.querySelectorAll("a.hf-t").forEach(a=>{const sp=doc.createElement("span");sp.className="hf-t";sp.textContent=a.textContent.replace(/ ›$/,"");a.replaceWith(sp);});c.querySelectorAll("a,.vc-sep").forEach(a=>a.remove());c.querySelectorAll(".hoy-frase .nota").forEach(n=>n.remove());c.querySelectorAll(".nota").forEach(n=>{n.innerHTML=n.innerHTML.replace(/(\s*·\s*)+$/,"");});const p=doc.createElement("div");p.textContent="Tonalli · La cuenta de los días · corazondeobsidiana.github.io/Calculadoras";
+     p.style.cssText="margin-top:12px;padding-top:8px;border-top:1px dashed rgba(150,130,100,.5);font:600 12px Nunito,system-ui,sans-serif;opacity:.75;text-align:center";c.appendChild(p);}});
+   cv.toBlob(bl=>{const f=new File([bl],"tonalli-hoy.png",{type:"image/png"});
+    if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:"Tonalli · La cuenta de los días: https://corazondeobsidiana.github.io/Calculadoras/"}).catch(()=>{});
+    else{const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=f.name;document.body.appendChild(a);a.click();a.remove();}btn.textContent="↗";},"image/png");}
+  catch(e){btn.textContent="↗";}}
+ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".comp-sec");if(b){e.preventDefault();e.stopPropagation();comparte(b.parentElement,b);return;}
+  const lc=e.target.closest&&e.target.closest("#lc-comp");if(lc){e.preventDefault();e.stopImmediatePropagation();comparte($("lectura"),lc);}},true);
+ botones();setInterval(botones,1500);
+})();
+</script>
+<style>
+/* 10 dic 2026 (Hugo): «La lectura de hoy» así de poco, también en la app: el día y su consejo. Lo practicado y las notas van en «Cuaderno». */
+#lectura>:not(b):not(.lect-cab):not(.lect-cons):not(.comp-sec){display:none!important}
+#lectura .lect-cons .lect-preg,#lectura .lect-cons br{display:none!important}
+</style>
+<style>#al-dlg[hidden]{display:none!important}#al-dlg .al-caja{background:#fffaf0!important;color:#1f1a16!important}</style>
+<div id="al-dlg" hidden role="dialog" aria-modal="true" aria-label="Poner la alarma" style="position:fixed;inset:0;z-index:9997;background:rgba(10,8,6,.55);display:flex;align-items:center;justify-content:center;padding:18px">
+<div class="al-caja" style="border-radius:18px;max-width:400px;width:100%;padding:18px;box-shadow:0 10px 40px #0006;font:15px/1.45 Nunito,system-ui,sans-serif">
+<b style="font-size:18px">⏰ ¿Pones tu despertador?</b>
+<p style="margin:.5em 0">Cada día, a esta hora, te avisa con sonido y te abre la tarjeta del día con su consejo.</p>
+<input type="time" id="al-h" value="07:00" style="font-size:22px;padding:8px 12px;border-radius:12px;border:1px solid #d9c9a8;width:100%;box-sizing:border-box">
+<p style="font-size:12.5px;color:#6b5d4f;margin:.6em 0">Esta app no puede sonar sola con la app cerrada, por eso la alarma la pone el calendario de tu teléfono: suena con el aviso del calendario. Si al tocar el aviso se abre primero el evento, toca su liga.</p>
+<div style="display:flex;flex-direction:column;gap:8px;margin-top:10px"><button class="b p" id="al-si">Agregar a mi calendario</button><button class="b" id="al-no">Ahora no</button></div></div></div>
+<script>
+(function(){const $=id=>document.getElementById(id),d=$("al-dlg");if(!d)return;const c=()=>{d.hidden=true;};
+ $("al-no").onclick=c;d.addEventListener("click",e=>{if(e.target===d)c();});
+ $("al-si").onclick=()=>{const h=$("desp-h"),b=$("desp-ok");if(h&&b){h.value=$("al-h").value||"07:00";b.click();}c();};})();
+</script>
+<style>
+html.en-app .solo-web{display:none!important}
+#pq{max-width:640px;margin:0 auto}
+#pq .pq-niv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}#pq .pq-jue{grid-template-columns:1fr 1fr}#pq .bdop{background:#fffaf0;border-radius:10px;padding:4px 8px;display:inline-block}
+#pq .pq-niv button{all:unset;cursor:pointer;text-align:center;padding:14px 6px;border-radius:14px;border:2px solid var(--linea);font:700 15px Nunito,system-ui,sans-serif}
+#pq .pq-niv button small{display:block;font-weight:400;font-size:12px;color:var(--gris)}
+#pq .pq-niv button.on{border-color:#c98f1a;background:rgba(242,193,78,.12)}
+#pq .pq-cab{display:flex;justify-content:space-between;font:700 14px Nunito,system-ui,sans-serif;margin:6px 2px}
+#pq .pq-t{height:8px;border-radius:4px;background:rgba(150,130,100,.25);overflow:hidden;margin:4px 0 12px}#pq .pq-t i{display:block;height:100%;background:#c98f1a;transition:width .2s linear}
+#pq .pq-preg{text-align:center;padding:16px 12px;border-radius:18px;background:rgba(242,193,78,.08);border:1px solid var(--linea)}
+#pq .pq-preg .d{display:flex;align-items:center;justify-content:center;gap:10px;font:700 26px/1.2 Literata,Georgia,serif;margin:6px 0}
+#pq .pq-preg .d img{height:52px}
+#pq .pq-preg .k{font:700 18px Nunito,system-ui,sans-serif;color:#c98f1a}
+#pq .pq-ops{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+#pq .pq-ops button{all:unset;cursor:pointer;border-radius:16px;padding:12px 8px;color:#fff;font:700 17px/1.2 Nunito,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:92px;justify-content:center;box-shadow:0 3px 0 rgba(0,0,0,.25);text-align:center}
+#pq .pq-ops button img{height:42px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35));background:#fffaf0;border-radius:50%;padding:3px}
+#pq .pq-ops button .f{font-size:14px;opacity:.9}
+#pq .pq-ops button:nth-child(1){background:#c0392b}#pq .pq-ops button:nth-child(2){background:#2f6f9f}#pq .pq-ops button:nth-child(3){background:#c98f1a}#pq .pq-ops button:nth-child(4){background:#2f7a4f}
+#pq .pq-ops button.mal{opacity:.35}#pq .pq-ops button.bien{outline:4px solid #fff;box-shadow:0 0 0 7px #2f7a4f}
+#pq .pq-ex{border-left:4px solid #c98f1a;padding:8px 12px;border-radius:8px;background:rgba(242,193,78,.08);font:15px/1.5 Literata,Georgia,serif;margin:8px 0}
+#pq .pq-ex b{font-family:Nunito,system-ui,sans-serif}
+#pq .pq-fin{text-align:center;padding:14px}#pq .pq-fin .gr{font:800 44px Nunito,system-ui,sans-serif;color:#c98f1a}
+#pq .pq-bt{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+</style>
+<script>
+/* ===== Prácticas (10 dic 2026, Hugo): juegos de preguntas para agilizar la mente con la cuenta (al estilo de Kahoot).
+   Cuatro juegos: contar días (¿cómo se llama el día que viene en tantos días o el que pasó?), barras y puntos (los números
+   con punto = 1, barra = 5, concha = 0 y posiciones de veinte), los signos (reconocer el glifo y el orden de la rueda) y
+   asociaciones (qué quiere decir cada signo, a qué rumbo mira, el sentido de cada veintena). Si se falla, se explica. ===== */
+(function(){const C=document.getElementById("pq");if(!C)return;
+ const JUEGOS=[["dias","🗓️ Contar días","¿Qué día será en tantos días?"],["num","⦁ Barras y puntos","Los números con punto, barra, concha y posiciones"],["sig","🌀 Los signos","Reconoce los 20 signos y su orden"],["asoc","🔗 Asociaciones","Significados, rumbos y veintenas"]];
+ const NIV={dias:[["Fácil","1 a 13 días",1,13],["Medio","14 a 60 días",14,60],["Difícil","61 a 400 días",61,400]],
+  num:[["Fácil","0 a 19",0,19],["Medio","20 a 399",20,399],["Difícil","400 a 7 999",400,7999]],
+  sig:[["Fácil","¿cuál es este signo?"],["Medio","¿cuál sigue?"],["Difícil","¿cuál va tantos lugares después?"]],
+  asoc:[["Fácil","qué quiere decir"],["Medio","a qué rumbo mira"],["Difícil","el sentido de la veintena"]]};
+ const RONDA=10,SEG=20,m=(a,b)=>((a%b)+b)%b,rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),mez=a=>a.sort(()=>Math.random()-.5);
+ const hoyD=()=>{const t=new Date();return jdn(t.getFullYear(),t.getMonth()+1,t.getDate());};
+ const gl=(s,h)=>'<img src="glifos/'+String(s).padStart(2,"0")+'.webp" alt="" style="height:'+(h||42)+'px">';
+ const nm=o=>o.n+" "+SIG[o.s];
+ const sig1=s=>LIBRO.sig[s][0].toLowerCase().replace(/, .*/,"");
+ const rumbo=s=>RUMBOS.find(r=>r.s.includes(s));
+ /* el número en barras y puntos, con sus posiciones de veinte (la de arriba vale más) */
+ const bdPos=(v,h)=>{const d=[];let r=v;do{d.unshift(r%20);r=Math.floor(r/20);}while(r>0);
+  return '<div style="display:inline-flex;flex-direction:column;align-items:center;gap:2px">'+d.map((x,i)=>'<div style="border-bottom:'+(i<d.length-1?'1px dashed rgba(150,130,100,.6)':'0')+';padding:2px 4px">'+bdSVG(x,h||40)+'</div>').join("")+'</div>';};
+ let juego="dias",niv=0,P=null;try{juego=localStorage.getItem("tonalliPqJuego")||"dias";niv=+(localStorage.getItem("tonalliPqNiv")||0);}catch(e){}
+ const clave=()=>"tonalliPqMejor_"+juego+"_"+niv,mejor=()=>{try{return +(localStorage.getItem(clave())||0);}catch(e){return 0;}};
+ function inicio(){const b=mejor();
+  C.innerHTML='<div class="pq-niv pq-jue">'+JUEGOS.map(([k,t,d])=>'<button data-j="'+k+'" class="'+(k===juego?'on':'')+'">'+t+'<small>'+d+'</small></button>').join("")+'</div>'+
+   '<div class="pq-niv">'+NIV[juego].map((n,i)=>'<button data-n="'+i+'" class="'+(i===niv?'on':'')+'">'+n[0]+'<small>'+n[1]+'</small></button>').join("")+'</div>'+
+   '<p class="nota" style="text-align:center">'+RONDA+' preguntas · '+SEG+' segundos cada una · más rápido, más puntos'+(b?' · tu mejor marca: <b>'+b+'</b>':'')+'</p>'+
+   '<div class="pq-bt"><button class="b p" id="pq-go" style="font-size:18px;padding:12px 28px">▶ Jugar</button></div>';
+  C.querySelectorAll("[data-j]").forEach(x=>x.onclick=()=>{juego=x.dataset.j;try{localStorage.setItem("tonalliPqJuego",juego);}catch(e){}inicio();});
+  C.querySelectorAll("[data-n]").forEach(x=>x.onclick=()=>{niv=+x.dataset.n;try{localStorage.setItem("tonalliPqNiv",niv);}catch(e){}inicio();});
+  C.querySelector("#pq-go").onclick=()=>{P={i:0,pts:0,ok:0,racha:0};preg();};}
+ /* ---- las preguntas de cada juego: {enun, ops:[{h,ok}], expl, bien} ---- */
+ function qDias(){const [,,a,b]=NIV.dias[niv],k=rnd(a,b),s=Math.random()<.65?1:-1,J0=hoyD()+rnd(-200,200),fecha=niv<2&&Math.random()<.3,J1=J0+s*k,d0=dia(J0),ok=dia(J1);
+  const cand=mez([[m(ok.n-2,13)+1,ok.s],[m(ok.n,13)+1,ok.s],[ok.n,m(ok.s+1,20)],[ok.n,m(ok.s-1,20)],[m(ok.n,13)+1,m(ok.s+1,20)],[m(ok.n+5,13)+1,m(ok.s+7,20)]]),ops=[[ok.n,ok.s]];
+  for(const c of cand){if(ops.length>=4)break;if(!ops.some(x=>x[0]===c[0]&&x[1]===c[1]))ops.push(c);}
+  const dir=s>0?"después":"antes",kn=k%13,ks=k%20,su=s>0?"+":"−";
+  let n1=d0.n+s*kn,pN=d0.n+" "+su+" "+kn+" = "+n1+(n1>13?"; pasa de 13, se le quitan 13: "+(n1-13):n1<1?"; queda bajo 1, se le suman 13: "+(n1+13):"");
+  let s1=d0.s+s*ks,pS=SIG[d0.s]+" es el lugar "+d0.s+" (Cipactli es el 0); "+d0.s+" "+su+" "+ks+" = "+s1+(s1>19?"; pasa de 19, se le quitan 20: "+(s1-20):s1<0?"; queda bajo 0, se le suman 20: "+(s1+20):"")+": "+SIG[ok.s];
+  return {enun:'<div class="nota" style="font-size:15px">'+(fecha?'Si el <b>'+fcorta(J0)+' '+fromJ(J0).y+'</b> es':'Si hoy es')+'</div><div class="d">'+gl(d0.s,52)+'<span>'+nm(d0)+'</span></div><div class="k">'+(fecha?'¿cómo se llama el <b>'+fcorta(J1)+' '+fromJ(J1).y+'</b>? ('+k+' días '+dir+')':'¿cómo se llama el día <b>'+k+' días '+dir+'</b>?')+'</div>',
+   ops:mez(ops.map(([n,s2])=>({h:gl(s2)+'<span>'+n+' '+SIG[s2]+'</span>',ok:n===ok.n&&s2===ok.s}))),bien:nm(ok),
+   expl:'<p><b>Cómo se cuenta:</b> el número y el signo caminan juntos, un paso por día; el número da la vuelta a los 13 y el signo a los 20.</p>'+(fecha?'<p>Del '+fcorta(J0)+' al '+fcorta(J1)+' hay <b>'+k+' días</b>.</p>':'')+
+    (k>=13?'<p>Quita primero las vueltas completas: '+k+' = '+Math.floor(k/13)+' × 13 + <b>'+kn+'</b> para el número; '+k+' = '+Math.floor(k/20)+' × 20 + <b>'+ks+'</b> para el signo.</p>':'')+'<p>El número: '+pN+'.</p><p>El signo: '+pS+'.</p><p>Juntos: <b>'+nm(ok)+'</b>.</p>'};}
+ function qNum(){const [,,a,b]=NIV.num[niv],v=rnd(a,b),inv=Math.random()<.4;
+  const d=[];let r=v;do{d.unshift(r%20);r=Math.floor(r/20);}while(r>0);
+  const pes=d.map((x,i)=>Math.pow(20,d.length-1-i));
+  const cand=mez([v+1,v-1,v+5,v-5,v+20,v-20,v+15,v+400].filter(x=>x>=0&&x!==v&&(niv>0||x<20))).slice(0,3);
+  const expl='<p><b>Cómo se lee:</b> un punto vale 1, una barra vale 5 y la concha vale 0. Cada piso, de abajo hacia arriba, vale 20 veces más que el de abajo: 1, 20, 400.</p>'+
+   '<p>'+d.map((x,i)=>'Piso de '+pes[i]+': '+(x===0?'concha = 0':(Math.floor(x/5)?Math.floor(x/5)+' barra'+(Math.floor(x/5)>1?'s':'')+' ('+5*Math.floor(x/5)+')':'')+(x%5?(Math.floor(x/5)?' y ':'')+(x%5)+' punto'+(x%5>1?'s':'')+' ('+(x%5)+')':'')+' = '+x)+(pes[i]>1?' × '+pes[i]+' = '+x*pes[i]:'')).join('<br>')+'</p>'+
+   (d.length>1?'<p>Se suman los pisos: <b>'+v+'</b>.</p>':'<p><b>'+v+'</b>.</p>')+'<p class="nota">Así cuentan los números de puntos y barras en base veinte. En la cuenta larga de las estelas mayas el tercer piso vale 360, no 400, porque cuenta días.</p>';
+  if(!inv)return {enun:'<div class="k">¿Qué número es?</div><div class="d" style="margin:10px 0">'+bdPos(v,44)+'</div>',ops:mez([v,...cand].map(x=>({h:'<span style="font-size:26px">'+x+'</span>',ok:x===v}))),bien:String(v),expl};
+  return {enun:'<div class="k">¿Cómo se escribe el</div><div class="d" style="font-size:40px">'+v+'</div><div class="k">en puntos y barras?</div>',ops:mez([v,...cand].map(x=>({h:'<span class="bdop">'+bdPos(x,30)+'</span>',ok:x===v}))),bien:String(v),expl};}
+ function qSig(){const s=rnd(0,19);let ops,enun,bien,expl;
+  if(niv===0){const c=mez([...Array(20).keys()].filter(x=>x!==s)).slice(0,3);enun='<div class="k">¿Cómo se llama este signo?</div><div class="d">'+gl(s,90)+'</div>';
+   ops=mez([s,...c].map(x=>({h:'<span>'+SIG[x]+'</span><span class="f">'+sig1(x)+'</span>',ok:x===s})));bien=SIG[s];
+   expl='<p>Es <b>'+SIG[s]+'</b>, «'+sig1(s)+'», el signo '+s+' de la rueda contando desde Cipactli = 0.</p>';}
+  else{const k=niv===1?(Math.random()<.5?1:-1):(Math.random()<.5?1:-1)*rnd(2,9),t=m(s+k,20),c=mez([m(t+1,20),m(t-1,20),m(s-k,20),m(t+2,20)].filter((x,i,a)=>x!==t&&a.indexOf(x)===i)).slice(0,3);
+   enun='<div class="d">'+gl(s,60)+'<span>'+SIG[s]+'</span></div><div class="k">'+(niv===1?(k>0?'¿qué signo sigue?':'¿qué signo va antes?'):'¿qué signo va '+Math.abs(k)+' lugares '+(k>0?'después':'antes')+'?')+'</div>';
+   ops=mez([t,...c].map(x=>({h:gl(x)+'<span>'+SIG[x]+'</span>',ok:x===t})));bien=SIG[t];
+   expl='<p>La rueda va: '+[...Array(20).keys()].map(x=>(x===s||x===t)?'<b>'+SIG[x]+'</b>':SIG[x]).join(' · ')+', y después de Xóchitl vuelve Cipactli.</p><p>'+SIG[s]+' es el '+s+'; '+s+(k>0?' + ':' − ')+Math.abs(k)+' = '+(s+k)+((s+k)>19?', menos 20: '+(s+k-20):(s+k)<0?', más 20: '+(s+k+20):'')+': <b>'+SIG[t]+'</b>.</p>';}
+  return {enun,ops,bien,expl};}
+ function qAsoc(){if(niv===0){const s=rnd(0,19),c=mez([...Array(20).keys()].filter(x=>x!==s)).slice(0,3),al=Math.random()<.5;
+   if(al)return {enun:'<div class="d">'+gl(s,60)+'<span>'+SIG[s]+'</span></div><div class="k">¿qué quiere decir?</div>',ops:mez([s,...c].map(x=>({h:'<span>'+LIBRO.sig[x][0]+'</span>',ok:x===s}))),bien:LIBRO.sig[s][0],
+    expl:'<p><b>'+SIG[s]+'</b> quiere decir «'+LIBRO.sig[s][0].toLowerCase()+'»; en maya es '+LIBRO.sig[s][1]+'. Su elemento: '+LIBRO.sig[s][2].toLowerCase()+'.</p>'};
+   return {enun:'<div class="k">¿Qué signo es «'+LIBRO.sig[s][0].toLowerCase()+'»?</div>',ops:mez([s,...c].map(x=>({h:gl(x)+'<span>'+SIG[x]+'</span>',ok:x===s}))),bien:SIG[s],
+    expl:'<p>«'+LIBRO.sig[s][0]+'» es <b>'+SIG[s]+'</b>, el signo '+s+' de la rueda.</p>'};}
+  if(niv===1){const s=rnd(0,19),R=rumbo(s);
+   return {enun:'<div class="d">'+gl(s,60)+'<span>'+SIG[s]+'</span></div><div class="k">¿a qué rumbo mira?</div>',ops:mez(RUMBOS.map(r=>({h:'<span>'+r.d[0].toUpperCase()+r.d.slice(1)+'</span><span class="f">'+r.r+'</span>',ok:r===R}))),bien:R.d,
+    expl:'<p>Los signos miran a los cuatro rumbos por turno: oriente, norte, poniente, sur, y otra vez oriente. Cipactli (0) mira al oriente, Ehécatl (1) al norte, Calli (2) al poniente, Cuetzpalin (3) al sur…</p><p>'+SIG[s]+' es el '+s+'; '+s+' entre 4 deja '+(s%4)+': <b>'+R.d+'</b> ('+R.r+'). Miran al '+R.d+': '+R.s.map(x=>SIG[x]).join(', ')+'.</p>'};}
+  const v=rnd(0,17),V=LIBRO.vein[v],c=mez([...Array(18).keys()].filter(x=>x!==v)).slice(0,3),al=Math.random()<.5;
+  if(al)return {enun:'<div class="d" style="font-size:24px">'+V.n+'</div><div class="k">¿cuál es su sentido?</div>',ops:mez([v,...c].map(x=>({h:'<span style="font-size:15px">'+LIBRO.vein[x].sentido+'</span>',ok:x===v}))),bien:V.sentido,
+   expl:'<p><b>'+V.n+'</b>, la veintena '+(v+1)+' del año: «'+V.sentido+'». '+V.intro+'</p>'};
+  return {enun:'<div class="k">¿Qué veintena es «'+V.sentido+'»?</div>',ops:mez([v,...c].map(x=>({h:'<span style="font-size:16px">'+LIBRO.vein[x].n+'</span>',ok:x===v}))),bien:V.n,
+   expl:'<p>«'+V.sentido+'» es <b>'+V.n+'</b>, la veintena '+(v+1)+' del año. '+V.intro+'</p>'};}
+ const GEN={dias:qDias,num:qNum,sig:qSig,asoc:qAsoc};
+ let reloj=null,t0=0;
+ function preg(){const q=P.q=GEN[juego]();
+  C.innerHTML='<div class="pq-cab"><span>Pregunta '+(P.i+1)+' de '+RONDA+'</span><span>'+P.pts+' puntos'+(P.racha>1?' · 🔥 '+P.racha:'')+'</span></div><div class="pq-t"><i style="width:100%"></i></div>'+
+   '<div class="pq-preg">'+q.enun+'</div><div class="pq-ops">'+q.ops.map((o,i)=>'<button data-i="'+i+'">'+o.h+'</button>').join("")+'</div><div id="pq-res"></div>';
+  C.querySelectorAll(".pq-ops button").forEach(b=>b.onclick=()=>responde(+b.dataset.i));
+  t0=performance.now();clearInterval(reloj);reloj=setInterval(()=>{const r=1-(performance.now()-t0)/(SEG*1000),i=C.querySelector(".pq-t i");if(i)i.style.width=Math.max(0,r*100)+"%";if(r<=0){clearInterval(reloj);responde(-1);}},200);
+  try{C.scrollIntoView({behavior:"smooth",block:"start"});}catch(e){}}
+ function responde(i){clearInterval(reloj);const q=P.q,bs=C.querySelectorAll(".pq-ops button");if(!bs.length||bs[0].disabled)return;
+  const t=(performance.now()-t0)/1000,ok=i>=0&&q.ops[i].ok;
+  bs.forEach((b,j)=>{b.disabled=true;b.classList.add(q.ops[j].ok?"bien":"mal");});
+  if(ok){P.ok++;P.racha++;P.pts+=Math.round(500+500*Math.max(0,1-t/SEG))+(P.racha>1?100*Math.min(5,P.racha-1):0);try{navigator.vibrate&&navigator.vibrate(15);}catch(e){}}else{P.racha=0;try{navigator.vibrate&&navigator.vibrate([40,40,40]);}catch(e){}}
+  C.querySelector("#pq-res").innerHTML=(ok?'<p style="text-align:center;font:800 22px Nunito,system-ui,sans-serif;color:#2f7a4f">¡Bien! '+q.bien+'</p><details><summary class="nota" style="cursor:pointer;text-align:center">Ver la explicación</summary><div class="pq-ex">'+q.expl+'</div></details>':
+   '<p style="text-align:center;font:800 20px Nunito,system-ui,sans-serif;color:#c0392b">'+(i<0?'Se acabó el tiempo':'No era esa')+' · era <b>'+q.bien+'</b></p><div class="pq-ex">'+q.expl+'</div>')+
+   '<div class="pq-bt"><button class="b p" id="pq-sig">'+(P.i+1<RONDA?'Siguiente ›':'Ver mi resultado')+'</button></div>';
+  C.querySelector("#pq-sig").onclick=()=>{P.i++;if(P.i<RONDA)preg();else fin();};}
+ function fin(){const b=mejor(),nuevo=P.pts>b;if(nuevo)try{localStorage.setItem(clave(),P.pts);}catch(e){}
+  const fr=P.ok===RONDA?"Cuentas como un tonalpouhqui.":P.ok>=7?"Ya llevas la cuenta.":P.ok>=4?"Vas bien: sigue practicando.":"Prueba el nivel fácil y lee las explicaciones: verás que sale.";
+  C.innerHTML='<div class="pq-fin"><div class="nota">'+JUEGOS.find(x=>x[0]===juego)[1]+' · '+NIV[juego][niv][0]+'</div><div class="gr">'+P.pts+'</div><div>puntos · '+P.ok+' de '+RONDA+' bien'+(nuevo?' · <b>¡tu mejor marca!</b>':'')+'</div><p>'+fr+'</p></div>'+
+   '<div class="pq-bt"><button class="b p" id="pq-otra">↺ Otra ronda</button><button class="b" id="pq-ini">Cambiar de juego o de nivel</button></div>';
+  C.querySelector("#pq-otra").onclick=()=>{P={i:0,pts:0,ok:0,racha:0};preg();};C.querySelector("#pq-ini").onclick=inicio;}
+ inicio();
+ const p0=PINTA.practicas;PINTA.practicas=function(){if(p0)p0.apply(this,arguments);if(!P||P.i>=RONDA)inicio();};
+})();
+/* En la app nada lleva a las hojas en PDF de los libros: la liga se quita y queda sólo la cita (10 dic 2026, Hugo). */
+(function(){if(!document.documentElement.classList.contains("en-app"))return;
+ const limpia=r=>{(r||document).querySelectorAll('a[href*="libros/"],a[href*="zenodo.25029756"]').forEach(a=>{if(a.closest(".solo-web"))return;const p=a.previousSibling;if(p&&p.nodeType===3)p.nodeValue=p.nodeValue.replace(/\s*·\s*$/,"");const n=a.nextSibling;if(n&&n.nodeType===3&&!p)n.nodeValue=n.nodeValue.replace(/^\s*·\s*/,"");a.remove();});};
+ limpia();new MutationObserver(ms=>{for(const m of ms)if(m.addedNodes.length){limpia();break;}}).observe(document.body,{childList:true,subtree:true});
+ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href*="libros/"]');if(a){e.preventDefault();e.stopImmediatePropagation();}},true);
+ addEventListener("message",e=>{if(e.data&&e.data.libro)e.stopImmediatePropagation();},true);
+})();
+</script>
+<style>html.en-app .apoyo{display:none!important}</style>
+<script>
+/* En la app: lo interactivo arriba y las explicaciones abajo (10 dic 2026, Hugo). En cada pestaña, las notas que la
+   explican al principio pasan al final. Hoy, Reloj y Piedra ya tienen su orden propio. */
+(function(){if(!document.documentElement.classList.contains("en-app"))return;
+ document.querySelectorAll("section[id^='t-']").forEach(sec=>{if(/^t-(empieza|reloj|piedra)$/.test(sec.id))return;
+  const ex=[];let e=sec.querySelector(":scope > h3");e=e?e.nextElementSibling:sec.firstElementChild;
+  while(e){if(e.tagName==="P"&&e.classList.contains("nota")&&!e.querySelector("button,input,select"))ex.push(e);else if(!(e.classList.contains("solo-app")&&e.querySelector("button")))break;e=e.nextElementSibling;}
+  if(!ex.length)return;const caja=document.createElement("div");caja.className="explica-abajo";caja.style.cssText="margin-top:18px;padding-top:10px;border-top:1px dashed rgba(150,130,100,.5)";
+  ex.forEach(x=>caja.appendChild(x));sec.appendChild(caja);});
+})();
+</script>
+<style>.hora-tel{font:13px/1.4 Nunito,system-ui,sans-serif;color:var(--gris);margin-top:2px;text-align:center}</style>
+<script>
+/* Debajo de la hora solar, la hora del teléfono y su huso horario (10 dic 2026, Hugo). */
+(function(){const $=id=>document.getElementById(id);
+ function txt(){const d=new Date(),h=d.toLocaleTimeString("es-MX",{hour:"numeric",minute:"2-digit"}),o=-d.getTimezoneOffset(),sg=o>=0?"+":"−",oh=Math.floor(Math.abs(o)/60),om=Math.abs(o)%60;
+  let zona="",nom="";try{zona=Intl.DateTimeFormat().resolvedOptions().timeZone||"";}catch(e){}
+  try{nom=(new Intl.DateTimeFormat("es-MX",{timeZoneName:"long"}).formatToParts(d).find(p=>p.type==="timeZoneName")||{}).value||"";}catch(e){}
+  return "📱 "+h+" en tu teléfono · "+(nom?nom+" ":"")+"(UTC"+sg+oh+(om?":"+String(om).padStart(2,"0"):"")+(zona?", "+zona.replace(/_/g," "):"")+")";}
+ function pon(ancla,id){const a=$(ancla);if(!a)return;let e=$(id);if(!e){e=document.createElement("div");e.id=id;e.className="hora-tel";e.innerHTML='<span></span> · <a href="#" class="ir-solar">saber más ›</a>';a.after(e);}e.firstChild.textContent=txt();}
+ /* la explicación, en Reloj: por qué la hora solar no es la del teléfono, con los números del lugar y del día */
+ const rel=$("t-reloj"),como=$("reloj-como");
+ if(rel){const d=document.createElement("details");d.className="codx";d.id="reloj-solar";d.style.margin="8px 0";
+  d.innerHTML='<summary><b>¿Por qué la hora solar no es la de mi teléfono?</b></summary><div id="rs-txt"></div><p class="nota">La hora solar se calcula para el lugar elegido en el reloj de arriba; las horas de los rumbos se cuentan con ella, porque las marcan el Sol y sus bordes (alba, mediodía, ocaso, medianoche).</p>';
+  if(como)como.after(d);else rel.appendChild(d);}
+ function solarTxt(){const e=$("rs-txt");if(!e)return;try{const d=new Date(),tel=d.getHours()+d.getMinutes()/60+d.getSeconds()/3600,o=-d.getTimezoneOffset()/60,mer=o*15,
+   sol=ahoraJt(V.lon).t,lonMin=(V.lon-mer)*4;let tot=(sol-tel)*60;if(tot>720)tot-=1440;if(tot<-720)tot+=1440;const eot=tot-lonMin,f=x=>Math.round(Math.abs(x));
+   e.innerHTML='<p>Tu teléfono marca la <b>hora del huso</b> (UTC'+(o>=0?'+':'−')+Math.abs(o)+'), que es la misma para todo el huso y se mide en el meridiano '+Math.abs(mer)+'° '+(mer<0?'oeste':'este')+'. El Sol, en cambio, pasa por cada lugar a su hora.</p>'+
+    '<p>1. <b>Por el lugar.</b> '+V.lugar+' está a '+Math.abs(V.lon).toFixed(1)+'° '+(V.lon<0?'oeste':'este')+': '+Math.abs(V.lon-mer).toFixed(1)+'° '+(V.lon<mer?'al oeste':'al este')+' de ese meridiano. Cada grado son 4 minutos, así que ahí el Sol va <b>'+f(lonMin)+' minutos '+(lonMin<0?'atrás':'adelante')+'</b> del teléfono.</p>'+
+    '<p>2. <b>Por la fecha.</b> La Tierra no va siempre a la misma velocidad en su órbita y su eje está inclinado; por eso el Sol se adelanta o se atrasa durante el año, hasta unos 16 minutos. A esto se le llama la <b>ecuación del tiempo</b>. Hoy el Sol va <b>'+f(eot)+' minutos '+(eot<0?'atrás':'adelante')+'</b>.</p>'+
+    '<p>Juntos: '+(lonMin<0?'−':'+')+' '+f(lonMin)+' '+(eot<0?'−':'+')+' '+f(eot)+' = <b>'+(tot<0?'−':'+')+' '+f(tot)+' minutos</b>. Por eso ahora el teléfono marca '+d.toLocaleTimeString("es-MX",{hour:"numeric",minute:"2-digit"})+' y en '+V.lugar+(/^1:/.test(hhmm(sol))?' es la ':' son las ')+'<b>'+hhmm(sol)+'</b> de hora solar.</p>';}catch(x){}}
+ document.addEventListener("click",ev=>{const a=ev.target.closest&&ev.target.closest("a.ir-solar");if(!a)return;ev.preventDefault();ir("reloj");
+  setTimeout(()=>{const d=$("reloj-solar");if(d){d.open=true;solarTxt();d.scrollIntoView({behavior:"smooth",block:"start"});}},200);});
+ function tick(){pon("v-hora","v-hora-tel");pon("rjv-hora","rjv-hora-tel");if($("reloj-solar")&&$("reloj-solar").open)solarTxt();}
+ tick();setInterval(tick,1000);})();
+</script>
+<style>#gc-dlg[hidden]{display:none!important}#gc-dlg .gc-caja{background:#fffaf0!important;color:#1f1a16!important}#gc-dlg ol{margin:.4em 0 .4em 1.2em;padding:0}#gc-dlg li{margin:.35em 0}
+#gc-url{font:13px/1.4 ui-monospace,monospace;word-break:break-all;background:#f1e3c8;border-radius:8px;padding:8px;margin:6px 0;color:#1f1a16}</style>
+<div id="gc-dlg" hidden role="dialog" aria-modal="true" aria-label="Agregar a Google Calendar" style="position:fixed;inset:0;z-index:9997;background:rgba(10,8,6,.55);display:flex;align-items:center;justify-content:center;padding:16px">
+<div class="gc-caja" style="border-radius:18px;max-width:430px;width:100%;max-height:88vh;overflow:auto;padding:18px;box-shadow:0 10px 40px #0006;font:15px/1.45 Nunito,system-ui,sans-serif">
+<b style="font-size:18px">📅 Google Calendar</b>
+<p style="margin:.5em 0">Google no deja suscribirse a un calendario desde el teléfono: la app no tiene esa opción. Se hace <b>una sola vez desde una computadora</b>, y después aparece solo en tu teléfono.</p>
+<ol><li>En una computadora, abre <b>calendar.google.com</b> con tu misma cuenta.</li>
+<li>A la izquierda, en «Otros calendarios», toca <b>+</b> → <b>Desde URL</b>.</li>
+<li>Pega esta dirección y toca <b>Agregar calendario</b>:<div id="gc-url"></div></li>
+<li>En tu teléfono, en la app Google Calendar: menú ☰ → <b>Configuración</b> → «Tonalli · La cuenta de los días» → activa <b>Sincronizar</b>. Puede tardar unos minutos en aparecer.</li></ol>
+<div style="display:flex;flex-direction:column;gap:8px;margin-top:10px"><button class="b p" id="gc-copia">Copiar la dirección</button><button class="b" id="gc-manda">Mandármela para abrirla en la computadora</button><button class="b" id="gc-no">Cerrar</button></div>
+<p style="font-size:12.5px;color:#6b5d4f;margin:.6em 0 0">En iPhone, el botón «iPhone / Mac» lo agrega directo al calendario del teléfono.</p></div></div>
+<script>
+(function(){const $=id=>document.getElementById(id),d=$("gc-dlg"),g=$("cal-google");if(!d||!g)return;
+ const url=()=>($("cal-url")&&$("cal-url").textContent)||"https://corazondeobsidiana.github.io/Calculadoras/cuenta.ics";
+ const movil=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||document.documentElement.classList.contains("en-app");
+ g.addEventListener("click",e=>{if(!movil)return;e.preventDefault();$("gc-url").textContent=url();d.hidden=false;});
+ $("gc-no").onclick=()=>{d.hidden=true;};d.addEventListener("click",e=>{if(e.target===d)d.hidden=true;});
+ $("gc-copia").onclick=()=>{const b=$("gc-copia");(navigator.clipboard?navigator.clipboard.writeText(url()):Promise.reject()).then(()=>{b.textContent="Copiada ✓";}).catch(()=>{const r=document.createRange();r.selectNodeContents($("gc-url"));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Selecciónala y cópiala";});};
+ $("gc-manda").onclick=()=>{const t="Calendario de Tonalli para Google Calendar. En calendar.google.com: Otros calendarios → + → Desde URL, y pega: "+url();
+  if(navigator.share)navigator.share({title:"Tonalli · calendario",text:t}).catch(()=>{});else location.href="mailto:?subject="+encodeURIComponent("Tonalli · calendario")+"&body="+encodeURIComponent(t);};
 })();
 </script>
 </body></html>
