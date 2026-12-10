@@ -3122,4 +3122,47 @@ document.querySelectorAll("#t-instr td").forEach(td=>{const t=td.textContent.rep
 document.querySelectorAll("#t-instr td").forEach(td=>{if(td.textContent.includes("────")){td.innerHTML=bdBig(160);td.style.textAlign="center";}});
 armaRuedas();ponFecha("e",hoyJ);regreso();const h0=location.hash.slice(1);ir(TABS.some(t=>t[0]===h0)?h0:"empieza");vivo();setInterval(vivo,1000);avisaAltura();requestAnimationFrame(()=>document.documentElement.classList.remove("cargando"));
 </script>
+<style>
+/* ===== Sólo en la app (10 dic 2026, Hugo): en el sitio web, del día sólo queda el número y el tonal (el signo) y un
+   consejo de los libros. «Párate en la cancha», «Tu tonalli» con su tarjeta, y el resto de «Tu día en nuestros libros»
+   (veintena, Ce Ácatl, la noche, el katún, la práctica, las notas, compartir) se ven sólo en la app (html.en-app).
+   En el sitio, cada bloque recortado invita a instalarla; al tocar la invitación se va a «Más», donde se instala.
+   El cielo del día (Luna, Venus, eclipses, solsticios…) sí se ve en los dos: en «Hoy» y en la hoja de cualquier día. ===== */
+#t-empieza .codx[data-j] .dia-cielo{display:none}
+html:not(.en-app) .codx[data-j]>details:not(:has(>summary>img.gl)),
+html:not(.en-app) .codx[data-j]>details.ce,
+html:not(.en-app) #lectura>:not(b):not(.lect-cab):not(.lect-cons):not(.lect-cielo),
+html:not(.en-app) a.ver-cancha,html:not(.en-app) .mnota,html:not(.en-app) .vc-sep,
+html:not(.en-app) #lectura .lect-cons .lect-preg,html:not(.en-app) #lectura .lect-cons br,
+html:not(.en-app) #tu-tonalli>*,html:not(.en-app) .inm-blq>*{display:none!important}
+html:not(.en-app) .codx[data-j]::after,html:not(.en-app) #lectura::after,html:not(.en-app) #tu-tonalli::before,html:not(.en-app) .inm-blq::before{display:block;white-space:pre-line;font:15px/1.5 Nunito,system-ui,sans-serif;cursor:pointer}
+html:not(.en-app) .codx[data-j]::after,html:not(.en-app) #lectura::after{content:"📲 La lectura completa de los libros, la práctica y tus notas están en la app Tonalli. Toca aquí para instalarla ›";margin-top:10px;color:var(--dir,#b5653f)}
+html:not(.en-app) #tu-tonalli,html:not(.en-app) .inm-blq{cursor:pointer}
+html:not(.en-app) #tu-tonalli::before{content:"🌱 Tu tonalli · el día en que naciste\A Tu signo y tu tarjeta para compartir están en la app Tonalli. Toca aquí para instalarla ›"}
+html:not(.en-app) .inm-blq::before{content:"🏟️ Párate en la cancha\A El cielo visto desde la cancha, el Sol por el anillo y las sombras del día están en la app Tonalli. Toca aquí para instalarla ›"}
+</style>
+<script>
+/* El cielo de cada día, en la hoja del día (al tocarlo en «El año», etc.); en sitio y app. */
+(function(){if(typeof codices!=="function"||typeof cieloTxt!=="function")return;const c0=codices;
+ codices=function(J){const h=c0(J);let ct="";try{ct=cieloTxt(J,false);}catch(e){}
+  const t0=0;const t='<b>📜 Tu día en nuestros libros</b>',i=h.indexOf(t);
+  let cs="";try{const o=dia(J),d=o.fuego?null:(o.v===18?(LECT.nem&&LECT.nem.dias[o.dv]):(LECT.vein[o.v]&&LECT.vein[o.v].dias[o.dv]));
+   if(d&&d.consejo)cs='<p class="dia-cielo dia-cons">🚩 <b>Consejo:</b> '+String(d.consejo).replace(/[<>&]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]))+'</p>';}catch(e){}
+  const p=cs+(!ct?'':'<p class="lect-cielo dia-cielo" data-sin-glifo="1">🌌 <b>En el cielo:</b> '+ct+'<span class="vc-sep"> · </span><a href="#" class="ver-cancha" data-j="'+J+'">verlo desde la cancha ›</a></p>');
+  return i<0?p+h:h.slice(0,i+t.length)+p+h.slice(i+t.length);};})();
+/* el consejo de «La lectura de hoy» lleva su clase para poder dejarlo solo en el sitio */
+(function(){function marca(){var l=document.getElementById("lectura");if(!l)return;[].forEach.call(l.children,function(p){if(p.tagName==="P"&&/Consejo:/.test(p.textContent))p.classList.add("lect-cons");});
+  if(!document.documentElement.classList.contains("en-app"))[].forEach.call(l.querySelectorAll("a.ver-cancha"),function(a){var t=a.previousSibling;if(t&&t.nodeType===3&&/·\s*$/.test(t.nodeValue))t.nodeValue=t.nodeValue.replace(/\s*·\s*$/,"");});}
+ marca();new MutationObserver(marca).observe(document.body,{childList:true,subtree:true});})();
+document.addEventListener("click",function(e){
+  if(document.documentElement.classList.contains("en-app"))return;
+  var t=e.target,c=t.closest&&t.closest("#tu-tonalli,.inm-blq");
+  if(!c&&t.matches&&t.matches(".codx[data-j],#lectura"))c=t;   /* el toque en la invitación (el ::after) cae en la caja misma */
+  if(!c)return;
+  e.preventDefault();e.stopPropagation();
+  var x=document.querySelector(".hoja.abierta .cierra,#dia-cierra");if(x)try{x.click();}catch(_){}
+  try{ir("mas");}catch(_){}
+  setTimeout(function(){var i=document.getElementById("ins-txt");if(i)i.scrollIntoView({behavior:"smooth",block:"center"});},350);
+},true);
+</script>
 </body></html>
