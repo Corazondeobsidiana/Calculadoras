@@ -118,3 +118,12 @@ una vez más —en `build_sitio.py`, `app.js`, `nuevas.js`, el `index.html` que 
 El DOI general (`10.5281/zenodo.24484100`) no cambia. El cuaderno pasa a llamarse `Cuenta_de_Anahuac_cuaderno_v32`
 (los dos archivos van en el paquete de Zenodo, en `04_Calculadoras/`); en el sitio, el `_v31.html` queda como
 redirección, igual que el `_v30` y el `_v29`, y `sw.js` sube de versión.
+
+
+## Revisión automática (11 de diciembre de 2026)
+Cada vez que se sube algo al repositorio, y el día 1 de cada mes, GitHub abre la app sola y la revisa
+(`pruebas/revisar.py`, que corre `.github/workflows/revisar.yml`):
+- que las 17 pestañas abran sin errores;
+- que la cuenta dé los nombres conocidos: 13 de agosto de 1521 (juliano) = 1 Cóatl, 8 B'atz' el 22 de junio de 2026 y el 9 de marzo de 2027, 11 Calli el 11 de diciembre de 2026, y la noche del Fuego Nuevo en noviembre de 2027;
+- que abran la privacidad, los términos, el manifiesto, el calendario, los DOI de Zenodo y el `assetlinks.json` de la app de Play.
+Si algo falla, GitHub manda un correo. El resultado se ve en la pestaña «Actions» del repositorio.

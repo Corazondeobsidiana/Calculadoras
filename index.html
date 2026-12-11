@@ -29,7 +29,7 @@ const ACC={par:{f:[["Hagan algo nuevo juntos, algo que los emocione un poco: com
   c:[["Escribe 15 o 20 minutos lo que te pesa: qué pasó, qué sentiste y por qué. Sin cuidar la ortografía.","Pennebaker, escritura expresiva"],["Sal a caminar un rato entre árboles: el tiempo en la naturaleza se asocia con más bienestar. Lleva agua y ve preparado. Y deja las decisiones grandes para otro día.","White y otros, Scientific Reports, 2019"]],
   n:[["Antes de dormir, escribe tres cosas buenas del día y por qué pasaron.","diario de gratitud, Greater Good Science Center"],["Agradécele hoy a alguien en persona algo concreto que hizo por ti.","Greater Good Science Center"]]}};
 function accion(tipo,quien,J){const L=ACC[quien][tipo]||ACC[quien].n;return L[((J%L.length)+L.length)%L.length];}
-const APP_VER="12.9 · 11 dic 2026";
+const APP_VER="12.13 · 11 dic 2026";
 /* Tonalli+: mientras no haya cobro, todo abierto. Con ?gratis=1 se ve como alguien sin suscripción (prueba del autor); ?gratis=0 lo quita. */
 window.TPLUS=(()=>{let g=false;try{const q=new URLSearchParams(location.search).get("gratis");if(q==="1")sessionStorage.setItem("tpGratis","1");if(q==="0")sessionStorage.removeItem("tpGratis");g=sessionStorage.getItem("tpGratis")==="1";}catch(e){}return {modo:g?"gratis":"abierto",activo:()=>!g};})();
 try{var A=/[?&]app=1/.test(location.search)||document.referrer.indexOf("android-app://")===0||sessionStorage.getItem("enApp")==="1"||matchMedia("(display-mode: standalone)").matches||navigator.standalone;if(A){sessionStorage.setItem("enApp","1");document.documentElement.classList.add("en-app");}}catch(e){}</script>
@@ -654,7 +654,7 @@ body.noche :is(table.an td,.anm .c,#y-movil .c):is(.nm,.fu) .d{color:#e8e2d6}
 <h2>8 · El nombre del año y el atado de 52 años</h2>
 <p class="">Cada año lleva un nombre, como los días: un número del 1 al 13 y uno de cuatro signos, los cargadores: Ácatl (caña), Técpatl (pedernal), Calli (casa) y Tochtli (conejo). Sólo esos cuatro, porque 365 entre 20 deja 5. Cada año el número sube 1 y el cargador pasa al siguiente. A los 52 años (13 × 4) vuelve el mismo nombre de año y las dos cuentas, la de 260 y la de 365, quedan otra vez juntas: es el atado (hojas «Atado» y «Mil años»). El año 2026 es 1 Tochtli y el 2027 es 2 Ácatl, el primero de un atado nuevo.</p>
 <h2>9 · El bisiesto: seis nemontemi cada cuatro años</h2>
-<p class="">El año del Sol dura casi 365 días y un cuarto. La cuenta lo alcanza así (pensamos; decisión de la obra del 10 de diciembre de 2026): cada cuatro años, en los años Técpatl, el nemontemi de en medio se cuenta dos veces, 3 y 3 bis, y ese año tiene 366 días. Y cada 520 años, al cerrar media rueda (diez atados contados desde el Fuego Nuevo de 1507), los cuatro días que el bisiesto adelantó se quitan de jalón: ese año tiene un solo nemontemi (… 1506, 2026 …), y así el año no se aparta del Sol (decisión de la obra, v34). Los nombres de los días nunca se detienen. Así los nemontemi quedan siempre en febrero: hoy el año empieza entre el 21 y el 25 de febrero de nuestro calendario. El día doble de 1521 fue el bisiesto del año 2 Técpatl: esa vez, además, repitió el nombre. El Fuego Nuevo es una noche, cada 52 años en el año 2 Ácatl, cuando las Pléyades pasan por lo alto a medianoche; el último encendido fue el 5 de noviembre de 1507 (juliano) y el próximo cae en 2027.</p>
+<p class="">El año del Sol dura casi 365 días y un cuarto. La cuenta lo alcanza así (pensamos; decisión de la obra del 10 de diciembre de 2026): cada cuatro años, en los años Técpatl, el nemontemi de en medio se cuenta dos veces, 3 y 3 bis, y ese año tiene 366 días. Y cada 520 años, al cerrar media rueda (diez atados contados desde el Fuego Nuevo de 1507), los cuatro días que el bisiesto adelantó se quitan de jalón: ese año tiene un solo nemontemi (… 1506, 2026 …), y así el año no se aparta del Sol (decisión de la obra, v34). Los nombres de los días nunca se detienen. Así los nemontemi quedan siempre en febrero: hoy el año empieza entre el 21 y el 25 de febrero de nuestro calendario. El día doble de 1521 fue el bisiesto del año 2 Técpatl: esa vez, además, repitió el nombre. El Fuego Nuevo es una noche, cada 52 años en el año 2 Ácatl, cuando las Pléyades pasan por lo alto a medianoche; el último encendido fue el 5 de noviembre de 1507 (juliano) y el próximo cae en <span data-fn-anio>2027</span>.</p>
 <h2>10 · El bisiesto: por qué el nombre no se repite cada cuatro años</h2>
 <p class="">El 29 de febrero es un día del calendario cristiano. En la cuenta sólo recibe el nombre que sigue: ningún nombre se repite ni se salta. El bisiesto de la cuenta está en el año, no en los nombres: el nemontemi 3 bis lleva su propio nombre, el que sigue (pensamos). Sólo en 1521, al cerrar un tun y con luna nueva, el día de más repitió el nombre.</p>
 <p class="">Qué dicen las fuentes (se sabe): las del siglo XVI que hablan de un bisiesto lo ponen en el año, no en los nombres. Sahagún lo da como conjetura: «de cuatro en cuatro años echaban seis días de nemontemi». El Códice Vaticano A (Ríos) y Durán también lo mencionan; Motolinía dice que no había bisiesto. En lo que reúne Graulich, ninguna dice que se repitiera el nombre de un día ni que se detuviera la cuenta de 260.</p>
@@ -2232,7 +2232,7 @@ function marcaNotas(){document.querySelectorAll("#y-grid [data-j],#y-movil [data
   const r=[];res.forEach(n=>{const u=r[r.length-1];if(u&&n===u[1]+1)u[1]=n;else r.push([n,n]);});return r;}
  const fR=r=>r.map(x=>x[0]===x[1]?'el '+fD(x[0]):'del '+fD(x[0])+' al '+fD(x[1])).join(' y ');
  function pinta(){const phi=CL.lat,E0=eje(),n=CL.dia+1,dec=declD(n),ao=azOrto(dec,phi),ap=ao===null?null:360-ao;
-  const Jx=jdn(2026,1,1)+CL.dia,o=dia(Jx);
+  const Jx=jdn(new Date().getFullYear(),1,1)+CL.dia,o=dia(Jx);
   $c("fecha").innerHTML='<b>'+fD(n)+'</b> · '+o.n+' '+SIG[o.s]+' '+EMO[o.s]+(ao!==null?' · el Sol sale a '+ao.toFixed(1)+'° y se pone a '+ap.toFixed(1)+'°':'');
   if(E0===null){$c("como").innerHTML="En esta latitud el Sol nunca pasa por el cenit: el giro propio no existe. Prueba el meridiano, la red, el solsticio o el equinoccio.";$c("plano").innerHTML="";$c("vista").innerHTML="";$c("lee").textContent="";return;}
   // el eje del callejón, con su punta hacia el oriente (E) y hacia el poniente (W)
@@ -4684,8 +4684,10 @@ body.noche #t-canchas .out{background:var(--m1t);border-color:var(--linea)}
    gran=mod((sol-1)*5200+aS-1,26000)+1,ORD=["1.ª","2.ª","3.ª","4.ª","5.ª"],SOLN=["Primer","Segundo","Tercer","Cuarto","Quinto"],mil=v=>v.toLocaleString("es-MX").replace(/,/g," ");
   let an="",luna="",ven="";try{an=nomAnio(anioDe(J)).txt;}catch(e){}
   try{const c=cieloDe(J);if(c){luna=(c.luna[0]+" "+c.luna[1]).replace(/\s*\(.*$/,"");if(c.venus){const v=c.venus;ven=v[2].replace(/, al .*/,"").replace(/\s*\(.*$/,"")+(v[3]?" · en "+v[3]+(v[3]===1?" día ":" días ")+v[4]:"");}}}catch(e){}
-  return [["AÑO",an],["DEL "+SOLN[mod(sol-1,5)].toUpperCase()+" SOL","año "+mil(aS)],["DEL GRAN ATADO","año "+mil(gran)],["ATADURA",atR+" de la "+(ORD[rueda-1]||rueda+".ª")+" rueda"],
-   ["PARA EL "+SOLN[mod(sol,5)].toUpperCase()+" SOL","faltan "+mil(5200-aS+1)+" años"],["LUNA",luna],["VENUS",ven]].filter(z=>z[1]);}
+  /* el cielo va primero: la tarjeta del día es «Hoy» en chiquito (11 dic 2026, Hugo) */
+  let hoyE="",prox="";try{const c=cieloDe(J);if(c){hoyE=(c.hoyE||[]).map(e=>e[0]+" "+e[1].replace(/\s*\(.*$/,"").replace(/, visible en alguna parte del mundo/,"")).join(" · ");if(c.prox)prox=c.prox[0]+" "+c.prox[1]+" · en "+c.prox[2]+(c.prox[2]===1?" día":" días");}}catch(e){}
+  return [["LUNA",luna],["VENUS",ven],["HOY EN EL CIELO",hoyE],["LO QUE VIENE",prox],["AÑO",an],["DEL "+SOLN[mod(sol-1,5)].toUpperCase()+" SOL","año "+mil(aS)],["DEL GRAN ATADO","año "+mil(gran)],["ATADURA",atR+" de la "+(ORD[rueda-1]||rueda+".ª")+" rueda"],
+   ["PARA EL "+SOLN[mod(sol,5)].toUpperCase()+" SOL","faltan "+mil(5200-aS+1)+" años"]].filter(z=>z[1]);}
  function caja(x,bx,by,bw,bh,lab,val,P){x.save();x.fillStyle=P.pill;x.beginPath();x.roundRect(bx,by,bw,bh,30);x.fill();x.strokeStyle=P.glow+".25)";x.lineWidth=2;x.stroke();
   x.textAlign="left";x.fillStyle=P.su;x.font="700 21px Nunito, system-ui";x.letterSpacing="4px";let l=lab;while(x.measureText(l).width>bw-48&&l.length>4)l=l.slice(0,-1);x.fillText(l,bx+26,by+44);x.letterSpacing="0px";
   let fs=46,ls;for(;fs>=24;fs-=2){x.font="italic 500 "+fs+"px Literata, Georgia, serif";ls=env(x,val,bw-52);if(ls.length*fs*1.2<=bh-70)break;}
@@ -4719,7 +4721,7 @@ body.noche #t-canchas .out{background:var(--m1t);border-color:var(--linea)}
    let y=top+30+Math.max(0,(lim-top-30-h)/2);x.textAlign="center";x.shadowColor=P.glow+".5)";x.shadowBlur=18;y=bloque(x,W,y,lim-(T[2]?190:0),tx,F1,96,P.tx);x.shadowBlur=0;if(T[2])bloque(x,W,y+24,lim,T[2],F2,42,P.ac);
    x.strokeStyle=P.su;x.globalAlpha=.35;x.lineWidth=2;x.beginPath();x.moveTo(W/2-150,medY-R-46);x.lineTo(W/2+150,medY-R-46);x.stroke();x.globalAlpha=1;
    med(W/2,medY,R);x.textAlign="center";x.fillStyle=P.tx;x.font="italic 500 50px Literata, Georgia, serif";x.fillText(nom+" · "+sub.replace(/^el día /,""),W/2,medY+R+66);
-   x.fillStyle=P.su;x.font="500 25px Nunito, system-ui";x.fillText(FD.slice(0,2).map(d=>d[1]).join(" · ")+(FD[1]?" "+FD[1][0].toLowerCase().replace(/^del /,"del "):""),W/2,medY+R+112);}
+   x.fillStyle=P.su;x.font="500 25px Nunito, system-ui";{const t2=FD.slice(0,2).map(d=>d[1]).join("  ·  ");let fs=25;for(;fs>18;fs--){x.font="500 "+fs+"px Nunito, system-ui";if(x.measureText(t2).width<W-120)break;}x.fillText(t2,W/2,medY+R+112);}}
   else{/* Cifra: el número enorme, el glifo a un lado, la cuenta en dos columnas abajo */
    const cy=Math.round(H*.27),big=post?400:520,R=Math.round(big*.33);fondo(x,W,H,P,cy);cab(Math.round(100*k+30));
    x.textAlign="center";x.fillStyle=P.tx;x.shadowColor=P.glow+".7)";x.shadowBlur=40;
@@ -4775,7 +4777,11 @@ body.noche #t-canchas .out{background:var(--m1t);border-color:var(--linea)}
   const eti=t=>{x.fillStyle=P.su;x.font="700 28px Nunito, system-ui";x.letterSpacing="8px";x.fillText(t,W/2,y);x.letterSpacing="0px";y+=30;};
   if(gen){if(L.signo)y=bloque(x,W,y,y+200,L.signo.tx,"italic 400 #px Literata, Georgia, serif",44,P.tx)+30;
    const tags=[D.elem&&"✦ "+D.elem,D.pat&&"☼ "+D.pat,D.ave&&"🪶 "+D.ave].filter(Boolean);x.font="600 32px Nunito, system-ui";const ws=tags.map(t=>x.measureText(t).width+56),tot=ws.reduce((a,b)=>a+b,0)+(tags.length-1)*18;let px=(W-tot)/2;
-   tags.forEach((t,i)=>{x.fillStyle=P.pill;x.beginPath();x.roundRect(px,y,ws[i],66,33);x.fill();x.fillStyle=P.tx;x.fillText(t,px+ws[i]/2,y+44);px+=ws[i]+18;});y+=150;
+   tags.forEach((t,i)=>{x.fillStyle=P.pill;x.beginPath();x.roundRect(px,y,ws[i],66,33);x.fill();x.fillStyle=P.tx;x.fillText(t,px+ws[i]/2,y+44);px+=ws[i]+18;});y+=120;
+   /* el cielo de hoy, siempre: la Luna, Venus, lo que pasa hoy y lo que viene (11 dic 2026, Hugo) */
+   {let cv="";try{const c=cieloDe(E.J);if(c){const p=[c.luna[0]+" "+c.luna[1]];if(c.venus)p.push(c.venus[0]+" "+c.venus[1]+", "+c.venus[2].replace(/,.*$/,""));(c.hoyE||[]).forEach(e=>p.push(e[0]+" "+e[1].replace(/\s*\(.*$/,"").replace(/, visible en alguna parte del mundo/,"")));
+     if(c.prox)p.push(c.prox[0]+" "+c.prox[1].toLowerCase()+" en "+c.prox[2]+(c.prox[2]===1?" día":" días"));cv=p.join("  ·  ");}}catch(e){cv=D.cie||"";}
+    if(cv){eti("EN EL CIELO");y+=6;y=bloque(x,W,y,y+150,cv,"600 #px Nunito, system-ui",36,P.tx)+40;}else y+=30;}
    if(D.cons&&y<fin-120){eti("TU CONSEJO");y+=10;bloque(x,W,y,fin,D.cons,"500 #px Literata, Georgia, serif",50,P.ac);}}
   else if(q==="logros"){const Lg=logros();eti(document.body.classList.contains("modo-pareja")?"NUESTRA GUERRA FLORIDA":"MI PREPARACIÓN");if(!document.body.classList.contains("modo-pareja")){x.fillStyle=P.su;x.font="italic 400 24px Literata, Georgia, serif";x.fillText("frases de Ce Ácatl, el camino de la serpiente emplumada",W/2,H-140);}y+=40;
    if(!Lg.length){bloque(x,W,y,fin,(document.body.classList.contains("modo-pareja")?"Todavía no hay: marquen «Hicimos el trabajo de hoy» en su cuaderno de pareja.":"Todavía no hay: marca «Lo practiqué» en la lectura de hoy o empieza tu veintena en el cuaderno."),"italic 400 #px Literata, Georgia, serif",46,P.tx);}
@@ -5603,7 +5609,7 @@ body.noche #bienv .bv-prev span.nv{background:#163b3a;color:#7fe0d6}
   document.addEventListener("keydown",function kd(e){if(!$("bienv")){document.removeEventListener("keydown",kd);return;}if(e.key==="Escape")cierra();if(e.key==="ArrowRight")va(k+1);if(e.key==="ArrowLeft")va(k-1);});
   setTimeout(()=>sig.focus(),450);}
  window.abreBienvenida=bienvenida;
- if(lee("tonalliBienvenida")!=="1"&&!/[?&]sinbienvenida=1/.test(location.search)){const espera=()=>{if($("entrada"))setTimeout(espera,250);else setTimeout(bienvenida,250);};setTimeout(espera,600);}
+ if(lee("tonalliBienvenida")!=="1"&&!/[?&]sinbienvenida=1/.test(location.search)){const espera=()=>{if($("entrada")||$("aviso-cuenta")||localStorage.getItem("tonalliAvisoCuenta")!=="1")setTimeout(espera,250);else setTimeout(bienvenida,250);};setTimeout(espera,600);}
  /* en «✦ Todo», una liga para volver a verla */
  const ponLiga=()=>{const m=$("todo");if(!m||m.querySelector("[data-bienv]"))return;const o=m.querySelector(".todo-obra");if(!o)return;
   const a=document.createElement("a");a.href="#";a.dataset.bienv="1";a.innerHTML='<span aria-hidden="true">👋</span><span><b>¿Qué es Tonalli?</b>La bienvenida: qué trae, para quién es y cómo leerla ›</span>';
@@ -5894,6 +5900,11 @@ const ECL0=2082772,ECLD="4x440u420u454w4y4x4x4x434y4x4x4y4w4y430u434y4w4z4w4y4w4
  const ECL=(()=>{const r=[ECL0];for(let i=0;i<ECLD.length;i+=2)r.push(r[r.length-1]+parseInt(ECLD.substr(i,2),36));return r;})();
  const hoyJJ=(typeof hoyJ!=="undefined"?hoyJ:jg(2026,12,11));
  const hoyY=gre(hoyJJ)[0];
+ /* fechas que no envejecen: el próximo Fuego Nuevo y el próximo año de un solo nemontemi, calculados desde hoy */
+ const MESx=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+ const fnProx=()=>{try{for(let y=2027;y<4000;y+=52){const J=nocheFuego(y);if(J>=hoyJJ)return {y,J};}}catch(e){}return null;};
+ const fnTxt=()=>{const o=fnProx();if(!o)return 'en el próximo año 2 Ácatl';const a=gre(o.J-1),b=gre(o.J);return 'en la noche del '+a[2]+(a[1]===b[1]?'':' de '+MESx[a[1]-1])+' al '+b[2]+' de '+MESx[b[1]-1]+' de '+a[0];};
+ const cortaTxt=()=>{const ini=jg(2026,2,25),fin=jg(2027,2,21);if(hoyJJ>=ini&&hoyJJ<fin)return 'el de ahora, 1 Tochtli (2026–2027), es uno de ellos';if(hoyJJ<ini)return 'el siguiente es 1 Tochtli (2026–2027)';return 'el último fue 1 Tochtli (2026–2027), y el siguiente será en 2546';};
 
  const B=[];
  /* 1 · cómo se nombra un día */
@@ -5905,7 +5916,7 @@ const ECL0=2082772,ECLD="4x440u420u454w4y4x4x4x434y4x4x4y4w4y430u434y4w4z4w4y4w4
  B.push(['anio','🗓️','El año, la atadura y el Fuego Nuevo',
   '<p>El año tiene <b>18 veintenas</b> de 20 días y <b>5 nemontemi</b>, los días sin nombre de fiesta: 365 días. '+sello('R')+' Cada año se llama como el día que lo carga, y sólo cuatro signos cargan años: <b>Ácatl, Técpatl, Calli y Tochtli</b>. Con 13 números y 4 portadores hay 52 nombres de año: <b>la atadura</b>. Al cerrarla se encendía el Fuego Nuevo, la noche en que las Pléyades pasan por lo alto a medianoche. '+sello('R')+'</p>'+
   '<div class="es-fig" id="es-anio"></div>'+
-  '<div class="es-truco"><b>Cuéntalo desde el asiento.</b> El primer día de cada veintena es el lugar 0, el <i>asiento</i>, como la planta baja de un edificio: los mayas lo dejaron escrito '+sello('R')+'; que los nahuas contaran igual es lo que pensamos '+sello('P')+'. El próximo Fuego Nuevo cae en la noche del 21 al 22 de noviembre de 2027, en el año 2 Ácatl '+sello('C')+'.</div>'+'<div class="es-vivo"><span>Míralo en vivo</span><button class="b es-ir" data-ir="atado">🔥 El atado de 52 años ›</button><button class="b es-ir" data-ir="anio">🗓️ El año día por día ›</button></div>']);
+  '<div class="es-truco"><b>Cuéntalo desde el asiento.</b> El primer día de cada veintena es el lugar 0, el <i>asiento</i>, como la planta baja de un edificio: los mayas lo dejaron escrito '+sello('R')+'; que los nahuas contaran igual es lo que pensamos '+sello('P')+'. El próximo Fuego Nuevo cae '+fnTxt()+', en el año 2 Ácatl '+sello('C')+'.</div>'+'<div class="es-vivo"><span>Míralo en vivo</span><button class="b es-ir" data-ir="atado">🔥 El atado de 52 años ›</button><button class="b es-ir" data-ir="anio">🗓️ El año día por día ›</button></div>']);
  /* 3 · el cuarto de día */
  B.push(['cuarto','☀️','El cuarto de día que sobra',
   '<p>El año del Sol no mide 365 días sino casi <b>365 y un cuarto</b>. Si no se pone ese cuarto en algún lado, el año se corre: <b>un día cada cuatro años, trece días en cada atadura</b>, y en unos siglos las fiestas de la lluvia caerían en plena sequía. '+sello('C')+'</p>'+
@@ -5917,7 +5928,7 @@ const ECL0=2082772,ECLD="4x440u420u454w4y4x4x4x434y4x4x4y4w4y430u434y4w4z4w4y4w4
  B.push(['donde','🧩','Dónde se pone el ajuste del año',
   '<p>Lo que pensamos '+sello('P')+': el día de más va en los días sin nombre. En los <b>años Técpatl</b>, cada cuatro años, el nemontemi de en medio se cuenta dos veces —el <b>3 bis</b>— y ese año tiene seis nemontemi. Los nombres de los días no se detienen: el día repetido lleva el nombre que le toca.</p>'+
   '<div class="es-nem" id="es-nem"></div>'+
-  '<p>Un bisiesto cada cuatro años se pasa un poquito. Esos poquitos se guardan, y <b>cada 520 años</b>, al cerrar media rueda (diez ataduras), <b>se quitan de jalón los cuatro días</b> que se juntaron: ese año tiene un solo nemontemi y mide 361 días. Contando desde 1507 son los años …1506, <b>2026</b>, 2546…; el de ahora, 1 Tochtli (2026–2027), es uno de ellos. '+sello('C')+'</p>'+
+  '<p>Un bisiesto cada cuatro años se pasa un poquito. Esos poquitos se guardan, y <b>cada 520 años</b>, al cerrar media rueda (diez ataduras), <b>se quitan de jalón los cuatro días</b> que se juntaron: ese año tiene un solo nemontemi y mide 361 días. Contando desde 1507 son los años …1506, <b>2026</b>, 2546…; '+cortaTxt()+'. '+sello('C')+'</p>'+
   '<div class="es-cuenta"><div><b>130</b><span>años Técpatl en 520 años: 130 días de más</span></div><div><b>− 4</b><span>de jalón al cerrar la media rueda</span></div><div><b>= 126</b><span>días en 520 años: 63/260 de día por año</span></div></div>'+
   '<p class="es-pie">El año queda en 365 + 63/260 = <b>365.2423 días</b>; el del Sol, 365.2422. '+sello('C')+'</p>'+
   '<details class="es-mas"><summary>Qué dicen las fuentes</summary><p>Sahagún conjeturó seis nemontemi cada cuatro años; Castillo Farreras (1971) pone el bisiesto en los años Técpatl, al final de Izcalli; Veytia, en los años Ácatl; Motolinía niega que hubiera bisiesto. '+sello('R')+' Que los ajustes se juntaran y se quitaran juntos cada 520 años es una lectura de Hugo; encajaría con que Sahagún no aceptara que esta cuenta funcionara como la castellana, con muchos ajustes pequeños. '+sello('P')+'</p></details>'+'<div class="es-vivo"><span>Míralo en vivo</span><button class="b es-ir" data-ir="ruedas">⚙️ La rueda del atado y su diente rebajado ›</button></div>']);
@@ -6394,10 +6405,10 @@ body.noche #todo .cf-abre{background:linear-gradient(120deg,#1f2742,#2d2620);bor
   const modo=typeof temaModo==="function"?temaModo():"auto",col=lee("cuentaFondo")||"#f7f2e8",corte=($("v-corte")||{}).value||"medianoche";
   const scroll=w.querySelector(".cf-caja")?w.querySelector(".cf-caja").scrollTop:0;
   w.innerHTML='<div class="cf-caja" role="dialog" aria-modal="true" aria-label="Configuración"><div class="cf-top"><h2>⚙️ Configuración</h2><button class="cf-x" type="button" aria-label="Cerrar">✕</button></div>'+
-   '<section class="cf-g"><h3>🧭 Tu barra</h3><p>«Hoy» y «Todo» van siempre. Toca un espacio y luego la sección que quieres ahí; si ya está en otro espacio, se intercambian.</p>'+
+   '<section class="cf-g"><h3>🧭 Tu barra</h3><p><b>A tu gusto:</b> «Hoy» y «Todo» van siempre; los tres espacios de en medio son tuyos. Toca uno (✎) y elige qué sección va ahí; si ya está en otro espacio, se intercambian.</p>'+
     '<div class="tb-fila"><button class="tb-s fijo" type="button" tabindex="-1"><span class="i">☀️</span>Hoy</button>'+B.map((k,i)=>{const o=info(k);return '<button class="tb-s'+(editBarra&&sel===i?' sel':'')+'" type="button" data-slot="'+i+'"><span class="i">'+o.e+'</span>'+o.n+'</button>';}).join("")+'<button class="tb-s fijo" type="button" tabindex="-1"><span class="i">✦</span>Todo</button></div>'+
     (editBarra?'<p class="tb-ayuda">Espacio '+(sel+1)+': elige qué va ahí.</p><div class="tb-op">'+TABS.filter(t=>t[0]!=="empieza"&&t[0]!=="|"&&(enApp||t[2]!=="solo-app")).map(t=>{const o=info(t[0]);return '<button type="button" data-k="'+t[0]+'" class="'+(B.includes(t[0])?'en':'')+'"><span class="i">'+o.e+'</span>'+o.n+'</button>';}).join("")+'</div>':'')+
-    '<div class="tb-pre">'+USOS.map((u,i)=>'<button type="button" data-uso="'+i+'">'+u[0]+'</button>').join("")+'<button type="button" data-uso="d">↺ Como venía</button></div></section>'+
+    '<p class="tb-sub">O empieza con un enfoque y luego ajústalo:</p><div class="tb-pre">'+USOS.map((u,i)=>'<button type="button" data-uso="'+i+'">'+u[0]+'</button>').join("")+'<button type="button" data-uso="d">↺ Como venía</button></div></section>'+
    '<section class="cf-g"><h3>🎨 Fondo</h3><p>El color de la app.</p><div class="cf-op tres">'+op("fondo","auto","🕰️","Del reloj","el color del rumbo de la hora",modo==="auto")+op("fondo","dia","🎨","Un color","el que elijas",modo==="dia")+op("fondo","noche","🌙","Noche","oscuro siempre",modo==="noche")+'</div>'+
     '<div class="cf-cols">'+COLS.map(([n,h])=>'<button type="button" data-col="'+h+'" title="'+n+'" aria-label="'+n+'" style="background:'+h+'" class="'+(modo==="dia"&&col===h?'on':'')+'"></button>').join("")+'</div></section>'+
    '<section class="cf-g"><h3>🕰️ La hora de «Hoy» y de la entrada</h3><p>El Reloj siempre usa el lugar que elijas ahí.</p><div class="cf-op dos">'+op("hora","centro","🏔️","Centro de Anáhuac","el promedio de la región",lee("tonalliHoraHoy")!=="lugar")+op("hora","lugar","📍","Mi lugar del Reloj",(typeof V!=="undefined"?V.lugar:""),lee("tonalliHoraHoy")==="lugar")+'</div></section>'+
@@ -6550,7 +6561,7 @@ html.quieto #pg-chip .f{animation:none}
  function logro(id){const G=leeJ("tonalliLogros",{});if(G[id]||!TODOS[id])return false;G[id]=hoyJ();ponJ("tonalliLogros",G);if(listo)avisa(TODOS[id]);else cola.push(TODOS[id]);pintaChip();return true;}
  window.tonalliLogro=logro;
  let listo=false;const cola=[];
- function avisa(x){if(document.getElementById("bienv")||document.getElementById("entrada")){setTimeout(()=>avisa(x),1500);return;}vibra([12,40,12]);let t=$("pg-toast");if(!t){t=document.createElement("div");t.id="pg-toast";t.setAttribute("role","status");document.body.appendChild(t);}
+ function avisa(x){if(document.getElementById("bienv")||document.getElementById("entrada")||document.getElementById("aviso-cuenta")){setTimeout(()=>avisa(x),1500);return;}vibra([12,40,12]);let t=$("pg-toast");if(!t){t=document.createElement("div");t.id="pg-toast";t.setAttribute("role","status");document.body.appendChild(t);}
   t.innerHTML='<span class="i">'+x[1]+'</span><span><small>Logro nuevo</small><b>'+x[2]+'</b><span class="t">'+x[3]+'</span></span>';t.onclick=()=>{t.classList.remove("ve");abre();};
   requestAnimationFrame(()=>t.classList.add("ve"));clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("ve"),3800);
   if(!quieto()){const C=["#f4b400","#d7263d","#0e9f9a","#3b4fd8","#8a4fe0","#f08a24"];for(let i=0;i<26;i++){const c=document.createElement("i");c.className="pg-chispa";c.style.left=(50+(Math.random()*30-15))+"vw";c.style.top="70px";c.style.background=C[i%C.length];
@@ -6885,6 +6896,134 @@ html.en-app body.noche .medallon .disco .sig{background:rgba(255,250,240,.96)}
  const vig=()=>{const w=$("cfg");if(!w||w._idi)return!!w;w._idi=1;new MutationObserver(ponCfg).observe(w,{childList:true});ponCfg();return true;};
  if(!vig()){const m=new MutationObserver(()=>{if(vig())m.disconnect();});m.observe(document.body,{childList:true});}
  if(document.readyState==="complete")setTimeout(arranca,300);else addEventListener("load",()=>setTimeout(arranca,300));
+})();
+</script>
+<script>
+/* Fechas que no envejecen (11 dic 2026): el año del próximo Fuego Nuevo y la fecha de ejemplo de la cancha salen del día de hoy */
+(function(){const h=()=>{const d=new Date();return jdn(d.getFullYear(),d.getMonth()+1,d.getDate());};
+ const pon=()=>{let y=2027;try{const H=h();for(y=2027;y<4000;y+=52){if(nocheFuego(y)>=H)break;}}catch(e){}
+  document.querySelectorAll("[data-fn-anio]").forEach(x=>{if(x.textContent!==String(y))x.textContent=y;});
+  const f=document.getElementById("cn-fecha");if(f&&f.value==="2026-03-20"&&!f.dataset.hoy){f.dataset.hoy=1;f.value=new Date().getFullYear()+"-03-20";f.dispatchEvent(new Event("input",{bubbles:true}));f.dispatchEvent(new Event("change",{bubbles:true}));}};
+ if(document.readyState==="complete")pon();else addEventListener("load",pon);})();
+</script>
+<style id="atras-css">
+#atras-toast{position:fixed;z-index:98;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,40px);opacity:0;padding:11px 18px;border-radius:999px;background:#1f2430;color:#fff;font:700 14px Nunito,system-ui,sans-serif;box-shadow:0 14px 30px -12px rgba(0,0,0,.6);transition:transform .3s cubic-bezier(.2,1.3,.4,1),opacity .2s;pointer-events:none;white-space:nowrap}
+#atras-toast.ve{transform:translate(-50%,0);opacity:1}
+</style>
+<script>
+/* ===== El botón «atrás» (o el gesto de jalar desde la orilla) dentro de la app (11 dic 2026, pedido de Hugo) =====
+   · Cierra lo que esté abierto encima (la bienvenida, compartir, la tarjeta, la página de un libro…).
+   · Si no hay nada abierto, regresa a la pestaña donde estabas, a la misma altura.
+   · Si ya no hay a dónde regresar, lleva a «Hoy»; y en «Hoy» pide un segundo «atrás» para salir. */
+(function(){
+ const $=id=>document.getElementById(id);
+ const visible=()=>{try{const t=TABS.find(x=>x[0]!=="|"&&$("t-"+x[0])&&!$("t-"+x[0]).hidden);return t?t[0]:"empieza";}catch(e){return "empieza";}};
+ const url=t=>location.pathname+location.search+"#"+t;
+ let navegando=false,ultimo=0,cima=null;
+ /* lo que se abre encima sin su propio «atrás»: se cierra y nos quedamos donde estábamos */
+ const ENCIMA=[["aviso-cuenta",".ac-x"],["bienv",".bv-x"],["cp-capa","#cp-cierra"],["td-capa","#td-cierra"],["pz-inv",".no"],["lp","#lp-x"]];
+ /* si otro «atrás» ya cerró algo de éstos un instante antes (la página del libro tiene el suyo), también nos quedamos */
+ let cerradoEn=0;const vigila=()=>ENCIMA.forEach(([id])=>{const o=$(id);if(o&&!o._at){o._at=1;new MutationObserver(()=>{if(o.hidden)cerradoEn=Date.now();}).observe(o,{attributes:true,attributeFilter:["hidden"]});}});
+ function aviso(t){let a=$("atras-toast");if(!a){a=document.createElement("div");a.id="atras-toast";a.setAttribute("role","status");document.body.appendChild(a);}
+  a.textContent=t;a.classList.add("ve");clearTimeout(a._t);a._t=setTimeout(()=>a.classList.remove("ve"),2300);}
+ function guardaAltura(y){try{const s=history.state;if(s&&s.tab)history.replaceState(Object.assign({},s,{y:y==null?scrollY:y}),"",location.href);}catch(e){}}
+ function empuja(t,n,y0){n=n||0;
+  /* si arriba hay una capa con su propio «atrás» (el menú «Todo», configuración…) esperamos a que se cierre */
+  if(history.state&&history.state.capa){if(n<12)setTimeout(()=>empuja(t,n+1,y0),60);return;}
+  if(history.state&&history.state.tab===t)return;
+  guardaAltura(y0);try{history.pushState({tab:t,y:0},"",url(t));cima=history.state;}catch(e){}}
+ function instala(){const i0=window.ir;if(typeof i0!=="function")return false;if(i0._hist)return true;
+  const w=function(t){const antes=visible(),y0=scrollY;const r=i0.apply(this,arguments);if(!navegando&&t!==antes&&visible()===t)empuja(t,0,y0);return r;};
+  w._hist=1;Object.keys(i0).forEach(k=>{if(k!=="_hist")w[k]=i0[k];});window.ir=w;return true;}
+ function arranca(){if(!instala())return;vigila();setInterval(vigila,3000);const t=visible();
+  try{history.replaceState({tab:t,raiz:1,y:0},"",url(t));history.pushState({tab:t,y:0},"",url(t));cima=history.state;}catch(e){}
+  /* si otro script vuelve a envolver ir(), seguimos adentro de la cadena */
+  setInterval(()=>{const f=window.ir;if(f&&!f._hist&&!f._pg)instala();},2000);}
+ addEventListener("popstate",e=>{
+  const st=e.state;vigila();
+  if(Date.now()-cerradoEn<120){try{history.pushState(cima||{tab:visible(),y:scrollY},"",url((cima&&cima.tab)||visible()));}catch(_){}return;}
+  /* 1 · algo abierto encima sin historia: se cierra y nos quedamos */
+  for(const [id,x] of ENCIMA){const o=$(id);const abierto=o&&(id==="bienv"||id==="pz-inv"||id==="aviso-cuenta"?true:!o.hidden);
+   if(abierto){const b=o.querySelector(x)||document.querySelector(x);if(b)b.click();else if(id!=="bienv")o.hidden=true;
+    try{history.pushState(cima||{tab:visible(),y:scrollY},"",url((cima&&cima.tab)||visible()));}catch(_){}return;}}
+  if(st&&st.capa)return;               /* las capas con su propio «atrás» se cierran solas */
+  if(!st||!st.tab){try{history.replaceState({tab:visible(),raiz:1,y:0},"",url(visible()));history.pushState({tab:visible(),y:0},"",url(visible()));}catch(_){}return;}
+  if(st.raiz){
+   if(visible()!=="empieza"){navegando=true;try{ir("empieza");}finally{navegando=false;}try{history.pushState({tab:"empieza",y:0},"",url("empieza"));cima=history.state;}catch(_){}scrollTo(0,0);return;}
+   if(Date.now()-ultimo<2600){history.back();return;}
+   ultimo=Date.now();aviso("Desliza «atrás» otra vez para salir");
+   try{history.pushState({tab:"empieza",y:scrollY},"",url("empieza"));cima=history.state;}catch(_){}return;}
+  cima=st;
+  if(st.tab!==visible()){navegando=true;try{ir(st.tab);}finally{navegando=false;}}
+  const y=st.y||0;setTimeout(()=>scrollTo(0,y),60);setTimeout(()=>scrollTo(0,y),360);
+ });
+ if(document.readyState==="complete")setTimeout(arranca,700);else addEventListener("load",()=>setTimeout(arranca,700));
+})();
+</script>
+<style id="barra-edit-css">
+#cfg .tb-s:not(.fijo){position:relative}
+#cfg .tb-s:not(.fijo)::after{content:"✎";position:absolute;top:4px;right:6px;font:700 12px Nunito,system-ui,sans-serif;color:#3b4fd8;opacity:.75}
+#cfg .tb-s.fijo{opacity:.55}
+#cfg .tb-sub{margin:12px 0 6px!important;font:700 13px Nunito,system-ui,sans-serif!important;color:var(--gris)!important}
+</style>
+<style id="aviso-cuenta-css">
+#aviso-cuenta{position:fixed;inset:0;z-index:99;display:grid;place-items:center;padding:16px;background:rgba(12,16,28,.6);animation:acF .3s}
+@keyframes acF{from{opacity:0}}
+#aviso-cuenta .ac-c{width:100%;max-width:480px;max-height:min(92vh,760px);overflow-y:auto;border-radius:28px;background:var(--papel,#f7f2e8);padding:22px 20px 18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55);animation:acP .5s cubic-bezier(.2,1.3,.4,1)}
+body.noche #aviso-cuenta .ac-c{background:#1b2230;color:#eef0f5}
+@keyframes acP{from{transform:translateY(24px) scale(.96);opacity:0}}
+#aviso-cuenta .ac-sello{display:inline-block;padding:5px 12px;border-radius:999px;background:#b3392b;color:#fff;font:800 11.5px Nunito,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+#aviso-cuenta h2{margin:10px 0 6px!important;padding:0!important;border:0!important;background:none!important;font:800 23px/1.2 Nunito,system-ui,sans-serif!important;color:inherit!important;text-align:left!important}
+#aviso-cuenta h2::before,#aviso-cuenta h2::after{display:none!important}
+#aviso-cuenta p{font:500 14.5px/1.55 Nunito,system-ui,sans-serif;margin:8px 0}
+#aviso-cuenta .ac-f{margin:10px 0;padding:12px 14px;border-radius:16px;background:rgba(59,79,216,.07);border:1px solid rgba(59,79,216,.18);font:600 15px/1.5 Literata,Georgia,serif;text-align:center}
+#aviso-cuenta .ac-se{display:inline-block;padding:1px 8px;border-radius:999px;font:800 11px Nunito,system-ui,sans-serif;vertical-align:1px}
+#aviso-cuenta .ac-se.R{background:#e3eef8;color:#2f6f9f}#aviso-cuenta .ac-se.C{background:#e3f3ea;color:#2f7a4f}#aviso-cuenta .ac-se.P{background:#f6e6dc;color:#a0522d}
+#aviso-cuenta .ac-b{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+#aviso-cuenta .ac-b a,#aviso-cuenta .ac-b button{all:unset;box-sizing:border-box;cursor:pointer;flex:1 1 auto;text-align:center;padding:13px 16px;border-radius:999px;font:800 15px Nunito,system-ui,sans-serif;min-height:46px}
+#aviso-cuenta .ac-b .ac-ok{background:linear-gradient(120deg,#0e9f9a,#1c6dd0);color:#fff}
+#aviso-cuenta .ac-b .ac-tesis{background:rgba(0,0,0,.06);color:inherit}
+body.noche #aviso-cuenta .ac-b .ac-tesis{background:rgba(255,255,255,.1)}
+#aviso-cuenta .ac-blq{margin:10px 0;padding:10px 14px;border-radius:16px;background:rgba(0,0,0,.035);border-left:4px solid #b3392b}
+body.noche #aviso-cuenta .ac-blq{background:rgba(255,255,255,.05)}
+#aviso-cuenta .ac-blq>b{display:block;font:800 15px Nunito,system-ui,sans-serif}
+#aviso-cuenta .ac-blq p{margin:4px 0 0;font-size:14px}
+#aviso-cuenta .ac-ref{font:500 12px/1.45 Nunito,system-ui,sans-serif!important;opacity:.72}
+</style>
+<script>
+/* ===== Antes de empezar: la cuenta que usamos y que no es el «Dreamspell» (11 dic 2026, pedido de Hugo).
+   Sale la primera vez que se abre la app, antes de la bienvenida; también una sola vez a quien ya la usaba.
+   Después se vuelve a ver desde «Todo» → «La cuenta que usamos». ===== */
+(function(){
+ const $=id=>document.getElementById(id);
+ const lee=k=>{try{return localStorage.getItem(k)}catch(e){return null}},guarda=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+ const TESIS="https://doi.org/10.5281/zenodo.24484100";
+ const se=(k,t)=>'<span class="ac-se '+k+'">'+t+'</span>';
+ function abre(){if($("aviso-cuenta"))return;
+  const w=document.createElement("div");w.id="aviso-cuenta";w.setAttribute("role","dialog");w.setAttribute("aria-modal","true");w.setAttribute("aria-label","La cuenta que usamos");
+  w.innerHTML='<div class="ac-c"><span class="ac-sello">Antes de empezar</span><h2>La cuenta que usamos, en corto</h2>'+
+   '<p>Tonalli sigue la cuenta de 260 días que <b>nunca se interrumpió</b>: la que siguen llevando hoy los ajq\'ijab, contadores de los días en Guatemala. '+se("R","Se sabe")+'</p>'+
+   '<div class="ac-blq"><b>Por qué contamos corrido</b><p>Los nombres nunca se detienen: cada día recibe el que sigue, también el 29 de febrero y los nemontemi. Así lo muestran las fuentes de la Colonia y así sigue la cuenta en Guatemala. Los ajustes van en el año, no en los nombres. '+se("R","Se sabe")+'</p></div>'+
+   '<div class="ac-blq"><b>Los ajustes del año</b><p><b>Bisiesto:</b> cada cuatro años, en los años Técpatl, el nemontemi de en medio se cuenta dos veces (3 y 3 bis) y el año tiene 366 días.</p><p><b>La resta:</b> un bisiesto cada cuatro años se pasa un poquito; cada 520 años, al cerrar media rueda, se quitan de jalón los cuatro días que se juntaron. Ese año tiene un solo nemontemi y mide 361 días: …1506, <b>2026</b>, 2546…</p><p>Así el año mide 365 + 63/260 = 365.2423 días; el del Sol, 365.2422. Atlcahualo empieza siempre entre el 21 y el 26 de febrero. '+se("C","Se calcula")+' Dónde se ponen el día de más y la resta es lectura de la obra. '+se("P","Pensamos")+'</p></div>'+
+   '<div class="ac-blq"><b>El día doble</b><p>Una sola vez se repitió un nombre: el <b>8 y el 9 de febrero de 1521</b> (juliano) se llamaron igual, <b>11 Xóchitl</b>. Con eso, la cuenta mexica de antes empata con la que siguió después, la de hoy. Antes, en 1422, la cuenta salta cuatro nombres por Venus. Ningún documento registra ninguno de los dos: son la propuesta de la obra. '+se("P","Pensamos")+'</p></div>'+
+   '<div class="ac-blq"><b>Las anclas que cumple</b><p>La caída de Tenochtitlan, 13 de agosto de 1521 = <b>1 Cóatl</b>; la entrada de Cortés, 8 de noviembre de 1519 = <b>8 Ehécatl</b>; las fechas de los Anales de los Kaqchikeles, de Landa y de Sahagún; y la cuenta viva de Guatemala. '+se("R","Se sabe")+'</p>'+
+   '<p>Lo que no cumple una sola constante: las fechas mayas del Clásico (como el eclipse de Poco Uinic, en 790) piden otra, 584 286. Por eso la ecuación cambia de constante con el tiempo, y desde 1521 vale 584 283. '+se("C","Se calcula")+'</p></div>'+
+   '<div class="ac-blq"><b>En qué se diferencia de otras cuentas</b><p>Del «Dreamspell» o «13 lunas» (Argüelles, 1987): ése saca de la cuenta el 29 de febrero, y sus días ya no coinciden con los tradicionales. De las calculadoras con una sola constante para todas las épocas: coinciden con Tonalli desde 1521, pero no antes. '+se("R","Se sabe")+' '+se("C","Se calcula")+'</p></div>'+
+   '<div class="ac-b"><button class="ac-ok" type="button">Entendido</button><a class="ac-tesis" href="'+TESIS+'" target="_blank" rel="noopener">📖 Revisar la tesis</a></div>'+
+   '<p class="ac-ref">Se calcula con la Ecuación unificada de Anáhuac: Muñoz Ortiz, H. (2026), <i>1 Técpatl</i>, Zenodo, doi:10.5281/zenodo.24484100. Con su código, sus pruebas y sus fallos.</p></div>';
+  document.body.appendChild(w);
+  const cierra=()=>{guarda("tonalliAvisoCuenta","1");w.remove();};
+  w.querySelector(".ac-ok").onclick=cierra;w.addEventListener("click",e=>{if(e.target===w)cierra();});
+  /* para el botón «atrás» */const x=document.createElement("button");x.className="ac-x";x.hidden=true;x.onclick=cierra;w.appendChild(x);
+  setTimeout(()=>{try{w.querySelector(".ac-ok").focus({preventScroll:true});}catch(_){}},400);}
+ window.abreAvisoCuenta=abre;
+ if(lee("tonalliAvisoCuenta")!=="1"&&!/[?&]sinbienvenida=1/.test(location.search)&&!/^#pareja=/.test(location.hash)){
+  const espera=()=>{if($("entrada"))setTimeout(espera,250);else abre();};setTimeout(espera,500);}
+ /* en «Todo», junto a «¿Qué es Tonalli?» */
+ const liga=()=>{const m=$("todo");if(!m||m.querySelector("[data-cuenta]"))return;const q=m.querySelector("[data-bienv]");if(!q)return;
+  const a=document.createElement("a");a.href="#";a.dataset.cuenta="1";a.innerHTML='<span aria-hidden="true">📏</span><span><b>La cuenta que usamos</b>No es el «Dreamspell»: el método, el modelo y la tesis ›</span>';
+  q.after(a);a.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();const c=m.querySelector(".cerrar");if(c)c.click();setTimeout(abre,300);},true);};
+ liga();setInterval(liga,1500);
 })();
 </script>
 </body></html>
