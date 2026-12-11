@@ -2,7 +2,7 @@
 // Abre al instante con lo guardado y, mientras, trae de la red lo nuevo para la siguiente vez
 // (stale-while-revalidate). Si no hay conexión, todo sigue funcionando con lo guardado.
 // También da el aviso del día: el nombre se calcula aquí mismo, en el teléfono; no hay servidor.
-const VERSION = "cuenta-v128";
+const VERSION = "cuenta-v129";
 const ARCHIVOS = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "fuentes/literata-latin-400-normal.woff2", "fuentes/literata-latin-400-italic.woff2", "fuentes/literata-latin-600-normal.woff2", "fuentes/nunito-latin-600-normal.woff2", "fuentes/nunito-latin-700-normal.woff2",
   "Cuenta_de_Anahuac_cuaderno_v34.html", "Firmas_y_canchas.html", "La_cuenta_en_tambor.html", "Las_tres_ecuaciones.html", "Cuenta_del_Sur.html",
   "Cuenta_del_Ecuador.html", "Cuenta_de_Anahuac_completa.html", "privacidad.html", "terminos.html", "icon-maskable-512.png", "La_Piedra_del_Sol.html", "paginas_libros.json", "piedra_relieve.webp", "piedra_dibujo.webp",

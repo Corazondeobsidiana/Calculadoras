@@ -1,5 +1,14 @@
 <!doctype html>
-<html lang="es"><head><script>window.__hash0=location.hash;</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="es"><head><script>window.__hash0=location.hash;</script><script>/* Redibujar sin parpadeo (11 dic 2026): lo que se actualiza cada segundo sólo se toca si cambió; en los relojes SVG
+   sólo se mueven la manecilla, el punto y el arco, sin volver a crear los glifos (en iPhone el redibujo completo parpadea). */
+window.ponTxt=function(e,t){if(!e||e._u===t)return;e._u=t;e.textContent=t;};
+window.ponHTML=function(e,h){if(!e||e._u===h)return;e._u=h;e.innerHTML=h;};
+window.pintaSVG=function(e,svg,clave){if(!e)return;
+ if(e._svgClave===clave&&e.firstElementChild&&e.firstElementChild.tagName.toLowerCase()==="svg"){
+  const t=document.createElement("div");t.innerHTML=svg;const nv=t.querySelectorAll("path,circle,line"),vi=e.querySelectorAll("path,circle,line");
+  let igual=nv.length===vi.length;for(let i=0;igual&&i<nv.length;i++)if(nv[i].tagName!==vi[i].tagName)igual=false;
+  if(igual){for(let i=0;i<nv.length;i++){const a=nv[i],b=vi[i];for(const at of a.attributes){if(b.getAttribute(at.name)!==at.value)b.setAttribute(at.name,at.value);}}return;}}
+ e.innerHTML=svg;e._svgClave=clave;};</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tonalli · La cuenta de los días</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -29,7 +38,7 @@ const ACC={par:{f:[["Hagan algo nuevo juntos, algo que los emocione un poco: com
   c:[["Escribe 15 o 20 minutos lo que te pesa: qué pasó, qué sentiste y por qué. Sin cuidar la ortografía.","Pennebaker, escritura expresiva"],["Sal a caminar un rato entre árboles: el tiempo en la naturaleza se asocia con más bienestar. Lleva agua y ve preparado. Y deja las decisiones grandes para otro día.","White y otros, Scientific Reports, 2019"]],
   n:[["Antes de dormir, escribe tres cosas buenas del día y por qué pasaron.","diario de gratitud, Greater Good Science Center"],["Agradécele hoy a alguien en persona algo concreto que hizo por ti.","Greater Good Science Center"]]}};
 function accion(tipo,quien,J){const L=ACC[quien][tipo]||ACC[quien].n;return L[((J%L.length)+L.length)%L.length];}
-const APP_VER="12.16 · 11 dic 2026";
+const APP_VER="12.17 · 11 dic 2026";
 /* Tonalli+: mientras no haya cobro, todo abierto. Con ?gratis=1 se ve como alguien sin suscripción (prueba del autor); ?gratis=0 lo quita. */
 window.TPLUS=(()=>{let g=false;try{const q=new URLSearchParams(location.search).get("gratis");if(q==="1")sessionStorage.setItem("tpGratis","1");if(q==="0")sessionStorage.removeItem("tpGratis");g=sessionStorage.getItem("tpGratis")==="1";}catch(e){}return {modo:g?"gratis":"abierto",activo:()=>!g};})();
 try{var A=/[?&]app=1/.test(location.search)||document.referrer.indexOf("android-app://")===0||sessionStorage.getItem("enApp")==="1"||matchMedia("(display-mode: standalone)").matches||navigator.standalone;if(A){sessionStorage.setItem("enApp","1");document.documentElement.classList.add("en-app");}}catch(e){}</script>
@@ -2015,10 +2024,10 @@ function leeV(){const v=$("v-lugar").value.split(",");V.lugar=v[0];V.lat=+v[1];V
 $("v-lugar").onchange=()=>{leeV();try{localStorage.setItem("cuentaLugar",$("v-lugar").value)}catch(e){};vivo();};leeV();
 function vivo(){try{const {J,t}=ahoraJt(VC.lon),E=esfera(J,t,VC.lat,false),h=E.h,seg=E.seg,n=mod(h.D+3,13)+1,sg=mod(h.D+19,20);
  const tt=h.tt,g=seg.find(z=>tt>=z.a&&tt<z.b)||seg[0],falta=Math.max(0,(g.b-tt)*3600),fr=(tt-g.a)/(g.b-g.a);
- $("v-dial").innerHTML=E.svg;$("v-nom").textContent=n+" "+SIG[sg];$("v-emo").textContent=EMO[sg];
- $("v-glo").textContent=n+" "+CAS[sg]+" · en maya "+n+" "+MAY[sg]+(h.D!==diaD(J)?" · ya pasó el ocaso: con el día al ocaso, corre el día siguiente":(t>=h.ocaso?" · ya pasó el ocaso; el día cambia a medianoche":""));
- $("v-hora").innerHTML="Hora "+(h.i+1)+" de 20 · <b>"+h.num+" "+SIG[h.s]+" "+EMO[h.s]+"</b> · "+RUMBOS[h.q].r+" ("+RUMBOS[h.q].d+") · "+hhmm(t)+" hora solar del centro de Anáhuac";
- $("v-falta").textContent=Math.floor(falta/60)+":"+String(Math.floor(falta%60)).padStart(2,"0");$("v-barra").style.width=(fr*100).toFixed(1)+"%";}catch(e){console.log(e);}}
+ pintaSVG($("v-dial"),E.svg,J+"|"+h.i+"|"+VC.lat+"|"+CORTE.v);ponTxt($("v-nom"),n+" "+SIG[sg]);ponTxt($("v-emo"),EMO[sg]);
+ ponTxt($("v-glo"),n+" "+CAS[sg]+" · en maya "+n+" "+MAY[sg]+(h.D!==diaD(J)?" · ya pasó el ocaso: con el día al ocaso, corre el día siguiente":(t>=h.ocaso?" · ya pasó el ocaso; el día cambia a medianoche":"")));
+ ponHTML($("v-hora"),"Hora "+(h.i+1)+" de 20 · <b>"+h.num+" "+SIG[h.s]+" "+EMO[h.s]+"</b> · "+RUMBOS[h.q].r+" ("+RUMBOS[h.q].d+") · <span id=\"v-hhmm\"></span> hora solar del centro de Anáhuac");ponTxt($("v-hhmm"),hhmm(t));
+ ponTxt($("v-falta"),Math.floor(falta/60)+":"+String(Math.floor(falta%60)).padStart(2,"0"));$("v-barra").style.width=(fr*100).toFixed(1)+"%";}catch(e){console.log(e);}}
 
 /* ----- la pestaña Reloj ----- */
 const RJ={J:hoyJ,t:12,lat:19.6925,lon:-98.8438};
@@ -2233,7 +2242,7 @@ function marcaNotas(){document.querySelectorAll("#y-grid [data-j],#y-movil [data
  const fR=r=>r.map(x=>x[0]===x[1]?'el '+fD(x[0]):'del '+fD(x[0])+' al '+fD(x[1])).join(' y ');
  function pinta(){const phi=CL.lat,E0=eje(),n=CL.dia+1,dec=declD(n),ao=azOrto(dec,phi),ap=ao===null?null:360-ao;
   const Jx=jdn(new Date().getFullYear(),1,1)+CL.dia,o=dia(Jx);
-  $c("fecha").innerHTML='<b>'+fD(n)+'</b> · '+o.n+' '+SIG[o.s]+' '+EMO[o.s]+(ao!==null?' · el Sol sale a '+ao.toFixed(1)+'° y se pone a '+ap.toFixed(1)+'°':'');
+  ponHTML($c("fecha"),'<b>'+fD(n)+'</b> · '+o.n+' '+SIG[o.s]+' '+EMO[o.s]+(ao!==null?' · el Sol sale a '+ao.toFixed(1)+'° y se pone a '+ap.toFixed(1)+'°':''));
   if(E0===null){$c("como").innerHTML="En esta latitud el Sol nunca pasa por el cenit: el giro propio no existe. Prueba el meridiano, la red, el solsticio o el equinoccio.";$c("plano").innerHTML="";$c("vista").innerHTML="";$c("lee").textContent="";return;}
   // el eje del callejón, con su punta hacia el oriente (E) y hacia el poniente (W)
   const E=Math.sin(E0*R)<0?(E0+180)%360:E0,W=(E+180)%360,cruz=(E+90)%360,desv=((E0+180)%360)-180;
@@ -3703,10 +3712,10 @@ html.en-app #t-empieza .no-app{display:none!important}
   const i=svg.indexOf('<circle cx="170" cy="170" r="74"');if(i<0)return svg.replace("</svg>",hands+"</svg>");
   const j=svg.indexOf("/>",i)+2;return svg.slice(0,j)+hands+"</svg>";}
  function vivoRj(){if(rel.hidden)return;try{const {J,t}=ahoraJt(V.lon),E=esfera(J,t,V.lat,true),h=E.h,seg=E.seg,ttt=h.tt,g=seg.find(z=>ttt>=z.a&&ttt<z.b)||seg[0],fr=(ttt-g.a)/(g.b-g.a),falta=Math.max(0,(g.b-ttt)*3600);
-  $("rjv-dial").innerHTML=manecillas(E.svg,fr);
-  $("rjv-nom").innerHTML="Hora "+(h.i+1)+" de 20 · "+h.num+" "+SIG[h.s]+" "+EMO[h.s];
-  $("rjv-hora").textContent=RUMBOS[h.q].r+" ("+RUMBOS[h.q].d+") · "+hhmm(t)+" hora solar en "+V.lugar;
-  $("rjv-falta").textContent=Math.floor(falta/60)+":"+String(Math.floor(falta%60)).padStart(2,"0");
+  pintaSVG($("rjv-dial"),manecillas(E.svg,fr),J+"|"+h.i+"|"+V.lat+"|"+CORTE.v);
+  ponHTML($("rjv-nom"),"Hora "+(h.i+1)+" de 20 · "+h.num+" "+SIG[h.s]+" "+EMO[h.s]);
+  ponTxt($("rjv-hora"),RUMBOS[h.q].r+" ("+RUMBOS[h.q].d+") · "+hhmm(t)+" hora solar en "+V.lugar);
+  ponTxt($("rjv-falta"),Math.floor(falta/60)+":"+String(Math.floor(falta%60)).padStart(2,"0"));
   $("rjv-barra").firstChild.style.width=(fr*100).toFixed(1)+"%";}catch(e){}}
  setInterval(vivoRj,1000);
  const p0=PINTA.reloj;PINTA.reloj=function(){if(p0)p0.apply(this,arguments);vivoRj();};
@@ -5028,7 +5037,7 @@ html.en-app .solo-web{display:none!important}
   let zona="",nom="";try{zona=Intl.DateTimeFormat().resolvedOptions().timeZone||"";}catch(e){}
   try{nom=(new Intl.DateTimeFormat("es-MX",{timeZoneName:"long"}).formatToParts(d).find(p=>p.type==="timeZoneName")||{}).value||"";}catch(e){}
   return "📱 "+h+" en tu teléfono · "+(nom?nom+" ":"")+"(UTC"+sg+oh+(om?":"+String(om).padStart(2,"0"):"")+(zona?", "+zona.replace(/_/g," "):"")+")";}
- function pon(ancla,id){const a=$(ancla);if(!a)return;let e=$(id);if(!e){e=document.createElement("div");e.id=id;e.className="hora-tel";e.innerHTML='<span></span> · <a href="#" class="ir-solar">saber más ›</a>';a.after(e);}e.firstChild.textContent=txt();}
+ function pon(ancla,id){const a=$(ancla);if(!a)return;let e=$(id);if(!e){e=document.createElement("div");e.id=id;e.className="hora-tel";e.innerHTML='<span></span> · <a href="#" class="ir-solar">saber más ›</a>';a.after(e);}{const t=txt();if(e.firstChild.textContent!==t)e.firstChild.textContent=t;}}
  /* la explicación, en Reloj: por qué la hora solar no es la del teléfono, con los números del lugar y del día */
  const rel=$("t-reloj"),como=$("reloj-como");
  if(rel){const d=document.createElement("details");d.className="codx";d.id="reloj-solar";d.style.margin="8px 0";
@@ -6803,7 +6812,7 @@ body.noche #pz-inv .pz-d{background:rgba(255,255,255,.08)}
   box.className="pz-caja";box.removeAttribute("style");
   box.innerHTML='<b>🔗 Sus dos teléfonos</b><p class="nota">Cada quien lleva la cuenta en su teléfono. Mándale a '+nom+' tu enlace: al abrirlo, su Tonalli te guarda como su pareja y suma los días que hicieron juntos y sus aniversarios. Cuando quieran juntar lo nuevo, vuelvan a mandárselo.</p>'+
    '<div class="fila"><input id="pz-yo" type="text" maxlength="30" placeholder="¿Cómo te dice '+nom+'?" value="'+esc(lee("tonalliMiNombre")||"")+'"><button class="b p" id="pz-manda" type="button">💌 Mandar mi enlace</button></div><p class="nota" id="pz-msj"></p>'+
-   '<p class="nota">Ver al momento lo que practicó cada quien, sin mandarse enlaces, llegará con Tonalli+ Pareja.</p>';
+   '<p class="nota pz-plus">Ver al momento lo que practicó cada quien, sin mandarse enlaces, llegará con Tonalli+ Pareja.</p>';
   box.querySelector("#pz-manda").onclick=async()=>{vibra();const yo=box.querySelector("#pz-yo").value.trim(),msj=box.querySelector("#pz-msj");if(!yo){box.querySelector("#pz-yo").focus();msj.textContent="Escribe cómo te dice tu pareja.";return;}
    guarda("tonalliMiNombre",yo);const url=arma(yo);if(!url){msj.textContent="Primero pon tu fecha en «Tu tonalli», un poco más abajo.";return;}
    const r=await comparte(yo+" te invita a llevar la cuenta de los días en pareja con Tonalli 💞",url,"Tonalli en pareja");msj.textContent=r==="ok"?"✓ Enviado.":r==="copiado"?"✓ Copié el enlace: pégalo en su chat.":r==="cancel"?"":"No se pudo compartir.";};}
