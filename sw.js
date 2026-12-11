@@ -2,7 +2,7 @@
 // Abre al instante con lo guardado y, mientras, trae de la red lo nuevo para la siguiente vez
 // (stale-while-revalidate). Si no hay conexión, todo sigue funcionando con lo guardado.
 // También da el aviso del día: el nombre se calcula aquí mismo, en el teléfono; no hay servidor.
-const VERSION = "cuenta-v127";
+const VERSION = "cuenta-v128";
 const ARCHIVOS = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "fuentes/literata-latin-400-normal.woff2", "fuentes/literata-latin-400-italic.woff2", "fuentes/literata-latin-600-normal.woff2", "fuentes/nunito-latin-600-normal.woff2", "fuentes/nunito-latin-700-normal.woff2",
   "Cuenta_de_Anahuac_cuaderno_v34.html", "Firmas_y_canchas.html", "La_cuenta_en_tambor.html", "Las_tres_ecuaciones.html", "Cuenta_del_Sur.html",
   "Cuenta_del_Ecuador.html", "Cuenta_de_Anahuac_completa.html", "privacidad.html", "terminos.html", "icon-maskable-512.png", "La_Piedra_del_Sol.html", "paginas_libros.json", "piedra_relieve.webp", "piedra_dibujo.webp",
@@ -53,16 +53,36 @@ async function marca(leer, valor) {
   if (leer) { const r = await c.match("ultimo"); return r ? r.text() : ""; }
   await c.put("ultimo", new Response(valor));
 }
+// la página deja aquí los próximos 60 días ya armados (nombre, cielo, consejo, invitación a anotar el sueño)
+async function lista() {
+  try { const c = await caches.open("tonalli-aviso"); const r = await c.match("lista"); return r ? await r.json() : null; } catch (e) { return null; }
+}
+const isoHoy = t => t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0");
 async function avisa(forzar) {
-  const h = hoy();
-  if (!forzar && (h.hora < 6 || h.hora > 21)) return;
+  const h = hoy(), L = await lista(), t = new Date(), f = isoHoy(t);
+  const it = L && Array.isArray(L.dias) ? L.dias.find(x => x.f === f) : null;
+  const hh = L && /^\d{2}:\d{2}$/.test(L.hora || "") ? +L.hora.slice(0, 2) : 6;
+  if (!forzar && (h.hora < Math.max(5, hh) || h.hora > 21)) return;
   if (!forzar && (await marca(true)) === h.fecha) return;
-  await self.registration.showNotification("Hoy es " + h.n + " " + SIG[h.s], {
-    body: h.n + " " + ES[h.s] + " · toca para ver su hora, su consejo y su práctica",
+  // si lleva 7 días sin abrir la app, sólo los días especiales (sin regaños)
+  if (!forzar && it && L.abierto && !it.esp) {
+    const dias = Math.round((new Date(f) - new Date(L.abierto)) / 864e5);
+    if (dias >= 7) { await marca(false, h.fecha); return; }
+  }
+  const titulo = it ? it.t : "Hoy es " + h.n + " " + SIG[h.s];
+  const linea = it ? (h.hora < 14 ? it.m : it.a) : "";
+  const cuerpo = it ? (it.c ? it.c + "\n" : "") + linea : h.n + " " + ES[h.s] + " · toca para ver su hora, su consejo y su práctica";
+  const pensa = linea.startsWith("💭") || (!it && h.hora >= 14);
+  await self.registration.showNotification(titulo, {
+    body: cuerpo,
     icon: "glifos/" + String(h.s).padStart(2, "0") + ".webp",
     badge: "icon-192.png",
     tag: "tonalli-dia",
-    data: {url: "./?app=1#empieza"}
+    data: {url: "./?app=1#empieza"},
+    actions: [
+      {action: (pensa ? "pensa" : "sueno"), title: (pensa ? "💭 Anotar mi respuesta" : "🌙 Anotar mi sueño")},
+      {action: "tarjeta", title: "🎴 Compartir la tarjeta"}
+    ]
   });
   await marca(false, h.fecha);
 }
@@ -70,9 +90,16 @@ self.addEventListener("periodicsync", e => { if (e.tag === "tonalli-dia") e.wait
 self.addEventListener("message", e => { if (e.data && e.data.tipo === "aviso-prueba") e.waitUntil(avisa(true)); });
 self.addEventListener("notificationclick", e => {
   e.notification.close();
-  const url = new URL((e.notification.data && e.notification.data.url) || "./?app=1", self.registration.scope).href;
+  const que = e.action || "";
+  const hash = que === "sueno" ? "#sueno" : que === "pensa" ? "#pensamiento" : que === "tarjeta" ? "#tarjeta" : "#empieza";
+  const url = new URL("./?app=1" + hash, self.registration.scope).href;
   e.waitUntil(self.clients.matchAll({type: "window", includeUncontrolled: true}).then(ws => {
-    for (const w of ws) { if (w.url.startsWith(self.registration.scope) && "focus" in w) return w.focus(); }
+    for (const w of ws) {
+      if (w.url.startsWith(self.registration.scope) && "focus" in w) {
+        if (que) w.postMessage({tipo: "abre", que});
+        return w.focus();
+      }
+    }
     return self.clients.openWindow(url);
   }));
 });

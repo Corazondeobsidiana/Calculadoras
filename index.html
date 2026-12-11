@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="es"><head><script>window.__hash0=location.hash;</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tonalli · La cuenta de los días</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -29,7 +29,7 @@ const ACC={par:{f:[["Hagan algo nuevo juntos, algo que los emocione un poco: com
   c:[["Escribe 15 o 20 minutos lo que te pesa: qué pasó, qué sentiste y por qué. Sin cuidar la ortografía.","Pennebaker, escritura expresiva"],["Sal a caminar un rato entre árboles: el tiempo en la naturaleza se asocia con más bienestar. Lleva agua y ve preparado. Y deja las decisiones grandes para otro día.","White y otros, Scientific Reports, 2019"]],
   n:[["Antes de dormir, escribe tres cosas buenas del día y por qué pasaron.","diario de gratitud, Greater Good Science Center"],["Agradécele hoy a alguien en persona algo concreto que hizo por ti.","Greater Good Science Center"]]}};
 function accion(tipo,quien,J){const L=ACC[quien][tipo]||ACC[quien].n;return L[((J%L.length)+L.length)%L.length];}
-const APP_VER="12.15 · 11 dic 2026";
+const APP_VER="12.16 · 11 dic 2026";
 /* Tonalli+: mientras no haya cobro, todo abierto. Con ?gratis=1 se ve como alguien sin suscripción (prueba del autor); ?gratis=0 lo quita. */
 window.TPLUS=(()=>{let g=false;try{const q=new URLSearchParams(location.search).get("gratis");if(q==="1")sessionStorage.setItem("tpGratis","1");if(q==="0")sessionStorage.removeItem("tpGratis");g=sessionStorage.getItem("tpGratis")==="1";}catch(e){}return {modo:g?"gratis":"abierto",activo:()=>!g};})();
 try{var A=/[?&]app=1/.test(location.search)||document.referrer.indexOf("android-app://")===0||sessionStorage.getItem("enApp")==="1"||matchMedia("(display-mode: standalone)").matches||navigator.standalone;if(A){sessionStorage.setItem("enApp","1");document.documentElement.classList.add("en-app");}}catch(e){}</script>
@@ -3435,7 +3435,7 @@ html:not(.en-app) .solo-app{display:none!important}
    "BEGIN:VALARM","ACTION:AUDIO","TRIGGER:PT0M","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
   const bl=new Blob([ics],{type:"text/calendar"}),a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download="tonalli-despertador.ics";document.body.appendChild(a);a.click();a.remove();
   document.getElementById("desp-ok").textContent="Listo: ábrelo y agrégalo ✓";};
- function deHash(){if(location.hash==="#tarjeta")abre();}
+ function deHash(){if(location.hash==="#tarjeta"||window.__hash0==="#tarjeta"){window.__hash0="";abre();}}
  addEventListener("hashchange",deHash);setTimeout(deHash,600);
 })();
 </script>
@@ -6737,6 +6737,7 @@ body.noche #pz-inv .pz-d{background:rgba(255,255,255,.08)}
    const reg=await swListo();if(!reg)return false;let fondo=false;
    try{if("periodicSync" in reg){const st=await navigator.permissions.query({name:"periodic-background-sync"});if(st.state==="granted"){await reg.periodicSync.register("tonalli-dia",{minInterval:12*36e5});fondo=true;}}}catch(e){}
    guarda("tonalliAviso","1");guarda("tonalliAvisoModo",fondo?"fondo":"abrir");
+   try{window.tonalliAvisoGuarda&&await window.tonalliAvisoGuarda();}catch(e){}
    try{(reg.active||navigator.serviceWorker.controller).postMessage({tipo:"aviso-prueba"});}catch(e){}
    return fondo?"fondo":"abrir";},
   async quitar(){const reg=await swListo();try{reg&&reg.periodicSync&&await reg.periodicSync.unregister("tonalli-dia");}catch(e){}guarda("tonalliAviso",null);guarda("tonalliAvisoModo",null);}
@@ -6747,19 +6748,21 @@ body.noche #pz-inv .pz-d{background:rgba(255,255,255,.08)}
   window.tonalliNativoResp=window.tonalliNativoResp||((i,v)=>{const f=(window.__natR||{})[i];if(f){delete window.__natR[i];f(v);}});
   setTimeout(()=>{if(R[id]){delete R[id];res(false);}},60000);try{NAT.postMessage(Object.assign({id},m));}catch(e){delete R[id];res(false);}});
  if(NAT){Object.assign(AV,{puede:()=>true,activo:()=>lee("tonalliAviso")==="1",
-  async activar(){const r=await natPide({tipo:"aviso",on:true});if(r!=="fondo")return false;guarda("tonalliAviso","1");guarda("tonalliAvisoModo","fondo");return "fondo";},
+  async activar(){const r=await natPide({tipo:"aviso",on:true});if(r!=="fondo")return false;guarda("tonalliAviso","1");guarda("tonalliAvisoModo","fondo");try{window.tonalliAvisoGuarda&&await window.tonalliAvisoGuarda();}catch(e){}return "fondo";},
   async quitar(){await natPide({tipo:"aviso",on:false});guarda("tonalliAviso",null);guarda("tonalliAvisoModo",null);}});}
  window.tonalliAviso=AV;
  function secAviso(caja){if(caja.querySelector("#cf-aviso"))return;const gs=caja.querySelectorAll("section.cf-g"),ref=caja.querySelector("#cf-datos")||gs[gs.length-1];
   const sec=document.createElement("section");sec.className="cf-g";sec.id="cf-aviso";
   const pinta=(msj)=>{const on=AV.activo();
-   sec.innerHTML='<h3>🔔 Aviso del día</h3><p>Cada mañana, una notificación con el nombre del día. La calcula tu teléfono; no pasa por ningún servidor.</p>'+
-    (AV.puede()?'<div class="cf-op dos"><button type="button" class="'+(on?'on':'')+'" data-av="si"><span class="i">🔔</span><span>Avísame<small>cada mañana</small></span></button><button type="button" class="'+(on?'':'on')+'" data-av="no"><span class="i">🔕</span><span>Sin aviso<small>sólo cuando abro la app</small></span></button></div>':'<p>Para el aviso, instala Tonalli en tu teléfono (desde Google Play o «Agregar a la pantalla de inicio»).</p>')+
+   sec.innerHTML='<h3>🔔 Aviso del día</h3><p>Cada mañana, una sola notificación: el nombre del día, su consejo y una invitación a anotar tu sueño, con botones para escribirlo o compartir la tarjeta. La calcula tu teléfono; no pasa por ningún servidor.</p>'+
+    (AV.puede()?'<div class="cf-op dos"><button type="button" class="'+(on?'on':'')+'" data-av="si"><span class="i">🔔</span><span>Avísame<small>cada mañana</small></span></button><button type="button" class="'+(on?'':'on')+'" data-av="no"><span class="i">🔕</span><span>Sin aviso<small>sólo cuando abro la app</small></span></button></div>'+
+     (on?'<label class="av-hora">⏰ Llega a las <input type="time" id="av-hora" value="'+(window.tonalliAvisoHora?window.tonalliAvisoHora():"08:00")+'"></label>'+(NAT?'':'<p class="nota">En Android el teléfono elige el momento justo: llega a partir de esa hora.</p>'):''):'<p>Para el aviso, instala Tonalli en tu teléfono (desde Google Play o «Agregar a la pantalla de inicio»).</p>')+
     '<p class="cm-ok" style="'+(msj?'':'display:none')+'">'+(msj||"")+'</p>'+
     '<p>¿Prefieres que llegue sí o sí? El <b>calendario de Tonalli</b> pone el nombre de cada día en el calendario de tu teléfono, con sus propios recordatorios. <a href="#" data-av="cal">Suscribirme ›</a></p>';};
   pinta(AV.activo()?(AV.modo()==="abrir"?"Activado. Tu teléfono sólo deja avisar cuando la app se usa seguido; si no te llega, usa el calendario.":"✓ Activado: te llega cada mañana."):"");
+  sec.addEventListener("change",e=>{if(e.target.id!=="av-hora")return;const v=e.target.value;if(!/^\d{2}:\d{2}$/.test(v))return;try{localStorage.setItem("tonalliAvisoHora",v);}catch(_){}try{window.tonalliAvisoGuarda&&window.tonalliAvisoGuarda();}catch(_){}const m=sec.querySelector(".cm-ok");if(m){m.style.display="";m.textContent="✓ Listo: llega a las "+v+".";}});
   sec.addEventListener("click",async e=>{const b=e.target.closest("[data-av]");if(!b)return;e.preventDefault();vibra();
-   if(b.dataset.av==="si"){const r=await AV.activar();pinta(r==="fondo"?"✓ Listo: te llega cada mañana, entre las 6 y las 21 h, cuando tu teléfono lo permita.":r==="abrir"?"Activado, pero tu teléfono no deja que la app avise sola en segundo plano. Para un aviso seguro, usa el calendario.":"No se pudo: revisa que Tonalli tenga permiso de notificaciones en tu teléfono.");}
+   if(b.dataset.av==="si"){const r=await AV.activar();const hh=window.tonalliAvisoHora?window.tonalliAvisoHora():"08:00";pinta(r==="fondo"?(NAT?"✓ Listo: te llega cada día a las "+hh+".":"✓ Listo: te llega cada mañana a partir de las "+hh+", cuando tu teléfono lo permita."):r==="abrir"?"Activado, pero tu teléfono no deja que la app avise sola en segundo plano. Para un aviso seguro, usa el calendario.":"No se pudo: revisa que Tonalli tenga permiso de notificaciones en tu teléfono.");}
    if(b.dataset.av==="no"){await AV.quitar();pinta("Listo, sin aviso.");}
    if(b.dataset.av==="cal"){const x=$("cfg")&&$("cfg").querySelector(".cf-x");if(x)x.click();setTimeout(()=>{try{ir("mas");const c=$("cal-apple");if(c)setTimeout(()=>c.closest("div").scrollIntoView({behavior:"smooth",block:"center"}),300);}catch(_){}},400);}});
   if(ref)ref.before(sec);else caja.appendChild(sec);}
@@ -6972,6 +6975,7 @@ html.en-app body.noche .medallon .disco .sig{background:rgba(255,250,240,.96)}
   /* si otro script vuelve a envolver ir(), seguimos adentro de la cadena */
   setInterval(()=>{const f=window.ir;if(f&&!f._hist&&!f._pg)instala();},2000);}
  addEventListener("popstate",e=>{
+  if(/^#(sueno|pensamiento|tarjeta)$/.test(location.hash))return; /* enlaces directos del aviso: los atiende su módulo */
   const st=e.state;vigila();
   if(Date.now()-cerradoEn<120){try{history.pushState(cima||{tab:visible(),y:scrollY},"",url((cima&&cima.tab)||visible()));}catch(_){}return;}
   /* 1 · algo abierto encima sin historia: se cierra y nos quedamos */
@@ -7099,6 +7103,205 @@ body.noche .desliza-asa{background:rgba(255,255,255,.25)}
   }else{h.style.transition="transform .25s cubic-bezier(.2,.9,.3,1)";h.style.transform="";setTimeout(()=>{h.style.transition="";},300);}}
  document.addEventListener("touchend",suelta,{passive:true});document.addEventListener("touchcancel",suelta,{passive:true});
  marca();asa();
+})();
+</script>
+
+<style id="suenos-css">
+#suenos .sn-tipo{display:flex;gap:8px;margin:10px 0 8px;flex-wrap:wrap}
+#suenos .sn-tipo button{flex:1;min-width:130px;padding:10px 12px;border-radius:14px;border:1.5px solid var(--linea,#e3d6bf);background:var(--papel,#f7f2e8);color:var(--tinta,#1f1a16);font:600 15px Nunito,system-ui,sans-serif;cursor:pointer}
+#suenos .sn-tipo button.on{border-color:#6d4bd8;background:linear-gradient(135deg,rgba(109,75,216,.14),rgba(28,109,208,.12));box-shadow:0 2px 10px -4px rgba(109,75,216,.5)}
+#suenos textarea{width:100%;box-sizing:border-box;min-height:104px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--linea,#e3d6bf);background:var(--papel,#fffaf0);color:var(--tinta,#1f1a16);font:16px/1.5 Literata,Georgia,serif;resize:vertical}
+#suenos textarea:focus{outline:none;border-color:#6d4bd8;box-shadow:0 0 0 3px rgba(109,75,216,.18)}
+#suenos .sn-fila{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+#suenos .sn-fila label{font-size:14px;color:var(--tenue,#6b5d4f);display:flex;gap:6px;align-items:center}
+#suenos .sn-fila input[type=date]{padding:7px 8px;border-radius:10px;border:1px solid var(--linea,#e3d6bf);background:var(--papel,#fffaf0);color:var(--tinta,#1f1a16);font:inherit}
+#suenos .sn-fila .b.p{margin-left:auto}
+#suenos .sn-dia{font-size:13.5px;color:var(--tenue,#6b5d4f);margin:6px 0 0}
+#suenos .msg{min-height:1.2em;margin:6px 0 0;font-size:14px}
+#suenos .msg.ok{color:#0f8f6b}#suenos .msg.mal{color:var(--rojo,#b3392b)}
+#suenos details{margin-top:12px}
+#suenos .sn-filtro{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+#suenos .sn-filtro button{padding:5px 12px;border-radius:999px;border:1px solid var(--linea,#e3d6bf);background:transparent;color:inherit;font:600 13.5px Nunito,system-ui,sans-serif;cursor:pointer}
+#suenos .sn-filtro button.on{background:#6d4bd8;color:#fff;border-color:#6d4bd8}
+#suenos .sn-busca{flex:1;min-width:140px;padding:6px 10px;border-radius:999px;border:1px solid var(--linea,#e3d6bf);background:var(--papel,#fffaf0);color:var(--tinta,#1f1a16);font:14px Nunito,system-ui,sans-serif}
+#suenos .sn-lista{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+#suenos .sn-it{border-radius:14px;padding:10px 12px;background:rgba(109,75,216,.06);border:1px solid rgba(109,75,216,.16)}
+#suenos .sn-it.pensa{background:rgba(232,178,90,.10);border-color:rgba(232,178,90,.3)}
+#suenos .sn-it header{font-size:13px;color:var(--tenue,#6b5d4f);display:flex;gap:6px;flex-wrap:wrap;align-items:baseline}
+#suenos .sn-it header b{color:var(--tinta,#1f1a16);font-size:14px}
+#suenos .sn-it p{margin:6px 0 4px;white-space:pre-wrap;font:15.5px/1.5 Literata,Georgia,serif}
+#suenos .sn-acc{display:flex;gap:12px;font-size:13px}
+#suenos .sn-acc a{color:var(--dir,#b5653f);text-decoration:none;font-weight:600}
+#suenos .sn-vacio{font-size:14px;color:var(--tenue,#6b5d4f);font-style:italic}
+body.noche #suenos .sn-it{background:rgba(160,140,255,.08);border-color:rgba(160,140,255,.22)}
+body.noche #suenos .sn-it.pensa{background:rgba(240,200,120,.08);border-color:rgba(240,200,120,.22)}
+#cf-aviso .av-hora{display:flex;align-items:center;gap:8px;margin:8px 0 2px;font-size:15px}
+#cf-aviso .av-hora input{padding:6px 8px;border-radius:10px;border:1px solid var(--linea,#e3d6bf);background:var(--papel,#fffaf0);color:var(--tinta,#1f1a16);font:inherit}
+</style>
+<script id="suenos-js">
+/* ===== Sueños y pensamientos (11 dic 2026, Hugo) =====
+   Un apartado del cuaderno para anotar lo que soñaste o un pensamiento del día. Cada nota queda con su fecha,
+   el nombre del día y el señor de la noche. Se guarda sólo en este teléfono (tonalliSuenos), entra en el
+   respaldo y queda tapada por el candado del cuaderno. Desde el aviso de la mañana se llega directo aquí
+   (#sueno, #pensamiento); en iPhone también se puede escribir desde la notificación misma. */
+(function(){
+ const K="tonalliSuenos";
+ const lee=()=>{try{const v=JSON.parse(localStorage.getItem(K)||"[]");return Array.isArray(v)?v:[];}catch(e){return [];}};
+ const pon=v=>{try{localStorage.setItem(K,JSON.stringify(v));}catch(e){}};
+ const esc=t=>String(t==null?"":t).replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]));
+ const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+ const isoJ=f=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(f||"");return m?jdn(+m[1],+m[2],+m[3]):null;};
+ const MESC=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+ const fCorta=f=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(f||"");return m?(+m[3])+" "+MESC[+m[2]-1]+" "+m[1]:f;};
+ const nomDia=J=>{try{const o=dia(J);return o.n+" "+SIG[o.s]+(typeof EMO!=="undefined"&&EMO[o.s]?" "+EMO[o.s]:"");}catch(e){return "";}};
+ const senor=J=>{try{return LIBRO.noches[mod(dia(J).D+8,9)].senor;}catch(e){return "";}};
+ const TIPOS={sueno:{e:"🌙",n:"Sueño",ph:"¿Qué soñaste? Escribe lo que recuerdes, aunque sean pedazos: un lugar, una persona, un color, cómo te sentiste."},
+              pensa:{e:"💭",n:"Pensamiento",ph:"¿Qué traes en la cabeza hoy? Una idea, algo que te dijeron, algo que quieres recordar."}};
+ let tipo="sueno",filtro="todo",busca="",edita=null,caja=null;
+
+ function sec(){return document.getElementById("t-cuaderno");}
+ function bloqueado(){return !!document.getElementById("cerrojo");}
+ function monta(){
+  const s=sec();if(!s)return null;
+  if(caja&&caja.isConnected)return caja;
+  caja=document.createElement("div");caja.className="codx solo-app";caja.id="suenos";
+  const ref=document.getElementById("cq-resp")||document.getElementById("cand");
+  if(ref&&ref.parentNode===s)s.insertBefore(caja,ref);else s.appendChild(caja);
+  if(bloqueado()){caja.dataset.candOculto="1";caja.hidden=true;}
+  caja.addEventListener("click",clic);caja.addEventListener("input",e=>{if(e.target.classList.contains("sn-busca")){busca=e.target.value;lista();}});
+  pinta();return caja;}
+
+ function resumen(L){const s=L.filter(x=>x.tipo==="sueno").length,p=L.length-s;
+  return s+" "+(s===1?"sueño":"sueños")+" · "+p+" "+(p===1?"pensamiento":"pensamientos");}
+
+ function pinta(){
+  if(!caja)return;const L=lee(),T=TIPOS[tipo],hoy=iso(new Date()),it=edita?L.find(x=>x.id===edita):null;
+  caja.innerHTML='<b>🌙 Mis sueños y pensamientos</b>'+
+   '<p class="nota">Anota lo que soñaste en cuanto despiertes: un sueño se olvida en minutos. En náhuatl, sueño se dice <i>temictli</i>. También puedes dejar aquí un pensamiento del día. Cada nota queda con el nombre del día y el señor de la noche.</p>'+
+   '<div class="sn-tipo" role="group" aria-label="Qué vas a anotar">'+Object.keys(TIPOS).map(k=>'<button type="button" data-sn-tipo="'+k+'" class="'+(k===tipo?'on':'')+'" aria-pressed="'+(k===tipo)+'">'+TIPOS[k].e+' '+TIPOS[k].n+'</button>').join("")+'</div>'+
+   '<textarea id="sn-txt" placeholder="'+esc(T.ph)+'" aria-label="'+esc(T.n)+'">'+esc(it?it.txt:"")+'</textarea>'+
+   '<div class="sn-fila"><label>'+(tipo==="sueno"?"La noche del":"El día")+' <input type="date" id="sn-f" value="'+(it?it.f:hoy)+'"></label>'+
+   (it?'<button class="b" type="button" data-sn="cancela">Cancelar</button>':'')+
+   '<button class="b p" type="button" data-sn="guarda">'+(it?"Guardar cambios":"Guardar")+'</button></div>'+
+   '<p class="sn-dia" id="sn-dia"></p><p class="msg" id="sn-msg"></p>'+
+   '<details'+(L.length?' open':'')+'><summary>📖 Lo que llevo anotado · '+resumen(L)+'</summary>'+
+   '<div class="sn-filtro">'+[["todo","Todo"],["sueno","🌙 Sueños"],["pensa","💭 Pensamientos"]].map(([k,n])=>'<button type="button" data-sn-f="'+k+'" class="'+(k===filtro?'on':'')+'">'+n+'</button>').join("")+
+   '<input class="sn-busca" type="search" placeholder="Buscar…" value="'+esc(busca)+'" aria-label="Buscar en mis notas"></div>'+
+   '<div class="sn-lista" id="sn-lista"></div>'+
+   (L.length?'<div class="cq-bt" style="margin-top:10px"><button class="b" type="button" data-sn="baja">⬇ Descargar mis sueños y pensamientos</button></div>':'')+
+   '</details>';
+  diaTxt();lista();
+  const f=caja.querySelector("#sn-f");if(f)f.addEventListener("change",diaTxt);}
+
+ function diaTxt(){const f=caja&&caja.querySelector("#sn-f"),d=caja&&caja.querySelector("#sn-dia");if(!f||!d)return;const J=isoJ(f.value);
+  d.textContent=J==null?"":"Ese día se llama "+nomDia(J)+(senor(J)?" · noche de "+senor(J):"");}
+
+ function lista(){const box=caja&&caja.querySelector("#sn-lista");if(!box)return;const q=busca.trim().toLowerCase();
+  const L=lee().filter(x=>(filtro==="todo"||x.tipo===filtro)&&(!q||x.txt.toLowerCase().includes(q))).sort((a,b)=>(b.f+(b.h||"")).localeCompare(a.f+(a.h||""))||b.t-a.t);
+  if(!L.length){box.innerHTML='<p class="sn-vacio">'+(lee().length?"Nada coincide con la búsqueda.":"Todavía no hay nada. Tu primer sueño anotado abre el cuaderno de la noche.")+'</p>';return;}
+  box.innerHTML=L.map(x=>{const J=isoJ(x.f),T=TIPOS[x.tipo]||TIPOS.sueno;
+   return '<article class="sn-it '+(x.tipo==="pensa"?"pensa":"")+'" data-id="'+esc(x.id)+'"><header><b>'+T.e+' '+fCorta(x.f)+'</b><span>· '+esc(J!=null?nomDia(J):"")+'</span>'+(x.tipo==="sueno"&&J!=null&&senor(J)?'<span>· noche de '+esc(senor(J))+'</span>':'')+'</header>'+
+    '<p>'+esc(x.txt)+'</p><div class="sn-acc"><a href="#" data-sn="edita">✎ Editar</a><a href="#" data-sn="borra">🗑 Borrar</a></div></article>';}).join("");}
+
+ function msg(t,c){const m=caja&&caja.querySelector("#sn-msg");if(m){m.textContent=t;m.className="msg "+(c||"");}}
+
+ function clic(e){const t=e.target;
+  const bt=t.closest("[data-sn-tipo]");if(bt){const v=caja.querySelector("#sn-txt").value;tipo=bt.dataset.snTipo;pinta();caja.querySelector("#sn-txt").value=v;caja.querySelector("#sn-txt").focus();return;}
+  const bf=t.closest("[data-sn-f]");if(bf){filtro=bf.dataset.snF;caja.querySelectorAll("[data-sn-f]").forEach(b=>b.classList.toggle("on",b===bf));lista();return;}
+  const a=t.closest("[data-sn]");if(!a)return;e.preventDefault();const que=a.dataset.sn;
+  if(que==="guarda"){const txt=caja.querySelector("#sn-txt").value.trim(),f=caja.querySelector("#sn-f").value||iso(new Date());
+   if(!txt){msg("Escribe algo primero.","mal");return;}
+   const L=lee();if(edita){const x=L.find(y=>y.id===edita);if(x){x.txt=txt;x.f=f;x.tipo=tipo;}edita=null;}
+   else{const n=new Date();L.push({id:"s"+n.getTime().toString(36)+Math.random().toString(36).slice(2,5),tipo,f,h:String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0"),txt,t:n.getTime()});}
+   pon(L);pinta();msg(tipo==="sueno"?"✓ Guardado en la noche del "+fCorta(f)+".":"✓ Guardado.","ok");
+   try{window.dispatchEvent(new CustomEvent("tonalli-sueno"));}catch(_){}return;}
+  if(que==="cancela"){edita=null;pinta();return;}
+  if(que==="baja"){baja();return;}
+  const it=t.closest(".sn-it");if(!it)return;const id=it.dataset.id;
+  if(que==="edita"){const x=lee().find(y=>y.id===id);if(!x)return;edita=id;tipo=x.tipo;pinta();const ta=caja.querySelector("#sn-txt");ta.focus();ta.scrollIntoView({block:"center",behavior:"smooth"});return;}
+  if(que==="borra"){if(!a.dataset.seguro){a.dataset.seguro="1";a.textContent="¿Seguro? Toca otra vez";setTimeout(()=>{if(a.isConnected){delete a.dataset.seguro;a.textContent="🗑 Borrar";}},4000);return;}
+   pon(lee().filter(y=>y.id!==id));if(edita===id)edita=null;pinta();msg("Se borró.","ok");}}
+
+ function baja(){const L=lee().sort((a,b)=>(a.f+(a.h||"")).localeCompare(b.f+(b.h||"")));
+  let t="Mis sueños y pensamientos · Tonalli\n\n";
+  L.forEach(x=>{const J=isoJ(x.f);t+=(x.tipo==="sueno"?"🌙 Sueño":"💭 Pensamiento")+" · "+fCorta(x.f)+(J!=null?" · "+nomDia(J):"")+(x.tipo==="sueno"&&J!=null&&senor(J)?" · noche de "+senor(J):"")+"\n"+x.txt+"\n\n";});
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/plain"}));a.download="mis_suenos_tonalli.txt";document.body.appendChild(a);a.click();a.remove();}
+
+ /* abrir directo: desde el aviso (#sueno / #pensamiento) o desde otra parte de la app */
+ function abre(t){tipo=t==="pensa"?"pensa":"sueno";edita=null;
+  try{ir("cuaderno");}catch(e){}
+  const va=()=>{monta();if(!caja)return;pinta();
+   if(bloqueado()){caja.dataset.snPend=tipo;return;}
+   caja.hidden=false;caja.scrollIntoView({block:"start",behavior:"smooth"});setTimeout(()=>{const ta=caja.querySelector("#sn-txt");if(ta)ta.focus({preventScroll:true});},350);};
+  setTimeout(va,120);}
+ window.abreSuenos=abre;
+ /* si el cuaderno tenía candado, al abrirlo se continúa donde ibas */
+ new MutationObserver(()=>{if(caja&&caja.dataset.snPend&&!bloqueado()&&!caja.hidden){const t=caja.dataset.snPend;delete caja.dataset.snPend;abre(t);}}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
+
+ function deHash(){let h=location.hash;if(h!=="#sueno"&&h!=="#pensamiento"){h=window.__hash0;if(h!=="#sueno"&&h!=="#pensamiento")return;}
+  window.__hash0="";
+  if(location.hash===h)try{history.replaceState(history.state,"",location.pathname+location.search+"#cuaderno");}catch(e){}
+  abre(h==="#pensamiento"?"pensa":"sueno");}
+ addEventListener("hashchange",deHash);setTimeout(deHash,900);
+ /* con la app ya abierta, el módulo de «atrás» reescribe la dirección en popstate; lo leemos antes que él */
+ addEventListener("popstate",()=>{const h=location.hash;if(h==="#sueno"||h==="#pensamiento"){window.__hash0=h;setTimeout(deHash,450);}},true);
+ /* el aviso de Android pide abrir aquí cuando la app ya estaba abierta */
+ try{navigator.serviceWorker&&navigator.serviceWorker.addEventListener("message",e=>{const d=e.data||{};if(d.tipo==="abre"){if(d.que==="tarjeta"){try{window.tarjetaDelDia&&window.tarjetaDelDia();}catch(_){}}else abre(d.que==="pensa"?"pensa":"sueno");}});}catch(e){}
+
+ /* lo que se escribió en la notificación de iPhone con la app cerrada: entra al cuaderno al abrir */
+ function pendientes(){const P=window.__tonalliPendientes;if(!Array.isArray(P)||!P.length)return;window.__tonalliPendientes=[];
+  const L=lee(),ya=new Set(L.map(x=>x.t+"|"+x.txt));let n=0;
+  P.forEach(p=>{const txt=String(p.txt||"").trim();if(!txt)return;const t=+p.t||Date.now();if(ya.has(t+"|"+txt))return;const d=new Date(t);
+   L.push({id:"s"+t.toString(36)+Math.random().toString(36).slice(2,5),tipo:p.tipo==="pensa"?"pensa":"sueno",f:iso(d),h:String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"),txt,t});n++;});
+  if(n){pon(L);if(caja)pinta();}
+  try{window.webkit.messageHandlers.tonalli.postMessage({tipo:"pendientesOk"});}catch(e){}}
+ window.tonalliPendientes=pendientes;
+
+ monta();pendientes();
+ const p0=typeof PINTA==="object"?PINTA.cuaderno:null;if(typeof PINTA==="object")PINTA.cuaderno=function(){if(p0)p0.apply(this,arguments);monta();};
+})();
+
+/* ===== El aviso de la mañana (11 dic 2026, Hugo) =====
+   Uno al día, nunca más. Lo arma la página para los próximos 60 días y lo deja guardado: en Android lo lee el
+   service worker; en iPhone, la app lo programa. Qué lleva, en orden: tu día (si regresa tu tonalli), algo del
+   cielo (eclipse, solsticio, luna llena, Venus…), el inicio de una veintena o de los nemontemi, y siempre el
+   consejo del día. La última línea cambia: casi siempre invita a anotar el sueño, a veces un pensamiento con la
+   pregunta del día, y en días especiales a compartir la tarjeta. Si pasan 7 días sin abrir la app, sólo avisa
+   en días especiales, sin regaños; al volver a abrirla regresa el aviso diario. */
+(function(){
+ const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+ const isoJ=J=>{const f=fromJ(J);return f.y+"-"+String(f.m).padStart(2,"0")+"-"+String(f.d).padStart(2,"0");};
+ const may=t=>t?String(t).replace(/^([¿¡«"]*)(\p{L})/u,(m,p,l)=>p+l.toUpperCase()):"";
+ const SUENO=["🌙 ¿Qué soñaste anoche? Anótalo antes de que se borre.","🌙 Los sueños se van en minutos: deja el tuyo en tu cuaderno.","🌙 ¿Recuerdas algo de tu sueño? Una línea basta.","🌙 Lo que soñaste también es parte de tu cuenta: escríbelo.","🌙 Antes de que empiece el día, ¿qué te dejó la noche?"];
+ const CIELO={"🌕":["🌕 Luna llena",1],"🌑":["🌑 Luna nueva",0],"⚫":["⚫ Eclipse de Sol",1],"🔴":["🔴 Eclipse de Luna",1],"☀️":[null,1],"🔆":["🔆 Sol en el cenit",1],"✨":["✨ Venus",1],"⭐":["⭐ Pléyades a medianoche",0]};
+ function cielo(J){let r=null;try{(EV.get(J)||[]).forEach(e=>{const c=CIELO[e[0]];if(!c||r&&r[1]>=c[1])return;r=[c[0]||(e[0]+" "+String(e[1]).replace(/\s*\(.*$/,"")),c[1]];});}catch(e){}return r;}
+ function nac(){try{const v=localStorage.getItem("tonalliNac");if(!v)return null;const s=JSON.parse(v);return /^\d{4}-\d{2}-\d{2}$/.test(s)?s:null;}catch(e){const v=localStorage.getItem("tonalliNac");return /^\d{4}-\d{2}-\d{2}$/.test(v||"")?v:null;}}
+ function item(J,Jn){const o=dia(J),nom=o.n+" "+SIG[o.s]+(EMO[o.s]?" "+EMO[o.s]:"");let d=null;
+  try{d=o.v===18?LECT.nem.dias[Math.min(o.dv,4)]:LECT.vein[o.v].dias[o.dv];}catch(e){}
+  const cons=may(d&&d.consejo?d.consejo:(typeof FRASE!=="undefined"?FRASE[o.s]:"")),preg=may(d&&d.pregunta?d.pregunta:"");
+  let t="Hoy es "+nom,esp=0,share=0;
+  const tuDia=Jn!=null&&mod(o.D-dia(Jn).D,260)===0&&J!==Jn;
+  const c=cielo(J);
+  if(tuDia){t="Hoy es "+nom+" · ¡regresa tu día!";esp=1;share=1;}
+  else if(c){t+=" · "+c[0];esp=c[1];share=c[1];}
+  else if(o.v<18&&o.dv===0){t+=" · empieza "+VEI[o.v];esp=1;}
+  else if(o.v===18){t+=" · nemontemi"+(o.dv===0?", días de descanso":"");esp=o.dv===0?1:0;}
+  const k=mod(J,7);
+  const m=share?"🎴 Día especial: comparte la tarjeta de hoy con alguien.":(k===5&&preg?"💭 "+preg+" Anota tu respuesta.":SUENO[mod(J,SUENO.length)]);
+  const a=preg?"💭 "+preg+" Déjalo en tu cuaderno.":"💭 ¿Qué pensamiento te deja el día? Anótalo.";
+  return {f:isoJ(J),t,c:cons,m,a,esp,s:o.s};}
+ function lista(n){const t=new Date(),J0=jdn(t.getFullYear(),t.getMonth()+1,t.getDate()),nf=nac(),Jn=nf?jdn(+nf.slice(0,4),+nf.slice(5,7),+nf.slice(8,10)):null,out=[];
+  for(let k=0;k<(n||60);k++){try{out.push(item(J0+k,Jn));}catch(e){}}return out;}
+ function hora(){const h=localStorage.getItem("tonalliAvisoHora");return /^\d{2}:\d{2}$/.test(h||"")?h:"08:00";}
+ window.tonalliAvisoLista=lista;window.tonalliAvisoHora=hora;
+ async function guarda(){
+  const activo=localStorage.getItem("tonalliAviso")==="1";if(!activo)return;
+  const L=lista(60),datos={gen:Date.now(),abierto:iso(new Date()),hora:hora(),dias:L};
+  try{if("caches" in window){const c=await caches.open("tonalli-aviso");await c.put("lista",new Response(JSON.stringify(datos),{headers:{"Content-Type":"application/json"}}));}}catch(e){}
+  try{const N=window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.tonalli;if(N)N.postMessage({tipo:"avisoLista",hora:datos.hora,abierto:datos.abierto,dias:L});}catch(e){}}
+ window.tonalliAvisoGuarda=guarda;
+ setTimeout(guarda,1500);
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(guarda,800);});
 })();
 </script>
 
