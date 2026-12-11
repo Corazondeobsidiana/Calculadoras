@@ -1,0 +1,31 @@
+# Revisión automática de Tonalli. Se corre sola cada vez que se sube algo y el día 1 de cada mes.
+# Si algo falla, GitHub manda un correo al dueño del repositorio.
+name: Revisar Tonalli
+on:
+  push:
+  schedule:
+    - cron: "17 13 1 * *"
+  workflow_dispatch:
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar el navegador de prueba
+        run: |
+          pip install playwright==1.49.1
+          python -m playwright install --with-deps chromium
+      - name: Abrir la app y revisarla
+        run: |
+          python -m http.server 8765 >/dev/null 2>&1 &
+          sleep 2
+          python pruebas/revisar.py
+      - name: Revisar que los DOI y el sitio publicado abran
+        run: |
+          for u in https://doi.org/10.5281/zenodo.24484100 https://doi.org/10.5281/zenodo.25074777 https://doi.org/10.5281/zenodo.25073809 https://corazondeobsidiana.github.io/Calculadoras/ https://corazondeobsidiana.github.io/Calculadoras/privacidad.html https://corazondeobsidiana.github.io/.well-known/assetlinks.json; do
+            c=$(curl -s -L -o /dev/null -w "%{http_code}" "$u"); echo "$c  $u"; [ "$c" = "200" ] || exit 1
+          done
