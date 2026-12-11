@@ -252,10 +252,10 @@ select,input{max-width:100%}
  <h2>Cómo usamos el bisiesto</h2>
  <ul class="lista">
   <li><b>Los nombres nunca se detienen.</b> En la cuenta de 260 y en la cuenta corrida de 365 no se intercala ningún día. Así lo piden las fechas kaqchikeles de 1541 a 1557: un nombre repetido cada cuatro años las rompería.</li>
-  <li><b>Un nemontemi más cada cuatro años (v33, propuesta).</b> En 52 años el año de 365 días se atrasa trece días frente al Sol. Pensamos que ese día se ponía en los días sin nombre: en los años Técpatl el nemontemi de en medio se cuenta dos veces, el 3 y el 3 bis, y el año tiene seis nemontemi. Uno de cada 130 años se queda sin bisiesto (1508, 1640, 1768, 1900, 2028…), así que el año mide 365 + 63/260 días, el año del Sol (E5). El ancla es el asiento del año 3 Calli, el 12 de febrero de 1521 (juliano). Los nombres de los días siguen corriendo, y el día doble de 1521 es el bisiesto de 2 Técpatl. De 250 a 2100 el año empieza siempre entre el 21 y el 23 de febrero (gregoriano). La tabla de arriba da las tres veintenas: la de la cuenta corrida, la de este bisiesto y la de la trecena de la v29.</li>
+  <li><b>Un nemontemi más cada cuatro años (v34, propuesta).</b> En 52 años el año de 365 días se atrasa trece días frente al Sol. Pensamos que ese día se ponía en los días sin nombre: en los años Técpatl el nemontemi de en medio se cuenta dos veces, el 3 y el 3 bis, y el año tiene seis nemontemi. Esos días se guardan y cada 520 años, al cerrar media rueda, se quitan de jalón los cuatro que se juntaron: el último año de cada media rueda (… 1506, 2026, 2546…) tiene un solo nemontemi. Así el año mide 365 + 63/260 días, el año del Sol (E5). El ancla es el asiento del año 3 Calli, el 12 de febrero de 1521 (juliano). Los nombres de los días siguen corriendo, y el día doble de 1521 es el bisiesto de 2 Técpatl. De 250 a 2100 el año empieza siempre entre el 21 y el 23 de febrero (gregoriano). La tabla de arriba da las tres veintenas: la de la cuenta corrida, la de este bisiesto y la de la trecena de la v29.</li>
   <li><b>La trecena del Fuego Nuevo (v29, lectura anterior).</b> Se agregaba una trecena entera en la noche del Fuego Nuevo. Se mantiene en la tabla para comparar: entre 1507 y 1559 da lo mismo que la cuenta corrida, y antes de 1507 corre las veintenas trece días por cada Fuego Nuevo. El registro 260 compara las dos lecturas con las fuentes.</li>
   <li><b>La noche del Fuego Nuevo</b> es una sola noche, la de las Pléyades en lo alto a medianoche, en los años 2 Ácatl: la última fue el 5 de noviembre de 1507 (juliano) y la próxima es la del 21 al 22 de noviembre de 2027.</li>
-  <li><b>El bisiesto vive en el año del Sol (E5).</b> El año mide 365 + 63/260 días: un día de más cada cuatro años y uno de menos cada 130 años, que es media cuenta de 260. Se aleja del año trópico un día en unos 8 500 años. Desde la v33, ese día tiene lugar y fecha: el nemontemi 3 bis de los años Técpatl.</li>
+  <li><b>El bisiesto vive en el año del Sol (E5).</b> El año mide 365 + 63/260 días: un día de más cada cuatro años y cuatro de menos cada 520 años, que es media cuenta de 260. Se aleja del año trópico un día en unos 8 500 años. Desde la v33 (y con los cuatro de jalón desde la v34), ese día tiene lugar y fecha: el nemontemi 3 bis de los años Técpatl.</li>
   <li><b>Por eso conviven dos años.</b> La cuenta corrida se adelanta casi un día cada cuatro años al año del Sol. Los dos empezaron juntos en el Fuego Nuevo de 1507.</li>
   <li><b>Un solo nombre repetido:</b> el día doble del 8 y 9 de febrero de 1521 (11 Xóchitl), en el tercer nemontemi y al cerrar un tun.</li>
   <li><b>Un salto de cuatro nombres</b> entre 1324 y 1519, propuesto en 1422: la misma corrección que el Códice de Dresde aplica a Venus.</li>
@@ -381,20 +381,21 @@ function haab(D){const h=mod(D+348,365);return {dia:h%20,mes:Math.floor(h/20)};}
 function xiuh(D){const x=mod(D+142,365);return x>=360?{x,nem:x-359,lnem:x-360}:{x,vein:Math.floor(x/20),dia:x%20};}  // día 0 = asiento
 const NF0=2271798,BT=18993; // Fuego Nuevo de 1507 (5 nov, juliano) y atadura de 52 × 365 + 13 días (lectura de la v29)
 function xiuhT(J,D){const k=Math.floor((J-NF0)/BT),w=J-NF0-k*BT;if(w<13)return {tre:w};const x=mod(D+142-13*k,365);return x>=360?{x,nem:x-359,lnem:x-360}:{x,vein:Math.floor(x/20),dia:x%20};}  // v29: una trecena en cada Fuego Nuevo
-/* El año con bisiesto (v33, propuesta): 365 días; en los años Técpatl el nemontemi de en medio se cuenta
-   dos veces (3 y 3 bis) y el año tiene 366; sin bisiesto el primer año Técpatl de cada bloque de 130 años
+/* El año con bisiesto (v34, propuesta): 365 días; en los años Técpatl el nemontemi de en medio se cuenta
+   dos veces (3 y 3 bis) y el año tiene 366; el último año de cada media rueda de 520 años (… 1506, 2026 …) tiene un solo nemontemi
    contado desde 1507. Ancla: el asiento del año 3 Calli, 12 feb 1521 juliano. En 260 años: 94 963 días (E5). */
 const ANC_J=2276646,ANC_Y=1521;
 const esTec=y=>mod(y-1507,4)===1;
-const sinBis=y=>{if(!esTec(y))return false;const m=Math.floor((y-1507)/130);return y===1507+130*m+(mod(m,2)===0?1:3);};
-const bisA=y=>esTec(y)&&!sinBis(y);
-const largoA=y=>bisA(y)?366:365;
+const cortaA=y=>mod(y-1507,520)===519;/* v34: el último año de cada media rueda (520 años desde 1507) tiene un solo nemontemi: se quitan de jalón los 4 días que el bisiesto adelantó */
+const sinBis=cortaA;
+const bisA=y=>esTec(y);
+const largoA=y=>365+(esTec(y)?1:0)-(cortaA(y)?4:0);
 const nTec=n=>Math.floor((n-1508)/4);
-function nSin(a,b){let c=0;for(let m=Math.floor((a-1507)/130)-1;m<=Math.floor((b-1507)/130)+1;m++){const y=1507+130*m+(mod(m,2)===0?1:3);if(y>=a&&y<b)c++;}return c;}
+function nSin(a,b){return Math.ceil((b-2026)/520)-Math.ceil((a-2026)/520);}
 const _SY={};
 function SY(y){if(_SY[y]!==undefined)return _SY[y];
- const v=y>=ANC_Y?ANC_J+365*(y-ANC_Y)+(nTec(y-1)-nTec(ANC_Y-1))-nSin(ANC_Y,y)
-                 :ANC_J-365*(ANC_Y-y)-(nTec(ANC_Y-1)-nTec(y-1))+nSin(y,ANC_Y);
+ const v=y>=ANC_Y?ANC_J+365*(y-ANC_Y)+(nTec(y-1)-nTec(ANC_Y-1))-4*nSin(ANC_Y,y)
+                 :ANC_J-365*(ANC_Y-y)-(nTec(ANC_Y-1)-nTec(y-1))+4*nSin(y,ANC_Y);
  _SY[y]=v;return v;}
 function xiuhB(J){let Y=fromJdn(J).y;if(J<SY(Y))Y--;else if(J>=SY(Y+1))Y++;
  const x=J-SY(Y),L=largoA(Y),nem=L-360,bis=nem===6&&x===363,xr=x-(nem===6&&x>=363?1:0);
@@ -499,8 +500,8 @@ function render(){try{tres()}catch(e){console.log(e)};const J=est.J,D=diaD(J),t=
  let nota="";if(J===J1||J===J1-1)nota=" · día doble: el nombre se repite";else if(J>=JS&&J<J1)nota=" · después del salto de Venus";
  const sa=ECL?solActual(J):"cargando eclipses…";
  const filas=[["Cuenta larga",(cl[0]<0?`${cl[0]+13}.${cl.slice(1).join(".")} (era anterior)`:cl.join("."))],
-  ["Veintena náhuatl, con el bisiesto (propuesta de la v33)",xb.nemn?`nemontemi ${xb.nemn} de ${xb.nem}${xb.bis?" (el día del bisiesto)":""}`:`${xb.dia===0?"asiento":"lugar "+xb.dia} de ${XIUH[xb.vein]}`],
-  ["Año de ese año, con el bisiesto",`${nomAnio(xb.Y)}${bisA(xb.Y)?" · seis nemontemi":(sinBis(xb.Y)?" · año Técpatl sin bisiesto":"")} · empieza el ${fmtJ(SY(xb.Y))}`],
+  ["Veintena náhuatl, con el bisiesto (propuesta de la v34)",xb.nemn?`nemontemi ${xb.nemn} de ${xb.nem}${xb.bis?" (el día del bisiesto)":""}`:`${xb.dia===0?"asiento":"lugar "+xb.dia} de ${XIUH[xb.vein]}`],
+  ["Año de ese año, con el bisiesto",`${nomAnio(xb.Y)}${bisA(xb.Y)?" · seis nemontemi":(sinBis(xb.Y)?" · cierra media rueda: un solo nemontemi":"")} · empieza el ${fmtJ(SY(xb.Y))}`],
   ["Veintena náhuatl, con la trecena del Fuego Nuevo (lectura de la v29)",xt.tre!==undefined?`día ${xt.tre+1} de 13 de la trecena del Fuego Nuevo`:xt.nem?`nemontemi ${xt.nem} de 5`:`${xt.dia===0?"asiento":"lugar "+xt.dia} de ${XIUH[xt.vein]}`],
   ["Veintena náhuatl de la cuenta corrida",x.nem?`nemontemi ${x.nem} de 5`:`${x.dia===0?"asiento":"lugar "+x.dia} de ${XIUH[x.vein]}`],
   ["Haab' maya",`${hb.dia} ${HAAB[hb.mes]}`],
@@ -705,7 +706,7 @@ function ciclos(){const J=est.J,D=diaD(J),t=tonal(D),x=xiuh(D),as=anioSol(J),f=f
   ["Dos relojes en la página","traductores","Sahagún: año desde el 2 feb (≈10 días antes del modelo; «fin de setiembre» = Tepeilhuitl); Recinos: 2 días antes que la cuenta kaqchikel (584 283 exacta)","referencia (§69)"],
   ["Eclipses vistos y calculados","1492–1504","26 abr 1492 visible (0.52, Chimalpahin 13 Técpatl); 16 mar 1504 visible al salir el Sol (Cuauhtitlan 12 Técpatl); 1493 ninguno visible (1 Calli: calculado o año corrido)","referencia (§70)"],
   ["El 2 Flor","cada 42 años julianos = 59 × 260","una fecha solar fija repite su nombre: el 2 de febrero fue 2 Xóchitl en 1530 y 1572","referencia (§71)"],
-  ["Bisiesto","1 día / 4 años = 13 días / 52 años","sólo en el año solar: desde la v33, el nemontemi de en medio contado dos veces en los años Técpatl, menos uno cada 130 años (registro 260); el 260 nunca; los nombres sólo se movieron en el día doble de 1521","lectura [P] (§71)"],
+  ["Bisiesto","1 día / 4 años = 13 días / 52 años","sólo en el año solar: desde la v34, el nemontemi de en medio contado dos veces en los años Técpatl, con cuatro de jalón cada 520 años (registro 261; en la v33, uno menos cada 130, registro 260); el 260 nunca; los nombres sólo se movieron en el día doble de 1521","lectura [P] (§71)"],
   ["Franjas de eclipses en la cuadrícula","1300–1521","94 % de los eclipses en 8 de las 20 trecenas; la trecena 10 (1 Técpatl) sin ninguno; 1 Miquiztli la que más recibe","referencia (§73; tabla Cuadrícula y coincidencias)"],
   ["Las franjas se mueven","una trecena cada 261 años","2 × 260 = 3 medios años de eclipse (519.93); patrón de tres franjas cada 1 738 años; vuelta completa 5 215 años","referencia (§73)"],
   ["Los Soles en cadena","−2974 → 3299","Océlotl → Ehécatl → Quiáhuitl → Atl → Ollin → Océlotl: la secuencia de la Leyenda; días 4 de la franja a 52, 56, 43, 52 y 56 días (suma 260)","lectura [P] (§73)"],
@@ -1048,6 +1049,6 @@ function escalera(){if(!$("escSec"))return;const J=est.J,h=horaReloj(J,est.t,est
 const _renderAntesV21b=render; render=function(){_renderAntesV21b();try{deriva();}catch(e){console.error(e);}try{escalera();}catch(e){console.error(e);}};
 render();
 </script>
-<p class="nota" style="text-align:center;margin:2em 0">Las calculadoras: <a href="Cuenta_de_Anahuac_completa.html">Cuenta de Anáhuac (norte)</a> · <a href="Cuenta_del_Sur.html">Cuenta del Sur</a> · <a href="Cuenta_del_Ecuador.html">Cuenta del Ecuador</a> · <a href="Las_tres_ecuaciones.html">Las tres ecuaciones</a> · <a href="La_Piedra_del_Sol.html">La Piedra del Sol por capas</a>. Ábrelas desde la misma carpeta para que los enlaces funcionen.<br>Obra completa, código y datos: edición v33 · DOI general: <a href="https://doi.org/10.5281/zenodo.24484100">doi.org/10.5281/zenodo.24484100</a> (v33: 10.5281/zenodo.25073053; v32: 10.5281/zenodo.25029753; v31: 10.5281/zenodo.24975592; v30: 10.5281/zenodo.24941988; v29: 10.5281/zenodo.24723921; v28: 10.5281/zenodo.24694695; v27: 10.5281/zenodo.24688523; v25: 10.5281/zenodo.24484101; v24: 10.5281/zenodo.24442174; anterior: v20, <a href="https://doi.org/10.5281/zenodo.24397561">doi.org/10.5281/zenodo.24397561</a>) · Hugo Muñoz Ortiz, Corazón de Obsidiana · CC BY 4.0</p>
+<p class="nota" style="text-align:center;margin:2em 0">Las calculadoras: <a href="Cuenta_de_Anahuac_completa.html">Cuenta de Anáhuac (norte)</a> · <a href="Cuenta_del_Sur.html">Cuenta del Sur</a> · <a href="Cuenta_del_Ecuador.html">Cuenta del Ecuador</a> · <a href="Las_tres_ecuaciones.html">Las tres ecuaciones</a> · <a href="La_Piedra_del_Sol.html">La Piedra del Sol por capas</a>. Ábrelas desde la misma carpeta para que los enlaces funcionen.<br>Obra completa, código y datos: edición v34 · DOI general: <a href="https://doi.org/10.5281/zenodo.24484100">doi.org/10.5281/zenodo.24484100</a> (v34: 10.5281/zenodo.25074777 · v33: 10.5281/zenodo.25073053; v32: 10.5281/zenodo.25029753; v31: 10.5281/zenodo.24975592; v30: 10.5281/zenodo.24941988; v29: 10.5281/zenodo.24723921; v28: 10.5281/zenodo.24694695; v27: 10.5281/zenodo.24688523; v25: 10.5281/zenodo.24484101; v24: 10.5281/zenodo.24442174; anterior: v20, <a href="https://doi.org/10.5281/zenodo.24397561">doi.org/10.5281/zenodo.24397561</a>) · Hugo Muñoz Ortiz, Corazón de Obsidiana · CC BY 4.0</p>
 </body>
 </html>

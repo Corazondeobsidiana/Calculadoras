@@ -1,3 +1,54 @@
+# Subir al repositorio Calculadoras (11 de diciembre de 2026, v34 final)
+
+Copiar todo lo de esta carpeta a la raíz del repo, reemplazando lo que ya está (con `libros/` y `glifos/venus.webp`).
+No hay que borrar nada. Si se quiere, se pueden borrar los Excel viejos `Cuenta_de_Anahuac_cuaderno_v31.xlsx`,
+`_v32.xlsx` y `_v33.xlsx`: ya nada los liga.
+
+**`index.html` (Tonalli 12.2; antes 12.1)**
+
+* **Ruedas y Cancha, con el diseño de la app.** Tarjetas con la franja de color de la pestaña, Nunito y Literata,
+  de día y de noche, en la app y en el sitio. El engrane de 20 va en azul y cada signo lleva el aro de su rumbo;
+  el de 13, en naranja; las ruedas grandes, en gris claro; el día, en dorado; el día del bisiesto pinta de rojo su
+  diente en la rueda de 365. Las ruedas de los katunes van en naranja y morado; la tarjeta de la Piedra del Sol, en
+  su oro. En la cancha, el visor, los controles, «Cómo se lee esta cancha» y los cálculos van en tarjetas. Es sólo
+  estilo: el mecanismo, sus cuentas y los colores con significado (rumbos, veintenas, nemontemi) no cambian.
+* **Páginas de los libros (v33).** 16 de las 18 veintenas, los nemontemi y todos los katunes ligaban una página
+  antes (eran las de la v32). Ahora: *In tlilli in tlapalli* 96, 100, 104, 108, 113, 117, 121, 124, 128, 132, 136,
+  140, 144, 148, 153, 157, 160, 164 y nemontemi 167; *U k’aajlai k’atunob* 227, 262, 276, 289, 300, 311, 321, 331,
+  340, 349, 359, 367, 376 (y 440 donde el katún no tiene capítulo). Las 101 ligas se comprobaron contra el texto de
+  cada página.
+* **Versiones y DOI.** La descripción, el pie, «La obra completa» y la cita decían v33: ahora v34
+  (10.5281/zenodo.25074777), con la v33 como versión anterior. Los libros siguen con 10.5281/zenodo.25073809, que es el de
+  su v33. En la app, la regla que quita las ligas a Zenodo de los libros buscaba el DOI de la v31: ya busca éste.
+* **Tabla de anclas.** La noche del Fuego Nuevo de 1507 ahora dice «al cerrar el lugar 5 de Quecholli», como los
+  libros: esa medianoche cierra el lugar 5 y empieza 3 Cozcacuauhtli, lugar 6.
+* **Textos del mecanismo.** Hablaban de «marcos dorados» que ya no se dibujan: el día se lee en dorado, y el del
+  bisiesto pinta de rojo su diente.
+
+**Lo demás**
+
+* `paginas_libros.json`: rehecho desde los libros v33 finales (101 páginas). Agrega las que faltaban (*El lugar* 178,
+  *In tlilli* 100 y 144) y devuelve renglones que se habían perdido, como «En el resto del mundo.».
+* `cuenta.ics`: rehecho con la regla de la v34. El año 1 Tochtli empieza el 25 de febrero de 2026 y cierra media rueda
+  con un solo nemontemi, el 20 de febrero de 2027; el 2 Ácatl empieza el 21 de febrero de 2027; hay bisiesto también
+  en 2029 (el nemontemi 3 bis cae el 18 de febrero de 2029). Con las páginas v33 de *In tlilli* y el DOI de los libros.
+  El cielo, los 260 nombres y el Fuego Nuevo no cambian.
+* `libros/`: los 8 PDF finales de los libros v33.
+* `Cuenta_de_Anahuac_cuaderno_v34.html` y `.xlsx`: decían «paquete v31»; el Excel traía en sus propiedades la v32.
+* `La_Piedra_del_Sol.html`: la de la v34 (en el repo estaba la que citaba la v32).
+* `Cuenta_de_Anahuac_cuaderno_v29.html` … `_v33.html`: llevan al cuaderno v34.
+* `libros.js`: con las páginas corregidas. `nuevas.js`: el DOI de los libros al día. `terminos.html`: el que venía en la entrega.
+* `sw.js`: sube a `cuenta-v114`, para que los teléfonos bajen lo nuevo. `README.md`: cita la v34.
+* `capturas/`: las de las ruedas (teléfono y pantalla ancha) y la de la cancha, con el diseño nuevo.
+
+**Probado (11 de diciembre).** La cuenta de la app coincide con `codigo/bisiesto_520.py` (R520-N) en 135 583 días
+y en los 5 501 años de −3200 a 2300, y lo mismo `Cuenta_de_Anahuac_completa.html` y el cuaderno en página. Las 101
+ligas a páginas de los libros caen en la página que dicen. Las 25 pestañas abren sin errores en la app y en el sitio,
+de día y de noche. `cuenta.ics` se lee completo (2 887 eventos) y cada día de 2020 a 2100 cae en su veintena.
+Ruedas y Cancha se revisaron en teléfono y en pantalla ancha, de día y de noche, también en un día de bisiesto.
+
+---
+
 # Subir al repositorio Calculadoras (10 de diciembre de 2026, segunda entrega)
 
 Cuatro archivos (los de la carpeta `subir_a_GitHub`), a la raíz del repo, reemplazando los que están: `La_Piedra_del_Sol.html`, `index.html`, `sw.js` y este `LEEME.md`.
