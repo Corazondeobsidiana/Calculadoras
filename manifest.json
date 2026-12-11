@@ -2,7 +2,7 @@
  "id": "/Calculadoras/",
  "name": "Tonalli · La cuenta de los días",
  "short_name": "Tonalli",
- "description": "Tonalli, la cuenta de los días de Anáhuac: el nombre de hoy, su reloj de veinte horas, sus ruedas, su año, su cielo y la Piedra del Sol pieza por pieza, con una probada de los libros para cada día. 1 Técpatl · Hugo Muñoz Ortiz · Corazón de Obsidiana.",
+ "description": "Tonalli, la cuenta de los días de Anáhuac: el nombre de hoy, su reloj de veinte horas, sus ruedas, su año, su cielo, la Piedra del Sol pieza por pieza y un espacio de Estudio con sus leyendas, su cielo y sus números. 1 Técpatl · Hugo Muñoz Ortiz · Corazón de Obsidiana.",
  "lang": "es",
  "dir": "ltr",
  "start_url": "./?app=1",
@@ -55,10 +55,10 @@
    ]
   },
   {
-   "name": "Reloj de los rumbos",
-   "short_name": "Reloj",
-   "description": "Las veinte horas del día",
-   "url": "./?app=1#reloj",
+   "name": "Estudio",
+   "short_name": "Estudio",
+   "description": "La cuenta, la Piedra del Sol y los templos, paso a paso",
+   "url": "./?app=1#estudio",
    "icons": [
     {
      "src": "icon-192.png",
@@ -81,10 +81,10 @@
    ]
   },
   {
-   "name": "El cielo",
-   "short_name": "Cielo",
-   "description": "El cielo de esta noche",
-   "url": "./?app=1#cielo",
+   "name": "Mi cuaderno",
+   "short_name": "Cuaderno",
+   "description": "Tu camino de veintenas y tu bitácora",
+   "url": "./?app=1#cuaderno",
    "icons": [
     {
      "src": "icon-192.png",
@@ -101,6 +101,27 @@
    "type": "image/png",
    "form_factor": "narrow",
    "label": "El nombre de hoy"
+  },
+  {
+   "src": "capturas/telefono_11_estudio.png",
+   "sizes": "1080x1920",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Estudio: la cuenta y la Piedra del Sol, paso a paso"
+  },
+  {
+   "src": "capturas/telefono_12_eclipses.png",
+   "sizes": "1080x1920",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Gráficas que se tocan: los eclipses en la rueda de 260"
+  },
+  {
+   "src": "capturas/telefono_13_logros.png",
+   "sizes": "1080x1920",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Tu racha y tus logros"
   },
   {
    "src": "capturas/telefono_7_libros.png",
