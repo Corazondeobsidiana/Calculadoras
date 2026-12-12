@@ -550,6 +550,11 @@ if(/[?&]app=1/.test(location.search)){
    Sólo cambia cómo se ven: los botones, las capas y las reglas hacen lo mismo que antes. */
 :root{--pz1:#c98a00;--pz2:#f4b400;--pz3:#0e9f9a;--pz3d:#0b7f7b;--pzt:color-mix(in srgb,#0e9f9a 9%,#fff);--pzl:color-mix(in srgb,#0e9f9a 24%,#fff);--pzc:#fff;--pzx:#26324a;--pzg:#6b7a90}
 @media(prefers-color-scheme:dark){:root{--pzt:color-mix(in srgb,#0e9f9a 16%,#1b2638);--pzl:color-mix(in srgb,#0e9f9a 34%,#1b2638);--pzc:#1b2638;--pzx:#e6edf8;--pzg:#a9b6c9}}
+/* La app tiene su propia noche (del ocaso al alba), que no siempre es el modo oscuro del teléfono: los paneles siguen al fondo de la página (11 dic 2026). */
+html.pz-noche{--pzt:color-mix(in srgb,#0e9f9a 16%,#1b2638);--pzl:color-mix(in srgb,#0e9f9a 34%,#1b2638);--pzc:#1b2638;--pzx:#e6edf8;--pzg:#a9b6c9}
+html.pz-dia{--pzt:color-mix(in srgb,#0e9f9a 9%,#fff);--pzl:color-mix(in srgb,#0e9f9a 24%,#fff);--pzc:#fff;--pzx:#26324a;--pzg:#6b7a90}
+html.pz-noche .pz-chips button.on{color:#7fe0d6}html.pz-noche .pz-panel input[type=range]::-webkit-slider-thumb{background:#1b2638}
+html.pz-dia .pz-chips button.on{color:inherit}html.pz-dia .pz-panel input[type=range]::-webkit-slider-thumb{background:#fff}
 [hidden]{display:none!important}
 .pz-panel{position:relative;margin:12px 0 14px;padding:16px 14px 14px;border-radius:22px;border:1px solid color-mix(in srgb,var(--pz1) 16%,transparent);
  background:linear-gradient(90deg,var(--pz1),var(--pz2) 55%,var(--pz3)) top/100% 4px no-repeat,radial-gradient(130% 70% at 100% 0%,color-mix(in srgb,var(--pz2) 9%,transparent),transparent 62%),var(--pzc);
@@ -667,5 +672,11 @@ if(/[?&]app=1/.test(location.search)){
  new MutationObserver(()=>{upd();resumen();}).observe(panel,{attributes:true,subtree:true,attributeFilter:["class"]});resumen();
  upd();
 })();
+</script>
+<script>
+/* Los paneles siguen al fondo real de la página: oscuro → pz-noche, claro → pz-dia. */
+(function(){function v(){try{var n=(getComputedStyle(document.body).backgroundColor.match(/[0-9.]+/g)||[]).map(Number);if(n.length<3||(n.length>3&&n[3]===0))return;
+ var osc=(0.299*n[0]+0.587*n[1]+0.114*n[2])<110,h=document.documentElement;h.classList.toggle("pz-noche",osc);h.classList.toggle("pz-dia",!osc);}catch(e){}}
+ v();setInterval(v,1500);addEventListener("load",v);})();
 </script>
 </body></html>

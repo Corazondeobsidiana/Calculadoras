@@ -2,10 +2,10 @@
 // Abre al instante con lo guardado y, mientras, trae de la red lo nuevo para la siguiente vez
 // (stale-while-revalidate). Si no hay conexión, todo sigue funcionando con lo guardado.
 // También da el aviso del día: el nombre se calcula aquí mismo, en el teléfono; no hay servidor.
-const VERSION = "cuenta-v130";
+const VERSION = "cuenta-v134";
 const ARCHIVOS = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "fuentes/literata-latin-400-normal.woff2", "fuentes/literata-latin-400-italic.woff2", "fuentes/literata-latin-600-normal.woff2", "fuentes/nunito-latin-600-normal.woff2", "fuentes/nunito-latin-700-normal.woff2",
   "Cuenta_de_Anahuac_cuaderno_v34.html", "Firmas_y_canchas.html", "La_cuenta_en_tambor.html", "Las_tres_ecuaciones.html", "Cuenta_del_Sur.html",
-  "Cuenta_del_Ecuador.html", "Cuenta_de_Anahuac_completa.html", "privacidad.html", "terminos.html", "icon-maskable-512.png", "La_Piedra_del_Sol.html", "paginas_libros.json", "piedra_relieve.webp", "piedra_dibujo.webp",
+  "Cuenta_del_Ecuador.html", "Cuenta_de_Anahuac_completa.html", "privacidad.html", "terminos.html", "icon-maskable-512.png", "icon-monochrome-512.png", "La_Piedra_del_Sol.html", "paginas_libros.json", "piedra_relieve.webp", "piedra_dibujo.webp",
   "glifos/00.webp", "glifos/01.webp", "glifos/02.webp", "glifos/03.webp", "glifos/04.webp", "glifos/05.webp", "glifos/06.webp", "glifos/07.webp", "glifos/08.webp", "glifos/09.webp", "glifos/10.webp", "glifos/11.webp", "glifos/12.webp", "glifos/13.webp", "glifos/14.webp", "glifos/15.webp", "glifos/16.webp", "glifos/17.webp", "glifos/18.webp", "glifos/19.webp", "glifos/venus.webp"];
 
 self.addEventListener("install", e => {
