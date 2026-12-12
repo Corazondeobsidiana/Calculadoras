@@ -39,7 +39,7 @@ const ACC={par:{f:[["Hagan algo nuevo juntos, algo que los emocione un poco: com
   c:[["Escribe 15 o 20 minutos lo que te pesa: qué pasó, qué sentiste y por qué. Sin cuidar la ortografía.","Pennebaker, escritura expresiva"],["Sal a caminar un rato entre árboles: el tiempo en la naturaleza se asocia con más bienestar. Lleva agua y ve preparado. Y deja las decisiones grandes para otro día.","White y otros, Scientific Reports, 2019"]],
   n:[["Antes de dormir, escribe tres cosas buenas del día y por qué pasaron.","diario de gratitud, Greater Good Science Center"],["Agradécele hoy a alguien en persona algo concreto que hizo por ti.","Greater Good Science Center"]]}};
 function accion(tipo,quien,J){const L=ACC[quien][tipo]||ACC[quien].n;return L[((J%L.length)+L.length)%L.length];}
-const APP_VER="12.31 · 12 dic 2026";
+const APP_VER="12.32 · 12 dic 2026";
 /* Tonalli+ (11 dic 2026, Hugo): el conocimiento queda libre para todos; la suscripción abre lo personal (la carta completa, la pareja)
    y todos los diseños de tarjeta, y sostiene el estudio. Sin anuncios.
    Se cobra sólo donde hay tienda: en iPhone (StoreKit) y en Android (Google Play). Mientras la tienda de una plataforma no tenga los
@@ -623,7 +623,7 @@ body.noche :is(table.an td,.anm .c,#y-movil .c):is(.nm,.fu) .d{color:#e8e2d6}
  <p><b>Para enfrentar la vida sanamente.</b> La cuenta de los días de Anáhuac, en vivo: el nombre de hoy, sus ruedas, su año y su reloj.</p>
 </header>
 <nav id="nav"><button data-t="empieza" class="on">☀️ Hoy</button><button data-t="reloj">🕰️ Reloj</button><button data-t="anio">🗓️ El año</button><button data-t="ruedas">⚙️ Ruedas</button><button data-t="tonal">🔢 Los 260</button><button data-t="atado">🔥 Atado</button><button data-t="mil">📜 Mil años</button><button data-t="canchas">🏟️ Canchas</button><button data-t="tambor">🥁 Tambor</button><button data-t="piedra">🌞 Piedra</button><button data-t="cielo">🌌 Cielo</button><button data-t="obra">📖 La obra</button><button data-t="glosario">📚 Glosario</button><button data-t="practicas">🎯 Prácticas</button><button data-t="estudio">🎓 Estudio</button><button data-t="mas">➕ Más</button></nav>
-<main>
+<main lang="es">
 <!-- ===================== EMPIEZA AQUÍ ===================== -->
 <section id="t-empieza">
  <div class="ahora">
@@ -771,7 +771,7 @@ body.noche :is(table.an td,.anm .c,#y-movil .c):is(.nm,.fu) .d{color:#e8e2d6}
  <h3>El año · día por día, a colores</h3>
  <p class="solo-app" style="margin:6px 0 10px"><button class="b p" onclick="ir('cuaderno')">📓 Mi cuaderno ›</button></p>
  <p class="nota">Cada renglón es un mes y cada casilla un día: arriba el nombre del día, en medio la veintena y su lugar (0 = asiento), abajo las marcas del día. Cada color es una veintena. Toca un día para ver qué pasa.</p>
- <div class="panel"><div class="fila"><div><label for="y-y">Año</label><input id="y-y" type="number"></div><div><label for="y-era">Era</label><select id="y-era"><option>d. C.</option><option>a. C.</option></select></div><div><button class="b" id="y-ant">◀</button> <button class="b" id="y-sig">▶</button></div></div><p class="resp" id="y-info"></p></div>
+ <div class="panel"><div class="fila"><div><label for="y-y">Año</label><input id="y-y" type="number"></div><div><label for="y-era">Era</label><select id="y-era"><option>d. C.</option><option>a. C.</option></select></div><div><button class="b" id="y-ant" aria-label="Año anterior">◀</button> <button class="b" id="y-sig" aria-label="Año siguiente">▶</button></div></div><p class="resp" id="y-info"></p></div>
  <div class="tw" tabindex="0"><table class="an" id="y-grid"></table></div><div class="anm" id="y-movil"></div>
  <div class="dia-info" id="y-dia"></div>
  <div class="ley" id="y-ley"></div>
@@ -1248,7 +1248,9 @@ function eventosDe(J){const out=(EV.get(J)||[]).slice();const o=dia(J);
  if(o.bis)out.push(["⏳","El día del bisiesto: el nemontemi 3 se cuenta dos veces y el año alcanza al Sol (pensamos)",false]);
  return out;}
 /* ========================= BARRAS Y PUNTOS ========================= */
-function bdSVG(v,h){h=h||40;const W=h*1.15;let s='<svg class="nd" width="'+W+'" height="'+h+'" viewBox="0 0 46 40" role="img" aria-label="'+v+'">';
+/* Accesibilidad (12 dic 2026): el número con palabras, para que el lector de pantalla lo diga */
+const NUMP=["cero","uno","dos","tres","cuatro","cinco","seis","siete","ocho","nueve","diez","once","doce","trece","catorce","quince","dieciséis","diecisiete","dieciocho","diecinueve","veinte"];
+function bdSVG(v,h){h=h||40;const W=h*1.15;let s='<svg class="nd" width="'+W+'" height="'+h+'" viewBox="0 0 46 40" role="img" aria-label="'+(NUMP[v]||v)+'">';
  if(v===0){s+='<ellipse cx="23" cy="22" rx="16" ry="9" fill="#fff" stroke="#b8742a" stroke-width="2.5"/><path d="M10 22 Q23 12 36 22" fill="none" stroke="#b8742a" stroke-width="2"/><path d="M15 26 Q23 20 31 26" fill="none" stroke="#b8742a" stroke-width="1.6"/>';}
  else{const bars=Math.floor(v/5),dots=v%5;const tot=(dots?9:0)+bars*8;let y=(40-tot)/2;
   if(dots){const gap=9,x0=23-(dots-1)*gap/2;for(let i=0;i<dots;i++)s+='<circle cx="'+(x0+i*gap)+'" cy="'+(y+3.5)+'" r="3.4" fill="#b8742a"/>';y+=9;}
@@ -1401,6 +1403,9 @@ PINTA.dirD=function(){if(S.dY==null)S.dY=anioDe(S.bJ);const Y=S.dY,a=inicio(Y),b
 ["y-y","y-era"].forEach(id=>$(id).addEventListener("change",()=>{const v=+$("y-y").value;if(!v)return;S.yY=$("y-era").value==="a. C."?1-v:v;S.ySel=null;PINTA.anio();}));
 $("y-ant").onclick=()=>{S.yY--;S.ySel=null;PINTA.anio();};$("y-sig").onclick=()=>{S.yY++;S.ySel=null;PINTA.anio();};
 function irDia(){const e=$("y-dia");if(e)setTimeout(()=>e.scrollIntoView({behavior:"smooth",block:"start"}),30);}
+/* un día dicho con palabras: fecha, nombre, veintena y lo que pasa; así el color de la veintena no es la única pista */
+function diaVoz(J){const o=dia(J),ev=eventosDe(J);return fecha(J)+": "+nombre(o)+", "+CAS[o.s]+". "+(o.fuego?lugarTxt(o):o.x>=360?"Nemontemi "+nemNum(o):"Veintena "+VEI[o.v]+", "+(o.dv===0?"el asiento":"lugar "+o.dv))+"."+(J===hoyJ?" Hoy.":"")+(ev.length?" "+ev.map(e=>e[1]).join("; ")+".":"");}
+const atrib=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/<[^>]*>/g,"");
 PINTA.anio=function(){if(S.yY==null)S.yY=fromJ(hoyJ).y;const Y=S.yY;$("y-y").value=Y<=0?1-Y:Y;$("y-era").value=Y<=0?"a. C.":"d. C.";
  const st=inicio(Y);$("y-info").innerHTML="Hasta la víspera del "+fcorta(st)+" corre el año <b>"+nomAnio(Y-1).txt+"</b>; desde ese día, el año <b>"+nomAnio(Y).txt+"</b>.";
  let h='<tr><th></th>'+Array.from({length:31},(_,d)=>'<th>'+(d+1)+'</th>').join("")+'</tr>';const lista=[];
@@ -1409,13 +1414,13 @@ PINTA.anio=function(){if(S.yY==null)S.yY=fromJ(hoyJ).y;const Y=S.yY;$("y-y").val
    ev.forEach(e=>{if(!e[2])lista.push([J,e[0],e[1]]);});
    const bg=o.fuego?"var(--tre)":(o.x>=360?"var(--nem)":VT[o.v]),fg=(o.fuego||o.x>=360)?"#fff":"var(--tinta)";
    const cls=(J===hoyJ?"hoy ":"")+(J===S.ySel?"oro ":"")+(m===2&&d===29?"b29":"");
-   h+='<td class="'+cls+'" data-j="'+J+'" style="background:'+bg+';color:'+fg+(m===2&&d===29?";box-shadow:inset 0 0 0 2px var(--azul)":"")+(J===hoyJ?";box-shadow:inset 0 0 0 3px #000":"")+'" title="'+fecha(J)+'"><b>'+o.n+' '+ABR[o.s]+'</b><br>'+(o.x>=360?"Nem "+nemNum(o):VAB[o.v]+" "+o.dv)+'<i>'+ev.map(e=>e[0]).filter((v,i,a)=>a.indexOf(v)===i).join("")+'</i></td>';}
+   h+='<td class="'+cls+'" data-j="'+J+'" style="background:'+bg+';color:'+fg+(m===2&&d===29?";box-shadow:inset 0 0 0 2px var(--azul)":"")+(J===hoyJ?";box-shadow:inset 0 0 0 3px #000":"")+'" title="'+fecha(J)+'"><span class="solo-sr">'+atrib(diaVoz(J))+'</span><span aria-hidden="true"><b>'+o.n+' '+ABR[o.s]+'</b><br>'+(o.x>=360?"Nem "+nemNum(o):VAB[o.v]+" "+o.dv)+'<i>'+ev.map(e=>e[0]).filter((v,i,a)=>a.indexOf(v)===i).join("")+'</i></span></td>';}
   h+='</tr>';}
  $("y-grid").innerHTML=h;
  {let q="";for(let m=1;m<=12;m++){q+='<h4>'+MES[m-1]+'</h4><div class="gd">';for(let d=1;d<=31;d++){if(!existe(Y,m,d))continue;const J=jdn(Y,m,d),o=dia(J),ev=eventosDe(J);
    const bg=o.fuego?"var(--tre)":(o.x>=360?"var(--nem)":VT[o.v]),cl=(o.fuego?"fu ":"")+(o.x>=360&&!o.fuego?"nm ":"");
    const sh=J===hoyJ?"box-shadow:inset 0 0 0 3px #000;":(J===S.ySel?"box-shadow:inset 0 0 0 3px var(--oro);":"");
-   q+='<div class="c '+cl+'" data-j="'+J+'" style="background:'+bg+';'+sh+'"><span class="d">'+d+'</span><b>'+o.n+' '+ABR[o.s]+'</b>'+(o.x>=360?"Nem "+nemNum(o):VAB[o.v]+" "+o.dv)+'<i>'+(EMO[o.s])+ev.map(e=>e[0]).filter((v,i,a)=>a.indexOf(v)===i).join("")+'</i></div>';}
+   q+='<div class="c '+cl+'" role="button" tabindex="-1" data-j="'+J+'" style="background:'+bg+';'+sh+'"><span class="solo-sr">'+atrib(diaVoz(J))+'</span><span class="d" aria-hidden="true">'+d+'</span><b aria-hidden="true">'+o.n+' '+ABR[o.s]+'</b><span aria-hidden="true">'+(o.x>=360?"Nem "+nemNum(o):VAB[o.v]+" "+o.dv)+'</span><i aria-hidden="true">'+(EMO[o.s])+ev.map(e=>e[0]).filter((v,i,a)=>a.indexOf(v)===i).join("")+'</i></div>';}
   q+='</div>';}
   $("y-movil").innerHTML=q;$("y-movil").querySelectorAll(".c").forEach(c=>c.onclick=()=>{S.ySel=+c.dataset.j;PINTA.anio();irDia();});}$("y-grid").querySelectorAll("td[data-j]").forEach(td=>td.onclick=()=>{S.ySel=+td.dataset.j;diaInfo(S.ySel);PINTA.anio();irDia();});
  $("y-lista").innerHTML=lista.map(e=>'<div>'+fcorta(e[0])+' · '+e[1]+' '+e[2]+'</div>').join("")||'<div>(Sin efemérides calculadas para este año.)</div>';
@@ -1579,7 +1584,7 @@ document.addEventListener("error",e=>{const t=e.target;if(!t||!t.getAttribute)re
   const w=+t.getAttribute("width")||16,x=+t.getAttribute("x")+w/2,y=+t.getAttribute("y")+w/2,tx=document.createElementNS("http://www.w3.org/2000/svg","text");
   tx.setAttribute("x",x.toFixed(2));tx.setAttribute("y",y.toFixed(2));tx.setAttribute("font-size",(w/1.3).toFixed(2));tx.setAttribute("text-anchor","middle");tx.setAttribute("dominant-baseline","central");
   const tr=t.getAttribute("transform");if(tr)tx.setAttribute("transform",tr);tx.textContent=EMO[i];tx.dataset.sinGlifo=1;tx.setAttribute("data-sin-glifo","1");t.replaceWith(tx);}},true);
-const glifoHTML=(i,cls)=>'<img class="gl'+(cls?" "+cls:"")+'" src="'+GLIFO(i)+'" alt="'+SIG[i]+'" title="'+SIG[i]+'" loading="lazy" decoding="async">';
+const glifoHTML=(i,cls)=>'<img class="gl'+(cls?" "+cls:"")+'" src="'+GLIFO(i)+'" alt="'+SIG[i]+', '+CAS[i]+'" title="'+SIG[i]+'" loading="lazy" decoding="async">';
 /* dibuja el glifo en un canvas; si todavía no carga, deja el emoji */
 function glifoCanvas(x,i,cx,cy,tam,emojiFont){const im=GLIMG[i];
  if(im&&im.complete&&im.naturalWidth){x.drawImage(im,cx-tam/2,cy-tam/2,tam,tam);return true;}
@@ -1607,7 +1612,7 @@ function glifoCanvas(x,i,cx,cy,tam,emojiFont){const im=GLIMG[i];
   const im=document.createElementNS(NS,"image");im.setAttribute("href",GLIFO(i));
   im.setAttribute("x",(x-tam/2).toFixed(2));im.setAttribute("y",(cy-tam/2).toFixed(2));im.setAttribute("width",tam.toFixed(2));im.setAttribute("height",tam.toFixed(2));
   im.setAttribute("class","glsvg");const tr=t.getAttribute("transform");if(tr)im.setAttribute("transform",tr);
-  const ti=document.createElementNS(NS,"title");ti.textContent=SIG[i];im.appendChild(ti);
+  const ti=document.createElementNS(NS,"title");ti.textContent=SIG[i]+", "+CAS[i];im.appendChild(ti);
   t.replaceWith(im);}
  function enTexto(n){const v=n.nodeValue;if(!v)return;RE.lastIndex=0;if(!RE.test(v))return;RE.lastIndex=0;
   const f=document.createDocumentFragment();let u=0,m;
@@ -2052,8 +2057,8 @@ function esfera(J,t,lat,grande){const seg=segmentos(J,lat),h=horaReloj(J,t,lat),
   s+=`<path d="${sector(C,C,R1,R2,a1,a2)}" fill="${RUMBOS[g.q].c}" fill-opacity="${act?1:0.4}" style="stroke:var(--papel)" stroke-width="1.5"/>`;
   const m=(a1+a2)/2,[tx,ty]=pol(C,C,(R1+R2)/2-((!grande&&window.FUS_HOY)?2.5:0),m);
   s+=`<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" font-size="${grande?17:13}" text-anchor="middle" dominant-baseline="central">${EMO[g.s]}</text>`;
-  if(!grande&&window.FUS_HOY){const[nx,ny]=pol(C,C,R2-5.5,m);s+=`<text x="${nx.toFixed(1)}" y="${ny.toFixed(1)}" font-size="6.2" text-anchor="middle" dominant-baseline="central" fill="#fff" fill-opacity="${act?1:.8}" font-family="system-ui" font-weight="${act?800:600}">${g.i+1}</text>`;}
-  if(grande){const[nx,ny]=pol(C,C,R2-11,m);s+=`<text x="${nx.toFixed(1)}" y="${ny.toFixed(1)}" font-size="9" text-anchor="middle" dominant-baseline="central" fill="#fff" font-family="system-ui" font-weight="${act?700:400}">${g.i+1}</text>`;}});
+  if(!grande&&window.FUS_HOY){const[nx,ny]=pol(C,C,R2-5.5,m);s+=`<text x="${nx.toFixed(1)}" y="${ny.toFixed(1)}" font-size="6.2" text-anchor="middle" dominant-baseline="central" style="fill:${act?(g.q===3?"#1f1a16":"#fff"):"var(--tinta)"}" font-family="system-ui" font-weight="${act?800:600}">${g.i+1}</text>`;}
+  if(grande){const[nx,ny]=pol(C,C,R2-11,m);s+=`<text x="${nx.toFixed(1)}" y="${ny.toFixed(1)}" font-size="9" text-anchor="middle" dominant-baseline="central" style="fill:${act?(g.q===3?"#1f1a16":"#fff"):"var(--tinta)"}" font-family="system-ui" font-weight="${act?700:400}">${g.i+1}</text>`;}});
  if(grande)[["mediodía",0],["ocaso",ang(h.ocaso)],["medianoche",180],["alba",ang(h.alba)]].forEach(([n,a])=>{const [x,y]=pol(C,C,R2+8,a);
   s+=`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="10" style="fill:var(--gris)" text-anchor="middle" dominant-baseline="central" font-family="system-ui">${n}</text>`;});
  /* 11 dic 2026, noche (Hugo): con el día al centro, la rueda tiene que leerse como reloj: cada hora lleva su número y afuera van el mediodía, el ocaso, la medianoche y el alba */
@@ -2071,7 +2076,7 @@ function esfera(J,t,lat,grande){const seg=segmentos(J,lat),h=horaReloj(J,t,lat),
   s+=`<circle cx="${C}" cy="${C}" r="${rA}" fill="none" style="stroke:var(--linea)" stroke-width="${wA}" stroke-opacity=".55"/>`;
   s+=`<path d="M${sx.toFixed(2)},${sy.toFixed(2)}A${rA},${rA} 0 ${a1>180?1:0} 1 ${ex.toFixed(2)},${ey.toFixed(2)}" fill="none" stroke="${colA}" stroke-width="${wA}" stroke-linecap="round"/>`;
   s+=`<circle class="rj-pulso" cx="${ex.toFixed(2)}" cy="${ey.toFixed(2)}" r="${grande?6.5:4.2}" fill="${colA}" stroke="#fff" stroke-width="2"/>`;}
- if(grande)s+=`<text x="${C}" y="${C-26}" font-size="12" text-anchor="middle" font-family="system-ui" fill="#6b625a">hora ${h.i+1} de 20</text><text x="${C}" y="${C+2}" font-size="30" text-anchor="middle" dominant-baseline="central">${EMO[h.s]}</text><text x="${C}" y="${C+30}" font-size="15" text-anchor="middle" font-family="Georgia" font-weight="bold" style="fill:var(--tinta)">${h.num} ${SIG[h.s]}</text>`;
+ if(grande)s+=`<text x="${C}" y="${C-26}" font-size="12" text-anchor="middle" font-family="system-ui" style="fill:var(--gris)">hora ${h.i+1} de 20</text><text x="${C}" y="${C+2}" font-size="30" text-anchor="middle" dominant-baseline="central">${EMO[h.s]}</text><text x="${C}" y="${C+30}" font-size="15" text-anchor="middle" font-family="Georgia" font-weight="bold" style="fill:var(--tinta)">${h.num} ${SIG[h.s]}</text>`;
  else if(!window.FUS_HOY)s+=`<text x="${C}" y="${C}" font-size="34" text-anchor="middle" dominant-baseline="central">${EMO[h.s]}</text>`;
  const W=2*C;return {svg:`<svg viewBox="-12 -12 ${W+24} ${W+24}" role="img" aria-label="Reloj de veinte horas">${s}</svg>`,h,seg};}
 
@@ -2612,7 +2617,7 @@ const katTxt=k=>k+" Ajaw ("+KAT_MAY[k]+" Ajaw)";
    mdP.classList.add("puntos","fus-pun");nm.insertBefore(mdP,nm.firstChild);mdR.classList.add("rumbo","fus-rum");nm.after(mdR);
    const fl=$("v-falta"),q=fl&&fl.nextElementSibling;if(fl&&q&&q.classList.contains("q")){const r=document.createElement("div");r.className="fus-falta";fl.before(r);r.appendChild(fl);r.appendChild(q);q.textContent="para la siguiente hora";}
    const cap=document.createElement("div");cap.className="fus-cap";cap.textContent="Reloj de los rumbos · al centro, el día; alrededor, sus 20 horas";f.after(cap);
-   window.FUS_HOY=true;document.documentElement.classList.add("fus-hoy");try{dial._svgClave=null;}catch(e){}}catch(e){}}
+   window.FUS_HOY=true;med.removeAttribute("aria-hidden");mdD.setAttribute("aria-hidden","true");document.documentElement.classList.add("fus-hoy");try{dial._svgClave=null;}catch(e){}}catch(e){}}
  let diaVisto=null;
  const vivo0=vivo;
  vivo=function(){vivo0();try{const cx=$("v-codx"),card=document.querySelector("#t-empieza .ahora");const an=document.getElementById("lectura")||card;if(cx&&an&&cx.previousElementSibling!==an)an.after(cx);}catch(e){}try{const {J,t}=ahoraJt(VC.lon),h=esfera(J,t,VC.lat,false).h,n=mod(h.D+3,13)+1,sg=mod(h.D+19,20),q=rumboDe(sg);
@@ -2752,7 +2757,7 @@ const katTxt=k=>k+" Ajaw ("+KAT_MAY[k]+" Ajaw)";
     '<li><b>Tu fecha completa:</b> '+completa(J,o).l2+'; '+completa(J,o).l3+'.</li>'+
     '</ul>'+tres(J,o)+'<p class="nota">La lectura del signo es una guía para pensar, no un destino. La cuenta de los días se puede corregir; quien la lleva con cuidado es quien le da sentido.</p>'+
     '<div class="tt-hist"><b>Tu tarjeta para historias</b><div class="tt-temas">'+TEMAS.map((t,i)=>'<button class="b tt-tema'+(i===tema?' on':'')+'" data-i="'+i+'">'+t.n+'</button>').join("")+'</div>'+
-    '<canvas id="tt-cv" width="1080" height="1920" aria-label="Tu tarjeta de tonalli para historias"></canvas>'+
+    '<canvas id="tt-cv" width="1080" height="1920" role="img" aria-label="Tu tarjeta para historias. Mi tonalli es '+n+' '+SIG[sg]+', '+CAS[sg]+'. «'+FRASE[sg]+'» '+completa(J,o).l1+'."></canvas>'+
     '<p><button class="b p" id="tt-img">Compartir en historias</button> <button class="b" id="tt-comp">Compartir como texto</button></p></div>'+
     '<p><button class="b" id="tt-borra">Borrar mi fecha</button></p>';
    $("tt-comp").onclick=()=>{const t="Mi tonalli es "+n+" "+SIG[sg]+" ("+n+" "+CAS[sg]+"), del año "+an+". Lo calculé en Tonalli · La cuenta de los días: https://corazondeobsidiana.github.io/Calculadoras/";
@@ -2762,7 +2767,7 @@ const katTxt=k=>k+" Ajaw ("+KAT_MAY[k]+" Ajaw)";
    $("tt-res").querySelectorAll(".tt-tema").forEach(b=>b.onclick=()=>{vibra();tema=+b.dataset.i;try{localStorage.setItem(KEY+"Tema",tema);}catch(e){}
     $("tt-res").querySelectorAll(".tt-tema").forEach(x=>x.classList.toggle("on",x===b));dibuja();});
    $("tt-img").onclick=()=>{vibra();$("tt-cv").toBlob(bl=>{const f=new File([bl],"mi-tonalli-"+n+"-"+SIG[sg]+".png",{type:"image/png"});
-    if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:"Mi tonalli es "+n+" "+SIG[sg]+". ¿Cuál es el tuyo? https://corazondeobsidiana.github.io/Calculadoras/"}).catch(()=>{});
+    if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:"Mi tonalli es "+n+" "+SIG[sg]+", "+CAS[sg]+". «"+FRASE[sg]+"» "+completa(J,o).l1+". ¿Cuál es el tuyo? https://corazondeobsidiana.github.io/Calculadoras/"}).catch(()=>{});
     else{const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=f.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);}},"image/png");};
    $("tt-borra").onclick=()=>{try{localStorage.removeItem(KEY);}catch(e){}$("tt-f").value="";pinta("");};
   }
@@ -2840,7 +2845,7 @@ const LECT={"vein": {"0": {"n": "Atlcahualo", "ritos": ["Las aguas que se detien
    if(navigator.share)navigator.share({text:t}).catch(()=>{});else{try{navigator.clipboard.writeText(t);$("lc-comp").textContent="Copiado ✓";}catch(e){}}};
   $("lc-ruedas").onclick=e=>{e.preventDefault();ir("ruedas");setTimeout(()=>{const k=$("katunes");if(k)k.scrollIntoView({behavior:"smooth"});},300);};
   $("lc-av").onclick=e=>{e.preventDefault();vibra();const cv=$("lc-cv");tarjetaAvance(cv,J,P,A);cv.toBlob(bl=>{const f=new File([bl],"mi-practica-tonalli.png",{type:"image/png"});
-   if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:"Mi práctica con Tonalli · La cuenta de los días"}).catch(()=>{});
+   if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:"Mi práctica con Tonalli: "+A.tot+(A.tot===1?" día practicado":" días practicados")+", racha de "+A.racha+", "+A.enV+" de 20 en esta veintena. Hoy, "+nombre(o)+", "+lugarCorto(o)+". "+(P.cons||"")+"\nTonalli · La cuenta de los días"}).catch(()=>{});
    else{const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=f.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);}},"image/png");};}
  function tarjetaAvance(cv,J,P,A){const x=cv.getContext("2d"),W=1080,H=1920,cx=540,o=P.o,rc=RUMBOS[RUMBOS.findIndex(r=>r.s.includes(o.s))].c;
   let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#fbf4e6");g.addColorStop(1,"#efe0c4");x.fillStyle=g;x.fillRect(0,0,W,H);
@@ -2971,7 +2976,7 @@ const LECT={"vein": {"0": {"n": "Atlcahualo", "ritos": ["Las aguas que se detien
  blq.innerHTML='<h4 class="inm-tit">🏟️ Párate en la cancha</h4><p class="nota inm-sub">Arrastra para mirar alrededor y pellizca para acercar. Mueve la hora y el día: verás la sombra del anillo marcar las horas sobre el talud y, desde la cabecera, al Sol meterse en el anillo al empezar y al acabar el día.</p>'+
   '<div class="inm" id="inm"><canvas id="inm-cv" aria-label="Vista inmersiva de la cancha: el cielo, el Sol y las estrellas" role="img"></canvas>'+
   '<div class="inm-hud" id="inm-hud" aria-live="polite"></div><div class="inm-info" id="inm-info" hidden></div>'+
-  '<div class="inm-bot"><button id="inm-menos" aria-label="Alejar">−</button><button id="inm-mas" aria-label="Acercar">+</button><button id="inm-tel" class="ancho" aria-label="Mirar moviendo el teléfono" aria-pressed="false">📱 Mover</button><button id="inm-full" aria-label="Pantalla completa">⛶</button></div>'+
+  '<div class="inm-bot"><button id="inm-menos" aria-label="Alejar">−</button><button id="inm-mas" aria-label="Acercar">+</button><button id="inm-tel" class="ancho" aria-label="Mover: mirar moviendo el teléfono" aria-pressed="false">📱 Mover</button><button id="inm-full" aria-label="Pantalla completa">⛶</button></div>'+
   '<div class="inm-ayuda" id="inm-ayuda">☝️ arrastra para mirar</div></div>'+
   '<div class="inm-ctl"><div class="seg" role="radiogroup" aria-label="Dónde estás">'+Object.entries(VISTAS).map(([k,v])=>'<button role="radio" data-v="'+k+'">'+v[0]+'</button>').join("")+'</div>'+
   '<label class="inm-l" for="inm-or"><span>El callejón mira a</span></label><select id="inm-or" class="inm-sel"><option value="equi">El equinoccio: oriente y poniente (como Xochicalco)</option><option value="cenit">La salida del Sol del paso cenital</option><option value="junio">La salida del Sol de junio (y el ocaso de diciembre)</option><option value="dic">La salida del Sol de diciembre (y el ocaso de junio)</option><option value="arriba">La orientación elegida arriba</option></select>'+
@@ -3490,13 +3495,14 @@ html:not(.en-app) .solo-app{display:none!important}
   if(D.cie){y+=34;x.fillStyle="#2f5d8a";x.font="600 36px Nunito, system-ui, sans-serif";envuelve(x,"🌌 "+D.cie,860).slice(0,3).forEach(l=>{x.fillText(l,110,y);y+=50;});}
   x.textAlign="center";x.fillStyle="#5a524a";x.font="600 34px Nunito, system-ui, sans-serif";x.fillText("Tonalli · La cuenta de los días",540,1820);
   x.font="400 28px Nunito, system-ui, sans-serif";x.fillText("corazondeobsidiana.github.io/Calculadoras",540,1862);}
- function abre(J){J=J||hoyD();const c=document.getElementById("td-capa");c.hidden=false;dibuja(J);
+ function abre(J){J=J||hoyD();const c=document.getElementById("td-capa");c.hidden=false;dibuja(J);{const v=document.getElementById("td-cv");v.setAttribute("role","img");v.setAttribute("aria-label",textoTd(J));}
   const im=GLIMG&&GLIMG[dia(J).s];if(im&&!im.complete)im.onload=()=>dibuja(J);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>dibuja(J));c.dataset.j=J;}
  window.tarjetaDelDia=abre;
+ const textoTd=J=>{const D=datos(J),li=t=>String(t||"").replace(/[\p{Extended_Pictographic}\uFE0F]/gu,"").replace(/\s+/g," ").trim();return "Tu día, "+fecha(J)+": "+nombre(D.o)+", "+CAS[D.o.s]+". "+D.lug+". Consejo: "+li(D.cons)+(D.preg?" "+li(D.preg):"")+(D.cie?" En el cielo: "+li(D.cie)+".":"");};
  document.getElementById("td-cierra").onclick=()=>{document.getElementById("td-capa").hidden=true;if(location.hash==="#tarjeta")try{history.replaceState(null,"",location.pathname+location.search);}catch(e){}};
  document.getElementById("td-comp").onclick=()=>{const J=+document.getElementById("td-capa").dataset.j,o=dia(J);document.getElementById("td-cv").toBlob(bl=>{const f=new File([bl],"tonalli-"+o.n+"-"+SIG[o.s]+".png",{type:"image/png"});
-  const t="Hoy es "+nombre(o)+". Tonalli · La cuenta de los días: https://corazondeobsidiana.github.io/Calculadoras/";
+  const t=textoTd(J)+"\nTonalli · La cuenta de los días: https://corazondeobsidiana.github.io/Calculadoras/";
   if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:t}).catch(()=>{});
   else{const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=f.name;a.click();}},"image/png");};
  /* el despertador, en «Hoy», debajo de la lectura */
@@ -4211,9 +4217,10 @@ body.noche .par-duo .pd-t{background:rgba(255,255,255,.12)}body.noche .par-duo .
     :'<p class="nota">Guarden la fecha de su aniversario (el día que se conocieron, su primera cita o su boda): es el cumpleaños de su unión, y aquí verán lo que dicen de ese día nuestros libros.</p><div class="fila"><input id="pl-f" type="date" min="1600-01-01" aria-label="La fecha de su aniversario"><button class="b p" id="pl-ok" type="button">Guardar</button></div>')+'</div>';}
   // calendario
   {const ov=dia(h),j0=h-ov.dv,lg=ov.v===18?(ov.nem||5):20,vn=ov.v===18?"los nemontemi":(VEI[ov.v]||"");
-  x+='<details open><summary>🗓️ Su veintena: '+vn+' · hoy es el lugar '+ov.dv+' de '+lg+' días</summary><p class="nota">Raya verde: fuerte para alguno sin que el otro esté complicado · roja: complicado para alguno · dorada: uno fuerte y el otro complicado. Arriba, el lugar en la veintena; abajo, la fecha.</p><div id="par-cal">';
+  x+='<details open><summary>🗓️ Su veintena: '+vn+' · hoy es el lugar '+ov.dv+' de '+lg+' días</summary><p class="nota"><b>▲</b> raya verde: fuerte para alguno sin que el otro esté complicado · <b>▼</b> roja: complicado para alguno · <b>◆</b> dorada: uno fuerte y el otro complicado. Arriba, el lugar en la veintena; abajo, la fecha.</p><div id="par-cal" role="list">';
   for(let j=j0;j<j0+lg;j++){const a=fuerza(Jy,j).tipo,b=fuerza(Jp,j).tipo,f=fromJ(j),o=dia(j);const cl=(a==="c"||b==="c")?((a==="f"||b==="f")?"fc":"c"):((a==="f"||b==="f")?"f":"");
-   x+='<div class="'+cl+(j===h?' hoy':'')+(j<h?' pas':'')+'" title="'+fecha(j)+' · '+o.n+' '+SIG[o.s]+'"><b>'+(j-j0)+'</b><br>'+EMO[o.s]+'<br><span style="opacity:.7">'+f.d+'/'+f.m+'</span></div>';}
+   const que={f:["▲","fuerte para alguno"],c:["▼","complicado"],fc:["◆","uno fuerte y el otro complicado"]}[cl]||["","tranquilo para los dos"];
+   x+='<div role="listitem" class="'+cl+(j===h?' hoy':'')+(j<h?' pas':'')+'" title="'+fecha(j)+' · '+o.n+' '+SIG[o.s]+'"><span class="solo-sr">'+(j===h?'Hoy, ':'')+(ov.v===18?'nemontemi ':'lugar ')+(j-j0)+', '+fecha(j)+', '+o.n+' '+SIG[o.s]+', '+CAS[o.s]+': '+que[1]+'.</span><span aria-hidden="true"><b>'+(j-j0)+(que[0]?' <i class="pc-s">'+que[0]+'</i>':'')+'</b><br>'+EMO[o.s]+'<br><span>'+f.d+'/'+f.m+'</span></span></div>';}
   x+='</div></details>';}
   // su día juntos
   const pj=mod(jn.x,20);let prox=null;for(let j=h;j<h+260;j++){const o=dia(j);if(o.s===jn.x&&o.n===jn.u){prox=j;break;}}
@@ -5098,7 +5105,20 @@ body.noche #t-canchas .out{background:var(--m1t);border-color:var(--linea)}
   real.id="cp-cv-real";otro.id="cp-cv";
   try{bs.forEach(b=>{const m=b.querySelector("canvas");if(!m)return;E.que=b.dataset.q;try{dibuja();m.getContext("2d").drawImage(otro,0,0,m.width,m.height);}catch(e){}});}
   finally{E.que=q0;otro.id="cp-cv-mini";real.id="cp-cv";}},350);}
- function dibuja(){if(E.que==="tonalli")return dibujaTonalli();if(E.que==="pareja")return dibujaPareja();if(E.dis&&E.que!=="logros")return dibujaDis();const f=FMT.find(z=>z[0]===E.fmt),W=f[2],H=f[3],cv=$("cp-cv");cv.width=W;cv.height=H;const x=cv.getContext("2d"),D=datos(E.J),o=(E.que==="extra"&&E.extra&&E.extra.gJ!=null)?dia(E.extra.gJ):D.o,sg=o.s,P=PAL[E.tema],k=H/1920,q=E.que;
+ /* Accesibilidad (12 dic 2026): lo que dice la tarjeta, en texto. Va como texto alternativo de la imagen y se manda junto con ella al compartir. */
+ function textoTarjeta(){const li=t=>String(t||"").replace(/[\p{Extended_Pictographic}\uFE0F✦☼☾➶❔]/gu,"").replace(/\s+/g," ").trim(),fin=t=>{t=li(t);return t?(/[.!?…»]$/.test(t)?t:t+"."):"";},nd=o=>o.n+" "+SIG[o.s]+", "+CAS[o.s];
+  const cielo=J=>{const c=partes(J).C.map(z=>z[0]==="VENUS"?"Venus, "+z[1]:z[1]).join("; ");return c?"En el cielo: "+c:"";},q=E.que;
+  if(q==="tonalli"){const J=nacJ();if(J==null)return "";const o=dia(J),ru=RUMBOS.find(r=>r.s.includes(o.s)),cam=typeof CONSEJO!=="undefined"?CONSEJO[o.s]:"";
+   return [fin("Mi tonalli: "+nd(o)),fin("«"+FRASE[o.s]+"»"),ru?fin("Mira al "+ru.d):"",cam?fin("Mi camino: "+cam):""].filter(Boolean).join(" ");}
+  if(q==="pareja"){const U=window.ULT_PAREJA;if(!U)return "";const N=U.nivel,jn=N.jn;return [fin("Nuestra unión: yo, "+nd(dia(U.J1))+"; "+(U.nom||"tú")+", "+nd(dia(U.J2))),fin(N.txt),fin(N.frase),jn?fin("Nuestro día juntos: "+jn.u+" "+SIG[jn.x]+", "+CAS[jn.x]+". "+jn.txt):""].filter(Boolean).join(" ");}
+  if(q==="logros"){const L=logros();return [document.body.classList.contains("modo-pareja")?"Nuestra guerra florida.":"Mi preparación."].concat(L.length?L.slice(0,5).map(z=>fin(z[0].replace("/"," de ")+" "+z[1])+" "+fin(z[2])):["Todavía no hay logros."]).join(" ");}
+  const gJ=(q==="extra"&&E.extra&&E.extra.gJ!=null)?E.extra.gJ:E.J,o=dia(gJ),D=datos(E.J),ini=(gJ===E.J?"Hoy es ":"")+fecha(gJ)+", "+nd(o);
+  if(q==="dia")return [fin(ini),D.L.signo?fin(D.L.signo.tx):"",fin(cielo(E.J)),D.cons?fin("Tu consejo: "+D.cons):""].filter(Boolean).join(" ");
+  const T=cont(D,o,q),tit=li(T[0]).toLowerCase().replace(/^./,m=>m.toUpperCase());return [fin(ini),fin(tit+": "+li(T[1])),fin(T[2])].filter(Boolean).join(" ");}
+ window.textoTarjeta=()=>{try{return textoTarjeta();}catch(e){return "";}};
+ function dibuja(){dibujaYa();if(document.getElementById("cp-cv-real"))return;/* las miniaturas no cambian el texto */
+  const cv=$("cp-cv"),t=window.textoTarjeta();cv.setAttribute("role","img");cv.setAttribute("aria-label","Tarjeta para compartir. "+t);}
+ function dibujaYa(){if(E.que==="tonalli")return dibujaTonalli();if(E.que==="pareja")return dibujaPareja();if(E.dis&&E.que!=="logros")return dibujaDis();const f=FMT.find(z=>z[0]===E.fmt),W=f[2],H=f[3],cv=$("cp-cv");cv.width=W;cv.height=H;const x=cv.getContext("2d"),D=datos(E.J),o=(E.que==="extra"&&E.extra&&E.extra.gJ!=null)?dia(E.extra.gJ):D.o,sg=o.s,P=PAL[E.tema],k=H/1920,q=E.que;
   const gen=q==="dia",chico0=gen&&E.fmt==="post",cy=gen?Math.round(H*(chico0?.26:.3)):Math.round(H*(E.fmt==="post"?.2:.2)),R=gen?Math.round(230*Math.min(1,k*1.15)*(chico0?.8:1)):Math.round(150*Math.min(1,k*1.2));
   fondo(x,W,H,P,cy);medallon(x,W,cy,R,P,sg);
   const gJx=(E.que==="extra"&&E.extra&&E.extra.gJ!=null)?E.extra.gJ:E.J,fe=fromJ(gJx),ML=["ENERO","FEBRERO","MARZO","ABRIL","MAYO","JUNIO","JULIO","AGOSTO","SEPTIEMBRE","OCTUBRE","NOVIEMBRE","DICIEMBRE"];
@@ -5204,7 +5224,7 @@ body.noche #t-canchas .out{background:var(--m1t);border-color:var(--linea)}
  $("cp-comp").onclick=()=>pide(compartir);
  $("cp-plusver").onclick=()=>TPLUS.abre("tarjeta",{alt:{txt:"Usar el diseño libre",fn:aLibre}});
  window.addEventListener("tplus",()=>{if(!$("cp-capa").hidden){chips();puntos();}});
- async function compartir(){const bl=await blob(),f=new File([bl],nomA(),{type:"image/png"}),o=dia(E.J),t="Hoy es "+o.n+" "+SIG[o.s]+" ✦ Tonalli: "+URLA;
+ async function compartir(){const bl=await blob(),f=new File([bl],nomA(),{type:"image/png"}),o=dia(E.J),t=(window.textoTarjeta()||"Hoy es "+o.n+" "+SIG[o.s]+".")+"\n✦ Tonalli: "+URLA;
   if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:t});}catch(e){}}else baja(bl);}
  $("cp-baja").onclick=()=>pide(async()=>baja(await blob()));
  $("cp-cierra").onclick=()=>{$("cp-capa").hidden=true;};
@@ -6279,7 +6299,7 @@ const ECL0=2082772,ECLD="4x440u420u454w4y4x4x4x434y4x4x4y4w4y430u434y4w4z4w4y4w4
  const $=id=>document.getElementById(id);
  const S=$("t-estudio");if(!S)return;
  const md=(a,b)=>((a%b)+b)%b;
- const SG=(i,t)=>'<img class="es-gl" src="'+GLIFO(i)+'" alt="'+SIG[i]+'" title="'+SIG[i]+'" onerror="this.replaceWith(document.createTextNode(\''+EMO[i]+'\'))">';
+ const SG=(i,t)=>'<img class="es-gl" src="'+GLIFO(i)+'" alt="'+SIG[i]+', '+CAS[i]+'" title="'+SIG[i]+'" onerror="this.replaceWith(document.createTextNode(\''+EMO[i]+'\'))">';
  const sello=k=>({R:'<span class="es-se R">Se sabe</span>',C:'<span class="es-se C">Se calcula</span>',P:'<span class="es-se P">Pensamos</span>'})[k];
  const MESES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
  const gre=J=>{const a=J+32044,b=Math.floor((4*a+3)/146097),c=a-Math.floor(146097*b/4),d=Math.floor((4*c+3)/1461),e=c-Math.floor(1461*d/4),m=Math.floor((5*e+2)/153);return [100*b+d-4800+Math.floor(m/10),m+3-12*Math.floor(m/10),e-Math.floor((153*m+2)/5)+1];};
@@ -8093,6 +8113,235 @@ body.noche #tp-renueva .tr-cancela{background:transparent;color:#ffc9bc;border-c
  /* al arrancar: preguntar a la tienda */
  if(plat==="ios")setTimeout(()=>nat({tipo:"plusEstado"}),400);
  else if(plat==="play")setTimeout(playInicia,600);
+})();
+</script>
+<!-- ACCESIBILIDAD (12 dic 2026): foco visible, contraste, zonas de 44 px, «Escuchar» y lector de pantalla. No cambia el diseño. -->
+<style id="acc-css">
+.solo-sr{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
+#y-grid td[data-j],#y-movil .gd .c,#par-cal>div{position:relative}
+/* foco */
+:root{--foco:#0b57b7}body.noche{--foco:#ffd166}
+:is(a,button,input,select,textarea,summary,td,div,canvas,[tabindex]):focus-visible{outline:3px solid var(--foco)!important;outline-offset:2px!important}
+:is(td,.c,summary):focus-visible{outline-offset:-3px!important}
+[data-acc-foco]:focus{outline:none!important}
+/* letra blanca sobre color: el mismo color, apenas más oscuro */
+:root{--mo1:#1c6dd0;--mo2:#0b7f7b;--mo3:#ba5913}
+#t-empieza{--mo1:#d7263d;--mo2:#ba5913;--mo3:#1c6dd0}
+#t-reloj{--mo1:#0b827e;--mo2:#33817a;--mo3:#c64c28}
+#t-anio,#t-canchas{--mo1:#0e8564;--mo2:#418232;--mo3:#c2185b}
+#t-cuaderno{--mo1:#5b3fd6;--mo2:#994ede;--mo3:#a26800}
+#t-mas{--mo1:#a26800;--mo2:#c25118;--mo3:#3b3fb6}
+#t-ruedas,#t-tonal,#t-mil,#t-buscar{--mo1:#1c6dd0;--mo2:#4074c2;--mo3:#ba5913}
+#t-atado,#t-tambor{--mo1:#d7263d;--mo2:#ba5913;--mo3:#0b827e}
+#t-piedra{--mo1:#9b6a00;--mo2:#956e00;--mo3:#0b827e}
+#t-cielo{--mo1:#3b3fb6;--mo2:#1c6dd0;--mo3:#976d00}
+#t-obra,#t-glosario,#t-fund,#t-instr,#t-datos,#t-midia,#t-fuentes{--mo1:#3b3fb6;--mo2:#6c4fe0;--mo3:#0e8564}
+#t-practicas{--mo1:#ba5913;--mo2:#9c6900;--mo3:#5b3fd6}
+#t-estudio{--mo1:#3b4fd8;--mo2:#7c43d2;--mo3:#b25a0c}
+:is(#par-hoy,#par-cuad){--mo1:#d6006f;--mo2:#c9474b;--mo3:#0b827e}
+section[id^="t-"] :is(h2,summary,.b.p,.on,[aria-pressed="true"],[aria-checked="true"],.tc-hero,.tp-badge,.tp-cta,.es-parte,.nu,#tb-tocar,#pq-go,.fc-pasos li),#modo-sel button,#modo-sel-c button{--m1:var(--mo1);--m2:var(--mo2);--m3:var(--mo3)}
+#ru-piedra{--mo1:#9b6a00;--mo2:#956e00}#ru-piedra .b.p{background:linear-gradient(120deg,var(--mo1),var(--mo2))!important}
+#t-practicas #pq-go{background:linear-gradient(120deg,var(--mo1),var(--mo2))!important}
+:is(#cp-capa,#tema-menu,#nav,#cfg,#todo,#pg-capa) :is(button,a){--tab-m1:var(--tab-mo1,#d7263d);--tab-m2:var(--tab-mo2,#ba5913)}
+.tp-badge{opacity:1!important}.es-parte small,.tc-hero small,.tc-hero span,.es-se,#pg-chip small,#cp-que b i{opacity:1!important}
+.mk.C{background:#12865a!important}
+/* textos sueltos, de día */
+:is(.fuego-aviso .fa-datos small,.fuego-aviso .fa-trece small,.fa-tira small,.inm-salto>button){color:#6d6051}
+.fus-cap{color:#6d6257!important}#tt-carta>p.nota{color:#6d6154}
+#y-movil .c[style*="background"]:not(.nm):not(.fu) .d{color:#3d3630}
+:is(#tt-carta,#par-hoy,#par-cuad) details{--a1:var(--mo1)!important;--a2:var(--mo2)!important}
+section[id^="t-"] :is(#tt-carta,#par-hoy,#par-cuad) details>summary .tp-badge{background:rgba(0,0,0,.26)!important}
+section[id^="t-"] :is(#tt-carta,#par-hoy,#par-cuad) details:nth-of-type(even)>summary .tp-badge{background:var(--mo1)!important}
+body:has(#par-hoy) #modo-sel button[aria-pressed="true"],body:has(#par-hoy) #modo-sel-c button[aria-pressed="true"]{background:linear-gradient(120deg,#d6006f,#c9474b)!important}
+#cfg .tb-s.fijo{opacity:.8}#t-estudio .es-fuente{opacity:1}
+body:not(.noche) section[id^="t-"] .fa-falta{color:#9c4a0f!important}
+body:not(.noche) #t-mas>p a:not(.b),body:not(.noche) #t-mas>h3{color:#8a5700!important}
+body:not(.noche) .kat-svg text[fill="#a8561c"]{fill:#a94b09}
+#ca-vista text[fill="#4a3d2a"]{paint-order:stroke;stroke:#f7efdd;stroke-width:3px;stroke-linejoin:round}
+#es-anio text[fill="#1f2633"]{paint-order:stroke;stroke:rgba(255,255,255,.6);stroke-width:2.5px}
+#t-obra svg text.bn{paint-order:stroke;stroke:rgba(31,26,22,.6);stroke-width:3px}
+body.noche #es-venus text,body.noche .kat-svg text{paint-order:stroke;stroke:rgba(18,27,41,.75);stroke-width:2.5px}
+body.noche #par-cal>div{background:rgba(255,255,255,.1)}
+body.noche .ap-r{background:#2a1f2c!important}
+body.noche .tp-lock::after{background:linear-gradient(transparent,var(--carta) 85%)}
+#t-estudio .es-nd i.bis{background:#c25427!important}
+body:not(.noche) #abajo button.on[data-t="empieza"]{color:#c62338!important}
+body:not(.noche) #abajo button.on[data-t="anio"]{color:#0d785a!important}
+body:not(.noche) #abajo button.on[data-t="reloj"]{color:#0a7672!important}
+body:not(.noche) #abajo button.on[data-t="mas"],body:not(.noche) #abajo #ab-todo[aria-expanded="true"],body:not(.noche):has(#t-mas:not([hidden])) #abajo #ab-todo{color:#8a5700!important}
+body:not(.noche) #t-estudio :is(svg text,b,span)[fill="#e89400"],body:not(.noche) #es-ajustes text[fill="#e89400"]{fill:#976000}
+body:not(.noche) #t-estudio svg text[fill="#c98a00"]{fill:#8c5f00}
+body:not(.noche) #t-estudio b[style*="15, 143, 107"],body:not(.noche) #t-estudio b[style*="#0f8f6b"]{color:#0c7558!important}
+body:not(.noche) #t-estudio b[style*="215, 38, 61"],body:not(.noche) #t-estudio b[style*="#d7263d"]{color:#c62338!important}
+body:not(.noche) .fc-ok{color:#0c7558!important}
+#es-soles text[fill="#fff"]{paint-order:stroke;stroke:rgba(31,26,22,.8);stroke-width:4px;stroke-linejoin:round}
+#t-obra svg text[fill="#fff"]{paint-order:stroke;stroke:rgba(31,26,22,.55);stroke-width:3px}
+/* de noche */
+body.noche :is(.fuego-aviso .fa-datos small,.fuego-aviso .fa-trece small,.fa-tira small,.inm-salto>button){color:#bab1a5}
+body.noche .fus-cap,body.noche #tt-carta>p.nota,body.noche .tu-tonalli .tt-form label,body.noche .medallon .rumbo,body.noche .fus-rum{color:#b5aca0!important}
+body.noche #suenos :is(.sn-fila label,.sn-dia,.sn-it header,.sn-vacio){color:#b0a79c}
+body.noche #t-estudio .es-sig,body.noche #t-estudio .es-qt b{color:#9aa4f0!important}
+body.noche .fa-salta{color:#b79ad6;border-color:#b79ad6}
+body.noche span[style*="#a0522d"],body.noche span[style*="160, 82, 45"]{color:#d09a7c!important}
+body.noche :is(#modo-sel,#modo-sel-c) button[aria-pressed="false"]{background:#232e42!important;color:#ece6d8!important}
+body.noche #t-estudio b[style*="15, 143, 107"],body.noche #t-estudio b[style*="#0f8f6b"]{color:#4db898!important}
+body.noche #t-estudio b[style*="215, 38, 61"],body.noche #t-estudio b[style*="#d7263d"]{color:#ee8592!important}
+body.noche #t-estudio svg text[fill="#3b3fb6"]{fill:#a5a8e6}body.noche #t-estudio svg text[fill="#d7263d"]{fill:#ee8592}body.noche #t-estudio svg text[fill="#0f8f6b"]{fill:#4db898}
+body.noche .fc-ok{color:#4db898!important}
+body.noche #tb-rueda text{fill:#ece6d8}
+/* pareja: el símbolo junto a la raya */
+#par-cal .pc-s{font-style:normal;font-size:.8em}#par-cal>div span{opacity:1!important}#par-cal>div.pas{opacity:1!important}#par-cal>div.pas img{opacity:.45}
+/* zonas que se tocan: al menos 44 × 44 */
+:is(main,#cfg,#cp-capa,#td-capa,#todo,#pg-capa,#cm-capa,#lp,#bienv,#aviso-cuenta,#al-dlg,#gc-dlg,#cq-dlg,#pz-inv,#modo-sel,#tema-menu) :is(button,a.b,select,input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=hidden]):not([type=file])):not(.comp-sec):not(.cp-dot):not(.cp-col):not(.tm-c):not(td *){min-height:44px}
+:is(main,#cfg,#cp-capa,#td-capa,#pg-capa,#bienv,#aviso-cuenta) button:not(.comp-sec):not(.cp-dot):not(.cp-col):not(.tm-c){min-width:44px}
+#tema{min-height:44px}
+a.b{display:inline-flex;align-items:center;box-sizing:border-box}
+main summary{min-height:44px;box-sizing:border-box;padding-top:max(9px,.5em);padding-bottom:max(9px,.5em)}
+input[type=range]{min-height:44px}
+:is(main,#cfg,#lp,#todo,#pg-capa,#aviso-cuenta) :is(a.lp-a,a.cp-x,a.ver-cancha,a.ir-solar,p a,li a:not(.b),.nota a):not(.b):not(.hf-t){padding-block:13px}
+.hf-t{display:flex!important;align-items:center;gap:.3em;min-height:44px;margin-block:-9px!important;position:relative;z-index:1}
+.comp-sec::after{content:"";position:absolute;inset:-6px;border-radius:50%}
+#abajo button{min-height:48px;min-width:44px}#abajo.chica button{min-height:54px;min-width:54px}
+#es-t-x{min-height:44px}
+.acc-esc{display:inline-flex!important;align-items:center;gap:6px;margin:8px 0 10px!important}
+.acc-esc[hidden]{display:none!important}
+</style>
+<script id="acc-js">
+(function(){
+ const $=id=>document.getElementById(id),D=document,H=D.documentElement;
+ /* ---------- decir un texto como se habla ---------- */
+ const sinAc=t=>t.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+ const SIGRE=SIG.join("|");
+ function habla(t){return (" "+t+" ")
+  .replace(/\[R\]/g," Lo dicen las fuentes. ").replace(/\[C\]/g," Lo calcula la app. ").replace(/\[P\]/g," Lo pensamos. ")
+  .replace(/[\p{Extended_Pictographic}️‍]/gu," ").replace(/[✦✧★☆☼☾◇◆■□●○▲▼▶◀➶❔›‹↗→←⦁⏸⏵]/g," ")
+  .replace(new RegExp("\\b(1[0-3]|[1-9]) (?=("+SIGRE+"|"+[...MAY,...CAS].join("|")+")(?![\\p{L}]))","gu"),(m,n)=>NUMP[+n]+" ")
+  .replace(/\bpp?\. ?(\d)/g,"página $1").replace(/\ba\. ?C\./g,"antes de Cristo").replace(/\bd\. ?C\./g,"después de Cristo")
+  .replace(/(\d) ?× ?(\d)/g,"$1 por $2").replace(/(\d) (\d{3})(?!\d)/g,"$1$2").replace(/(\d|Cristo)–(\d)/g,"$1 a $2").replace(/°/g," grados ")
+  .replace(/\s+·\s+/g,", ").replace(/\s+/g," ").replace(/\s+([.,;:!?])/g,"$1").replace(/([.,;:])(?:\s*[.,;:])+/g,"$1").trim();}
+ const FUERA="script,style,svg,canvas,button,input,select,textarea,label,.solo-sr,[hidden],[aria-hidden=true],.es-quiz,.es-vivo,.es-ctl,.tp-badge,.tp-lock,a.cp-x,a.lp-a,a.ver-cancha,.tl-mc,.mnota,.vc-sep";
+ const BLOQ=/^(P|DIV|LI|UL|OL|H[1-6]|DETAILS|SUMMARY|TR|TD|TH|BR|SECTION|FIGURE|FIGCAPTION|BLOCKQUOTE|TABLE)$/;
+ function texto(e){let s="";(function va(n){
+   if(n.nodeType===3){s+=n.nodeValue;return;}
+   if(n.nodeType!==1||n.matches(FUERA))return;
+   if(n.matches("a")&&/^\s*↗/.test(n.textContent))return;
+   const c=getComputedStyle(n);if(c.display==="none"||c.visibility==="hidden")return;
+   if(n.tagName==="DETAILS"&&!n.open){const z=n.querySelector("summary");if(z)va(z);return;}
+   if(n.matches(".es-se,.mk"))s+=". ";const bl=BLOQ.test(n.tagName)||c.display==="block";if(bl)s+="\n";n.childNodes.forEach(va);if(bl||n.matches(".hf-t"))s+="\n";
+  })(e);
+  return s.split(/\n+/).map(habla).filter(x=>/[\p{L}\d]/u.test(x)).map(x=>/[.!?…:;»]$/.test(x)?x:x+".").join(" ");}
+ const lee=q=>{const e=typeof q==="string"?D.querySelector(q):q;return e&&e.getClientRects().length?texto(e):"";};
+ function textoHoy(){const n=$("v-nom"),g=$("v-glo");
+  /* la frase del día está en la lectura, pero en la app la pantalla sólo muestra el consejo: en voz alta se dicen las dos */
+  const ld=D.querySelector("#lectura .lect-dia"),dia=ld&&H.classList.contains("en-app")&&!D.body.classList.contains("modo-pareja")?"La lectura de hoy. "+habla(ld.textContent):"";
+  return ["Hoy es "+habla(n?n.textContent:"")+".",g?habla(g.textContent)+".":"",dia,lee("#lectura .lect-cons"),lee("#par-banner")].filter(Boolean).join(" ");}
+ /* ---------- la voz del teléfono ---------- */
+ const SS="speechSynthesis" in window&&"SpeechSynthesisUtterance" in window?window.speechSynthesis:null;
+ let voz=null,turno=0,actual=null,ahoraU=null;
+ function busca(){if(!SS)return;let v=[];try{v=SS.getVoices()||[];}catch(e){}
+  v=v.filter(x=>/^(es|spa)([-_]|$)/i.test(x.lang)&&x.localService!==false);
+  const p=x=>{const l=x.lang.replace("_","-").toLowerCase();return (l.includes("mx")||l.includes("mex")?8:l.includes("419")?6:l.includes("us")?4:0)+(x.default?1:0);};
+  voz=v.sort((a,b)=>p(b)-p(a))[0]||null;H.classList.toggle("con-voz",!!voz);D.querySelectorAll(".acc-esc").forEach(b=>b.hidden=!voz);}
+ function rotulo(b,on){const t=b.querySelector(".ae-t"),i=b.querySelector(".ae-i");t.textContent=on?"Detener":"Escuchar";i.textContent=on?"⏸":"🔊";b.classList.toggle("sonando",on);}
+ function calla(){turno++;ahoraU=null;if(SS)try{SS.cancel();}catch(e){}if(actual){const k=actual;actual=null;D.querySelectorAll('.acc-esc[data-k="'+CSS.escape(k)+'"]').forEach(b=>rotulo(b,false));}}
+ function trozos(t){const o=[];let a="";(t.match(/[^.!?…;:]+[.!?…;:»]*\s*/g)||[t]).forEach(f=>{while(f.length>220){let c=f.lastIndexOf(",",220);if(c<60)c=f.lastIndexOf(" ",220);if(c<1)c=220;if(a){o.push(a);a="";}o.push(f.slice(0,c+1));f=f.slice(c+1);}if((a+f).length>220){o.push(a);a=f;}else a+=f;});if(a.trim())o.push(a);return o.filter(x=>/[\p{L}\d]/u.test(x));}
+ function di(t,k){calla();const L=trozos(t);if(!L.length||!voz)return;const yo=turno;actual=k;D.querySelectorAll('.acc-esc[data-k="'+CSS.escape(k)+'"]').forEach(b=>rotulo(b,true));
+  let i=0;const sig=()=>{if(yo!==turno)return;if(i>=L.length){calla();return;}const u=new SpeechSynthesisUtterance(L[i++].trim());u.voice=voz;u.lang=voz.lang.replace("_","-");u.rate=.95;
+   u.onend=sig;u.onerror=()=>{if(yo===turno)calla();};ahoraU=u;SS.speak(u);};
+  /* Android a veces se traga lo que se dice justo después de cancelar */
+  setTimeout(sig,60);}
+ window.tonalliCalla=calla;
+ function boton(k,que,saca){const b=D.createElement("button");b.type="button";b.className="b acc-esc";b.dataset.k=k;b.hidden=!voz;
+  b.innerHTML='<span class="ae-i" aria-hidden="true"></span><span class="ae-t"></span><span class="solo-sr"> '+que+'</span>';rotulo(b,actual===k);
+  b.addEventListener("click",ev=>{ev.preventDefault();ev.stopPropagation();if(actual===k)calla();else di(saca(),k);});return b;}
+ function ponBotones(){if(!SS)return;
+  const g=$("v-glo");if(g&&!D.querySelector('.acc-esc[data-k="hoy"]'))g.after(boton("hoy","el día de hoy",textoHoy));
+  const lib=(e,k,q)=>{if(!e||e.querySelector(":scope>.acc-esc"))return;const t=e.querySelector(":scope>b,:scope>.tl-t");const b=boton(k,q,()=>texto(e));if(!t)e.prepend(b);else{const n=t.nextElementSibling;(n&&n.matches("span.nota")?n:t).after(b);b.style.display="";}};
+  lib($("tt-libros"),"tt-libros","tu día en nuestros libros");
+  D.querySelectorAll(".par-lib").forEach(e=>lib(e,"par-lib","su día en nuestros libros"));
+  D.querySelectorAll(".codx[data-j]").forEach(e=>lib(e,"codx-"+(e.closest("[id]")||{}).id+"-"+e.dataset.j,"este día en nuestros libros"));
+  D.querySelectorAll("#t-estudio .es-blq").forEach(e=>{const c=e.querySelector(".es-cuerpo");if(!c||c.querySelector(":scope>.acc-esc"))return;const h=e.querySelector(".es-cab h4"),n=h?h.textContent.trim():"este capítulo";c.prepend(boton(e.id,"el capítulo "+n.replace(/[<>&]/g,""),()=>habla(n)+". "+texto(c)));});
+  if(actual&&!D.querySelector('.acc-esc[data-k="'+CSS.escape(actual)+'"]'))calla();}
+ if(SS){busca();try{SS.addEventListener("voiceschanged",busca);}catch(e){SS.onvoiceschanged=busca;}[300,1200,3000,7000].forEach(t=>setTimeout(()=>{if(!voz)busca();},t));}
+ /* se calla al cambiar de pestaña, al cerrar una ventana o un capítulo, y al salir */
+ {const ir0=ir;ir=function(){calla();const r=ir0.apply(this,arguments);setTimeout(marcaTabs,0);return r;};window.ir=ir;}
+ addEventListener("pagehide",calla);addEventListener("popstate",calla);D.addEventListener("visibilitychange",()=>{if(D.hidden)calla();});
+ function visto(){if(!actual)return;const b=[...D.querySelectorAll('.acc-esc[data-k="'+CSS.escape(actual)+'"]')];if(!b.some(x=>x.getClientRects().length))calla();}
+ /* ---------- el reloj de 20 horas ---------- */
+ const ult={};
+ function vozReloj(J,t,lat){const E=esfera(J,t,lat,false),h=E.h,g=E.seg.find(z=>h.tt>=z.a&&h.tt<z.b)||E.seg[0],m=Math.max(1,Math.ceil((g.b-h.tt)*60));
+  return "Hora "+(h.i+1)+" de 20, "+h.num+" "+SIG[h.s]+", "+(m===1?"falta 1 minuto":"faltan "+m+" minutos");}
+ function reloj(id,J,t,lat){const e=$(id);if(!e)return;const k=J+"|"+Math.floor(t*60)+"|"+lat+"|"+CORTE.v;if(ult[id]!==k){ult[id]=k;e.setAttribute("role","img");e.setAttribute("aria-label",vozReloj(J,t,lat));}
+  const s=e.querySelector("svg");if(s&&s.getAttribute("aria-hidden")!=="true"){s.setAttribute("aria-hidden","true");s.removeAttribute("role");s.removeAttribute("aria-label");}}
+ function relojes(){try{let a=ahoraJt(VC.lon);reloj("v-dial",a.J,a.t,VC.lat);a=ahoraJt(V.lon);reloj("rjv-dial",a.J,a.t,V.lat);if(RJ&&RJ.J!=null)reloj("rj-svg",RJ.J,RJ.t,RJ.lat);}catch(e){}
+  /* la cuenta regresiva corre cada segundo: el lector ya tiene los minutos en el reloj */
+  D.querySelectorAll(".fus-falta,#rjv-falta,#rjv-falta+.nota,#v-barra,#rjv-barra").forEach(x=>{if(x.getAttribute("aria-hidden")!=="true")x.setAttribute("aria-hidden","true");});}
+ relojes();setInterval(relojes,1000);
+ /* ---------- glifos: con nombre, o decorativos si el nombre ya está al lado ---------- */
+ const NOM=new Map();SIG.forEach((s,i)=>NOM.set(s+", "+CAS[i],sinAc(s)));
+ function glifo(g){const a=g.dataset.alt||g.getAttribute("alt");if(!NOM.has(a))return;g.dataset.alt=a;const n=NOM.get(a);let deco=false;
+  for(let x=g.parentElement,k=0;x&&k<5&&!x.matches("main,section,body,tr,table");x=x.parentElement,k++){const c=x.textContent;if(c.length>900)break;
+   if(sinAc(c).includes(n)){deco=true;break;}
+   if(x.matches("button,a,summary,h2,h3,h4,.es-ic,.i,.tl-t,#par-hoy>b,#par-banner>b")&&/\p{L}{3}/u.test(c)||x.matches(".es-ic,#pg-toast .i")){deco=true;break;}}
+  if(deco){if(g.getAttribute("alt")!==""){g.setAttribute("alt","");g.setAttribute("aria-hidden","true");}}
+  else if(g.getAttribute("alt")!==a){g.setAttribute("alt",a);g.removeAttribute("aria-hidden");}}
+ /* el número en barras y puntos es decorativo si ya está escrito al lado */
+ function barras(s){const v=s.getAttribute("aria-label"),i=NUMP.indexOf(v);if(i<0||s.getAttribute("aria-hidden")==="true")return;
+  if(s.closest(".puntos")||s.closest("#o-bd")){const c=(s.closest(".nm,.medallon,tr,td")||s.parentElement).textContent;if(new RegExp("(^|\\D)"+i+"(\\D|$)").test(c))s.setAttribute("aria-hidden","true");}}
+ /* ---------- nombres, campos y celdas ---------- */
+ const ET={"cq-sel":"Elige la veintena","av-f":"Fecha del aniversario","av-n":"Nombre del aniversario","par-f":"Fecha de nacimiento de tu pareja","par-nom":"Nombre de tu pareja","tt-f":"Tu fecha de nacimiento","lc-nt":"Nota de lo que practicaste hoy","nota-t":"Mi nota de este día"};
+ const limpio=t=>String(t||"").replace(/[\p{Extended_Pictographic}️✦]/gu,"").replace(/\s+/g," ").trim();
+ function campos(R){R.querySelectorAll("input,select,textarea").forEach(e=>{if(e.type==="hidden"||e.hasAttribute("aria-label")||e.hasAttribute("aria-labelledby")||e.labels&&e.labels.length&&limpio([...e.labels].map(l=>l.textContent).join("")))return;
+   let t=ET[e.id]||e.title||e.placeholder;if(!t){const p=e.previousElementSibling,q=e.closest("div,p,td");t=limpio(p&&p.textContent)||limpio(q&&q.textContent).slice(0,60);}if(t)e.setAttribute("aria-label",t);});}
+ function botones(R){
+  R.querySelectorAll("button.comp-sec").forEach(b=>{if(b.dataset.acc)return;b.dataset.acc=1;const p=b.parentElement,t=p.matches(".ahora")?"el día de hoy":limpio((p.querySelector(":scope>b,:scope>h2,:scope>h3")||{}).textContent).toLowerCase();b.setAttribute("aria-label",t?"Compartir: "+t:"Compartir");});
+  R.querySelectorAll("button,a[href],[role=button]").forEach(b=>{if(b.hasAttribute("aria-label")||b.title)return;const t=b.textContent.trim();if(/\p{L}|\d/u.test(t)||b.querySelector("img[alt]:not([alt=''])"))return;
+   const N={"✕":"Cerrar","×":"Cerrar","◀":"Anterior","▶":"Siguiente","‹":"Anterior","›":"Siguiente","+":"Más","−":"Menos","-":"Menos","⛶":"Pantalla completa","↗":"Compartir"}[t];if(N)b.setAttribute("aria-label",N);});
+  const pg=$("pg-chip");if(pg&&pg.hasAttribute("aria-label")){pg.removeAttribute("aria-label");}
+  if(pg){const f=pg.querySelector(".f");if(f)f.setAttribute("aria-hidden","true");}
+  const m=$("modo-sel");if(m&&!m.hasAttribute("role")){m.setAttribute("role","group");m.setAttribute("aria-label","Modo de la app");}
+  const ti=$("es-tira");if(ti&&!ti.hasAttribute("tabindex")){ti.tabIndex=0;ti.setAttribute("role","group");ti.setAttribute("aria-label","Los días, uno tras otro");}}
+ /* cuadrículas: una sola parada del tabulador; las flechas recorren y Enter abre */
+ const CEL="#y-grid td[data-j],#y-movil .c[data-j],#o-grid td.k,#a-grid .a,#m-grid td";
+ function celdas(){["#y-grid td[data-j]","#y-movil .c[data-j]","#o-grid td.k","#a-grid .a","#m-grid td"].forEach(q=>{const L=D.querySelectorAll(q);if(!L.length)return;if([...L].some(x=>x.tabIndex===0))return;
+   const h=[...L].find(x=>x.dataset.j==hoyJ)||[...L].find(x=>x.onclick||x.matches(".k,.a"))||L[0];h.tabIndex=0;
+   if(q==="#a-grid .a")L.forEach(x=>{if(!x.hasAttribute("role"))x.setAttribute("role","button");});});}
+ D.addEventListener("keydown",ev=>{const c=ev.target.closest&&ev.target.closest(CEL);if(!c||c!==ev.target)return;
+  if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();c.click();return;}
+  if(!/^Arrow/.test(ev.key))return;const q=c.matches("#y-grid td")?"#y-grid td[data-j]":c.matches("#y-movil .c")?"#y-movil .c[data-j]":c.matches("#o-grid td")?"#o-grid td.k":c.matches("#a-grid .a")?"#a-grid .a":"#m-grid td";
+  const L=[...D.querySelectorAll(q)],r=c.getBoundingClientRect();let i=L.indexOf(c),z;
+  if(ev.key==="ArrowRight")z=L[i+1];else if(ev.key==="ArrowLeft")z=L[i-1];
+  else{const s=ev.key==="ArrowDown"?1:-1;for(let j=i+s;L[j];j+=s){const w=L[j].getBoundingClientRect();if(Math.abs(w.left-r.left)<r.width/2&&(w.top-r.top)*s>r.height/2){z=L[j];break;}}}
+  if(z){ev.preventDefault();c.tabIndex=-1;z.tabIndex=0;z.focus();}});
+ /* ---------- la pestaña en la que estás ---------- */
+ function marcaTabs(){D.querySelectorAll("#abajo button,#nav button").forEach(b=>{if(b.classList.contains("on")){if(b.getAttribute("aria-current")!=="page")b.setAttribute("aria-current","page");}else if(b.hasAttribute("aria-current"))b.removeAttribute("aria-current");});
+  const s=[...D.querySelectorAll('section[id^="t-"]')].find(x=>!x.hidden&&x.offsetParent);if(s){const c=getComputedStyle(s);["1","2"].forEach(n=>{const v=c.getPropertyValue("--mo"+n).trim();if(v&&H.style.getPropertyValue("--tab-mo"+n)!==v)H.style.setProperty("--tab-mo"+n,v);});
+   const h=s.querySelector("h1,h2,h3");if(h&&h.tagName==="H3"&&!h.hasAttribute("aria-level")){h.setAttribute("role","heading");h.setAttribute("aria-level","2");}}}
+ /* ---------- ventanas: el foco entra al abrir y regresa al cerrar ---------- */
+ const CAPAS="#todo,#cfg,#pg-capa,#cm-capa,#lp,#bienv,#aviso-cuenta,#cp-capa,#td-capa,#al-dlg,#gc-dlg,#pz-inv,#cq-dlg,#y-dia";
+ const NC={"y-dia":"El día elegido",todo:"Todo",cfg:"Configuración","pg-capa":"Tu racha y tus logros","cm-capa":"Comentarios",lp:"Página del libro",bienv:"Bienvenida","aviso-cuenta":"La cuenta que usamos","cp-capa":"Compartir","td-capa":"La tarjeta del día","al-dlg":"Alarma","gc-dlg":"Google Calendar","pz-inv":"La piedra","cq-dlg":"Tu cuaderno"};
+ const pila=[];let ultF=null;
+ D.addEventListener("focusin",e=>{if(!e.target.closest(CAPAS))ultF=e.target;});
+ D.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest("button,a,[role=button],[tabindex]");if(b&&!b.closest(CAPAS))ultF=b;},true);
+ const ve=e=>!e.hidden&&(e.id!=="y-dia"||H.classList.contains("hoja-ab"))&&getComputedStyle(e).display!=="none"&&e.getBoundingClientRect().height>0;
+ function capas(){D.querySelectorAll(CAPAS).forEach(e=>{const on=ve(e),i=pila.findIndex(p=>p.e===e);
+   if(on&&i<0){const caja=e.matches("[role=dialog]")?e:e.querySelector("[role=dialog]")||e;if(!caja.hasAttribute("role"))caja.setAttribute("role","dialog");caja.setAttribute("aria-modal","true");if(!caja.hasAttribute("aria-label")&&!caja.hasAttribute("aria-labelledby"))caja.setAttribute("aria-label",NC[e.id]);
+    pila.push({e,v:e.contains(D.activeElement)?ultF:(D.activeElement&&D.activeElement!==D.body?D.activeElement:ultF)});
+    if(!e.contains(D.activeElement)){if(!caja.hasAttribute("tabindex")){caja.tabIndex=-1;caja.dataset.accFoco="";}try{caja.focus({preventScroll:true});}catch(_){}}
+    calla();}
+   else if(!on&&i>=0){const p=pila.splice(i,1)[0];if(e.id==="y-dia"){["role","aria-modal","aria-label","tabindex"].forEach(a=>e.removeAttribute(a));}calla();if(p.v&&p.v.isConnected&&p.v.getClientRects().length&&(!D.activeElement||D.activeElement===D.body||e.contains(D.activeElement)))try{p.v.focus({preventScroll:true});}catch(_){}}});}
+ /* Escape cierra la de encima; Tab no se sale de ella */
+ D.addEventListener("keydown",ev=>{const p=pila[pila.length-1];if(!p||ev.key!=="Tab")return;const L=[...p.e.querySelectorAll("a[href],button,input,select,textarea,summary,[tabindex]:not([tabindex='-1'])")].filter(x=>!x.disabled&&x.getClientRects().length);if(!L.length)return;
+  const a=D.activeElement;if(ev.shiftKey&&(a===L[0]||!L.includes(a))){ev.preventDefault();L[L.length-1].focus();}else if(!ev.shiftKey&&(a===L[L.length-1]||!p.e.contains(a))){ev.preventDefault();L[0].focus();}});
+ /* ---------- una pasada cuando algo se redibuja ---------- */
+ const pend=new Set();let prog=0;
+ function pasada(R){if(!R.isConnected)return;if(R.parentElement)R=R.parentElement;R.querySelectorAll("img.gl,img.es-gl,img[data-alt]").forEach(glifo);R.querySelectorAll("svg[role=img][aria-label]").forEach(barras);campos(R);botones(R);
+  R.querySelectorAll("#cp-que canvas").forEach(c=>c.setAttribute("aria-hidden","true"));}
+ function corre(){prog=0;const L=[...pend];pend.clear();(L.length>12?[D.body]:L).forEach(e=>{try{pasada(e);}catch(x){}});try{ponBotones();celdas();marcaTabs();capas();visto();}catch(x){}}
+ const pide=e=>{if(e)pend.add(e);if(!prog)prog=setTimeout(corre,120);};
+ new MutationObserver(M=>{for(const m of M){const t=m.target;if(m.type==="attributes"){pide(null);continue;}if(!t.isConnected||t.closest&&t.closest("svg,.fus-falta,#rjv-falta,#v-dial,#rjv-dial,.acc-esc"))continue;if(![...m.addedNodes].some(n=>n.nodeType===1))continue;pide(t);}}).observe(D.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden","class","open","aria-expanded"]});
+ new MutationObserver(()=>pide(null)).observe(H,{attributes:true,attributeFilter:["class"]});
+ pasada(D.body);pide(null);
 })();
 </script>
 
