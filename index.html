@@ -39,7 +39,7 @@ const ACC={par:{f:[["Hagan algo nuevo juntos, algo que los emocione un poco: com
   c:[["Escribe 15 o 20 minutos lo que te pesa: qué pasó, qué sentiste y por qué. Sin cuidar la ortografía.","Pennebaker, escritura expresiva"],["Sal a caminar un rato entre árboles: el tiempo en la naturaleza se asocia con más bienestar. Lleva agua y ve preparado. Y deja las decisiones grandes para otro día.","White y otros, Scientific Reports, 2019"]],
   n:[["Antes de dormir, escribe tres cosas buenas del día y por qué pasaron.","diario de gratitud, Greater Good Science Center"],["Agradécele hoy a alguien en persona algo concreto que hizo por ti.","Greater Good Science Center"]]}};
 function accion(tipo,quien,J){const L=ACC[quien][tipo]||ACC[quien].n;return L[((J%L.length)+L.length)%L.length];}
-const APP_VER="12.32 · 12 dic 2026";
+const APP_VER="12.33 · 12 dic 2026";
 /* Tonalli+ (11 dic 2026, Hugo): el conocimiento queda libre para todos; la suscripción abre lo personal (la carta completa, la pareja)
    y todos los diseños de tarjeta, y sostiene el estudio. Sin anuncios.
    Se cobra sólo donde hay tienda: en iPhone (StoreKit) y en Android (Google Play). Mientras la tienda de una plataforma no tenga los
@@ -2052,13 +2052,13 @@ function ahoraJt(lon){const n=new Date(),utc=n.getUTCHours()+n.getUTCMinutes()/6
  const B=2*Math.PI*(N-81)/365,eot=(9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B))/60;
  let t=utc+lon/15+eot;if(t<0){t+=24;J--;}if(t>=24){t-=24;J++;}return {J,t};}
 // la esfera: veinte horas en cuatro colores; grande con nombres o chica sin ellos
-function esfera(J,t,lat,grande){const seg=segmentos(J,lat),h=horaReloj(J,t,lat),C=grande?170:95,R2=grande?160:90,R1=grande?78:52,ang=x=>(x-12)/24*360;let s="";
+function esfera(J,t,lat,grande){const seg=segmentos(J,lat),h=horaReloj(J,t,lat),C=grande?170:95,R2=grande?160:90,R1=grande?78:52,ang=x=>(x-12)/24*360;let s="",nAct="";/* el número de la hora que corre va encima del velo, para que se lea */
  seg.forEach(g=>{const a1=ang(g.a),a2=ang(g.b),act=g.i===h.i;
   s+=`<path d="${sector(C,C,R1,R2,a1,a2)}" fill="${RUMBOS[g.q].c}" fill-opacity="${act?1:0.4}" style="stroke:var(--papel)" stroke-width="1.5"/>`;
   const m=(a1+a2)/2,[tx,ty]=pol(C,C,(R1+R2)/2-((!grande&&window.FUS_HOY)?2.5:0),m);
   s+=`<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" font-size="${grande?17:13}" text-anchor="middle" dominant-baseline="central">${EMO[g.s]}</text>`;
-  if(!grande&&window.FUS_HOY){const[nx,ny]=pol(C,C,R2-5.5,m);s+=`<text x="${nx.toFixed(1)}" y="${ny.toFixed(1)}" font-size="6.2" text-anchor="middle" dominant-baseline="central" style="fill:${act?(g.q===3?"#1f1a16":"#fff"):"var(--tinta)"}" font-family="system-ui" font-weight="${act?800:600}">${g.i+1}</text>`;}
-  if(grande){const[nx,ny]=pol(C,C,R2-11,m);s+=`<text x="${nx.toFixed(1)}" y="${ny.toFixed(1)}" font-size="9" text-anchor="middle" dominant-baseline="central" style="fill:${act?(g.q===3?"#1f1a16":"#fff"):"var(--tinta)"}" font-family="system-ui" font-weight="${act?700:400}">${g.i+1}</text>`;}});
+  if(!grande&&window.FUS_HOY){const[nx,ny]=pol(C,C,R2-5.5,m);const tx=`<text x="${nx.toFixed(1)}" y="${ny.toFixed(1)}" font-size="6.2" text-anchor="middle" dominant-baseline="central" style="fill:var(--tinta)${act?";paint-order:stroke;stroke:var(--papel);stroke-width:1.4px":""}" font-family="system-ui" font-weight="${act?800:600}">${g.i+1}</text>`;if(act)nAct=tx;else s+=tx;}
+  if(grande){const[nx,ny]=pol(C,C,R2-11,m);const tx=`<text x="${nx.toFixed(1)}" y="${ny.toFixed(1)}" font-size="9" text-anchor="middle" dominant-baseline="central" style="fill:var(--tinta)${act?";paint-order:stroke;stroke:var(--papel);stroke-width:2px":""}" font-family="system-ui" font-weight="${act?700:400}">${g.i+1}</text>`;if(act)nAct=tx;else s+=tx;}});
  if(grande)[["mediodía",0],["ocaso",ang(h.ocaso)],["medianoche",180],["alba",ang(h.alba)]].forEach(([n,a])=>{const [x,y]=pol(C,C,R2+8,a);
   s+=`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="10" style="fill:var(--gris)" text-anchor="middle" dominant-baseline="central" font-family="system-ui">${n}</text>`;});
  /* 11 dic 2026, noche (Hugo): con el día al centro, la rueda tiene que leerse como reloj: cada hora lleva su número y afuera van el mediodía, el ocaso, la medianoche y el alba */
@@ -2070,6 +2070,7 @@ function esfera(J,t,lat,grande){const seg=segmentos(J,lat),h=horaReloj(J,t,lat),
  const gA=seg.find(z=>tt>=z.a&&tt<z.b),frA=gA?(tt-gA.a)/(gA.b-gA.a):0,colA=gA?RUMBOS[gA.q].c:"#888";
  if(gA){s+=`<path class="rj-falta" d="${sector(C,C,R1,R2,ang(tt),ang(gA.b))}" style="fill:var(--papel)" fill-opacity=".62"/>`;
   const [fx,fy]=pol(C,C,(R1+R2)/2,ang(tt));s+=`<circle class="rj-frente" cx="${fx.toFixed(1)}" cy="${fy.toFixed(1)}" r="${grande?7:4.5}" fill="#fff" stroke="${colA}" stroke-width="${grande?3:2}"/>`;}
+ s+=nAct;
  s+=`<line x1="${C}" y1="${C}" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" style="stroke:var(--tinta)" stroke-width="${grande?3:2.5}" stroke-linecap="round"/>`;
  s+=`<circle cx="${C}" cy="${C}" r="${R1-4}" style="fill:var(--papel)"/>`;
  {const rA=grande?R1-13:R1-9,wA=grande?7:5,a1=Math.max(.5,frA*360),[sx,sy]=pol(C,C,rA,0),[ex,ey]=pol(C,C,rA,a1);
@@ -5765,7 +5766,7 @@ html.en-app body.repl{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
  fab.innerHTML='<i aria-hidden="true"></i><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="3" y="3" width="7.5" height="7.5" rx="2.4"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2.4" opacity=".55"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2.4" opacity=".55"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2.4"/></g></svg>';
  document.body.appendChild(fab);
  const B=document.body,abre=v=>{B.classList.toggle("abierta",v);fab.setAttribute("aria-expanded",v?"true":"false");fab.setAttribute("aria-label",v?"Ocultar la barra de secciones":"Mostrar la barra de secciones");};
- let t=null;const temporiza=()=>{clearTimeout(t);t=setTimeout(()=>abre(false),7000);};
+ let t=null;const temporiza=()=>{clearTimeout(t);t=setTimeout(()=>abre(false),20000);};
  const mira=()=>{const en=REPL.some(k=>{const e=document.getElementById("t-"+k);return e&&!e.hidden;});
   if(en!==B.classList.contains("repl")){B.classList.toggle("repl",en);abre(false);}};
  fab.onclick=e=>{e.stopPropagation();try{navigator.vibrate&&navigator.vibrate(8);}catch(_){}const v=!B.classList.contains("abierta");abre(v);if(v)temporiza();};
@@ -8168,7 +8169,7 @@ body.noche .tp-lock::after{background:linear-gradient(transparent,var(--carta) 8
 body:not(.noche) #abajo button.on[data-t="empieza"]{color:#c62338!important}
 body:not(.noche) #abajo button.on[data-t="anio"]{color:#0d785a!important}
 body:not(.noche) #abajo button.on[data-t="reloj"]{color:#0a7672!important}
-body:not(.noche) #abajo button.on[data-t="mas"],body:not(.noche) #abajo #ab-todo[aria-expanded="true"],body:not(.noche):has(#t-mas:not([hidden])) #abajo #ab-todo{color:#8a5700!important}
+body #abajo button.on[data-t="mas"],body #abajo #ab-todo[aria-expanded="true"],body:has(#t-mas:not([hidden])) #abajo #ab-todo{color:#8a5700!important}
 body:not(.noche) #t-estudio :is(svg text,b,span)[fill="#e89400"],body:not(.noche) #es-ajustes text[fill="#e89400"]{fill:#976000}
 body:not(.noche) #t-estudio svg text[fill="#c98a00"]{fill:#8c5f00}
 body:not(.noche) #t-estudio b[style*="15, 143, 107"],body:not(.noche) #t-estudio b[style*="#0f8f6b"]{color:#0c7558!important}
@@ -8192,15 +8193,24 @@ body.noche #tb-rueda text{fill:#ece6d8}
 /* pareja: el símbolo junto a la raya */
 #par-cal .pc-s{font-style:normal;font-size:.8em}#par-cal>div span{opacity:1!important}#par-cal>div.pas{opacity:1!important}#par-cal>div.pas img{opacity:.45}
 /* zonas que se tocan: al menos 44 × 44 */
-:is(main,#cfg,#cp-capa,#td-capa,#todo,#pg-capa,#cm-capa,#lp,#bienv,#aviso-cuenta,#al-dlg,#gc-dlg,#cq-dlg,#pz-inv,#modo-sel,#tema-menu) :is(button,a.b,select,input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=hidden]):not([type=file])):not(.comp-sec):not(.cp-dot):not(.cp-col):not(.tm-c):not(td *){min-height:44px}
-:is(main,#cfg,#cp-capa,#td-capa,#pg-capa,#bienv,#aviso-cuenta) button:not(.comp-sec):not(.cp-dot):not(.cp-col):not(.tm-c){min-width:44px}
-#tema{min-height:44px}
+:is(main,#cfg,#cp-capa,#td-capa,#todo,#pg-capa,#cm-capa,#lp,#bienv,#aviso-cuenta,#al-dlg,#gc-dlg,#cq-dlg,#pz-inv,#modo-sel,#tema-menu) :is(button,a.b,select,input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=hidden]):not([type=file])):not(.comp-sec):not(.cp-dot):not(.cp-col):not(.tm-c):not(.cerrar):not(.cerrar-hoja):not(td *){min-height:44px;box-sizing:border-box}
+:is(main,#cfg,#cp-capa,#td-capa,#pg-capa,#bienv,#aviso-cuenta) button:not(.comp-sec):not(.cp-dot):not(.cp-col):not(.tm-c):not(.cerrar):not(.cerrar-hoja){min-width:44px}
+#tema{min-height:44px;box-sizing:border-box}
 a.b{display:inline-flex;align-items:center;box-sizing:border-box}
 main summary{min-height:44px;box-sizing:border-box;padding-top:max(9px,.5em);padding-bottom:max(9px,.5em)}
 input[type=range]{min-height:44px}
-:is(main,#cfg,#lp,#todo,#pg-capa,#aviso-cuenta) :is(a.lp-a,a.cp-x,a.ver-cancha,a.ir-solar,p a,li a:not(.b),.nota a):not(.b):not(.hf-t){padding-block:13px}
+:is(main,#cfg,#lp,#todo,#pg-capa,#aviso-cuenta) :is(a.lp-a,a.cp-x,a.ver-cancha,a.ir-solar,p a,li a:not(.b),.nota a):not(.b):not(.hf-t){padding-block:13px;position:relative;z-index:1}
 .hf-t{display:flex!important;align-items:center;gap:.3em;min-height:44px;margin-block:-9px!important;position:relative;z-index:1}
-.comp-sec::after{content:"";position:absolute;inset:-6px;border-radius:50%}
+.cerrar,.cerrar-hoja{position:relative}
+html.en-app body.repl:not(.abierta) #abajo{visibility:hidden}
+#cp-capa .cp-cab{min-height:44px;box-sizing:border-box}
+#todo .fb{padding-block:13px;margin-block:2px -8px!important;color:#6d6257}body.noche #todo .fb{color:#b5aca0}
+/* los puntos de los diseños: se ven igual de chicos, pero se tocan en 44 × 44 */
+#cp-puntos div{gap:0}#cp-puntos .cp-dot{width:44px!important;height:44px!important;margin:-13px 0!important;position:relative!important;z-index:2;background:none!important;box-shadow:none!important;display:grid!important;place-items:center}
+#cp-puntos .cp-dot::before{content:"";width:10px;height:10px;border-radius:99px;background:rgba(255,255,255,.4)}
+#cp-puntos .cp-dot.on::before{width:26px;background:linear-gradient(90deg,var(--tab-m1,#d7263d),var(--tab-m3,#1c6dd0))}
+#cp-puntos .cp-dot.cp-plus::before{box-shadow:0 0 0 2px rgba(232,178,90,.55)}
+.comp-sec::after,.cerrar::after,.cerrar-hoja::after{content:"";position:absolute;inset:-6px;border-radius:50%}
 #abajo button{min-height:48px;min-width:44px}#abajo.chica button{min-height:54px;min-width:54px}
 #es-t-x{min-height:44px}
 .acc-esc{display:inline-flex!important;align-items:center;gap:6px;margin:8px 0 10px!important}
@@ -8300,6 +8310,7 @@ input[type=range]{min-height:44px}
   const pg=$("pg-chip");if(pg&&pg.hasAttribute("aria-label")){pg.removeAttribute("aria-label");}
   if(pg){const f=pg.querySelector(".f");if(f)f.setAttribute("aria-hidden","true");}
   const m=$("modo-sel");if(m&&!m.hasAttribute("role")){m.setAttribute("role","group");m.setAttribute("aria-label","Modo de la app");}
+  D.querySelectorAll(".es-cab h4,#y-movil>h4,.inm-tit,#cand>h4").forEach(h=>{if(/^H[4-6]$/.test(h.tagName)&&!h.hasAttribute("aria-level"))h.setAttribute("aria-level","3");});
   const ti=$("es-tira");if(ti&&!ti.hasAttribute("tabindex")){ti.tabIndex=0;ti.setAttribute("role","group");ti.setAttribute("aria-label","Los días, uno tras otro");}}
  /* cuadrículas: una sola parada del tabulador; las flechas recorren y Enter abre */
  const CEL="#y-grid td[data-j],#y-movil .c[data-j],#o-grid td.k,#a-grid .a,#m-grid td";
