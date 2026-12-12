@@ -2,7 +2,7 @@
 // Abre al instante con lo guardado y, mientras, trae de la red lo nuevo para la siguiente vez
 // (stale-while-revalidate). Si no hay conexión, todo sigue funcionando con lo guardado.
 // También da el aviso del día: el nombre se calcula aquí mismo, en el teléfono; no hay servidor.
-const VERSION = "cuenta-v139";
+const VERSION = "cuenta-v142";
 const ARCHIVOS = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "fuentes/literata-latin-400-normal.woff2", "fuentes/literata-latin-400-italic.woff2", "fuentes/literata-latin-600-normal.woff2", "fuentes/nunito-latin-600-normal.woff2", "fuentes/nunito-latin-700-normal.woff2",
   "Cuenta_de_Anahuac_cuaderno_v34.html", "Firmas_y_canchas.html", "La_cuenta_en_tambor.html", "Las_tres_ecuaciones.html", "Cuenta_del_Sur.html",
   "Cuenta_del_Ecuador.html", "Cuenta_de_Anahuac_completa.html", "privacidad.html", "terminos.html", "icon-maskable-512.png", "icon-monochrome-512.png", "La_Piedra_del_Sol.html", "paginas_libros.json", "piedra_relieve.webp", "piedra_dibujo.webp",
@@ -78,8 +78,11 @@ async function avisa(forzar) {
     icon: "glifos/" + String(h.s).padStart(2, "0") + ".webp",
     badge: "icon-192.png",
     tag: "tonalli-dia",
-    data: {url: "./?app=1#empieza"},
-    actions: [
+    data: {url: "./?app=1#empieza", sku: it && it.r ? (it.sku || "") : ""},
+    actions: it && it.r ? [
+      {action: "seguir", title: "✓ Seguir con Tonalli+"},
+      {action: "cancela", title: "Cancelar"}
+    ] : [
       {action: (pensa ? "pensa" : "sueno"), title: (pensa ? "💭 Anotar mi respuesta" : "🌙 Anotar mi sueño")},
       {action: "tarjeta", title: "🎴 Compartir la tarjeta"}
     ]
@@ -91,6 +94,13 @@ self.addEventListener("message", e => { if (e.data && e.data.tipo === "aviso-pru
 self.addEventListener("notificationclick", e => {
   e.notification.close();
   const que = e.action || "";
+  // aviso de renovación de Tonalli+: «Seguir» no hace nada (se renueva sola); «Cancelar» abre las suscripciones de Google Play
+  if (que === "seguir") return;
+  if (que === "cancela") {
+    const sku = (e.notification.data && e.notification.data.sku) || "";
+    e.waitUntil(self.clients.openWindow("https://play.google.com/store/account/subscriptions?package=com.corazondeobsidiana.tonalli" + (sku ? "&sku=" + sku : "")));
+    return;
+  }
   const hash = que === "sueno" ? "#sueno" : que === "pensa" ? "#pensamiento" : que === "tarjeta" ? "#tarjeta" : "#empieza";
   const url = new URL("./?app=1" + hash, self.registration.scope).href;
   e.waitUntil(self.clients.matchAll({type: "window", includeUncontrolled: true}).then(ws => {

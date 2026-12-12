@@ -18,10 +18,11 @@ window.pintaSVG=function(e,svg,clave){if(!e)return;
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tonalli">
 <script>
-/* Descuento en la tienda para suscriptores (10 dic 2026, Hugo): Tonalli+ Pareja el mayor, Tonalli+ uno más pequeño. Poner aquí los porcentajes y códigos. */
-const TIENDA={url:"https://www.corazondeobsidiana.com",plus:{pct:5,codigo:""},pareja:{pct:20,codigo:""}};/* en la tienda en línea */
-function tiendaTxt(){const p=TIENDA.plus,q=TIENDA.pareja;if(!p.pct&&!q.pct)return "Con tu suscripción, un descuento en las piezas de la galería";
- return "En la tienda en línea: "+(q.pct?"Pareja "+q.pct+"%"+(q.codigo?" (código "+q.codigo+")":""):"")+(p.pct&&q.pct?" · ":"")+(p.pct?"Tonalli+ "+p.pct+"%"+(p.codigo?" (código "+p.codigo+")":""):"");}
+/* Descuento en la tienda en línea (11 dic 2026, Hugo): 5% mientras se mantenga la suscripción (Anual o Mensual);
+   20% de por vida con el pago único «Para siempre». Poner aquí los porcentajes y, cuando existan, los códigos. */
+const TIENDA={url:"https://www.corazondeobsidiana.com",plus:{pct:5,codigo:""},siempre:{pct:20,codigo:""}};
+function tiendaTxt(){const p=TIENDA.plus,q=TIENDA.siempre,cod=c=>c?" (código "+c+")":"";if(!p.pct&&!q.pct)return "Con tu suscripción, un descuento en las piezas de la galería";
+ return "En la tienda en línea"+(p.pct?": "+p.pct+"% mientras mantengas tu plan Anual o Mensual"+cod(p.codigo):"")+(q.pct?(p.pct?", y ":": ")+q.pct+"% de por vida con el pago «Para siempre»"+cod(q.codigo):"");}
 const delCas=s=>([2,3,4,5,11,12,18,19].includes(s)?"de la ":"del ")+CAS[s];
 const VENUS_IMG=new Image();VENUS_IMG.src="glifos/venus.webp";
 setInterval(()=>{const r=document.querySelector("#t-empieza .ahora");if(!r)return;const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);const ns=[];while(w.nextNode())if(w.currentNode.nodeValue.includes("🌟"))ns.push(w.currentNode);
@@ -38,7 +39,7 @@ const ACC={par:{f:[["Hagan algo nuevo juntos, algo que los emocione un poco: com
   c:[["Escribe 15 o 20 minutos lo que te pesa: qué pasó, qué sentiste y por qué. Sin cuidar la ortografía.","Pennebaker, escritura expresiva"],["Sal a caminar un rato entre árboles: el tiempo en la naturaleza se asocia con más bienestar. Lleva agua y ve preparado. Y deja las decisiones grandes para otro día.","White y otros, Scientific Reports, 2019"]],
   n:[["Antes de dormir, escribe tres cosas buenas del día y por qué pasaron.","diario de gratitud, Greater Good Science Center"],["Agradécele hoy a alguien en persona algo concreto que hizo por ti.","Greater Good Science Center"]]}};
 function accion(tipo,quien,J){const L=ACC[quien][tipo]||ACC[quien].n;return L[((J%L.length)+L.length)%L.length];}
-const APP_VER="12.27 · 11 dic 2026";
+const APP_VER="12.30 · 11 dic 2026";
 /* Tonalli+ (11 dic 2026, Hugo): el conocimiento queda libre para todos; la suscripción abre lo personal (la carta completa, la pareja)
    y todos los diseños de tarjeta, y sostiene el estudio. Sin anuncios.
    Se cobra sólo donde hay tienda: en iPhone (StoreKit) y en Android (Google Play). Mientras la tienda de una plataforma no tenga los
@@ -2665,7 +2666,9 @@ const katTxt=k=>k+" Ajaw ("+KAT_MAY[k]+" Ajaw)";
   const KEY="tonalliNac";
 
   window.FRASE=["Soy el dragón del principio: fuego, tierra, agua y viento en un solo cuerpo que se mueve.", "Soy el aliento invisible que anima lo vivo; donde paso, todo se enlaza.", "Soy la casa oscura donde se gesta lo que aún no es; mi templo está por dentro.", "Despierto con el Sol, cambio de piel y de color; lo que suelto vuelve a crecer.", "Soy el fuego que corre en el agua y en la sangre; enroscado sobre mí, soy el todo.", "No soy final, soy tránsito: guardo en los huesos lo que perdura.", "Camino entre lo que se ve y lo que no; mi esfuerzo alimenta a todos.", "Escucho más allá de las apariencias; en mí el espíritu se hace cuerpo y comunidad.", "Soy agua que enciende: animo, disuelvo y devuelvo cada cosa a su origen.", "Guardián del camino de abajo, sé guiar en la oscuridad; donde paso, dejo huella.", "Soy el ingenio que juega; con mi risa empieza la segunda mitad del camino.", "Soy la cuerda torcida que enlaza los mundos; en la oscuridad veo sin los ojos.", "Soy la caña hueca entre el cielo y la tierra: el bastón que levanta al que cayó.", "Soy la noche estrellada que guarda un sol por dentro; aprendo en el sueño.", "Me elevo con el Sol y quemo lo viejo para alimentar lo nuevo; soy libre.", "Ave solar de plumas blancas, llevo una luz anterior a la materia.", "Soy el movimiento en el centro del mundo; nada en mí se queda quieto.", "Soy el filo que corta el mundo para conocerlo; afirmo mis pies en la tierra.", "Traigo nubes en los ojos y relámpagos en la voz; lo que cae de mí renueva la tierra.", "Soy la flor que corona la cuenta: la cosecha de lo que sembró el dragón."];
-  window.CONSEJO=["Empieza desde la raíz: lo que hoy nace, nace entero.", "Cuida tu palabra: es viento que siembra.", "Entra en ti; el error también es una puerta.", "Suelta lo que el miedo atrapa: volverá a crecer.", "Enciende un proyecto y deja que fluya.", "Deja ir lo que ya cumplió y quédate con su enseñanza.", "Merece tu fruto, y compártelo.", "Celebra con otros sin perder tu oído interior.", "Da a cada cosa su justo peso, y fluye.", "Confía en tu olfato: la intuición conoce el camino.", "Crea con gozo, pero con medida.", "Sana sin desviarte: la medicina también es camino.", "Entrega el corazón sin reservas, y vuelve a ponerte de pie.", "Escucha lo que callas: ahí está tu enseñanza.", "Mantente despierto: mira lejos y ve directo.", "Que tu luz enseñe y no deslumbre.", "Busca el acuerdo entre las partes: el cambio es tu fundamento.", "Di la verdad y mide bien: lo que fundas, permanece.", "Aquieta el ruido de la mente antes de juzgar.", "Haz de cada acción una creación, y aprende a bajar con gracia."];
+  /* 11 dic 2026, noche (Hugo): estas frases cortas ya no son palabras nuestras: cada una es paráfrasis de la enseñanza del signo en
+     «El lugar donde uno se vuelve divino» (LIBRO.signo[i].ens y pens; la página está en LIBRO.signo[i].pag). */
+  window.CONSEJO=["No tengas miedo a lo que se rompe al empezar: ningún comienzo es tranquilo.", "Usa el poder del viento para regresar a ti: toda obra comienza con un aliento.", "Cuando te toque un tiempo oscuro, reúne tu centro: puede ser una gestación.", "Oriéntate al sol al salir al mundo y recárgate con su luz.", "Gánate las plumas, para que tu energía aprenda a volar.", "Camina sabiendo que vas a morir: así escoges entre el olvido y la luz.", "Date de verdad y por completo: lo que mereces con tu esfuerzo alumbra a los demás.", "No vivas de luz prestada: escucha con el oído izquierdo.", "Da a cada cosa su justa importancia.", "Cuida la huella que dejas: sigue produciendo efectos.", "Tienes el don, y la prueba de no usarlo para ti mismo.", "Lo que te une a otros es también lo que te permite subir.", "Escribe tu vida, apúntala y, cuando caigas, apóyate en ella.", "Pelea la guerra de adentro: enfrenta a tu sombra para florecer.", "Tu vuelo verdadero es la atención que no se deja opacar.", "Reparte tu luz y entrega lo viejo: que sea el alimento de lo nuevo.", "Muévete entre los cuatro elementos, y cuidado con creerte llegado.", "Da forma a lo que tocas y hazlo brillar, como quien talla obsidiana.", "Que una nube en los ojos no te impida ver lo que viene: la tormenta pasa, y limpia.", "Lo que florece produce semilla y reinicia el ciclo."];
   const TEMAS=[{n:"Papel",bg:["#fbf4e6","#efe0c4"],tinta:"#3d3128",suave:"#8a7a66",acento:"#a8561c",linea:"#d9c3a0"},
    {n:"Noche",bg:["#1b2236","#0f1424"],tinta:"#f6ecd8",suave:"#b9ac95",acento:"#e7b65a",linea:"#3a4462"},
    {n:"Rumbo",bg:null,tinta:"#fffaf0",suave:"#f5e6cf",acento:"#fff2c9",linea:"rgba(255,250,240,.35)"}];
@@ -2736,7 +2739,7 @@ const katTxt=k=>k+" Ajaw ("+KAT_MAY[k]+" Ajaw)";
    const H=hoyJ,vividos=H-J,vueltas=Math.floor(vividos/260),prox=J+260*(vueltas+1),falta=prox-H,esHoy=mod(vividos,260)===0&&vividos>=0;
    $("tt-res").innerHTML='<div class="medallon tt-med"><div class="disco" style="--rc:'+RUMBOS[q].c+'"><span class="sig">'+EMO[sg]+'</span></div><div class="puntos">'+bdSVG(n,46)+'</div><div class="rumbo">'+SIG[sg]+' mira al '+RUMBOS[q].d+'</div></div>'+
     '<div class="tt-nom">'+n+' '+SIG[sg]+'</div><div class="q">'+n+' '+CAS[sg]+' · en maya '+n+' '+MAY[sg]+'</div>'+
-    '<p class="tt-frase"><i>«'+FRASE[sg]+'»</i><br>✦ '+CONSEJO[sg]+'</p>'+
+    '<p class="tt-frase"><i>«'+FRASE[sg]+'»</i><br>✦ '+CONSEJO[sg]+(typeof LIBRO!=="undefined"&&(LIBRO.signo||[])[sg]&&LIBRO.signo[sg].pag?'<br><span class="nota">Parafraseado de <i>El lugar donde uno se vuelve divino</i>, p. '+LIBRO.signo[sg].pag+'</span>':'')+'</p>'+
     (esHoy?'<p class="tt-hoy">✨ ¡Hoy se cumple una vuelta de tu tonalli! ('+vueltas+' vueltas de 260 días)</p>':'')+
     '<ul class="tt-lista">'+
     '<li><b>Tu trecena:</b> la de 1 '+SIG[s0]+'; tu día es el '+n+' de 13.</li>'+
@@ -4048,6 +4051,7 @@ body.noche .comp-sec{background:#2e3d55;color:var(--tinta)}
   /* todo sale de una fuente: el libro (signo, número, noche, trecena, consejo tolteca) o estudios de fuera, con su cita */
   mete(VV_SC[sg][1],"para equilibrar tu signo, "+SIG[sg],LG+(pagS(sg)?", p. "+pagS(sg):""));mete(VV_NC[n-1][1],"para equilibrar tu número, el "+n,LG+", p. 88");
   mete(VV_SC[sg][0],"para potenciar tu signo, "+SIG[sg],LG+(pagS(sg)?", p. "+pagS(sg):""));mete(VV_NC[n-1][0],"para potenciar tu número, el "+n,LG+", p. 88");
+  if(window.CONSEJO)mete(CONSEJO[sg],"la enseñanza de tu signo, "+SIG[sg],LG+(pagS(sg)?", p. "+pagS(sg):""));
   if(window.TRECE&&TRECE[n-1])mete(TRECE[n-1][1],"el consejo tolteca de tu número ("+TRECE[n-1][0]+")",LG);
   if(N)mete(N.consejo,"de tu noche, la de "+N.senor,LG+", «Las Nueve Noches», p. "+N.pag);
   if(s0!==sg)mete(VV_SC[s0][1],"de tu trecena, la de 1 "+SIG[s0],LG+(pagS(s0)?", p. "+pagS(s0):""));
@@ -7683,6 +7687,13 @@ body.noche #suenos .sn-it.pensa{background:rgba(240,200,120,.08);border-color:rg
  const CIELO={"🌕":["🌕 Luna llena",1],"🌑":["🌑 Luna nueva",0],"⚫":["⚫ Eclipse de Sol",1],"🔴":["🔴 Eclipse de Luna",1],"☀️":[null,1],"🔆":["🔆 Sol en el cenit",1],"✨":["✨ Venus",1],"⭐":["⭐ Pléyades a medianoche",0]};
  function cielo(J){let r=null;try{(EV.get(J)||[]).forEach(e=>{const c=CIELO[e[0]];if(!c||r&&r[1]>=c[1])return;r=[c[0]||(e[0]+" "+String(e[1]).replace(/\s*\(.*$/,"")),c[1]];});}catch(e){}return r;}
  function nac(){try{const v=localStorage.getItem("tonalliNac");if(!v)return null;const s=JSON.parse(v);return /^\d{4}-\d{2}-\d{2}$/.test(s)?s:null;}catch(e){const v=localStorage.getItem("tonalliNac");return /^\d{4}-\d{2}-\d{2}$/.test(v||"")?v:null;}}
+ /* 11 dic 2026, noche (Hugo): si Tonalli+ está por renovarse, ese aviso lo dice 3 días antes y la víspera, con «Seguir» y «Cancelar» */
+ function renuevaEn(J){try{const r=window.TPLUS&&TPLUS.estado?TPLUS.estado():null;if(!r||!r.hasta||r.renueva===false||!TPLUS.activo()||!TPLUS.enVenta()||TPLUS.prueba||r.prod===TPLUS_IDS.siempre)return null;
+   const d=new Date(r.hasta),Jr=jdn(d.getFullYear(),d.getMonth()+1,d.getDate()),k=Jr-J;if(k!==3&&k!==1)return null;
+   const MES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],cuando=d.getDate()+" de "+MES[d.getMonth()];
+   const donde=TPLUS.plat()==="ios"?"en Ajustes › tu nombre › Suscripciones":"en Play Store › Pagos y suscripciones";
+   return {t:(r.enPrueba?"🔔 Tu prueba gratis de Tonalli+ termina el ":"🔔 Tu Tonalli+ se renueva el ")+cuando+(k===1?" (mañana)":""),
+    m:"🔔 Si quieres seguir, no hagas nada. Si no, cancélala antes de esa fecha, "+donde+"."};}catch(e){return null;}}
  function item(J,Jn){const o=dia(J),nom=o.n+" "+SIG[o.s]+(EMO[o.s]?" "+EMO[o.s]:"");let d=null;
   try{d=o.v===18?LECT.nem.dias[Math.min(o.dv,4)]:LECT.vein[o.v].dias[o.dv];}catch(e){}
   const cons=may(d&&d.consejo?d.consejo:(typeof FRASE!=="undefined"?FRASE[o.s]:"")),preg=may(d&&d.pregunta?d.pregunta:"");
@@ -7696,6 +7707,7 @@ body.noche #suenos .sn-it.pensa{background:rgba(240,200,120,.08);border-color:rg
   const k=mod(J,7);
   const m=share?"🎴 Día especial: comparte la tarjeta de hoy con alguien.":(k===5&&preg?"💭 "+preg+" Anota tu respuesta.":SUENO[mod(J,SUENO.length)]);
   const a=preg?"💭 "+preg+" Déjalo en tu cuaderno.":"💭 ¿Qué pensamiento te deja el día? Anótalo.";
+  const rn=renuevaEn(J);if(rn)return {f:isoJ(J),t:rn.t,c:"",m:rn.m,a:rn.m,esp:1,s:o.s,r:1,sku:(TPLUS.estado()||{}).prod||""};
   return {f:isoJ(J),t,c:cons,m,a,esp,s:o.s};}
  function lista(n){const t=new Date(),J0=jdn(t.getFullYear(),t.getMonth()+1,t.getDate()),nf=nac(),Jn=nf?jdn(+nf.slice(0,4),+nf.slice(5,7),+nf.slice(8,10)):null,out=[];
   for(let k=0;k<(n||60);k++){try{out.push(item(J0+k,Jn));}catch(e){}}return out;}
@@ -7925,6 +7937,14 @@ body.noche #tp-capa .tp-lnk a,body.noche #tp-capa .tp-alt{color:#e9d9c6}
 #cp-capa .cp-ch.cp-plus::after,#cp-capa .cp-col.cp-plus::after{content:"✦";position:absolute;top:-6px;right:-4px;font:700 11px system-ui;color:#c9725a;background:#fffaf1;border-radius:50%;width:16px;height:16px;display:grid;place-items:center;box-shadow:0 0 0 1px #e3d6bf}
 #cp-puntos .cp-dot.cp-plus{box-shadow:0 0 0 2px rgba(232,178,90,.55)}
 html:not(.tp-venta) #tp-menu{display:none!important}
+#tp-renueva{margin:4px 0 12px;padding:12px 14px;border-radius:18px;background:linear-gradient(120deg,#fff4e6,#fbe7e4);border:1.5px solid #e8b25a;color:#3a2a1c;font:14.5px/1.45 Nunito,system-ui;display:flex;flex-direction:column;gap:6px}
+#tp-renueva b{font-weight:800;font-size:15px}
+#tp-renueva div{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+#tp-renueva button{all:unset;cursor:pointer;padding:8px 14px;border-radius:999px;font:800 14px Nunito,system-ui}
+#tp-renueva .tr-sigue{background:#2f7a5a;color:#fff}
+#tp-renueva .tr-cancela{background:#fff;color:#8d2b17;border:1.5px solid #d7a296}
+body.noche #tp-renueva{background:linear-gradient(120deg,#3b2f22,#3a2333);border-color:#a5814a;color:#f4e6d2}
+body.noche #tp-renueva .tr-cancela{background:transparent;color:#ffc9bc;border-color:#9c6a5f}
 #cp-plusaviso{width:min(94vw,520px);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:14px;background:linear-gradient(110deg,rgba(201,114,90,.95),rgba(122,94,168,.95));color:#fff;font:700 13.5px Nunito,system-ui}
 #cp-plusaviso[hidden]{display:none!important}
 #cp-plusaviso button{all:unset;cursor:pointer;padding:6px 12px;border-radius:99px;background:#fff;color:#5a3a2e;font:800 13px Nunito,system-ui;white-space:nowrap}
@@ -7953,24 +7973,28 @@ html:not(.tp-venta) #tp-menu{display:none!important}
  /* ---- iPhone: StoreKit, por el puente nativo ---- */
  window.tonalliPlusNativo=function(d){try{if(typeof d==="string")d=JSON.parse(d);}catch(e){return;}
   if(d.productos)ponProductos(d.productos.map(p=>({id:p.id,titulo:p.titulo,precio:p.precio,valor:p.valor,moneda:p.moneda,periodo:p.periodo||null,prueba:p.prueba||null})));
-  if("activo" in d)T.pon({venta:!!d.venta,activo:!!d.activo,prod:d.prod||null,hasta:d.hasta||null,plat:"ios"});
-  if(d.resultado&&pend){const r=pend;pend=null;r(d);} if(!$("tp-capa").hidden)pinta();};
+  if("activo" in d)T.pon({venta:!!d.venta,activo:!!d.activo,prod:d.prod||null,hasta:d.hasta||null,renueva:d.renueva!==false,enPrueba:!!d.enPrueba,plat:"ios"});
+  if(d.resultado&&pend){const r=pend;pend=null;r(d);} if(!$("tp-capa").hidden)pinta();try{aviso();}catch(e){}};
  const nat=m=>{try{window.webkit.messageHandlers.tonalli.postMessage(m);return true;}catch(e){return false;}};
  /* ---- Android: Google Play por la Digital Goods API (sólo dentro de la app de Play) ---- */
  async function playInicia(){try{svc=await window.getDigitalGoodsService(PLAY);}catch(e){svc=null;}if(!svc)return;
   try{const det=await svc.getDetails(IDS);ponProductos(det.map(x=>({id:x.itemId,titulo:x.title,precio:fmt(x.price.value,x.price.currency),valor:+x.price.value,moneda:x.price.currency,
     periodo:per(x.subscriptionPeriod),prueba:prueba(x.freeTrialPeriod)})));
    const comp=await svc.listPurchases(),mia=comp.find(p=>IDS.includes(p.itemId));
-   T.pon({venta:!!PLAY_CONFIRMA&&det.length>0,activo:!!mia,prod:mia?mia.itemId:null,hasta:null,plat:"play"});
+   const st0=T.estado(),mismo=mia&&st0.prod===mia.itemId;
+   T.pon({venta:!!PLAY_CONFIRMA&&det.length>0,activo:!!mia,prod:mia?mia.itemId:null,hasta:mismo?st0.hasta||null:null,renueva:mismo?st0.renueva!==false:true,enPrueba:mismo?!!st0.enPrueba:false,plat:"play"});
    /* una compra hecha sin conexión se confirma después (una vez por compra) */
-   if(mia&&PLAY_CONFIRMA){let ya={};try{ya=JSON.parse(localStorage.getItem("tpConf")||"{}");}catch(e){}if(!ya[mia.purchaseToken]){const ok=await confirma(mia.itemId,mia.purchaseToken);if(ok){ya[mia.purchaseToken]=1;try{localStorage.setItem("tpConf",JSON.stringify(ya));}catch(e){}}}}}catch(e){}}
+   if(mia&&PLAY_CONFIRMA){let ya={};try{ya=JSON.parse(localStorage.getItem("tpConf")||"{}");}catch(e){}if(!ya[mia.purchaseToken]){const ok=await confirma(mia.itemId,mia.purchaseToken);if(ok){ya[mia.purchaseToken]=1;try{localStorage.setItem("tpConf",JSON.stringify(ya));localStorage.setItem("tpRev",String(Date.now()));}catch(e){}if(mia.itemId!==TPLUS_IDS.siempre)T.pon({hasta:ok.hasta||null,renueva:ok.renueva!==false,enPrueba:!!ok.prueba});aviso();}}}
+   /* una vez al día se pregunta al servidor cuándo vence, si se renueva y si va en la prueba: con eso sale el aviso antes del cobro */
+   if(mia&&PLAY_CONFIRMA&&mia.itemId!==TPLUS_IDS.siempre){let u=0;try{u=+(localStorage.getItem("tpRev")||0);}catch(e){}
+    if(!T.estado().hasta||Date.now()-u>20*36e5){const r=await confirma(mia.itemId,mia.purchaseToken);if(r){T.pon({hasta:r.hasta||null,renueva:r.renueva!==false,enPrueba:!!r.prueba});aviso();try{localStorage.setItem("tpRev",String(Date.now()));}catch(e){}}}}}catch(e){}}
  async function confirma(sku,token){try{const r=await fetch(PLAY_CONFIRMA,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({paquete:PAQUETE,sku,token,tipo:sku===TPLUS_IDS.siempre?"producto":"suscripcion"})});const j=await r.json();return j&&j.ok?j:null;}catch(e){return null;}}
  async function compraPlay(id){const req=new PaymentRequest([{supportedMethods:PLAY,data:{sku:id}}],{total:{label:"Total",amount:{currency:"MXN",value:"0"}}});
   let resp;try{resp=await req.show();}catch(e){return {resultado:e&&e.name==="AbortError"?"cancelado":"error",msg:String(e&&e.message||e)};}
   const tok=resp.details&&(resp.details.purchaseToken||resp.details.token),ok=await confirma(id,tok);
   try{await resp.complete(ok?"success":"fail");}catch(e){}
   if(ok){try{const ya=JSON.parse(localStorage.getItem("tpConf")||"{}");ya[tok]=1;localStorage.setItem("tpConf",JSON.stringify(ya));}catch(e){}
-   T.pon({venta:true,activo:true,prod:id,hasta:ok.hasta||null,plat:"play"});return {resultado:"ok"};}
+   T.pon({venta:true,activo:true,prod:id,hasta:ok.hasta||null,renueva:ok.renueva!==false,enPrueba:!!ok.prueba,plat:"play"});try{localStorage.setItem("tpRev",String(Date.now()));}catch(e){}aviso();return {resultado:"ok"};}
   return {resultado:"error",msg:"No se pudo confirmar la compra. Si se cobró, Google la reembolsa sola; intenta de nuevo con conexión."};}
  /* ---- comprar y restaurar ---- */
  function compra(id){if(plat==="ios")return new Promise(r=>{pend=r;if(!nat({tipo:"plusCompra",id}))r({resultado:"error"});});
@@ -7994,17 +8018,21 @@ html:not(.tp-venta) #tp-menu{display:none!important}
   const cuenta=plat==="ios"?"tu Apple ID":"tu cuenta de Google Play",dondeCancela=plat==="ios"?"en Ajustes › tu nombre › Suscripciones":"en Play Store › Pagos y suscripciones";
   if(!p.periodo)return esc(p.titulo)+": "+esc(p.precio)+", un solo pago que se cobra a "+cuenta+" al confirmar. No se renueva.";
   const pr=p.prueba?esc(p.prueba.replace(/ gratis$/,"")):"";
+  /* 11 dic 2026, noche: con prueba, el día en que llegaría el primer cobro (Google Play Academy: «cuándo ocurrirá la renovación») */
+  let cobro="";try{const m=/^(\d+)\s+(d[ií]as?|semanas?|mes(?:es)?|años?)/i.exec(p.prueba||"");if(m){const k=+m[1],u=m[2].toLowerCase(),d=new Date();
+   if(/^d/.test(u))d.setDate(d.getDate()+k);else if(/^s/.test(u))d.setDate(d.getDate()+7*k);else if(/^m/.test(u))d.setMonth(d.getMonth()+k);else d.setFullYear(d.getFullYear()+k);
+   cobro=" Si no la cancelas, el primer cobro será el "+d.getDate()+" de "+["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"][d.getMonth()]+" de "+d.getFullYear()+".";}}catch(e){}
   return esc(p.titulo)+": "+esc(p.precio)+" al "+p.periodo+". "+(p.prueba?"La prueba de "+pr+" no cuesta; al terminar se cobra a "+cuenta:"Se cobra a "+cuenta+" al confirmar")+
-   " y se renueva sola cada "+p.periodo+" al mismo precio, salvo que la canceles al menos 24 horas antes de que termine "+(p.prueba?"la prueba o ":"")+"el periodo, "+dondeCancela+".";}
+   " y se renueva sola cada "+p.periodo+" al mismo precio, salvo que la canceles al menos 24 horas antes de que termine "+(p.prueba?"la prueba o ":"")+"el periodo, "+dondeCancela+"."+cobro;}
  function textoIr(){const p=(productos.length?productos:ejemplo()).find(x=>x.id===sel);if(!p)return "Suscribirme";
-  if(p.prueba){const q=p.prueba.replace(/ gratis$/,"");return /^1 /.test(q)?"Empezar mi "+q.slice(2)+" gratis":"Empezar mis "+q+" gratis";}return p.periodo?"Suscribirme por "+p.precio+" al "+p.periodo:"Comprar por "+p.precio;}
+  if(p.prueba){const q=p.prueba.replace(/ gratis$/,"");return (/^1 /.test(q)?"Empezar mi "+q.slice(2)+" gratis":"Empezar mis "+q+" gratis")+" · luego "+p.precio+" al "+p.periodo;}return p.periodo?"Suscribirme por "+p.precio+" al "+p.periodo:"Comprar por "+p.precio;}
  function pinta(){if(!sel){const L=productos.length?productos:ejemplo();sel=L[0]&&L[0].id;}const c=$("tp-caja"),ya=T.enVenta()&&T.activo()&&!T.prueba,web=plat==="web"&&!T.prueba;
   let h='<button class="tp-x" type="button" aria-label="Cerrar">✕</button><div class="tp-sello" aria-hidden="true">✦</div><h2 id="tp-tit">Tonalli+</h2><p class="tp-lema">Lo tuyo, más a fondo. Y sostienes el estudio.</p>'+
    '<ul class="tp-ben">'+BEN.map(b=>'<li><span aria-hidden="true">'+b[0]+'</span><span><b>'+b[1]+'</b>'+esc(b[2])+'</span></li>').join("")+'</ul>'+
    '';
   const libreTxt='<p class="tp-libre">🕊️ <b>Siempre libre para todos:</b> el día de hoy, todo el estudio y los ejercicios, el calendario, el reloj, tu cuaderno y la tarjeta del día.</p>';
   if(ya){const st=T.estado();h+='<div class="tp-ya">✓ Ya tienes Tonalli+'+(st.prod===TPLUS_IDS.siempre?" para siempre":"")+'. Gracias por sostener el estudio.</div>'+
-    (st.prod!==TPLUS_IDS.siempre?'<p class="tp-lnk"><a href="#" id="tp-admin">Administrar mi suscripción</a></p>':'');}
+    (st.prod!==TPLUS_IDS.siempre?'<p class="tp-lnk"><a href="#" id="tp-admin">Administrar o cancelar mi suscripción</a></p>':'');}
   else if(web){h+='<p class="tp-legal" style="font-size:14px;color:inherit">Tonalli+ se activa desde la app de Tonalli en tu teléfono.</p>'+(TIENDAS.play?'<a class="tp-ir" style="text-decoration:none" href="'+TIENDAS.play+'" target="_blank" rel="noopener">Abrir en Google Play</a>':'')+(TIENDAS.ios?'<a class="tp-ir" style="text-decoration:none;margin-top:8px" href="'+TIENDAS.ios+'" target="_blank" rel="noopener">Abrir en el App Store</a>':'');}
   else{h+='<div class="tp-planes" role="radiogroup" aria-label="Elige tu plan">'+planes()+'</div>'+
     (productos.length||T.prueba?'<button class="tp-ir" type="button" id="tp-ir">'+esc(textoIr())+'</button>':'<p class="tp-legal">'+(T.estado().t&&!T.estado().venta?"Tonalli+ estará disponible muy pronto en esta app.":"Cargando los precios de la tienda…")+'</p>')+
@@ -8023,8 +8051,7 @@ html:not(.tp-venta) #tp-menu{display:none!important}
   const ab=$("tp-altb");if(ab)ab.onclick=()=>{const f=alt&&alt.fn;cierra();if(f)f();};
   const rs=$("tp-rest");if(rs)rs.onclick=async e=>{e.preventDefault();const r=await restaura();
    if(T.activo()&&T.enVenta()){msg("✓ Encontramos tu Tonalli+.");setTimeout(()=>{cierra();location.reload();},1000);}else if($("tp-msg"))msg(r.resultado==="web"?"":"No encontramos compras de Tonalli+ en esta cuenta.");};
-  const ad=$("tp-admin");if(ad)ad.onclick=e=>{e.preventDefault();if(plat==="ios"){nat({tipo:"plusAdmin"});return;}
-   window.open("https://play.google.com/store/account/subscriptions?package="+PAQUETE+(T.estado().prod?"&sku="+T.estado().prod:""),"_blank");};}
+  const ad=$("tp-admin");if(ad)ad.onclick=e=>{e.preventDefault();administra();};}
  let foco=null;
  function abre(origen,opc){alt=opc&&opc.alt||null;foco=document.activeElement;pinta();$("tp-capa").hidden=false;document.documentElement.classList.add("capa-abierta");
   if(plat==="ios"&&!productos.length)nat({tipo:"plusEstado"});setTimeout(()=>{const x=$("tp-caja").querySelector(".tp-x");if(x)x.focus();},60);}
@@ -8039,6 +8066,30 @@ html:not(.tp-venta) #tp-menu{display:none!important}
   a.innerHTML='<span aria-hidden="true">✦</span><span><b>Tonalli+</b>'+(T.enVenta()&&T.activo()&&!T.prueba?"Tu suscripción está activa ›":"Lo tuyo, más a fondo, y sostienes el estudio ›")+'</span>';
   a.onclick=e=>{e.preventDefault();abre("menu");};const ref=t.querySelector("a");if(ref)ref.before(a);else t.appendChild(a);}
  enMenu();new MutationObserver(enMenu).observe(document.body,{childList:true});
+ /* Aviso antes de que se renueve (11 dic 2026, Hugo): «renueva o cancela», antes de que se cobre solo.
+    Sale en «Hoy» 7 días antes si es la prueba gratis o el plan anual, y 3 días antes si es el mensual.
+    «Seguir con Tonalli+» sólo lo quita (no hay que hacer nada para renovar); «Cancelar» abre la página de la tienda.
+    Google Play además manda un correo antes de que termine la prueba y antes de renovar los planes anuales. */
+ const MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+ function renovacion(){const s=T.estado();if(!T.enVenta()||!T.activo()||T.prueba||!s.prod||s.prod===TPLUS_IDS.siempre||!s.hasta||s.renueva===false)return null;
+  const dias=(s.hasta-Date.now())/864e5,ventana=(s.enPrueba||s.prod===TPLUS_IDS.anio)?7:3;if(dias<0||dias>ventana)return null;
+  const p=(productos.length?productos:ejemplo()).find(x=>x.id===s.prod)||{},d=new Date(s.hasta),cuando=d.getDate()+" de "+MESES[d.getMonth()],
+   precio=p.precio||"",per=p.periodo||(s.prod===TPLUS_IDS.anio?"año":"mes");
+  return {hasta:s.hasta,cuando,dias,
+   txt:s.enPrueba?"Tu prueba gratis de Tonalli+ termina el "+cuando+". Ese día se cobra"+(precio?" "+precio:"")+" y se renueva cada "+per+".":"Tu Tonalli+ se renueva el "+cuando+(precio?" por "+precio:"")+".",
+   corto:(s.enPrueba?"Tu prueba gratis termina el ":"Tu Tonalli+ se renueva el ")+cuando+(precio?": "+precio+" al "+per:""),
+   donde:plat==="ios"?"en Ajustes › tu nombre › Suscripciones":"en Play Store › Pagos y suscripciones"};}
+ function administra(){if(plat==="ios"){nat({tipo:"plusAdmin"});return;}window.open("https://play.google.com/store/account/subscriptions?package="+PAQUETE+(T.estado().prod?"&sku="+T.estado().prod:""),"_blank");}
+ function aviso(){let b=$("tp-renueva");const r=renovacion();let visto="";try{visto=localStorage.getItem("tpRenVisto")||"";}catch(e){}
+  if(!r||visto===String(r.hasta)){if(b)b.remove();return;}
+  const ref=document.querySelector("#t-empieza .ahora");if(!ref)return;
+  if(!b){b=document.createElement("div");b.id="tp-renueva";b.className="solo-app";b.setAttribute("role","status");}
+  const sel=document.getElementById("modo-sel"),ancla=sel&&sel.parentNode===ref.parentNode?sel:ref;if(b.nextElementSibling!==ancla)ancla.before(b);
+  b.innerHTML='<b>🔔 '+esc(r.txt)+'</b><span>Si quieres seguir, no tienes que hacer nada. Si no, cancélala antes de esa fecha.</span><div><button type="button" class="tr-sigue">✓ Seguir con Tonalli+</button><button type="button" class="tr-cancela">Cancelar</button></div>';
+  b.querySelector(".tr-sigue").onclick=()=>{try{localStorage.setItem("tpRenVisto",String(r.hasta));}catch(e){}b.remove();};
+  b.querySelector(".tr-cancela").onclick=administra;}
+ T.renovacion=renovacion;
+ window.addEventListener("tplus",aviso);setInterval(aviso,60000);setTimeout(aviso,1500);
  /* al arrancar: preguntar a la tienda */
  if(plat==="ios")setTimeout(()=>nat({tipo:"plusEstado"}),400);
  else if(plat==="play")setTimeout(playInicia,600);
