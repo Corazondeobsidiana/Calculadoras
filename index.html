@@ -39,7 +39,7 @@ const ACC={par:{f:[["Hagan algo nuevo juntos, algo que los emocione un poco: com
   c:[["Escribe 15 o 20 minutos lo que te pesa: qué pasó, qué sentiste y por qué. Sin cuidar la ortografía.","Pennebaker, escritura expresiva"],["Sal a caminar un rato entre árboles: el tiempo en la naturaleza se asocia con más bienestar. Lleva agua y ve preparado. Y deja las decisiones grandes para otro día.","White y otros, Scientific Reports, 2019"]],
   n:[["Antes de dormir, escribe tres cosas buenas del día y por qué pasaron.","diario de gratitud, Greater Good Science Center"],["Agradécele hoy a alguien en persona algo concreto que hizo por ti.","Greater Good Science Center"]]}};
 function accion(tipo,quien,J){const L=ACC[quien][tipo]||ACC[quien].n;return L[((J%L.length)+L.length)%L.length];}
-const APP_VER="12.34 · 12 dic 2026";
+const APP_VER="12.35 · 12 dic 2026";
 /* Tonalli+ (11 dic 2026, Hugo): el conocimiento queda libre para todos; la suscripción abre lo personal (la carta completa, la pareja)
    y todos los diseños de tarjeta, y sostiene el estudio. Sin anuncios.
    Se cobra sólo donde hay tienda: en iPhone (StoreKit) y en Android (Google Play). Mientras la tienda de una plataforma no tenga los
@@ -6868,7 +6868,8 @@ body.noche #todo .cf-abre{background:linear-gradient(120deg,#1f2742,#2d2620);bor
    '<section class="cf-g"><h3>🔠 Letra</h3><div class="cf-op dos">'+op("letra","normal","Aa","Normal","",lee("tonalliLetra")!=="grande")+op("letra","grande","𝐀𝐚","Grande","",lee("tonalliLetra")==="grande")+'</div></section>'+
    '<section class="cf-g"><h3>📳 Vibración y entrada</h3><div class="cf-op dos">'+op("vib","si","📳","Vibrar al tocar","",lee("tonalliSinVibrar")!=="1")+op("vib","no","🔕","Sin vibrar","",lee("tonalliSinVibrar")==="1")+'</div><div class="cf-op dos" style="margin-top:6px">'+op("ent","si","🌞","Entrada animada","el nombre del día al abrir",lee("tonalliSinEntrada")!=="1")+op("ent","no","⏩","Entrar directo","",lee("tonalliSinEntrada")==="1")+'</div></section>'+
    '<section class="cf-g"><h3>👋 Más</h3><div class="cf-op dos">'+op("mas","bienv","👋","Ver la bienvenida","qué trae y cómo leerla",false)+op("mas","alarma","⏰","Despertador","en el Reloj",false)+'</div></section>'+
-   '<p class="cf-ver">Tonalli · versión '+(typeof APP_VER!=="undefined"?APP_VER:"")+' · se guarda sólo en este aparato</p></div>';
+   '<p class="cf-ver">Tonalli · versión '+(typeof APP_VER!=="undefined"?APP_VER:"")+' · se guarda sólo en este aparato</p>'+(enApp&&window.tplusDiag&&TPLUS.plat()!=="ios"?'<p class="cf-ver" id="cf-play" style="overflow-wrap:anywhere"></p>':'')+'</div>';
+  const dp=$("cf-play");if(dp)dp.textContent=window.tplusDiag();
   const c=w.querySelector(".cf-caja");if(c)c.scrollTop=scroll;}
  function abre(){if(!w){w=document.createElement("div");w.id="cfg";w.hidden=true;document.body.appendChild(w);
    w.addEventListener("click",clic);}
@@ -7998,17 +7999,27 @@ body.noche #tp-renueva .tr-cancela{background:transparent;color:#ffc9bc;border-c
   if(d.resultado&&pend){const r=pend;pend=null;r(d);} if(!$("tp-capa").hidden)pinta();try{aviso();}catch(e){}};
  const nat=m=>{try{window.webkit.messageHandlers.tonalli.postMessage(m);return true;}catch(e){return false;}};
  /* ---- Android: Google Play por la Digital Goods API (sólo dentro de la app de Play) ---- */
- async function playInicia(){try{svc=await window.getDigitalGoodsService(PLAY);}catch(e){svc=null;}if(!svc)return;
-  try{const det=await svc.getDetails(IDS);ponProductos(det.map(x=>({id:x.itemId,titulo:x.title,precio:fmt(x.price.value,x.price.currency),valor:+x.price.value,moneda:x.price.currency,
+ /* diagnóstico de Play (12.35): sólo anota qué contestó la tienda y lo escribe al pie de Configuración; no cambia ninguna decisión */
+ const DG={t:0,serv:null,det:null,comp:null},dgErr=e=>("error "+[e&&e.name,e&&e.message||(e&&e.name?"":String(e))].filter(Boolean).join(": ")).slice(0,160);
+ const dgEspera=()=>DG.t&&Date.now()-DG.t>15000?"sin respuesta":"esperando…";
+ window.tplusDiag=()=>{if(!("getDigitalGoodsService" in window))return "Play: getDigitalGoodsService no existe · todo abierto";
+  const L=["Play: getDigitalGoodsService sí existe","servicio: "+(DG.serv||dgEspera())];
+  if(DG.serv==="respondió"){const d=DG.det;L.push(Array.isArray(d)?"productos: "+IDS.filter(i=>d.includes(i)).length+" de "+IDS.length+" ("+IDS.map(i=>i+" "+(d.includes(i)?"sí":"no")).join(", ")+")":"productos: "+(d||dgEspera()));
+   if(Array.isArray(d)&&DG.comp!=="bien")L.push("compras: "+(DG.comp||dgEspera()));}
+  L.push(T.prueba?"modo de prueba":T.enVenta()?"venta encendida":"todo abierto");return L.join(" · ");};
+ const dg=n=>{Object.assign(DG,n);const e=$("cf-play");if(e)e.textContent=window.tplusDiag();};
+ async function playInicia(){dg({t:Date.now(),serv:null,det:null,comp:null});setTimeout(()=>dg({}),15500);
+  try{svc=await window.getDigitalGoodsService(PLAY);dg({serv:svc?"respondió":"respondió vacío"});}catch(e){svc=null;dg({serv:dgErr(e)});}if(!svc)return;
+  try{const det=await svc.getDetails(IDS).catch(e=>{dg({det:dgErr(e)});throw e;});dg({det:det.map(x=>x.itemId)});ponProductos(det.map(x=>({id:x.itemId,titulo:x.title,precio:fmt(x.price.value,x.price.currency),valor:+x.price.value,moneda:x.price.currency,
     periodo:per(x.subscriptionPeriod),prueba:prueba(x.freeTrialPeriod)})));
-   const comp=await svc.listPurchases(),mia=comp.find(p=>IDS.includes(p.itemId));
+   const comp=await svc.listPurchases().catch(e=>{dg({comp:dgErr(e)});throw e;}),mia=comp.find(p=>IDS.includes(p.itemId));
    const st0=T.estado(),mismo=mia&&st0.prod===mia.itemId;
-   T.pon({venta:!!PLAY_CONFIRMA&&det.length>0,activo:!!mia,prod:mia?mia.itemId:null,hasta:mismo?st0.hasta||null:null,renueva:mismo?st0.renueva!==false:true,enPrueba:mismo?!!st0.enPrueba:false,plat:"play"});
+   T.pon({venta:!!PLAY_CONFIRMA&&det.length>0,activo:!!mia,prod:mia?mia.itemId:null,hasta:mismo?st0.hasta||null:null,renueva:mismo?st0.renueva!==false:true,enPrueba:mismo?!!st0.enPrueba:false,plat:"play"});dg({comp:"bien"});
    /* una compra hecha sin conexión se confirma después (una vez por compra) */
    if(mia&&PLAY_CONFIRMA){let ya={};try{ya=JSON.parse(localStorage.getItem("tpConf")||"{}");}catch(e){}if(!ya[mia.purchaseToken]){const ok=await confirma(mia.itemId,mia.purchaseToken);if(ok){ya[mia.purchaseToken]=1;try{localStorage.setItem("tpConf",JSON.stringify(ya));localStorage.setItem("tpRev",String(Date.now()));}catch(e){}if(mia.itemId!==TPLUS_IDS.siempre)T.pon({hasta:ok.hasta||null,renueva:ok.renueva!==false,enPrueba:!!ok.prueba});aviso();}}}
    /* una vez al día se pregunta al servidor cuándo vence, si se renueva y si va en la prueba: con eso sale el aviso antes del cobro */
    if(mia&&PLAY_CONFIRMA&&mia.itemId!==TPLUS_IDS.siempre){let u=0;try{u=+(localStorage.getItem("tpRev")||0);}catch(e){}
-    if(!T.estado().hasta||Date.now()-u>20*36e5){const r=await confirma(mia.itemId,mia.purchaseToken);if(r){T.pon({hasta:r.hasta||null,renueva:r.renueva!==false,enPrueba:!!r.prueba});aviso();try{localStorage.setItem("tpRev",String(Date.now()));}catch(e){}}}}}catch(e){}}
+    if(!T.estado().hasta||Date.now()-u>20*36e5){const r=await confirma(mia.itemId,mia.purchaseToken);if(r){T.pon({hasta:r.hasta||null,renueva:r.renueva!==false,enPrueba:!!r.prueba});aviso();try{localStorage.setItem("tpRev",String(Date.now()));}catch(e){}}}}}catch(e){if(Array.isArray(DG.det)&&!DG.comp)dg({comp:dgErr(e)});}}
  async function confirma(sku,token){try{const r=await fetch(PLAY_CONFIRMA,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({paquete:PAQUETE,sku,token,tipo:sku===TPLUS_IDS.siempre?"producto":"suscripcion"})});const j=await r.json();return j&&j.ok?j:null;}catch(e){return null;}}
  async function compraPlay(id){const req=new PaymentRequest([{supportedMethods:PLAY,data:{sku:id}}],{total:{label:"Total",amount:{currency:"MXN",value:"0"}}});
   let resp;try{resp=await req.show();}catch(e){return {resultado:e&&e.name==="AbortError"?"cancelado":"error",msg:String(e&&e.message||e)};}
