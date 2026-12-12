@@ -38,7 +38,7 @@ const ACC={par:{f:[["Hagan algo nuevo juntos, algo que los emocione un poco: com
   c:[["Escribe 15 o 20 minutos lo que te pesa: qué pasó, qué sentiste y por qué. Sin cuidar la ortografía.","Pennebaker, escritura expresiva"],["Sal a caminar un rato entre árboles: el tiempo en la naturaleza se asocia con más bienestar. Lleva agua y ve preparado. Y deja las decisiones grandes para otro día.","White y otros, Scientific Reports, 2019"]],
   n:[["Antes de dormir, escribe tres cosas buenas del día y por qué pasaron.","diario de gratitud, Greater Good Science Center"],["Agradécele hoy a alguien en persona algo concreto que hizo por ti.","Greater Good Science Center"]]}};
 function accion(tipo,quien,J){const L=ACC[quien][tipo]||ACC[quien].n;return L[((J%L.length)+L.length)%L.length];}
-const APP_VER="12.22 · 11 dic 2026";
+const APP_VER="12.23 · 11 dic 2026";
 /* Tonalli+ (11 dic 2026, Hugo): el conocimiento queda libre para todos; la suscripción abre lo personal (la carta completa, la pareja)
    y todos los diseños de tarjeta, y sostiene el estudio. Sin anuncios.
    Se cobra sólo donde hay tienda: en iPhone (StoreKit) y en Android (Google Play). Mientras la tienda de una plataforma no tenga los
@@ -4895,12 +4895,15 @@ body.noche #t-canchas .out{background:var(--m1t);border-color:var(--linea)}
   v.style.touchAction="pan-y";let y0=0,t0=0,eje=null,pid=null;
   v.addEventListener("pointerdown",e=>{if(e.button>0)return;x0=e.clientX;y0=e.clientY;t0=performance.now();dx=0;eje=null;pid=e.pointerId;});
   v.addEventListener("pointermove",e=>{if(x0==null||e.pointerId!==pid)return;const ddx=e.clientX-x0,ddy=e.clientY-y0;
-   if(!eje){if(Math.abs(ddx)<12&&Math.abs(ddy)<12)return;eje=Math.abs(ddx)>Math.abs(ddy)*1.4?"x":"y";if(eje==="x"){try{v.setPointerCapture(pid);}catch(_){}}else{x0=null;return;}}
+   if(!eje){if(Math.abs(ddx)<12&&Math.abs(ddy)<12)return;eje=Math.abs(ddx)>=Math.abs(ddy)?"x":"y";if(eje==="x"){try{v.setPointerCapture(pid);}catch(_){}}else{x0=null;return;}}
    dx=ddx;cv().style.transition="none";cv().style.transform="translateX("+dx*.55+"px) rotate("+dx*.008+"deg)";});
   const vuelve=()=>{const c=cv();c.style.transition="transform .25s cubic-bezier(.2,.9,.3,1)";c.style.transform="";};
   const suelta=()=>{if(x0==null)return;const dt=performance.now()-t0,ancho=v.clientWidth||360,vel=Math.abs(dx)/Math.max(dt,1);x0=null;vuelve();
    if(eje==="x"&&(Math.abs(dx)>Math.max(80,ancho*.22)||(Math.abs(dx)>45&&vel>.6)))pasaTarjeta(dx<0?1:-1);eje=null;};
   v.addEventListener("pointerup",suelta);v.addEventListener("pointercancel",()=>{x0=null;eje=null;vuelve();});
+  /* 11 dic 2026 (Hugo): el dedo nunca va derechito. En cuanto el gesto se decide horizontal, se queda horizontal:
+     la página ya no se desplaza a la vez (eso cancelaba el gesto y la tarjeta brincaba). */
+  v.addEventListener("touchmove",e=>{if(eje==="x"&&e.cancelable)e.preventDefault();},{passive:false});
   document.addEventListener("keydown",e=>{if($("cp-capa").hidden)return;if(e.key==="ArrowRight")pasaTarjeta(1);if(e.key==="ArrowLeft")pasaTarjeta(-1);});})();
  /* miniaturas de «qué compartes» */
  let miniT=0;function minis(){clearTimeout(miniT);miniT=setTimeout(()=>{const bs=[...document.querySelectorAll("#cp-que .cp-ch")];const q0=E.que;
@@ -4964,6 +4967,10 @@ body.noche #t-canchas .out{background:var(--m1t);border-color:var(--linea)}
   const fin=H-(E.fmt==="historia"?225:170);y=bloque(x,W,y,y+200,"«"+FRASE[sg]+"»","italic 400 #px Literata, Georgia, serif",44,P.tx)+30;
   const tags=[q>=0&&"➶ "+RUMBOS[q].d,"☼ "+(LIBRO.pat||[])[sg],"☾ "+NOCHE9[g]].filter(Boolean);x.font="600 32px Nunito, system-ui";const ws=tags.map(t=>x.measureText(t).width+56),tot=ws.reduce((a,b)=>a+b,0)+(tags.length-1)*18;let px=(W-tot)/2;
   tags.forEach((t,i)=>{x.fillStyle=P.pill;x.beginPath();x.roundRect(px,y,ws[i],66,33);x.fill();x.fillStyle=P.tx;x.fillText(t,px+ws[i]/2,y+44);px+=ws[i]+18;});y+=150;
+  /* el cielo del día en que naciste (11 dic 2026, Hugo): la Luna, Venus y lo que pasaba, como en las demás tarjetas */
+  {let ci="";try{const C=partes(J).C||[];ci=C.slice(0,E.fmt==="historia"?3:2).map(z=>z[0]==="VENUS"?"Venus, "+z[1]:z[1]).join("  ·  ");}catch(e){}
+   if(ci){const y1=y-84+(E.fmt==="historia"?56:40);x.fillStyle=P.su;x.font="700 21px Nunito, system-ui";x.letterSpacing="6px";x.fillText("EL CIELO DE ESE DÍA",W/2,y1);x.letterSpacing="0px";
+    const y2=chico(x,W,y1+38,ci,P,26);y=Math.max(y,y2+(E.fmt==="historia"?70:20));}}
   if(y<fin-120&&typeof CONSEJO!=="undefined"){x.fillStyle=P.su;x.font="700 28px Nunito, system-ui";x.letterSpacing="8px";x.fillText("MI CAMINO",W/2,y);x.letterSpacing="0px";y+=40;bloque(x,W,y,fin,CONSEJO[sg],"500 #px Literata, Georgia, serif",48,P.ac);}
   x.fillStyle=P.su;x.font="600 30px Nunito, system-ui";x.letterSpacing="6px";x.fillText("✦ MÁS EN TONALLI APP",W/2,H-(E.fmt==="historia"?150:90));x.letterSpacing="0px";}
  function dibujaPareja(){const U=window.ULT_PAREJA;if(!U)return;const f=FMT.find(z=>z[0]===E.fmt),W=f[2],H=f[3],cv=$("cp-cv");cv.width=W;cv.height=H;const x=cv.getContext("2d"),P=PAL[E.tema],k=H/1920,a=dia(U.J1),b=dia(U.J2),cy=Math.round(H*.27),R=Math.round(165*Math.min(1,k*1.15));
