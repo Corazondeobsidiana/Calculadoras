@@ -38,7 +38,7 @@ const ACC={par:{f:[["Hagan algo nuevo juntos, algo que los emocione un poco: com
   c:[["Escribe 15 o 20 minutos lo que te pesa: qué pasó, qué sentiste y por qué. Sin cuidar la ortografía.","Pennebaker, escritura expresiva"],["Sal a caminar un rato entre árboles: el tiempo en la naturaleza se asocia con más bienestar. Lleva agua y ve preparado. Y deja las decisiones grandes para otro día.","White y otros, Scientific Reports, 2019"]],
   n:[["Antes de dormir, escribe tres cosas buenas del día y por qué pasaron.","diario de gratitud, Greater Good Science Center"],["Agradécele hoy a alguien en persona algo concreto que hizo por ti.","Greater Good Science Center"]]}};
 function accion(tipo,quien,J){const L=ACC[quien][tipo]||ACC[quien].n;return L[((J%L.length)+L.length)%L.length];}
-const APP_VER="12.24 · 11 dic 2026";
+const APP_VER="12.25 · 11 dic 2026";
 /* Tonalli+ (11 dic 2026, Hugo): el conocimiento queda libre para todos; la suscripción abre lo personal (la carta completa, la pareja)
    y todos los diseños de tarjeta, y sostiene el estudio. Sin anuncios.
    Se cobra sólo donde hay tienda: en iPhone (StoreKit) y en Android (Google Play). Mientras la tienda de una plataforma no tenga los
@@ -7277,7 +7277,10 @@ body.noche #aviso-cuenta .ac-blq{background:rgba(255,255,255,.05)}
 </script>
 <style id="desliza-css">
 .cf-caja,.pg-caja,.cm-caja,#lp-caja,#lp-txt,.bv-caja,.bv-caja *,.ac-c,#cp-capa,#td-capa,#al-dlg,#gc-dlg,#pz-inv,#cq-dlg,#aviso-cuenta,#bienv{overscroll-behavior:contain}
+.todo-caja,.tp-caja{overscroll-behavior:contain}
 html.capa-abierta,html.capa-abierta body{overscroll-behavior-y:none}
+/* Con una ventana abierta, la página de atrás no se mueve: al llegar al final de la ventana, el dedo ya no arrastra el fondo (11 dic 2026, Hugo). */
+html.capa-abierta,html.capa-abierta body{overflow:hidden!important}
 .desliza-asa{display:block;width:44px;height:5px;border-radius:3px;background:rgba(0,0,0,.18);margin:8px auto 0;pointer-events:none}
 body.noche .desliza-asa{background:rgba(255,255,255,.25)}
 </style>
@@ -7287,7 +7290,7 @@ body.noche .desliza-asa{background:rgba(255,255,255,.25)}
    hacia abajo se queda dentro de la capa (sin recargar). */
 (function(){
  const HOJAS=[[".cf-caja",".cf-x"],[".pg-caja",".pg-x"],[".cm-caja",".cm-x"],["#lp-caja","#lp-x"],[".bv-caja",".bv-x"]];
- const CAPAS="#cfg,#pg-capa,#cm-capa,#lp,#bienv,#aviso-cuenta,#cp-capa,#td-capa,#al-dlg,#gc-dlg,#pz-inv,#cq-dlg,[aria-modal='true']";
+ const CAPAS="#todo,#cfg,#pg-capa,#cm-capa,#lp,#bienv,#aviso-cuenta,#cp-capa,#td-capa,#al-dlg,#gc-dlg,#pz-inv,#cq-dlg,[aria-modal='true']";
  const visible=e=>e&&!e.hidden&&e.offsetParent!==null||(e&&getComputedStyle(e).position==="fixed"&&!e.hidden&&getComputedStyle(e).display!=="none");
  function hayCapa(){for(const e of document.querySelectorAll(CAPAS)){if(!e.hidden&&getComputedStyle(e).display!=="none"&&e.getBoundingClientRect().height>0)return true;}return false;}
  function marca(){document.documentElement.classList.toggle("capa-abierta",hayCapa());}
