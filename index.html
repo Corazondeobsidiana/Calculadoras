@@ -38,7 +38,7 @@ const ACC={par:{f:[["Hagan algo nuevo juntos, algo que los emocione un poco: com
   c:[["Escribe 15 o 20 minutos lo que te pesa: qué pasó, qué sentiste y por qué. Sin cuidar la ortografía.","Pennebaker, escritura expresiva"],["Sal a caminar un rato entre árboles: el tiempo en la naturaleza se asocia con más bienestar. Lleva agua y ve preparado. Y deja las decisiones grandes para otro día.","White y otros, Scientific Reports, 2019"]],
   n:[["Antes de dormir, escribe tres cosas buenas del día y por qué pasaron.","diario de gratitud, Greater Good Science Center"],["Agradécele hoy a alguien en persona algo concreto que hizo por ti.","Greater Good Science Center"]]}};
 function accion(tipo,quien,J){const L=ACC[quien][tipo]||ACC[quien].n;return L[((J%L.length)+L.length)%L.length];}
-const APP_VER="12.25 · 11 dic 2026";
+const APP_VER="12.27 · 11 dic 2026";
 /* Tonalli+ (11 dic 2026, Hugo): el conocimiento queda libre para todos; la suscripción abre lo personal (la carta completa, la pareja)
    y todos los diseños de tarjeta, y sostiene el estudio. Sin anuncios.
    Se cobra sólo donde hay tienda: en iPhone (StoreKit) y en Android (Google Play). Mientras la tienda de una plataforma no tenga los
@@ -429,6 +429,27 @@ html.en-app .col-hoy .nm .em{display:none}
 html.en-app #v-glo{font:600 15px Nunito,system-ui,sans-serif;margin-top:2px}
 html.en-app .bloque-hora{width:100%;margin-top:16px;padding:14px 10px 12px;border-top:1px dashed #e6d7bd;display:flex;flex-direction:column;align-items:center}
 html.en-app .bloque-hora .dial svg{width:170px;height:170px}
+html.fus-hoy .medallon{gap:4px;margin-top:0}
+html.fus-hoy .medallon .fus{display:grid;place-items:center}
+html.fus-hoy .medallon .fus>*{grid-area:1/1}
+html.fus-hoy .medallon .fus .dial{margin:0}
+html.fus-hoy .medallon{--fd:min(280px,76vw)}
+html.fus-hoy .medallon .fus .dial svg{width:var(--fd);height:var(--fd);display:block}
+html.fus-hoy .col-hoy .nm{display:flex;align-items:center;gap:12px;margin-top:8px}
+html.fus-hoy .fus-pun{display:flex;align-items:center}
+html.fus-hoy .fus-pun svg{height:36px;width:auto;display:block}
+html.fus-hoy .fus-cap{font:600 11.5px/1.3 Nunito,system-ui,sans-serif;color:#8a7d6e;text-align:center;letter-spacing:.02em;margin-top:-2px}
+html.fus-hoy body.noche .fus-cap{color:var(--gris)}
+html.fus-hoy .fus-rum{font:600 13px Nunito,system-ui,sans-serif;color:#776a5c;margin-top:2px}
+html.fus-hoy body.noche .fus-rum{color:var(--gris)}
+html.fus-hoy .medallon .fus .disco{width:calc(var(--fd)*.29);height:calc(var(--fd)*.29);position:relative;z-index:1;box-shadow:0 0 0 4px #fffaf0,0 0 0 6px var(--rc),0 8px 18px rgba(0,0,0,.25)!important}
+html.fus-hoy body.noche .medallon .fus .disco{box-shadow:0 0 0 4px var(--carta),0 0 0 6px var(--rc),0 8px 18px rgba(0,0,0,.4)!important}
+html.fus-hoy .medallon .fus .sig{font-size:calc(var(--fd)*.15)}
+html.fus-hoy .bloque-hora{margin-top:4px;padding:6px 6px 4px;border-top:0}
+html.fus-hoy .bloque-hora .hr{margin-top:0}
+html.fus-hoy .fus-falta{display:flex;align-items:baseline;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+html.fus-hoy .bloque-hora .fus-falta .fl{font:800 22px/1.2 Nunito,system-ui,sans-serif;margin:0}
+html.fus-hoy .fus-falta .q{margin:0}
 html.en-app .bloque-hora .hr{font:15px/1.5 Nunito,system-ui,sans-serif;margin-top:8px}
 html.en-app .bloque-hora .hr b{font-family:Literata,Georgia,serif}
 html.en-app .bloque-hora .fl{font:700 32px Nunito,system-ui,sans-serif;margin-top:4px}
@@ -2028,11 +2049,15 @@ function ahoraJt(lon){const n=new Date(),utc=n.getUTCHours()+n.getUTCMinutes()/6
 function esfera(J,t,lat,grande){const seg=segmentos(J,lat),h=horaReloj(J,t,lat),C=grande?170:95,R2=grande?160:90,R1=grande?78:52,ang=x=>(x-12)/24*360;let s="";
  seg.forEach(g=>{const a1=ang(g.a),a2=ang(g.b),act=g.i===h.i;
   s+=`<path d="${sector(C,C,R1,R2,a1,a2)}" fill="${RUMBOS[g.q].c}" fill-opacity="${act?1:0.4}" style="stroke:var(--papel)" stroke-width="1.5"/>`;
-  const m=(a1+a2)/2,[tx,ty]=pol(C,C,(R1+R2)/2,m);
+  const m=(a1+a2)/2,[tx,ty]=pol(C,C,(R1+R2)/2-((!grande&&window.FUS_HOY)?2.5:0),m);
   s+=`<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" font-size="${grande?17:13}" text-anchor="middle" dominant-baseline="central">${EMO[g.s]}</text>`;
+  if(!grande&&window.FUS_HOY){const[nx,ny]=pol(C,C,R2-5.5,m);s+=`<text x="${nx.toFixed(1)}" y="${ny.toFixed(1)}" font-size="6.2" text-anchor="middle" dominant-baseline="central" fill="#fff" fill-opacity="${act?1:.8}" font-family="system-ui" font-weight="${act?800:600}">${g.i+1}</text>`;}
   if(grande){const[nx,ny]=pol(C,C,R2-11,m);s+=`<text x="${nx.toFixed(1)}" y="${ny.toFixed(1)}" font-size="9" text-anchor="middle" dominant-baseline="central" fill="#fff" font-family="system-ui" font-weight="${act?700:400}">${g.i+1}</text>`;}});
  if(grande)[["mediodía",0],["ocaso",ang(h.ocaso)],["medianoche",180],["alba",ang(h.alba)]].forEach(([n,a])=>{const [x,y]=pol(C,C,R2+8,a);
   s+=`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="10" style="fill:var(--gris)" text-anchor="middle" dominant-baseline="central" font-family="system-ui">${n}</text>`;});
+ /* 11 dic 2026, noche (Hugo): con el día al centro, la rueda tiene que leerse como reloj: cada hora lleva su número y afuera van el mediodía, el ocaso, la medianoche y el alba */
+ if(!grande&&window.FUS_HOY)[["mediodía",0],["ocaso",ang(h.ocaso)],["medianoche",180],["alba",ang(h.alba)]].forEach(([n,a])=>{const [x,y]=pol(C,C,R2+7,a);
+  s+=`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="7" style="fill:var(--gris)" text-anchor="middle" dominant-baseline="central" font-family="system-ui" font-weight="600">${n}</text>`;});
  const tt=h.tt,[hx,hy]=pol(C,C,R2+2,ang(tt));
  /* 11 dic 2026: la hora se va llenando. Lo que falta de la hora activa queda velado; un punto brilla en el frente;
     y adentro, un arco del color del rumbo dice cuánto va de la hora (sustituye al minutero y al segundero). */
@@ -2046,7 +2071,7 @@ function esfera(J,t,lat,grande){const seg=segmentos(J,lat),h=horaReloj(J,t,lat),
   s+=`<path d="M${sx.toFixed(2)},${sy.toFixed(2)}A${rA},${rA} 0 ${a1>180?1:0} 1 ${ex.toFixed(2)},${ey.toFixed(2)}" fill="none" stroke="${colA}" stroke-width="${wA}" stroke-linecap="round"/>`;
   s+=`<circle class="rj-pulso" cx="${ex.toFixed(2)}" cy="${ey.toFixed(2)}" r="${grande?6.5:4.2}" fill="${colA}" stroke="#fff" stroke-width="2"/>`;}
  if(grande)s+=`<text x="${C}" y="${C-26}" font-size="12" text-anchor="middle" font-family="system-ui" fill="#6b625a">hora ${h.i+1} de 20</text><text x="${C}" y="${C+2}" font-size="30" text-anchor="middle" dominant-baseline="central">${EMO[h.s]}</text><text x="${C}" y="${C+30}" font-size="15" text-anchor="middle" font-family="Georgia" font-weight="bold" style="fill:var(--tinta)">${h.num} ${SIG[h.s]}</text>`;
- else s+=`<text x="${C}" y="${C}" font-size="34" text-anchor="middle" dominant-baseline="central">${EMO[h.s]}</text>`;
+ else if(!window.FUS_HOY)s+=`<text x="${C}" y="${C}" font-size="34" text-anchor="middle" dominant-baseline="central">${EMO[h.s]}</text>`;
  const W=2*C;return {svg:`<svg viewBox="-12 -12 ${W+24} ${W+24}" role="img" aria-label="Reloj de veinte horas">${s}</svg>`,h,seg};}
 
 /* ----- la tarjeta «Ahora mismo» de Hoy ----- */
@@ -2570,6 +2595,7 @@ const katTxt=k=>k+" Ajaw ("+KAT_MAY[k]+" Ajaw)";
  /* ---- «Hoy»: medallón del día ---- */
  const med=document.createElement("div");med.className="medallon";med.setAttribute("aria-hidden","true");
  med.innerHTML='<div class="disco"><span class="sig"></span></div><div class="puntos"></div><div class="rumbo"></div>';
+ const mdP=med.querySelector(".puntos"),mdR=med.querySelector(".rumbo"),mdD=med.querySelector(".disco");
  const nm=document.querySelector("#t-empieza .ahora .nm");
  if(nm){const col=nm.parentElement,dial=$("v-dial"),ajustes=col.querySelector(".q"),glo=$("v-glo");
   col.classList.add("col-hoy");col.insertBefore(med,col.firstChild);
@@ -2578,15 +2604,22 @@ const katTxt=k=>k+" Ajaw ("+KAT_MAY[k]+" Ajaw)";
   hora.appendChild(dial);["v-hora","v-falta"].forEach(id=>hora.appendChild($(id)));
   const rest=[...col.children].filter(e=>e.previousElementSibling&&e.compareDocumentPosition(hora)&Node.DOCUMENT_POSITION_PRECEDING);
   rest.forEach(e=>hora.appendChild(e));
-  ajustes.classList.add("ajustes");col.appendChild(ajustes);}
+  ajustes.classList.add("ajustes");col.appendChild(ajustes);
+  /* 11 dic 2026, noche (Hugo): el reloj y el día, fundidos: el día va al centro de la rueda de las horas, y la cuenta regresiva en un renglón.
+     Para volver a lo de antes basta quitar este bloque: todo lo demás cuelga de la clase «fus-hoy». */
+  try{const f=document.createElement("div");f.className="fus";med.insertBefore(f,med.firstChild);f.appendChild(dial);f.appendChild(mdD);
+   mdP.classList.add("puntos","fus-pun");nm.insertBefore(mdP,nm.firstChild);mdR.classList.add("rumbo","fus-rum");nm.after(mdR);
+   const fl=$("v-falta"),q=fl&&fl.nextElementSibling;if(fl&&q&&q.classList.contains("q")){const r=document.createElement("div");r.className="fus-falta";fl.before(r);r.appendChild(fl);r.appendChild(q);q.textContent="para la siguiente hora";}
+   const cap=document.createElement("div");cap.className="fus-cap";cap.textContent="Reloj de los rumbos · al centro, el día; alrededor, sus 20 horas";f.after(cap);
+   window.FUS_HOY=true;document.documentElement.classList.add("fus-hoy");try{dial._svgClave=null;}catch(e){}}catch(e){}}
  let diaVisto=null;
  const vivo0=vivo;
  vivo=function(){vivo0();try{const cx=$("v-codx"),card=document.querySelector("#t-empieza .ahora");const an=document.getElementById("lectura")||card;if(cx&&an&&cx.previousElementSibling!==an)an.after(cx);}catch(e){}try{const {J,t}=ahoraJt(VC.lon),h=esfera(J,t,VC.lat,false).h,n=mod(h.D+3,13)+1,sg=mod(h.D+19,20),q=rumboDe(sg);
   if(h.D!==diaVisto){const nuevo=diaVisto!==null;diaVisto=h.D;
    med.querySelector(".sig").textContent=EMO[sg];
-   med.querySelector(".disco").style.setProperty("--rc",RUMBOS[q].c);
-   med.querySelector(".puntos").innerHTML=bdSVG(n,46);
-   med.querySelector(".rumbo").textContent=SIG[sg]+" mira al "+RUMBOS[q].d;
+   mdD.style.setProperty("--rc",RUMBOS[q].c);
+   mdP.innerHTML=bdSVG(n,46);
+   mdR.textContent=SIG[sg]+" mira al "+RUMBOS[q].d;
    if(nuevo&&MOV){med.classList.remove("pop");void med.offsetWidth;med.classList.add("pop");}}
  }catch(e){}};
 
@@ -2625,7 +2658,7 @@ const katTxt=k=>k+" Ajaw ("+KAT_MAY[k]+" Ajaw)";
   const hoy=document.querySelector("#t-empieza .ahora");if(!hoy)return;
   const caja=document.createElement("div");caja.className="codx tu-tonalli";caja.id="tu-tonalli";
   caja.innerHTML='<b>🌱 Tu tonalli · el día en que naciste</b>'+
-   '<div class="tt-form"><label for="tt-f">Tu fecha de nacimiento</label><input id="tt-f" type="date" min="1600-01-01">'+
+   '<div class="tt-form"><label for="tt-f">Tu fecha de nacimiento · al ponerla se despliega tu día en nuestros libros</label><input id="tt-f" type="date" min="1600-01-01">'+
    '<button class="b p" id="tt-ok">Ver mi día</button></div><div id="tt-res"></div>'+
    '<p class="nota">Se calcula con la regla de la obra (C = 584 283 desde 1521). Tu fecha se guarda sólo en este teléfono; no se envía a ningún lado.</p>';
   hoy.after(caja);
@@ -3734,6 +3767,12 @@ html.en-app #t-empieza .no-app{display:none!important}
  /* en la app, de «Escribe una fecha» sólo queda buscar el día (① y ②) */
  const h2=[...hoy.querySelectorAll("h2.o")].find(h=>/③/.test(h.textContent));
  if(h2){let e=h2;while(e){e.classList.add("no-app");e=e.nextElementSibling;}}
+ /* 11 dic 2026, noche (Hugo): al fondo de «Hoy» sólo quedaban los selectores, sin explicar nada: buscar un día pasa a «El año», donde se abre la hoja de ese día */
+ try{if(document.documentElement.classList.contains("en-app")){const h1=[...hoy.querySelectorAll("h2.o")].find(h=>/①/.test(h.textContent)),fi=h1&&h1.nextElementSibling,an=$("t-anio"),pn=an&&an.querySelector(".panel");
+  if(h1&&fi&&fi.classList.contains("fila")&&pn){let e=h1;while(e){e.classList.add("no-app");e=e.nextElementSibling;}
+   const bx=document.createElement("div");bx.id="busca-dia";bx.className="panel";bx.innerHTML='<b>🔎 Busca un día</b>';fi.classList.remove("no-app");bx.appendChild(fi);
+   const w=document.createElement("div"),bt=document.createElement("button");bt.className="b p";bt.type="button";bt.id="bd-ver";bt.textContent="Ver ese día";w.appendChild(bt);fi.appendChild(w);pn.before(bx);
+   bt.onclick=()=>{const J=leeFecha("e");if(!J)return;try{S.yY=fromJ(J).y;S.ySel=J;}catch(x){}ir("anio");setTimeout(()=>{try{diaInfo(J);document.querySelectorAll("#y-dia details").forEach(d=>d.open=true);(window.irDiaHoja||irDia)();}catch(x){}},120);};}}}catch(e){}
  /* tocar el reloj lleva a Reloj; tocar el día lleva a ese día en «El año» */
  if(ahora)ahora.addEventListener("click",ev=>{if(ev.target.closest("a,select,button"))return;
   if(ev.target.closest("#v-dial")){ir("reloj");if(document.documentElement.classList.contains("en-app"))setTimeout(()=>{const d=$("al-dlg");if(d){$("al-h").value=($("desp-h")||{}).value||"07:00";d.hidden=false;}},250);return;}
@@ -3763,14 +3802,26 @@ html.en-app #t-empieza .no-app{display:none!important}
 </script>
 <style>
 .hoy-frase .hf{margin:10px 0 0;font:italic 400 17px/1.45 Literata,Georgia,serif}
+html.en-app #v-codx{display:none!important}
+#tt-libros,.par-lib{margin:14px 0 8px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.55);border:1px solid var(--linea,#eadfca);text-align:left}
+body.noche #tt-libros,body.noche .par-lib{background:rgba(255,255,255,.05)}
+#tt-libros .tl-t,.par-lib .tl-t{display:block;font:800 18px/1.3 Nunito,system-ui,sans-serif}
+#tt-libros>.nota,.par-lib>.nota{display:block}
+#tt-libros .tl-mc{text-align:center;margin:16px 0 2px}
+#tt-mc-res{margin:10px 0 2px;padding:12px 14px;border-radius:14px;background:linear-gradient(120deg,rgba(15,143,107,.14),rgba(232,178,90,.16));text-align:center}
+#tt-mc-res .tl-c{font:italic 500 18px/1.45 Literata,Georgia,serif;margin:0 0 4px}
 .hoy-frase .hf-t{display:block;font:700 13px/1.3 Nunito,system-ui,sans-serif;font-style:normal;color:#c98f1a;margin-bottom:2px;text-decoration:none}
 </style>
 <script>
 /* «Tu día en nuestros libros» en «Hoy»: sólo una frase emblemática del día, de los libros (10 dic 2026, Hugo).
    La frase es la del signo del día en «El lugar donde uno se vuelve divino»; la lectura completa queda en «El año». */
 (function(){const $=id=>document.getElementById(id);
- function compacta(){const vc=$("v-codx");if(!vc)return;const c=vc.querySelector(".codx[data-j]");if(!c)return;
-  const J=+c.dataset.j,o=dia(J),G=(LIBRO.signo||[])[o.s],e=t=>String(t||"").replace(/[<>&]/g,x=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[x]));
+ /* 11 dic 2026, noche (Hugo): la misma lectura breve sirve para cualquier día: en «Tu tonalli» es la del día en que naciste y, en pareja, la de su aniversario.
+    La de hoy se sigue armando (escondida) porque de ahí toman su texto las tarjetas del signo, la veintena, la noche y el katún. */
+ function compacta(){const vc=$("v-codx");if(!vc)return;const c=vc.querySelector(".codx[data-j]");if(!c)return;vc.innerHTML='<div class="codx hoy-frase"><b>📜 Tu día en nuestros libros</b>'+filas(+c.dataset.j)+'</div>';}
+ window.librosDe=function(J){try{return filas(J);}catch(e){return"";}};
+ function filas(J){
+  const o=dia(J),G=(LIBRO.signo||[])[o.s],e=t=>String(t||"").replace(/[<>&]/g,x=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[x]));
   const una=t=>{t=String(t||"").trim();return ((t.match(/^[^.!?…]+[.!?…]+[»”]?/)||[t])[0]).trim();};
   /* breve: una sola idea, de unas quince palabras; si es más larga, se corta en la última pausa (coma, punto y coma, dos puntos) */
   const breve=t=>{t=una(t);const cita=/^«/.test(t);let u=t.replace(/^«|»$/g,"");if(u.length>95){const c=u.slice(0,95),k=Math.max(c.lastIndexOf(", "),c.lastIndexOf("; "),c.lastIndexOf(": "));u=(k>35?c.slice(0,k):c.slice(0,c.lastIndexOf(" ")))+"…";}return cita?"«"+u+"»":u;};
@@ -3781,7 +3832,7 @@ html.en-app #t-empieza .no-app{display:none!important}
    else{const V=LIBRO.vein[o.v];h+=fila("🗓️",(o.dv===0?"Asiento":"Lugar "+o.dv)+" de "+V.n,breve("«"+V.consejo+"»"));}}catch(x){}
   try{const g=mod(o.D+8,9)+1,N=LIBRO.noches[g-1];h+=fila("🌙","Noche de "+N.senor,breve(may1(N.consejo)+"."));}catch(x){}
   try{const K=katunes(fromJ(J).y),KT=LECT.kat[K.k20];if(KT)h+=fila("🪶","Katún "+K.k20+" Ajaw",breve(KT.augurio));}catch(x){}
-  vc.innerHTML='<div class="codx hoy-frase"><b>📜 Tu día en nuestros libros</b>'+h+'</div>';}
+  return h;}
  function may1(t){t=String(t||"");return t.charAt(0).toUpperCase()+t.slice(1);}
  const v0=vivo;vivo=function(){v0();try{compacta();}catch(e){}};try{compacta();}catch(e){}
  document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a.ir-dia");if(!a)return;e.preventDefault();const J=+a.dataset.j;
@@ -3833,6 +3884,43 @@ body.noche .comp-sec{background:#2e3d55;color:var(--tinta)}
  const VV_N=[["la voluntad que crea","inmadurez"],["saber ver los dos lados","duda y dispersión"],["resolver y dar fruto","—"],["firmeza","estancarse"],["aprender de lo que cuesta","tentación y culpa"],
   ["paciencia","impaciencia por madurar"],["plenitud, aprovechar el momento","emborracharse de éxito"],["triunfo","exceso que agota"],["volver a subir desde el fondo","tocar fondo"],
   ["soltar los apegos","aferrarse"],["romper moldes","transgresión"],["ordenar y planear","quedarse en la oscuridad"],["reunirlo todo, crear","complicarse"]];
+ /* 11 dic 2026, noche (Hugo): con Tonalli+, además, cómo potenciar y cómo equilibrar. NO son palabras nuestras sueltas: cada consejo es una
+    paráfrasis de lo que dice «El lugar donde uno se vuelve divino» del signo (LIBRO.signo: pens y ens, con su página) y del número
+    (LIBRO.num, «Los trece números», p. 88). Mismo orden que VV_S y VV_N: [potenciar, equilibrar]. Donde el libro no da contrapeso, queda vacío. */
+ const VV_SC=[["No tengas miedo a lo que se rompe al empezar: ningún comienzo es tranquilo.","Vuelve a tu origen y desarrolla tu centro: eres semilla en potencia."],
+  ["Toda obra comienza con un aliento: el viento enlaza unas cosas con otras.","Usa el poder del viento, tu aliento, para regresar a ti."],
+  ["La casa es el templo de la obra interior: ahí está el error y también su aprendizaje.","Si te toca un tiempo oscuro, piensa que puede ser una gestación: reúne tu centro y junta las herramientas para renacer."],
+  ["Al salir al mundo, oriéntate al sol y recárgate con su luz.","Suelta lo que sobra, como la lagartija suelta la cola: vuelve a crecer."],
+  ["Toda la fuerza de la vida está en la serpiente: úsala para dar vida a tus proyectos.","Gánate las plumas: que esa energía que se arrastra aprenda a volar."],
+  ["Los huesos son lo que perdura: cuida la herencia, el conocimiento y el sentido de tu vida.","Camina sabiendo que vas a morir: así escoges entre el olvido y la luz."],
+  ["Date de verdad y por completo: quien se esfuerza merece sus frutos.","Que lo que mereces con tu esfuerzo alumbre a los demás: la entrega de uno beneficia a todos."],
+  ["Lo tuyo son las alianzas, la cultura y las obras en común.","Cuando más ocupado estés con los tuyos y con el mundo, no vivas de luz prestada: escucha más allá de las apariencias."],
+  ["Del choque de los opuestos, el agua y lo quemado, nace un tercer elemento: quien ha vivido los dos se vuelve sabio.","Da a cada cosa su justa importancia."],
+  ["Confía en la nariz, la intuición: el perro es guardián y guía.","Cuida tu huella: lo que dejas sigue produciendo efectos."],
+  ["Tienes el don: el artista es el primer iniciado.","Tu prueba es no usar el don para ti mismo: sin mérito se pudre en egoísmo, gozo sin medida y soberbia."],
+  ["Lo que te une a otros es también lo que te permite subir.","Las plantas que curan también pueden desviar el camino: cuida no torcerte."],
+  ["Escribe tu vida y apúntala: la caña con que se escribe y la flecha son el mismo tallo.","Cuando caigas, apóyate en ella: la caña es también el bastón para levantarse."],
+  ["Aprende en el sueño: ahí está la enseñanza oculta.","Pelea la guerra de adentro: enfrenta en tu noche los motivos que no ves, tu sombra."],
+  ["Tu vuelo verdadero es la atención consciente que no se deja opacar.","Despréndete de lo viejo para renovarte, y mantente despierto ante la embriaguez."],
+  ["Reparte tu luz: ilumina a otros y entrega lo viejo, que alimente lo nuevo.","La luz que no se reparte quema a quien la esconde; y no creas que ya lo sabes todo: esa luz también puede cegar."],
+  ["El que se mueve entre los cuatro elementos, vive; el que se queda quieto en uno se vuelve piedra, pantano, humo o ceniza.","Cuidado con creerte llegado y acomodarte: busca el entendimiento entre las partes."],
+  ["Da forma y haz brillar: tu conciencia es el filo que corta el mundo para conocerlo.","Domina la mirada de afuera para despertar la de adentro: el fruto de la entrega es el merecimiento."],
+  ["La tormenta pasa, y también limpia y purifica.","Vence el ruido de la mente que nubla la percepción: una nube en los ojos no deja ver lo que viene."],
+  ["Que toda acción se vuelva creación: eres la cosecha de lo que sembró el dragón.","Al llegar a lo alto ya no se puede subir más: lo que florece da semilla y reinicia el ciclo."]];
+ const VV_NC=[["Contienes en potencia todo el signo: usa la voluntad que crea.","Lo nuevo todavía está inmaduro: no es un principio absoluto sino el reinicio de un ciclo."],
+  ["Ante el dilema, conviene observar antes de decidir.","Cuida que la dualidad no se vuelva oposición: dispersa el esfuerzo."],
+  ["Resuelve los opuestos en un nivel más alto: eso da fruto.",""],
+  ["Tienes la base firme de los cuatro rumbos.","Date un impulso para no estancarte."],
+  ["Aprende de la tentación, la culpa y el arrepentimiento.","Mide el éxito por lo que cuesta."],
+  ["Lo que todavía no madura pide paciencia.","Recuerda que es imperfecto y pasajero."],
+  ["Aprovecha el momento.","No te emborraches de éxito."],
+  ["Mesura en el triunfo.","Cuida el exceso que agota."],
+  ["Lo que toca fondo sólo puede subir desde ahí.","Examina las causas."],
+  ["Cierra la etapa y sal del mundo de abajo.","Suelta los apegos."],
+  ["Lo tuyo es el cambio que rompe moldes.","Cuida que no se desborde en transgresión."],
+  ["Recapitula, ordena, planea.","Sal de la oscuridad hacia el alba."],
+  ["Reúnes a todos los anteriores: desarrolla y crea.",""]];
+ const pagS=sg=>((LIBRO.signo||[])[sg]||{}).pag;
  const etDur=v=>v>0?"bueno":v<0?"difícil":"de dos caras";
  function virtudes(o){const s=VV_S[o.s],n=VV_N[o.n-1],d=DURAN[o.s],sh=SAHAGUN[o.n];
   return {vir:[s[0],n[0]],som:[s[1],n[1]].filter(x=>x&&x!=="—"),dur:d,sah:sh,
@@ -3840,18 +3928,19 @@ body.noche .comp-sec{background:#2e3d55;color:var(--tinta)}
  function carta(J){const o=dia(J),sg=o.s,n=o.n,k=Math.floor((o.p-1)/13),s0=(13*k)%20,g=mod(o.D+8,9),G=(LIBRO.signo||[])[sg],U=(LIBRO.num||[])[n-1],N=(LIBRO.noches||[])[g],T0=(LIBRO.signo||[])[s0];
   const PV=[["#d7263d","#ff7a1a"],["#1c6dd0","#12b5b0"],["#0f8f6b","#5fbf4a"],["#5b3fd6","#9b4fe0"],["#e89400","#ff6a1f"]][sg%5];
   let h='<div class="tc-hero"><div class="tc-gl"><img src="'+GLIFO(sg)+'" alt=""></div><div><small>✦ TU CARTA DE NACIMIENTO</small><b>'+n+' '+SIG[sg]+'</b><span>trecena 1 '+SIG[s0]+' · noche '+(g+1)+'</span></div></div><p class="nota">Lo que nuestros libros dicen de cada parte de tu día. Es una guía para pensar, no un destino.</p>';
-  if(G)h+='<details open><summary>'+EMO[sg]+' Tu signo: '+SIG[sg]+'</summary><p>'+esc(G.pens.join(" "))+'</p>'+(G.ens&&G.ens[0]?'<p class="preg">✦ '+esc(G.ens[0])+'</p>':'')+
+  if(G)h+='<details><summary>'+EMO[sg]+' Tu signo: '+SIG[sg]+'</summary><p>'+esc(G.pens.join(" "))+'</p>'+(G.ens&&G.ens[0]?'<p class="preg">✦ '+esc(G.ens[0])+'</p>':'')+
    '<p class="nota"><i>El lugar donde uno se vuelve divino</i> · '+leer("lugar",G.pag,"leer el signo")+'</p></details>';
   {const V=virtudes(o),li=x=>'<li>'+x+'</li>';
-   const cuerpo='<p><b>✨ Tus virtudes</b> [P]</p><ul>'+li(V.vir[0]+' (de '+SIG[sg]+')')+li(V.vir[1]+' (del '+n+')')+'</ul><p><b>🌑 Tus sombras</b> [P]</p><ul>'+V.som.map(li).join("")+'</ul><p class="nota">'+V.txt+' Las virtudes y sombras son lectura nuestra con lo que dicen los libros de tu signo y tu número: algo para cuidar, no un destino.</p>';
-   h+=TPLUS.activo()?'<details id="tp-vv" open><summary>⚖️ Tus virtudes y tus sombras <span class="tp-badge" style="opacity:.75">GRATIS · MÁS EN TONALLI+</span></summary>'+cuerpo+'<p class="nota"><a href="#" class="cp-x" data-x="vir">↗ compartir mis virtudes</a></p></details>'
-    :'<details id="tp-vv" open><summary>⚖️ Tus virtudes y tus sombras <span class="tp-badge" style="opacity:.75">GRATIS · MÁS EN TONALLI+</span></summary><p><b>✨ Tu gran virtud:</b> '+V.vir[0]+'.</p><div class="tp-lock"><p>Tu otra virtud, tus sombras y lo que dicen Durán y Sahagún de tu signo y tu número.</p></div><button class="b p tp-cta" type="button">✦ Ver tus sombras en Tonalli+</button></details>';}
+   const cuerpo='<p><b>✨ Tus virtudes</b> [P]</p><ul>'+li(V.vir[0]+' (de '+SIG[sg]+')')+li(V.vir[1]+' (del '+n+')')+'</ul><p><b>🌑 Tus sombras</b> [P]</p><ul>'+V.som.map(li).join("")+'</ul>'+
+    '<p><b>🌱 Cómo potenciarte</b> [P]</p><ul>'+li(VV_SC[sg][0])+li(VV_NC[n-1][0])+'</ul><p><b>⚖️ Cómo equilibrarte</b> [P]</p><ul>'+[VV_SC[sg][1],VV_NC[n-1][1]].filter(Boolean).map(li).join("")+'</ul><p class="nota">Los dos son paráfrasis de <i>El lugar donde uno se vuelve divino</i>: '+SIG[sg]+(pagS(sg)?', p. '+pagS(sg):'')+'; el '+n+', «Los trece números», p. 88'+(pagS(sg)?' · '+leer("lugar",pagS(sg),"leer el signo"):'')+'.</p><p class="nota">'+V.txt+' Las virtudes y las sombras son lectura nuestra con lo que dicen los libros de tu signo y tu número: algo para cuidar, no un destino.</p>';
+   h+=TPLUS.activo()?'<details id="tp-vv"><summary>⚖️ Tus virtudes y tus sombras <span class="tp-badge" style="opacity:.75">GRATIS · MÁS EN TONALLI+</span></summary>'+cuerpo+'<p class="nota"><a href="#" class="cp-x" data-x="vir">↗ compartir mis virtudes</a></p></details>'
+    :'<details id="tp-vv"><summary>⚖️ Tus virtudes y tus sombras <span class="tp-badge" style="opacity:.75">GRATIS · MÁS EN TONALLI+</span></summary><p><b>✨ Tu gran virtud:</b> '+V.vir[0]+'.</p><div class="tp-lock"><p>Tu otra virtud, tus sombras, lo que dicen Durán y Sahagún de tu signo y tu número; y, además, cómo equilibrarte y cómo potenciarte.</p></div><button class="b p tp-cta" type="button">✦ Ver tus sombras y cómo equilibrarte en Tonalli+</button></details>';}
   if(U)h+=plus("tp-num","🔢 Tu número: el "+n,'<p class="nota"><a href="#" class="cp-x" data-x="num">↗ compartir</a></p><p>'+esc(U.sig)+'</p>'+(window.TRECE?'<p class="preg">📜 Tu consejo tolteca ('+TRECE[n-1][0]+'): <b>'+TRECE[n-1][1]+'</b> '+TRECE[n-1][2]+'</p>':'')+(U.ave?'<p class="nota">'+esc(U.ave)+'</p>':'')+'<p class="nota"><i>El lugar donde uno se vuelve divino</i> · '+leer("lugar",88,"los trece números")+'</p>');
   h+=plus("tp-trec","🌀 Tu trecena: la de 1 "+SIG[s0],'<p>Naciste en la trecena que abre <b>1 '+SIG[s0]+'</b>, el día '+(((o.p-1)%13)+1)+' de 13. La cuida <b>'+esc((LIBRO.trec||[])[k]||PATRON_T[k])+'</b>.</p>'+'<p>Los trece días de una trecena caminan juntos: tú eres el día '+(((o.p-1)%13)+1)+' de ese camino que empieza con '+SIG[s0]+'.</p>');
   if(N)h+=plus("tp-noche","🌙 Tu noche: "+N.senor,'<p class="nota"><a href="#" class="cp-x" data-x="noche">↗ compartir</a></p><p>'+esc(N.sabe||"")+'</p><p><b>Su consejo:</b> '+esc(N.consejo)+'.</p><p><b>Tu práctica:</b> '+esc(N.practica)+'</p>'+
    '<p class="nota"><i>El lugar donde uno se vuelve divino</i>, «Las Nueve Noches», p. '+N.pag+' · '+leer("lugar",N.pag,"seguir leyendo")+'</p>');
   h+=libre("tp-compat","💞 Compatibilidad y pareja",'<div id="tt-compat">'+candidatos(J)+'<p><b>Con tu pareja (o tu crush):</b> escribe su fecha de nacimiento. Los almanaques de matrimonio de los códices sumaban los números de los dos.</p>'+
-   '<div class="fila"><input id="tc-nom" type="text" placeholder="Su nombre (opcional)" maxlength="30" style="padding:6px 10px;border-radius:10px;border:1px solid var(--linea)"><input id="tc-f" type="date" min="1600-01-01"><button class="b p" id="tc-ok" type="button">Ver</button></div><div id="tc-res"></div></div>');
+   '<div class="fila"><input id="tc-nom" type="text" placeholder="Su nombre (opcional)" maxlength="30" style="padding:6px 10px;border-radius:10px;border:1px solid var(--linea)"><input id="tc-f" type="date" min="1600-01-01" aria-label="Su fecha de nacimiento"></div><div class="fila"><label for="tc-con" style="font-size:.9em">El día que se conocieron (opcional):</label><input id="tc-con" type="date" min="1600-01-01"><button class="b p" id="tc-ok" type="button">Ver</button></div><div id="tc-res"></div></div>');
   h+='<p style="text-align:center;margin-top:12px"><button class="b p" id="tt-comp2" type="button">✦ Compartir mi tarjeta</button></p>';
   return h;}
  /* Compatibilidad según los almanaques de matrimonio (Boone, «Marriage Almanacs in the Mexican Divinatory Codices», Anales del IIE):
@@ -3925,38 +4014,75 @@ body.noche .comp-sec{background:#2e3d55;color:var(--tinta)}
   "Laven algo juntos: los trastes, el coche, la ropa; limpiar también une.","Regálense una flor, aunque sea del camino."];
  function nivelDe(J1,J2){const a=dia(J1),b=dia(J2);let pts=sumaVal(a.n+b.n)*2+RTv[rtDe(a)]+RTv[rtDe(b)];const qa=RUMBOS.findIndex(r=>r.s.includes(a.s)),qb=RUMBOS.findIndex(r=>r.s.includes(b.s)),dq=mod(qb-qa,4);if(dq===0||dq===2)pts+=1;
   return {txt:pts>=4?"Muy buena unión":pts>=2?"Buena unión":pts>=0?"Unión que se trabaja":"Unión de retos",emo:pts>=4?"💞":pts>=2?"💗":pts>=0?"🤝":"🌪️",suma:a.n+b.n,frase:sumaTxt(a.n+b.n),jn:juntos(a,b)};}
- function compat(J1,J2,nom){const a=dia(J1),b=dia(J2),quien=nom?esc(nom):"esa persona",li=[],s=a.n+b.n;
+ function compat(J1,J2,nom,Jc){const a=dia(J1),b=dia(J2),quien=nom?esc(nom):"esa persona",li=[],s=a.n+b.n;
+  /* 11 dic 2026 (Hugo): con Tonalli+ cada inciso sale también en tarjeta; y «el día que se conocieron», con su nombre y su cielo */
+  const inc=[],qn=nom||"mi pareja",hoyJ=(()=>{const q=new Date();return jdn(q.getFullYear(),q.getMonth()+1,q.getDate());})(),limpia=t=>String(t).replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim(),
+   sh=o=>{if(!TPLUS.activo())return"";inc.push(o);return ' <a href="#" class="cp-x" data-x="pi" data-i="'+(inc.length-1)+'">↗ compartir</a>';},
+   cieloTxt=J=>{try{const c=cieloDe(J);if(!c)return"";let t=limpia(c.luna[0]+" "+c.luna[1]).replace(/\s*\(.*$/,"");if(c.venus)t+="; Venus, "+limpia(c.venus[2]).replace(/, al .*/,"").replace(/\s*\(.*$/,"");return t;}catch(e){return"";}};
   let pts=sumaVal(s)*2+RTv[rtDe(a)]+RTv[rtDe(b)];
   const qa=RUMBOS.findIndex(r=>r.s.includes(a.s)),qb=RUMBOS.findIndex(r=>r.s.includes(b.s)),dq=mod(qb-qa,4);
   if(dq===0||dq===2)pts+=1;
   const nivel=pts>=4?["Muy buena unión","💞"]:pts>=2?["Buena unión","💗"]:pts>=0?["Unión que se trabaja","🤝"]:["Unión de retos","🌪️"];
   li.push('<b>Tú:</b> '+EMO[a.s]+' '+nombre(a)+' · <b>'+quien+':</b> '+EMO[b.s]+' '+nombre(b)+'.');
-  li.push('<b>Su suma: '+a.n+' + '+b.n+' = '+s+'</b> ['+sumaMar(s)+']. '+sumaTxt(s)+' <span class="nota">(Borgia 58–60, Laud 33–38, Vaticano B)</span>');
+  li.push('<b>Su suma: '+a.n+' + '+b.n+' = '+s+'</b> ['+sumaMar(s)+']. '+sumaTxt(s)+' <span class="nota">(Borgia 58–60, Laud 33–38, Vaticano B)</span>'+sh({chip:"Nuestra suma",tit:"NUESTRA SUMA: "+a.n+" + "+b.n+" = "+s,txt:limpia(sumaTxt(s)),sub:"Los almanaques de matrimonio: Borgia 58–60, Laud 33–38, Vaticano B"}));
   {const jn=juntos(a,b),hs=dia((()=>{const q=new Date();return jdn(q.getFullYear(),q.getMonth()+1,q.getDate());})()).s;
-   window._pareja={cons:CONS_P[jn.u-1],ej:EJ_P[hs],hoy:SIG[hs]};}
-  {const jn=juntos(a,b);li.push('<b>Su día juntos</b> [P]: '+EMO[jn.x]+' <b>'+jn.u+' '+SIG[jn.x]+'</b>. Su suma, contada en la rueda de 13, es el <b>'+jn.u+'</b>: '+jn.txt+(jn.ave?' (su ave: '+jn.ave+')':'')+'; y sus signos juntos dan '+SIG[jn.x]+', el '+CAS[jn.x]+'.');}
-  li.push('<b>Sus trecenas</b> [R]: la tuya mira al '+RT[rtDe(a)]+' ('+RTt[rtDe(a)]+'); la de '+quien+', al '+RT[rtDe(b)]+' ('+RTt[rtDe(b)]+'). <span class="nota">(Borgia 49–53)</span>');
-  li.push('<b>Sus rumbos</b> [C]: '+(dq===0?'miran al mismo rumbo, el '+RUMBOS[qa].d+'.':dq===2?'miran a rumbos opuestos ('+RUMBOS[qa].d+' y '+RUMBOS[qb].d+'): juntos completan el eje.':'son vecinos ('+RUMBOS[qa].d+' y '+RUMBOS[qb].d+').'));
-  {const va=virtudes(a),vb=virtudes(b);li.push('<b>Lo que cada quien pone</b> [P]: tú, '+va.vir[0]+'; '+quien+', '+vb.vir[0]+'. <b>Cuiden</b>: '+[va.som[0],vb.som[0]].filter(Boolean).join(' y ')+'.');}
+   window._pareja={cons:CONS_P[jn.u-1],ej:EJ_P[hs],hoy:SIG[hs],jn:jn,inc:inc};}
+  {const jn=juntos(a,b);li.push('<b>Su día juntos</b> [P]: '+EMO[jn.x]+' <b>'+jn.u+' '+SIG[jn.x]+'</b>. Su suma, contada en la rueda de 13, es el <b>'+jn.u+'</b>: '+jn.txt+(jn.ave?' (su ave: '+jn.ave+')':'')+'; y sus signos juntos dan '+SIG[jn.x]+', el '+CAS[jn.x]+'.'+(()=>{let Jn=hoyJ;for(let j=hoyJ;j<hoyJ+260;j++){const o=dia(j);if(o.s===jn.x&&o.n===jn.u){Jn=j;break;}}return sh({chip:"Nuestro día juntos",tit:"NUESTRO DÍA JUNTOS",txt:"El "+jn.u+": "+jn.txt+".",sub:"Vuelve el "+fecha(Jn),gJ:Jn});})());}
+  li.push('<b>Sus trecenas</b> [R]: la tuya mira al '+RT[rtDe(a)]+' ('+RTt[rtDe(a)]+'); la de '+quien+', al '+RT[rtDe(b)]+' ('+RTt[rtDe(b)]+'). <span class="nota">(Borgia 49–53)</span>'+sh({chip:"Nuestras trecenas",tit:"NUESTRAS TRECENAS",txt:"La mía mira al "+RT[rtDe(a)]+" ("+RTt[rtDe(a)]+"); la de "+qn+", al "+RT[rtDe(b)]+" ("+RTt[rtDe(b)]+").",sub:"Códice Borgia 49–53"}));
+  li.push('<b>Sus rumbos</b> [C]: '+(dq===0?'miran al mismo rumbo, el '+RUMBOS[qa].d+'.':dq===2?'miran a rumbos opuestos ('+RUMBOS[qa].d+' y '+RUMBOS[qb].d+'): juntos completan el eje.':'son vecinos ('+RUMBOS[qa].d+' y '+RUMBOS[qb].d+').')+sh({chip:"Nuestros rumbos",tit:"NUESTROS RUMBOS",txt:dq===0?"Miramos al mismo rumbo: el "+RUMBOS[qa].d+".":dq===2?"Miramos a rumbos opuestos, "+RUMBOS[qa].d+" y "+RUMBOS[qb].d+": juntos completamos el eje.":"Somos vecinos: "+RUMBOS[qa].d+" y "+RUMBOS[qb].d+".",sub:"Yo, "+nombre(a)+"; "+qn+", "+nombre(b)}));
+  {const va=virtudes(a),vb=virtudes(b);li.push('<b>Lo que cada quien pone</b> [P]: tú, '+va.vir[0]+'; '+quien+', '+vb.vir[0]+'. <b>Cuiden</b>: '+[va.som[0],vb.som[0]].filter(Boolean).join(' y ')+'.'+sh({chip:"Lo que ponemos",tit:"LO QUE CADA QUIEN PONE",txt:"Yo, "+va.vir[0]+"; "+qn+", "+vb.vir[0]+".",sub:"Cuidamos: "+[va.som[0],vb.som[0]].filter(Boolean).join(" y ")}));}
   if(a.n===b.n)li.push('<b>Dato curioso</b> [R, no confirmado]: tienen el mismo número. Herrera cuenta que a los nobles mixtecos no los dejaban casarse con alguien de su mismo número (y que el del hombre debía ser mayor); los códices mixtecos no lo confirman.');
   if(a.s===b.s)li.push('<b>Mismo signo</b> [P, no prueba]: se dice que quien nace en tu signo es como tu gemelo. No encontramos fuente que lo pruebe.');
-  const pb=proximosBoda(J1,J2);if(pb)li.push('<b>Días buenos para su unión</b> [R + C]: los signos de boda de Sahagún en trecenas del oriente o del poniente: '+pb+'.');
+  const pb=proximosBoda(J1,J2);if(pb)li.push('<b>Días buenos para su unión</b> [R + C]: los signos de boda de Sahagún en trecenas del oriente o del poniente: '+pb+'.'+sh({chip:"Días buenos",tit:"DÍAS BUENOS PARA NUESTRA UNIÓN",txt:limpia(pb).replace(/[\u{1F000}-\u{1FFFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/\s+/g," ").trim().replace(/ · /g,"; ")+".",sub:"Los signos de boda de Sahagún, en trecenas del oriente o del poniente"}));
+  if(Jc!=null){const oc=dia(Jc),ci=cieloTxt(Jc);let r=Jc+260*Math.ceil((hoyJ-Jc)/260);if(r<hoyJ)r+=260;
+   li.push('<b>El día que se conocieron</b> [C]: '+fecha(Jc)+' · '+EMO[oc.s]+' <b>'+oc.n+' '+SIG[oc.s]+'</b>, el día '+(typeof delCas==="function"?delCas(oc.s):"de "+CAS[oc.s])+'.'+(ci?' En el cielo de ese día: '+esc(ci)+'.':'')+' Regresa en la cuenta el '+fecha(r)+(r===hoyJ?' (¡hoy!)':'')+'.'+sh({chip:"Nos conocimos",tit:"EL DÍA QUE NOS CONOCIMOS",txt:"Fue "+oc.n+" "+SIG[oc.s]+" en la cuenta, y regresa el "+fecha(r)+".",sub:ci?"En el cielo: "+ci:"",gJ:Jc}));}
   const cab='<p style="font-size:1.25em;margin:10px 0 4px">'+nivel[1]+' <b>'+nivel[0]+'</b></p>';
-  const pr=window._pareja,extra='<div style="margin:10px 0;padding:10px 12px;border-radius:14px;background:rgba(232,178,90,.14)"><p><b>💌 Su consejo de pareja</b> [P]: '+pr.cons+'</p><p><b>🌱 Su ejercicio de hoy</b> [P], día '+pr.hoy+': '+pr.ej+'</p></div>';
+  const pr=window._pareja,extra='<div style="margin:10px 0;padding:10px 12px;border-radius:14px;background:rgba(232,178,90,.14)"><p><b>💌 Su consejo de pareja</b> [P]: '+pr.cons+'</p><p><b>🌱 Su ejercicio de hoy</b> [P], día '+pr.hoy+': '+pr.ej+'</p>'+(TPLUS.activo()?'<p class="nota" style="margin:6px 0 0"><a href="#" class="cp-x" data-x="pcons">↗ compartir nuestro consejo</a> · <a href="#" class="cp-x" data-x="pej">↗ compartir nuestro ejercicio</a> · <a href="#" class="cp-x" data-x="punion">↗ nuestra unión</a></p>':'')+'</div>';
   if(!TPLUS.activo())return cab+'<ul><li>'+li[0]+'</li><li>'+li[1]+'</li><li>'+li[2]+'</li></ul><div class="tp-lock">'+extra+'<ul>'+li.slice(3,5).map(x=>'<li>'+x+'</li>').join("")+'</ul></div><button class="b p tp-cta" type="button">✦ Su consejo, su ejercicio de hoy y su lectura completa, en Tonalli+</button>';
   return cab+extra+'<ul>'+li.map(x=>'<li>'+x+'</li>').join("")+'</ul>'+
    '<p class="nota">[R] lo dicen los códices o las crónicas; [C] lo calcula la app con la cuenta de la obra; [P] lo pensamos. Es el juego de los almanaques de matrimonio, no un destino: los días no deciden a quién quieres. Fuente: E. H. Boone, «Marriage Almanacs in the Mexican Divinatory Codices», <i>Anales del Instituto de Investigaciones Estéticas</i>, UNAM.</p>';}
+ /* «Mi consejo» (12 dic 2026, Hugo): un consejo breve, al azar, pensado desde tu día de nacimiento: tu signo, tu número, tu noche y tu trecena, cada uno con su fuente.
+    Sin Tonalli+ sale el de hoy (uno por día); con Tonalli+, los que quieras. */
+ function miConsejo(J){const b=$("tt-mc"),res=$("tt-mc-res");if(!b||!res)return;const o=dia(J),sg=o.s,n=o.n,s0=(13*Math.floor((o.p-1)/13))%20,N=(LIBRO.noches||[])[mod(o.D+8,9)];
+  const M=t=>{t=String(t||"").trim();return t?t.charAt(0).toUpperCase()+t.slice(1):t;},pt=t=>/[.!?…»]$/.test(t)?t:t+".",P=[],mete=(t,de,fu)=>{if(t)P.push([pt(M(t)),de,fu]);},LG="El lugar donde uno se vuelve divino";
+  /* todo sale de una fuente: el libro (signo, número, noche, trecena, consejo tolteca) o estudios de fuera, con su cita */
+  mete(VV_SC[sg][1],"para equilibrar tu signo, "+SIG[sg],LG+(pagS(sg)?", p. "+pagS(sg):""));mete(VV_NC[n-1][1],"para equilibrar tu número, el "+n,LG+", p. 88");
+  mete(VV_SC[sg][0],"para potenciar tu signo, "+SIG[sg],LG+(pagS(sg)?", p. "+pagS(sg):""));mete(VV_NC[n-1][0],"para potenciar tu número, el "+n,LG+", p. 88");
+  if(window.TRECE&&TRECE[n-1])mete(TRECE[n-1][1],"el consejo tolteca de tu número ("+TRECE[n-1][0]+")",LG);
+  if(N)mete(N.consejo,"de tu noche, la de "+N.senor,LG+", «Las Nueve Noches», p. "+N.pag);
+  if(s0!==sg)mete(VV_SC[s0][1],"de tu trecena, la de 1 "+SIG[s0],LG+(pagS(s0)?", p. "+pagS(s0):""));
+  const hoy=(()=>{const q=new Date();return jdn(q.getFullYear(),q.getMonth()+1,q.getDate());})();
+  try{const f=window.modoPareja&&modoPareja.fuerza?modoPareja.fuerza(J,hoy).tipo:"n",TX={f:"hoy, que el día te favorece",c:"hoy, que el día te pesa",n:"para un día tranquilo como hoy"};
+   if(typeof ACC!=="undefined")(ACC.ind[f]||[]).forEach(a=>{if(a[1]&&a[1]!=="—")mete(a[0],TX[f],a[1]);});}catch(e){}
+  if(!P.length){b.hidden=true;return;}
+  let ult=-1;
+  const saca=i=>{ult=i;res.hidden=false;res.innerHTML='<p class="tl-c">'+esc(P[i][0])+'</p><span class="nota">'+esc(P[i][1])+' · <i>'+esc(P[i][2])+'</i></span>';b.textContent=TPLUS.activo()?"✨ Otro consejo":"✦ Más consejos con Tonalli+";};
+  b.onclick=()=>{if(!TPLUS.activo()){if(ult>=0){if(TPLUS.abre)TPLUS.abre("carta");return;}return saca(mod(hoy+J,P.length));}
+   let i=Math.floor(Math.random()*P.length);if(P.length>1&&i===ult)i=(i+1+Math.floor(Math.random()*(P.length-1)))%P.length;saca(i);};}
  function diaDeP(p){return {n:mod(p,13)+1,s:mod(p,20)};}
  function engancha(){const r=$("tt-res");if(!r||!r.querySelector(".tt-lista")||r.querySelector("#tt-carta"))return;const J=nacJ();if(J==null)return;
   const c=document.createElement("div");c.id="tt-carta";c.innerHTML=carta(J);const hist=r.querySelector(".tt-hist");(hist||r.lastChild).before(c);
+  /* 11 dic 2026, noche (Hugo): «Tu día en nuestros libros» es el del día en que naciste y va aquí mismo; debajo, «Mi consejo»; y los datos, como desplegable */
+  try{const ancla=r.querySelector(".tt-hoy")||r.querySelector(".tt-frase");if(ancla&&window.librosDe&&!$("tt-libros")){const L=document.createElement("div");L.id="tt-libros";L.className="hoy-frase";
+    L.innerHTML='<b class="tl-t">📜 Tu día en nuestros libros</b><span class="nota">El '+fecha(J)+', el día en que naciste</span>'+librosDe(J)+'<p class="tl-mc"><button class="b p" id="tt-mc" type="button">✨ Mi consejo</button></p><div id="tt-mc-res" hidden></div>';ancla.after(L);miConsejo(J);}}catch(e){}
+  try{const ul=r.querySelector("ul.tt-lista");if(ul&&!$("tt-datos")){const d=document.createElement("details");d.id="tt-datos";d.innerHTML='<summary>🧭 Tu fecha completa y tus datos</summary>';const t3=r.querySelector(".tt-tres");d.appendChild(ul);if(t3)d.appendChild(t3);const cp=c.querySelector("#tp-compat");cp?cp.before(d):c.appendChild(d);}}catch(e){}
   const cb=$("tt-comp2");if(cb)cb.onclick=()=>window.abreCompartir&&abreCompartir("tonalli");
   c.querySelectorAll(".cp-x").forEach(a=>a.onclick=e=>{e.preventDefault();if(!window.abreCompartir)return;const o=dia(J),k=a.dataset.x,M=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
    if(k==="vir"){const V=virtudes(o);return abreCompartir("extra",{chip:"Mis virtudes",tit:"MIS VIRTUDES",txt:M(V.vir[0])+"; "+V.vir[1]+".",sub:"Lo que cuido: "+V.som.join(" · "),gJ:J,llano:1});}
    if(k==="num"){const T=window.TRECE&&TRECE[o.n-1];return abreCompartir("extra",{chip:"Mi número",tit:"MI NÚMERO: EL "+o.n+(T?" · "+T[0].toUpperCase():""),txt:T?T[1]:"",sub:T?T[2]:"",gJ:J,llano:1});}
    if(k==="noche"){const N=(LIBRO.noches||[])[mod(o.D+8,9)];return abreCompartir("extra",{chip:"Mi noche",tit:"MI NOCHE: "+N.senor.toUpperCase(),txt:M(N.consejo)+".",sub:N.practica.split(". ")[0]+".",gJ:J,llano:1});}});
-  const ok=$("tc-ok");if(ok)ok.onclick=()=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec($("tc-f").value||"");if(!m)return;const J2=jdn(+m[1],+m[2],+m[3]),nm=$("tc-nom").value.trim();window.ULT_PAREJA={J1:J,J2,nom:nm,nivel:nivelDe(J,J2)};$("tc-res").innerHTML=compat(J,J2,nm)+'<p style="text-align:center"><button class="b p" id="tc-comp" type="button">✦ Compartir nuestra tarjeta</button></p>';$("tc-comp").onclick=()=>window.abreCompartir&&abreCompartir("pareja");$("tc-res").querySelectorAll(".tp-cta").forEach(b=>b.onclick=()=>{b.textContent="✦ Tonalli+ llega pronto";});};
+  try{const cc=$("tc-con"),v=localStorage.getItem("tonalliConoc");if(cc&&v)cc.value=v;}catch(e){}
+  const ok=$("tc-ok");if(ok)ok.onclick=()=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec($("tc-f").value||"");if(!m)return;const J2=jdn(+m[1],+m[2],+m[3]),nm=$("tc-nom").value.trim();const mc=/^(\d{4})-(\d{2})-(\d{2})$/.exec(($("tc-con")&&$("tc-con").value)||""),Jc=mc?jdn(+mc[1],+mc[2],+mc[3]):null;try{if(mc)localStorage.setItem("tonalliConoc",mc[0]);}catch(e){}
+   window.ULT_PAREJA={J1:J,J2,nom:nm,nivel:nivelDe(J,J2),Jc:Jc};$("tc-res").innerHTML=compat(J,J2,nm,Jc)+'<p style="text-align:center"><button class="b p" id="tc-comp" type="button">✦ Compartir nuestra tarjeta</button></p>';$("tc-comp").onclick=()=>window.abreCompartir&&abreCompartir("pareja");
+   /* 11 dic 2026 (Hugo): el consejo y el ejercicio de la pareja también salen en tarjeta (Tonalli+) */
+   enlazaPar($("tc-res"));$("tc-res").querySelectorAll(".tp-cta").forEach(b=>b.onclick=()=>{b.textContent="✦ Tonalli+ llega pronto";});};
   c.querySelectorAll(".tp-cta").forEach(b=>b.onclick=()=>{b.textContent="✦ Tonalli+ llega pronto";});}
- window.TCOMP={sumaVal,juntos,EJ_P,CONS_P,rtDe};
+ function enlazaPar(raiz){if(!raiz)return;raiz.querySelectorAll(".cp-x").forEach(a=>a.onclick=e=>{e.preventDefault();if(!window.abreCompartir)return;const pr=window._pareja||{},q=new Date(),h=jdn(q.getFullYear(),q.getMonth()+1,q.getDate()),k=a.dataset.x;
+    if(k==="punion")return abreCompartir("pareja");
+    if(k==="pi"){const o=(pr.inc||[])[+a.dataset.i];if(!o)return;return abreCompartir("extra",Object.assign({gJ:h,llano:1},o));}
+    if(k==="pej")return abreCompartir("extra",{chip:"Nuestro ejercicio",tit:"NUESTRO EJERCICIO DE HOY",txt:pr.ej,sub:"Día "+pr.hoy+", en pareja",gJ:h,llano:1});
+    return abreCompartir("extra",{chip:"Nuestro consejo",tit:"NUESTRO CONSEJO DE PAREJA",txt:pr.cons,sub:pr.jn?"Nuestro día juntos: "+pr.jn.u+" "+SIG[pr.jn.x]:"",gJ:h,llano:1});});}
+ window.TCOMP={sumaVal,juntos,EJ_P,CONS_P,rtDe,compat,nivelDe,virtudes,enlazaPar};
  window.irCompat=function(){try{ir("empieza");}catch(e){}
   setTimeout(()=>{const tt=$("tu-tonalli");if(!tt)return;
    if(nacJ()==null){tt.scrollIntoView({behavior:"smooth",block:"start"});const f=$("tt-f");if(f){f.focus();const n=tt.querySelector(".tc-aviso")||document.createElement("p");n.className="nota tc-aviso";n.textContent="💞 Primero pon tu fecha de nacimiento y toca «Ver mi día»: luego, hasta abajo, «Compatibilidad y pareja».";f.parentElement.after(n);}return;}
@@ -3984,6 +4110,24 @@ body.noche #par-hoy{background:linear-gradient(160deg,#2a1f2c,#3a2333 55%,#3b2f2
 #par-hoy>b:first-child{color:#9c2f52}
 body.noche #par-hoy>b:first-child{color:#f0a9bd}
 #par-hoy .fila{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+/* 11 dic 2026, noche: en pareja, los dos símbolos y su día juntos */
+body.par-lista #tp-compat,body.modo-pareja #acc-compat{display:none!important}
+#busca-dia{margin:8px 0 12px}#busca-dia>b{display:block;font:800 16px Nunito,system-ui,sans-serif;margin-bottom:4px}
+#par-banner{text-align:left;padding:12px 12px 10px!important}
+#par-banner .pb-t{display:block;text-align:center;font:900 19px Nunito,system-ui;padding:0 34px}
+.par-duo{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:start;margin:10px 0 8px}
+.par-duo .pd-p,.par-duo .pd-j{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;font:600 12.5px/1.3 Nunito,system-ui;min-width:0}
+.par-duo .pd-g{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:rgba(255,250,240,.96);box-shadow:0 0 0 3px #e4007c,0 8px 16px -8px rgba(0,0,0,.45);font-size:36px;line-height:1;overflow:hidden;margin-bottom:3px}
+.par-duo .pd-g img,#par-hoy .pe-g img{width:78%!important;height:78%!important;object-fit:contain;background:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important;vertical-align:middle}
+.par-duo .pd-j{padding-top:12px}
+.par-duo .pd-j .pd-g{width:46px;height:46px;font-size:24px;box-shadow:0 0 0 2px #e8b25a,0 6px 12px -6px rgba(0,0,0,.4)}
+.par-duo b{font:800 15px/1.2 Nunito,system-ui}
+.par-duo small{font:700 12px Nunito,system-ui;opacity:.85}
+.par-duo .pd-t{font-style:normal;font-weight:800;padding:1px 8px;border-radius:99px;background:rgba(255,255,255,.55);margin:2px 0}
+.par-duo .pd-t.f{background:#d9f2e3;color:#14603c}.par-duo .pd-t.c{background:#fbdcd5;color:#8d2b17}
+body.noche .par-duo .pd-t{background:rgba(255,255,255,.12)}body.noche .par-duo .pd-t.f{background:#1d4a35;color:#bff0d3}body.noche .par-duo .pd-t.c{background:#5a2a22;color:#ffd0c5}
+#par-banner .pd-c{margin:4px 0;font:14.5px/1.45 Nunito,system-ui}
+#par-hoy .pe-g{display:grid;place-items:center;width:44px;height:44px;margin:0 auto 4px;border-radius:50%;background:rgba(255,250,240,.96);box-shadow:0 0 0 2px #e4007c;font-size:24px;line-height:1;overflow:hidden}
 #par-hoy input[type=text],#par-hoy input[type=date]{padding:6px 10px;border-radius:10px;border:1px solid var(--linea)}
 #par-hoy .par-est{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
 #par-hoy .par-est div{border-radius:12px;padding:8px 10px;background:rgba(255,255,255,.45);text-align:center}
@@ -4016,6 +4160,20 @@ body.noche #par-hoy>b:first-child{color:#f0a9bd}
   const qp=RUMBOS.findIndex(x=>x.s.includes(p.s)),qd=RUMBOS.findIndex(x=>x.s.includes(d.s));if(mod(qd-qp,4)===2){s-=1;r.push("el día mira al rumbo opuesto");}
   return {s,tipo:s>=2?"f":s<=-1?"c":"n",r};}
  const tipoTxt={f:"💪 fuerte",c:"🌪️ complicado",n:"🌤️ tranquilo"};
+ /* 11 dic 2026, noche (Hugo): en pareja siempre se ven los dos símbolos, el tuyo y el de tu pareja, con lo que el día le dice a cada quien
+    y cómo procurar al otro; en medio, su día juntos. [P] */
+ const conocJ=()=>{try{const v=localStorage.getItem("tonalliConoc");if(v&&iso2J(v)!=null)return iso2J(v);}catch(e){}const A=lee(K.aniv,[]).find(a=>/conoc/i.test(a.n||""));return A?iso2J(A.f):null;};
+ const anivJ=()=>{for(const a of lee(K.aniv,[])){const J=iso2J(a.f);if(J!=null)return J;}return conocJ();};
+ function duo(Jy,Jp,nom,h){const T=C(),a=dia(Jy),b=dia(Jp),yo=fuerza(Jy,h),el=fuerza(Jp,h),jn=T.juntos(a,b);let prox=h;for(let j=h;j<h+260;j++){const o=dia(j);if(o.s===jn.x&&o.n===jn.u){prox=j;break;}}
+  const per=(t,o,f)=>'<div class="pd-p"><span class="pd-g">'+EMO[o.s]+'</span><b>'+t+'</b><small>'+o.n+' '+SIG[o.s]+'</small><em class="pd-t '+f.tipo+'">'+tipoTxt[f.tipo]+'</em><span class="nota">'+(f.r.join(" · ")||"sin cruces hoy")+'</span></div>';
+  /* Cómo procurarse: de estudios sobre parejas, parafraseados y con su cita.
+     Gable, Reis, Impett y Asher (2004), J. Pers. Soc. Psychol. 87(2): contar lo bueno y que el otro responda con entusiasmo hace bien a los dos.
+     Instituto Gottman: la plática para bajar el estrés (comprender antes de aconsejar; ponerse de su lado), el inicio suave (hablar desde «yo», sin culpar) y voltear hacia el otro.
+     Algoe, Gable y Maisel (2010), Personal Relationships 17: la gratitud de todos los días fortalece a la pareja. */
+  const cEl=el.tipo==="f"?["si hoy te cuenta algo bueno, responde con entusiasmo y pregúntale más.","Gable y otros, 2004"]:el.tipo==="c"?["escúchale y ponte de su lado; primero comprender y, sólo si te lo pide, aconsejar.","Instituto Gottman"]:["cuando busque tu atención con algo pequeño, voltea y respóndele.","Instituto Gottman"];
+  const cYo=yo.tipo==="f"?["cuéntale lo bueno de tu día: compartirlo hace bien a los dos.","Gable y otros, 2004"]:yo.tipo==="c"?["di lo que sientes y lo que necesitas empezando por «yo», sin culpar.","Instituto Gottman"]:["agradécele algo concreto que hizo por ti.","Algoe y otros, 2010"];
+  return '<div class="par-duo">'+per("Tú",a,yo)+'<div class="pd-j"><span class="pd-g">'+EMO[jn.x]+'</span><small>Su día juntos</small><b>'+jn.u+' '+SIG[jn.x]+'</b><span class="nota">'+(prox===h?'¡es hoy!':'en '+(prox-h)+(prox-h===1?' día':' días'))+'</span></div>'+per(nom,b,el)+'</div>'+
+   '<p class="pd-c">🫶 <b>Cómo procurar a '+nom+' hoy:</b> '+cEl[0]+' <span class="nota">('+cEl[1]+')</span></p><p class="pd-c">💚 <b>Para ti:</b> '+cYo[0]+' <span class="nota">('+cYo[1]+')</span></p>';}
  function cuad(){const c=lee(K.cuad,{hechos:{},notas:{}});c.hechos=c.hechos||{};c.notas=c.notas||{};return c;}
  function racha(h){let n=0;for(let j=h[hoyD()]?hoyD():hoyD()-1;h[j]||dia(j).v===18;j--)if(h[j])n++;return n;}
  function selector(){const cs=$("t-cuaderno");if(cs&&!$("modo-sel-c")){const s=document.createElement("div");s.id="modo-sel-c";s.className="solo-app";s.style.cssText="display:flex;gap:6px;justify-content:center;margin:8px 0";s.innerHTML='<button type="button" class="b" data-m="ind">🗡️ Mi camino</button><button type="button" class="b" data-m="par">🌸 En pareja</button>';cs.prepend(s);s.onclick=e=>{const b=e.target.closest("button");if(!b)return;modo=b.dataset.m;pon(K.modo,modo);pinta();};}
@@ -4041,9 +4199,12 @@ body.noche #par-hoy>b:first-child{color:#f0a9bd}
   const m=fuerza(Jy,h+1),mm=fuerza(Jp,h+1);let man="";if(m.tipo==="c")man+="Mañana es día complicado para ti. ";if(mm.tipo==="c")man+="Mañana es día complicado para "+nom+": paciencia. ";
   let x='<b>🌸 Hoy en pareja · '+EMO[d.s]+' '+d.n+' '+SIG[d.s]+'</b>'+
    '<p style="text-align:right;margin:0"><a href="#" class="nota cp-x" data-x="practica">↗ compartir</a></p><p class="nota" style="margin:2px 0 6px">Su guerra florida de hoy: cada quien se preparó en su camino; aquí libran la batalla juntos, como equipo, y con ternura.</p><p style="font-size:1.1em;margin:8px 0"><b>🌱 Su práctica de hoy:</b> '+T.EJ_P[d.s]+'</p>'+
-   '<div class="par-est"><div><b>Tú</b><br>'+tipoTxt[yo.tipo]+'<br><span class="nota">'+(yo.r.join(" · ")||"—")+'</span></div><div><b>'+nom+'</b><br>'+tipoTxt[el.tipo]+'<br><span class="nota">'+(el.r.join(" · ")||"—")+'</span></div></div>'+
+   '<div class="par-est"><div><span class="pe-g">'+EMO[dia(Jy).s]+'</span><b>Tú</b> · '+dia(Jy).n+' '+SIG[dia(Jy).s]+'<br>'+tipoTxt[yo.tipo]+'<br><span class="nota">'+(yo.r.join(" · ")||"—")+'</span></div><div><span class="pe-g">'+EMO[dia(Jp).s]+'</span><b>'+nom+'</b> · '+dia(Jp).n+' '+SIG[dia(Jp).s]+'<br>'+tipoTxt[el.tipo]+'<br><span class="nota">'+(el.r.join(" · ")||"—")+'</span></div></div>'+
    '<p>'+aviso+'</p>'+(man?'<p class="nota">⏰ '+man+'</p>':'')+
    (window.CUERPO_DIA?'<p>🫀 <b>Su cuerpo hoy:</b> '+CUERPO_DIA[d.s]+' Háganlo juntos.</p>':'')+'<p class="nota">💌 Su consejo de pareja (su unión es el '+jn.u+'): '+T.CONS_P[jn.u-1]+'</p>';
+  // su día en nuestros libros: el de su aniversario, que es el cumpleaños de su unión (12 dic 2026, Hugo)
+  {const Ja=anivJ();x+='<div class="par-lib hoy-frase"><b class="tl-t">📜 Su día en nuestros libros</b>'+(Ja!=null&&window.librosDe?'<span class="nota">El '+fecha(Ja)+', '+EMO[dia(Ja).s]+' '+dia(Ja).n+' '+SIG[dia(Ja).s]+': su aniversario, el cumpleaños de su unión</span>'+librosDe(Ja)
+    :'<p class="nota">Guarden la fecha de su aniversario (el día que se conocieron, su primera cita o su boda): es el cumpleaños de su unión, y aquí verán lo que dicen de ese día nuestros libros.</p><div class="fila"><input id="pl-f" type="date" min="1600-01-01" aria-label="La fecha de su aniversario"><button class="b p" id="pl-ok" type="button">Guardar</button></div>')+'</div>';}
   // calendario
   {const ov=dia(h),j0=h-ov.dv,lg=ov.v===18?(ov.nem||5):20,vn=ov.v===18?"los nemontemi":(VEI[ov.v]||"");
   x+='<details open><summary>🗓️ Su veintena: '+vn+' · hoy es el lugar '+ov.dv+' de '+lg+' días</summary><p class="nota">Raya verde: fuerte para alguno sin que el otro esté complicado · roja: complicado para alguno · dorada: uno fuerte y el otro complicado. Arriba, el lugar en la veintena; abajo, la fecha.</p><div id="par-cal">';
@@ -4053,6 +4214,11 @@ body.noche #par-hoy>b:first-child{color:#f0a9bd}
   // su día juntos
   const pj=mod(jn.x,20);let prox=null;for(let j=h;j<h+260;j++){const o=dia(j);if(o.s===jn.x&&o.n===jn.u){prox=j;break;}}
   x+='<details><summary>💞 Su día juntos: '+EMO[jn.x]+' '+jn.u+' '+SIG[jn.x]+'</summary><p>Vuelve cada 260 días. '+(prox===h?'<b>¡Es hoy!</b> Celébrenlo.':'El próximo es el <b>'+fecha(prox)+'</b>.')+'</p><p class="nota">El '+jn.u+': '+jn.txt+'. [P] <a href="#" class="cp-x" data-x="juntos">↗ compartir</a></p></details>';
+  // su unión: la lectura completa de los almanaques, con sus tarjetas (antes estaba sólo en «Tu tonalli · Compatibilidad»)
+  if(T.compat){const Jc=conocJ(),nv=T.nivelDe(Jy,Jp);try{window.ULT_PAREJA={J1:Jy,J2:Jp,nom:P.nom||"",nivel:nv,Jc:Jc};}catch(e){}
+   x+='<details id="par-union"><summary>💗 Su unión: '+nv.txt+' · la lectura completa</summary>'+T.compat(Jy,Jp,P.nom||"tu pareja",Jc)+
+    '<div class="fila"><label for="par-con" style="font-size:.9em">El día que se conocieron:</label><input id="par-con" type="date" min="1600-01-01" value="'+(()=>{try{return esc(localStorage.getItem("tonalliConoc")||"");}catch(e){return"";}})()+'"><button class="b" id="par-con-ok" type="button">Guardar</button></div>'+
+    '<p style="text-align:center"><button class="b p" id="par-ucomp" type="button">✦ Compartir nuestra tarjeta</button></p></details>';}
   // la antigua palabra para los casados (Códice Florentino, libro VI, cap. 23; trad. Silva Cruz, ECN 54, 2017)
   {const P4=lee("tonalliPar4",{});const hechos=[0,1,2,3].filter(i=>P4[i]).length;
   x+='<details><summary>📜 La antigua palabra para los casados · su prueba de cuatro días ('+hechos+'/4)</summary>'+
@@ -4092,6 +4258,9 @@ body.noche #par-hoy>b:first-child{color:#f0a9bd}
    if(k==="juntos"){const jn=T.juntos(dia(Jy),dia(Jp));let J=h;for(let j=h;j<h+260;j++){const o=dia(j);if(o.s===jn.x&&o.n===jn.u){J=j;break;}}return abreCompartir("extra",{chip:"Nuestro día juntos",tit:"NUESTRO DÍA JUNTOS",txt:"El "+jn.u+": "+jn.txt+". Vuelve el "+fecha(J)+".",gJ:J,llano:1});}
    if(k==="aniv"){const A=lee(K.aniv,[])[+a.dataset.i];if(!A)return;const J=iso2J(A.f),o=dia(J);let r=J+260*Math.ceil((h-J)/260);if(r<h)r+=260;
     return abreCompartir("extra",{chip:"Nuestro aniversario",tit:(A.n||"Nuestro día").toUpperCase(),txt:fecha(J)+". En la cuenta fue "+o.n+" "+SIG[o.s]+", y regresa el "+fecha(r)+".",gJ:J,llano:1});}});
+  {const po=$("pl-ok");if(po)po.onclick=()=>{const f=$("pl-f").value;if(!iso2J(f))return;const A=lee(K.aniv,[]);A.unshift({n:"Nuestro aniversario",f});pon(K.aniv,A);pinta();};}
+  {const u=$("par-union"),T=C();if(u&&T&&T.enlazaPar){T.enlazaPar(u);const uc=$("par-ucomp");if(uc)uc.onclick=()=>window.abreCompartir&&abreCompartir("pareja");
+    const co=$("par-con-ok");if(co)co.onclick=()=>{const v=$("par-con").value;try{if(iso2J(v)!=null)localStorage.setItem("tonalliConoc",v);else localStorage.removeItem("tonalliConoc");}catch(e){}pinta();const d=$("par-union");if(d){d.open=true;d.scrollIntoView({block:"nearest"});}};}}
   const cn=$("pc-conecta");if(cn)cn.onclick=()=>{cn.textContent="✦ Llega pronto con Tonalli+ Pareja";};
   const m1=$("pc-mas1");if(m1)m1.onclick=()=>{m1.textContent="➕1 Llega pronto";};
   const cb=$("par-cambia");if(cb)cb.onclick=e=>{e.preventDefault();b.innerHTML=forma();engancha();};
@@ -4116,17 +4285,19 @@ body.noche #par-hoy>b:first-child{color:#f0a9bd}
   else if(ya==="f")pot="✨ Tu día fuerte: aprovéchalo para "+ACT[d.s]+".";
   else if(c2==="f")pot="✨ Día fuerte de "+nom+": acompáñale a "+ACT[d.s]+".";
   const est=(ya==="c"||c2==="c")?"c":(ya==="f"||c2==="f")?"f":"n",AC=accion(est,"par",h);
-  bn.innerHTML='<b>🌸 Su día hoy</b> · tú: '+tipoTxt[yo.tipo]+' · '+nom+': '+tipoTxt[el.tipo]+'<br><span class="nota">🌱 '+T.EJ_P[d.s]+'</span><br><span style="font-size:14px">⚖️ <i>«'+BAL[0]+'»</i> <span class="nota">— '+BAL[1]+'</span></span>'+(pot?'<br><span style="font-size:14px">'+pot+'</span>':'')+'<br><span style="font-size:14px">🫶 <b>Hoy hagan esto:</b> '+AC[0]+(AC[1]!=="—"?' <span class="nota">('+AC[1]+')</span>':'')+'</span>';}
+  bn.innerHTML='<b class="pb-t">🌸 Su día hoy</b>'+duo(Jy,Jp,nom,h)+'<span class="nota">🌱 '+T.EJ_P[d.s]+'</span><br><span style="font-size:14px">⚖️ <i>«'+BAL[0]+'»</i> <span class="nota">— '+BAL[1]+'</span></span>'+(pot?'<br><span style="font-size:14px">'+pot+'</span>':'')+'<br><span style="font-size:14px">🫶 <b>Hoy hagan esto:</b> '+AC[0]+(AC[1]!=="—"?' <span class="nota">('+AC[1]+')</span>':'')+'</span>';}
  function cuadTab(html){const s=$("t-cuaderno");if(!s)return;let c=$("par-cuad");if(modo!=="par"||!html){if(c)c.remove();return;}
   if(!c){c=document.createElement("div");c.id="par-cuad";c.className="codx solo-app";const sc=$("modo-sel-c");sc?sc.after(c):s.prepend(c);}c.innerHTML='<b>🌸 Nuestro cuaderno</b><p class="nota">En modo pareja, el cuaderno es de los dos. Tu cuaderno individual sigue guardado: vuelve a 🗡️ Mi camino para verlo.</p>'+html;
 }
  function pinta(abreAniv){selector();document.querySelectorAll("#modo-sel button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.m===modo)));
-  document.body.classList.toggle("modo-pareja",modo==="par");
+  document.body.classList.toggle("modo-pareja",modo==="par");document.body.classList.remove("par-lista");
   let b=$("par-hoy");if(modo!=="par"){if(b)b.remove();banner();cuadTab(null);return;}
-  const ref=$("lectura")||document.querySelector("#t-empieza .ahora");if(!ref)return;
-  if(!b){b=document.createElement("div");b.id="par-hoy";b.className="codx solo-app";ref.after(b);}
+  const ref=document.querySelector("#t-empieza .ahora")||$("lectura");if(!ref)return;
+  if(!b){b=document.createElement("div");b.id="par-hoy";b.className="codx solo-app";}
+  if(b.previousElementSibling!==ref)ref.after(b);
   if(!TPLUS.activo()){b.innerHTML='<b>🌸 Hoy en pareja</b> <span class="tp-badge">TONALLI+</span><div class="tp-lock"><p>Su trabajo de hoy, quién está fuerte y quién complicado, su calendario, sus aniversarios y su cuaderno juntos.</p></div><button class="b p tp-cta" type="button">✦ Practicar en pareja con Tonalli+</button>';
    b.querySelector(".tp-cta").onclick=e=>{e.target.textContent="✦ Tonalli+ llega pronto";};return;}
+  {const P0=lee(K.par,{});document.body.classList.toggle("par-lista",miJ()!=null&&iso2J(P0.f)!=null&&!!C());}
   const full=panel(),k=full.indexOf("<!--CUAD-->");b.innerHTML=k>=0?full.slice(0,k):full;cuadTab(k>=0?full.slice(k+11):null);banner();engancha();const ip=$("ir-pcuad");if(ip)ip.onclick=()=>{try{ir("cuaderno");}catch(e){}};if(abreAniv){const d=[...b.querySelectorAll("details")].find(x=>/aniversarios/.test(x.textContent));if(d)d.open=true;}}
  window.modoPareja={pinta,fuerza};
  let ult=0;setInterval(()=>{selector();const h=hoyD();if(!document.querySelector("#modo-sel button[aria-pressed]")||(modo==="par"&&!$("par-hoy"))||h!==ult){ult=h;pinta();}},1000);
@@ -4651,6 +4822,10 @@ body.noche #t-canchas .out{background:var(--m1t);border-color:var(--linea)}
 <style>
 #cp-capa{position:fixed;inset:0;z-index:9999;background:rgba(8,6,12,.9);display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px 12px 18px;overflow:auto}
 #cp-capa[hidden]{display:none}
+/* un tache siempre a la vista, arriba a la derecha: no hay que bajar hasta «Cerrar» para salir (11 dic 2026, Hugo) */
+#cp-x{all:unset;box-sizing:border-box;position:fixed;z-index:3;top:calc(10px + env(safe-area-inset-top));right:12px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+ font:700 18px/1 Nunito,system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#cp-x:active{transform:scale(.94)}#cp-x:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #cp-cv{max-width:min(92vw,50vh);max-height:54vh;width:auto;height:auto;border-radius:18px;box-shadow:0 10px 40px #000c}
 #cp-capa .cp-op{width:min(94vw,520px);background:rgba(255,250,242,.96);color:#1f1a16;border-radius:16px;padding:10px 12px;font:15px Nunito,system-ui,sans-serif}
 #cp-capa .cp-f{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px;align-items:center}
@@ -4674,6 +4849,7 @@ body.noche #t-canchas .out{background:var(--m1t);border-color:var(--linea)}
  </div>
  <div id="cp-plusaviso" hidden role="status"><span>✦ Vista previa de Tonalli+</span><button type="button" id="cp-plusver">Conocer</button></div>
  <div class="cp-bt"><button class="b p" id="cp-comp">↗ Compartir</button><button class="b" id="cp-baja">⬇ Guardar</button><button class="b" id="cp-cierra">Cerrar</button></div>
+ <button type="button" id="cp-x" aria-label="Cerrar">✕</button>
 </div>
 <script>
 /* Tarjetas para compartir (10 dic 2026, Hugo): con resplandor, en una paleta corta. La general es la del día;
@@ -4823,10 +4999,10 @@ body.noche #t-canchas .out{background:var(--m1t);border-color:var(--linea)}
    gJ=(E.que==="extra"&&E.extra&&E.extra.gJ!=null)?E.extra.gJ:E.J,o=dia(gJ),sg=o.s,P=PAL[E.tema],k=H/1920,q=E.que,post=E.fmt==="post";
   const T=q==="dia"?["EL DÍA",D.L.signo?D.L.signo.tx:"",D.cons?"Tu consejo: "+D.cons:""]:cont(D,o,q);
   const llano=(q==="dia"||q==="cielo"||q==="venus"||q==="cuerpo"||(q==="extra"&&E.extra&&E.extra.llano));
-  const tx=llano?(T[1]||""):"«"+(T[1]||"").replace(/^«|»$/g,"")+"»",FD=fichaDatos(gJ),fe=fromJ(E.J),
+  const tx=llano?(T[1]||""):"«"+(T[1]||"").replace(/^«|»$/g,"")+"»",FD=fichaDatos(gJ),fe=fromJ(gJ),
    ML=["ENERO","FEBRERO","MARZO","ABRIL","MAYO","JUNIO","JULIO","AGOSTO","SEPTIEMBRE","OCTUBRE","NOVIEMBRE","DICIEMBRE"],nom=o.n+" "+SIG[sg],sub="el día "+delCas(sg),
    F1="italic 400 #px Literata, Georgia, serif",F2="500 #px Literata, Georgia, serif",fin=H-(E.fmt==="historia"?215:150);
-  const cab=y=>{x.textAlign="center";x.fillStyle=P.su;x.font="600 30px Nunito, system-ui";x.letterSpacing="10px";x.fillText("HOY · "+fe.d+" "+ML[fe.m-1],W/2,y);x.letterSpacing="0px";};
+  const cab=y=>{x.textAlign="center";x.fillStyle=P.su;x.font="600 30px Nunito, system-ui";x.letterSpacing="10px";x.fillText(gJ===E.J?"HOY · "+fe.d+" "+ML[fe.m-1]:fe.d+" "+ML[fe.m-1]+" "+fe.y,W/2,y);x.letterSpacing="0px";};
   const eti=(t,y)=>{if(!t)return;x.textAlign="center";x.fillStyle=P.su;x.font="700 26px Nunito, system-ui";x.letterSpacing="8px";let s=t;while(x.measureText(s).width>900&&s.length>6)s=s.slice(0,-1);x.fillText(s,W/2,y);x.letterSpacing="0px";};
   /* en estos diseños el glifo va suelto, sin la bolita: con un halo de luz para que se lea sobre cualquier fondo (10 dic 2026, Hugo) */
   const med=(cx,cy,R)=>{const tam=R*2.3;x.save();const rg=x.createRadialGradient(cx,cy,0,cx,cy,tam*.7);rg.addColorStop(0,P.glow+".45)");rg.addColorStop(1,P.glow+"0)");x.fillStyle=rg;x.fillRect(cx-tam,cy-tam,tam*2,tam*2);
@@ -4884,11 +5060,15 @@ body.noche #t-canchas .out{background:var(--m1t);border-color:var(--linea)}
   const cv=$("cp-cv");if(anima&&cv.animate)cv.animate([{transform:"translateX("+(anima>0?60:-60)+"px)",opacity:.3},{transform:"none",opacity:1}],{duration:260,easing:"cubic-bezier(.2,.8,.3,1)"});}
  /* Tonalli+ (11 dic 2026): libre = diseño Medallón, color del diseño, acomodo Clásico y adorno Destellos (y los dos formatos). Lo demás se ve en vista previa y se comparte con Tonalli+. */
  const tLibre=()=>document.body.classList.contains("modo-pareja")?"flor":"atardecer";
- const esLibre=()=>(E.dis||0)===0&&(E.aco||"clasico")==="clasico"&&(E.ado||"destellos")==="destellos"&&E.tema===tLibre();
+ /* 11 dic 2026 (Hugo): sin Tonalli+ sólo se comparte la tarjeta básica, la del día; las demás (consejo, cielo, Venus, Mi tonalli…) se ven en vista previa. */
+ const queLibre=q=>q==="dia";
+ const esLibre=()=>queLibre(E.que)&&(E.dis||0)===0&&(E.aco||"clasico")==="clasico"&&(E.ado||"destellos")==="destellos"&&E.tema===tLibre();
  const conPlus=()=>!window.TPLUS||TPLUS.activo();
+ /* 11 dic 2026 (Hugo): en la tarjeta libre el número del día va en barras y puntos; con Tonalli+ se escribe también en cifras. */
+ const enBP=()=>E.dis===4||(!conPlus()&&(E.dis||0)===0);
  function avisoPlus(){const a=$("cp-plusaviso");if(a)a.hidden=conPlus()||esLibre();}
- function aLibre(){E.dis=0;E.aco="clasico";E.ado="destellos";E.tema=tLibre();guarda();chips();dibuja();puntos();minis();}
- const pide=sigue=>{if(conPlus()||esLibre())return sigue();TPLUS.abre("tarjeta",{alt:{txt:"Compartir con el diseño libre",fn:()=>{aLibre();setTimeout(sigue,80);}}});};
+ function aLibre(){if(!queLibre(E.que))E.que="dia";E.dis=0;E.aco="clasico";E.ado="destellos";E.tema=tLibre();guarda();chips();dibuja();puntos();minis();}
+ const pide=sigue=>{if(conPlus()||esLibre())return sigue();TPLUS.abre("tarjeta",{alt:{txt:"Compartir la tarjeta del día, en el diseño libre",fn:()=>{aLibre();setTimeout(sigue,80);}}});};
  function puntos(){const p=$("cp-puntos");if(!p)return;p.innerHTML='<span class="cp-dn">'+DIS[E.dis||0][0]+'</span><div>'+DIS.map((d,i)=>'<button type="button" class="cp-dot'+(i===(E.dis||0)?' on':'')+(i>0&&!conPlus()?' cp-plus':'')+'" aria-label="Diseño '+d[0]+(i>0&&!conPlus()?' (Tonalli+)':'')+'" data-i="'+i+'"></button>').join("")+'</div><span class="cp-hint">← desliza la tarjeta para ver otra · toca un punto para otro diseño</span>';
   p.querySelectorAll(".cp-dot").forEach(b=>b.onclick=()=>ponDis(+b.dataset.i,+b.dataset.i>(E.dis||0)?1:-1));}
  (function(){const v=$("cp-vista");if(!v)return;let x0=null,dx=0;const cv=()=>$("cp-cv");
@@ -4917,9 +5097,9 @@ body.noche #t-canchas .out{background:var(--m1t);border-color:var(--linea)}
  function dibuja(){if(E.que==="tonalli")return dibujaTonalli();if(E.que==="pareja")return dibujaPareja();if(E.dis&&E.que!=="logros")return dibujaDis();const f=FMT.find(z=>z[0]===E.fmt),W=f[2],H=f[3],cv=$("cp-cv");cv.width=W;cv.height=H;const x=cv.getContext("2d"),D=datos(E.J),o=(E.que==="extra"&&E.extra&&E.extra.gJ!=null)?dia(E.extra.gJ):D.o,sg=o.s,P=PAL[E.tema],k=H/1920,q=E.que;
   const gen=q==="dia",chico0=gen&&E.fmt==="post",cy=gen?Math.round(H*(chico0?.26:.3)):Math.round(H*(E.fmt==="post"?.2:.2)),R=gen?Math.round(230*Math.min(1,k*1.15)*(chico0?.8:1)):Math.round(150*Math.min(1,k*1.2));
   fondo(x,W,H,P,cy);medallon(x,W,cy,R,P,sg);
-  const fe=fromJ(E.J),ML=["ENERO","FEBRERO","MARZO","ABRIL","MAYO","JUNIO","JULIO","AGOSTO","SEPTIEMBRE","OCTUBRE","NOVIEMBRE","DICIEMBRE"];
-  x.textAlign="center";x.fillStyle=P.su;x.font="600 32px Nunito, system-ui";x.letterSpacing="10px";x.fillText("HOY · "+fe.d+" "+ML[fe.m-1],W/2,Math.round(120*k+40));x.letterSpacing="0px";
-  let y=cy+R+(gen?150:110);x.fillStyle=P.tx;x.shadowColor=P.glow+".6)";x.shadowBlur=30;x.font="italic 500 "+(gen?150:104)+"px Literata, Georgia, serif";if(E.dis===4)nombreBP(x,W/2,y,o.n,SIG[sg],x.font,(gen?150:104)*1.15,P.tx);else x.fillText(o.n+" "+SIG[sg],W/2,y);x.shadowBlur=0;
+  const gJx=(E.que==="extra"&&E.extra&&E.extra.gJ!=null)?E.extra.gJ:E.J,fe=fromJ(gJx),ML=["ENERO","FEBRERO","MARZO","ABRIL","MAYO","JUNIO","JULIO","AGOSTO","SEPTIEMBRE","OCTUBRE","NOVIEMBRE","DICIEMBRE"];
+  x.textAlign="center";x.fillStyle=P.su;x.font="600 32px Nunito, system-ui";x.letterSpacing="10px";x.fillText(gJx===E.J?"HOY · "+fe.d+" "+ML[fe.m-1]:fe.d+" "+ML[fe.m-1]+" "+fe.y,W/2,Math.round(120*k+40));x.letterSpacing="0px";
+  let y=cy+R+(gen?150:110);x.fillStyle=P.tx;x.shadowColor=P.glow+".6)";x.shadowBlur=30;x.font="italic 500 "+(gen?150:104)+"px Literata, Georgia, serif";if(enBP())nombreBP(x,W/2,y,o.n,SIG[sg],x.font,(gen?150:104)*1.15,P.tx);else x.fillText(o.n+" "+SIG[sg],W/2,y);x.shadowBlur=0;
   y+=gen?66:56;x.fillStyle=P.ac;x.font="500 "+(gen?42:36)+"px Literata, Georgia, serif";x.fillText("el día "+delCas(sg),W/2,y);y+=gen?60:80;
   const fin=H-(E.fmt==="historia"?225:170),L=D.L;
   const eti=t=>{x.fillStyle=P.su;x.font="700 28px Nunito, system-ui";x.letterSpacing="8px";x.fillText(t,W/2,y);x.letterSpacing="0px";y+=30;};
@@ -4964,7 +5144,7 @@ body.noche #t-canchas .out{background:var(--m1t);border-color:var(--linea)}
   const o=dia(J),sg=o.s,P=PAL[E.tema],k=H/1920,cy=Math.round(H*.3),R=Math.round(230*Math.min(1,k*1.15)),S=(LIBRO.sig||[])[sg]||[],g=mod(o.D+8,9),q=RUMBOS.findIndex(r=>r.s.includes(sg));
   fondo(x,W,H,P,cy);medallon(x,W,cy,R,P,sg);
   x.textAlign="center";x.fillStyle=P.su;x.font="600 32px Nunito, system-ui";x.letterSpacing="10px";x.fillText("MI TONALLI",W/2,Math.round(120*k+40));x.letterSpacing="0px";
-  let y=cy+R+150;x.fillStyle=P.tx;x.shadowColor=P.glow+".6)";x.shadowBlur=30;x.font="italic 500 150px Literata, Georgia, serif";if(E.dis===4)nombreBP(x,W/2,y,o.n,SIG[sg],x.font,172,P.tx);else x.fillText(o.n+" "+SIG[sg],W/2,y);x.shadowBlur=0;
+  let y=cy+R+150;x.fillStyle=P.tx;x.shadowColor=P.glow+".6)";x.shadowBlur=30;x.font="italic 500 150px Literata, Georgia, serif";if(enBP())nombreBP(x,W/2,y,o.n,SIG[sg],x.font,172,P.tx);else x.fillText(o.n+" "+SIG[sg],W/2,y);x.shadowBlur=0;
   y+=66;x.fillStyle=P.ac;x.font="500 42px Literata, Georgia, serif";x.fillText("nací en el día "+delCas(sg),W/2,y);y+=70;
   const fin=H-(E.fmt==="historia"?225:170);y=bloque(x,W,y,y+200,"«"+FRASE[sg]+"»","italic 400 #px Literata, Georgia, serif",44,P.tx)+30;
   const tags=[q>=0&&"➶ "+RUMBOS[q].d,"☼ "+(LIBRO.pat||[])[sg],"☾ "+NOCHE9[g]].filter(Boolean);x.font="600 32px Nunito, system-ui";const ws=tags.map(t=>x.measureText(t).width+56),tot=ws.reduce((a,b)=>a+b,0)+(tags.length-1)*18;let px=(W-tot)/2;
@@ -4981,7 +5161,7 @@ body.noche #t-canchas .out{background:var(--m1t);border-color:var(--linea)}
   med(W/2-R-30,a.s);med(W/2+R+30,b.s);
   x.textAlign="center";x.fillStyle=P.su;x.font="600 32px Nunito, system-ui";x.letterSpacing="10px";x.fillText("NUESTRA UNIÓN",W/2,Math.round(120*k+40));x.letterSpacing="0px";
   x.fillStyle=P.ac;x.font="700 70px Literata, Georgia, serif";x.fillText("+",W/2,cy+24);
-  let y=cy+R+80;x.fillStyle=P.tx;x.font="italic 500 60px Literata, Georgia, serif";if(E.dis===4){nombreBP(x,W/2-R-30,y,a.n,SIG[a.s],x.font,72,P.tx);nombreBP(x,W/2+R+30,y,b.n,SIG[b.s],x.font,72,P.tx);}else{x.fillText(a.n+" "+SIG[a.s],W/2-R-30,y);x.fillText(b.n+" "+SIG[b.s],W/2+R+30,y);}
+  let y=cy+R+80;x.fillStyle=P.tx;x.font="italic 500 60px Literata, Georgia, serif";if(enBP()){nombreBP(x,W/2-R-30,y,a.n,SIG[a.s],x.font,72,P.tx);nombreBP(x,W/2+R+30,y,b.n,SIG[b.s],x.font,72,P.tx);}else{x.fillText(a.n+" "+SIG[a.s],W/2-R-30,y);x.fillText(b.n+" "+SIG[b.s],W/2+R+30,y);}
   y+=48;x.fillStyle=P.su;x.font="500 34px Literata, Georgia, serif";x.fillText("yo",W/2-R-30,y);x.fillText(U.nom||"tú",W/2+R+30,y);
   const N=U.nivel;y+=170;x.fillStyle=P.tx;x.shadowColor=P.glow+".6)";x.shadowBlur=30;{let fs=E.fmt==="post"?96:112;do{x.font="italic 500 "+fs+"px Literata, Georgia, serif";fs-=4;}while(x.measureText(N.txt).width>940&&fs>50);}x.fillText(N.txt,W/2,y);x.shadowBlur=0;
   y+=90;x.fillStyle=P.ac;x.font="500 46px Literata, Georgia, serif";x.fillText(a.n+" + "+b.n+" = "+N.suma,W/2,y);y+=50;
@@ -5000,7 +5180,8 @@ body.noche #t-canchas .out{background:var(--m1t);border-color:var(--linea)}
   pin("cp-ado",ADO,v=>v===(E.ado||"destellos"),v=>{E.ado=v;guarda();});
   pin("cp-fmt",FMT,v=>v===E.fmt,v=>{E.fmt=v;guarda();});
   if(!conPlus()){const mk=(id,libre)=>document.querySelectorAll("#"+id+" .cp-opts button").forEach((b,i)=>{if(!libre(b,i)){b.classList.add("cp-plus");b.setAttribute("aria-label",(b.getAttribute("aria-label")||b.textContent)+" (Tonalli+)");}});
-   mk("cp-tema",b=>b.title===tLibre());mk("cp-aco",(b,i)=>i===0);mk("cp-ado",(b,i)=>i===0);}
+   mk("cp-tema",b=>b.title===tLibre());mk("cp-aco",(b,i)=>i===0);mk("cp-ado",(b,i)=>i===0);
+   document.querySelectorAll("#cp-que .cp-ch").forEach(b=>{if(!queLibre(b.dataset.q)){b.classList.add("cp-plus");b.setAttribute("aria-label",b.textContent+" (Tonalli+)");}});}
   avisoPlus();
   const val=(id,h)=>{const e=$(id)&&$(id).querySelector(".cp-val");if(e)e.innerHTML=h;};
   val("cp-tema",'<i class="cp-pt" style="background:'+PAL[E.tema].c+'"></i>'+E.tema.charAt(0).toUpperCase()+E.tema.slice(1));
@@ -5023,6 +5204,7 @@ body.noche #t-canchas .out{background:var(--m1t);border-color:var(--linea)}
   if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:t});}catch(e){}}else baja(bl);}
  $("cp-baja").onclick=()=>pide(async()=>baja(await blob()));
  $("cp-cierra").onclick=()=>{$("cp-capa").hidden=true;};
+ {const x=$("cp-x");if(x)x.onclick=()=>$("cp-cierra").click();}
  const SEL=[[".ahora","dia"],["#lectura","consejo"],["#v-codx .codx","signo"],["#fuego-hoy","fuego"],["#cuaderno","logros"]];
  function botones(){SEL.forEach(([q])=>{const e=document.querySelector(q==="#cuaderno"?q:"#t-empieza "+q);if(e&&!e.querySelector(":scope > .comp-sec")){const b=document.createElement("button");b.className="comp-sec";b.type="button";b.title="Compartir";b.setAttribute("aria-label","Compartir");b.textContent="↗";e.appendChild(b);}});}
  document.addEventListener("click",e=>{const t=e.target.closest&&e.target;if(!t)return;
@@ -5671,6 +5853,9 @@ body.noche #bienv .bv-hoy{background:linear-gradient(120deg,#2a2330,#1c2840);bor
 #bienv .bv-usos b{display:block;font:800 15px Nunito,system-ui,sans-serif;color:var(--tinta)}
 #bienv .bv-usos em{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:900 13px Nunito,system-ui,sans-serif;font-style:normal;color:transparent;border:2px solid var(--linea,#d6dde8);margin-top:2px}
 #bienv .bv-usos button.on{border-color:#0e9f9a;background:linear-gradient(120deg,#e3f6f3,#fff)}
+#bienv .bv-x{z-index:6!important}
+body.noche #bienv .bv-usos button,body.noche #bienv ul.bv-quien li{background:#22304a;border-color:#3b4d6b}
+body.noche #bienv .bv-prev span{background:#22304a}
 body.noche #bienv .bv-usos button.on{background:linear-gradient(120deg,#163b3a,#1b2638)}
 #bienv .bv-usos button.on em{background:#0e9f9a;border-color:#0e9f9a;color:#fff}
 #bienv .bv-prev{margin:12px 0 4px;padding:10px 12px;border-radius:16px;background:var(--carta,#fff);border:1px dashed var(--linea,#d6dde8)}
@@ -5775,11 +5960,13 @@ body.noche #bienv .bv-prev span.nv{background:#163b3a;color:#7fe0d6}
    ["🤝","Para tu comunidad","Las veintenas del año con sus fiestas, y la tarjeta del día para compartir con los tuyos.",["anio","practicas","cuaderno"]],
    ["🗓️","Sólo como calendario","El nombre de cada día, el año a colores, la hora de los rumbos; y todo en el calendario de tu teléfono.",["anio","reloj","atado"]],
    ["🧭","Para visitar los sitios","Las canchas de pelota con su Sol, el cielo y la Piedra del Sol por capas.",["canchas","piedra","cielo"]]];
+  /* 11 dic 2026 (Hugo): en el sitio web no hay barra de abajo: ahí, elegir un uso te lleva a su primera sección al cerrar */
+  const conBarra=typeof window.ponBarra==="function";let usoIr=null;
   const pasos=[
    '<span class="bv-sello">Bienvenido</span><h2>Tonalli · la cuenta de los días</h2><p>En Anáhuac cada día tenía nombre: un número del 1 al 13 junto con uno de veinte signos. Juntos dan 260 nombres; y el año de 365 días corre a su lado, en dieciocho veintenas y cinco nemontemi.</p>'+(hoy?'<div class="bv-hoy"><span class="e">'+emo+'</span><div><b>Hoy es '+hoy+'</b><span>Así se llama este día en la cuenta</span></div></div>':'')+'<p>Tonalli te dice cómo se llama hoy, en qué hora estás, en qué lugar del año, y te deja ver cómo engranan las ruedas. Todo se calcula aquí, en tu propio aparato, con la ecuación de la investigación «1 Técpatl · La ecuación unificada de Anáhuac» de Hugo Muñoz Ortiz.</p>',
-   '<span class="bv-sello">Hazla tuya</span><h2>¿Para qué la quieres?</h2><p style="font-size:15px;margin:0 0 8px">Cada quien la usa a su manera. Elige una y acomodamos tu barra de abajo; la puedes cambiar cuando quieras en «✦ Todo → Configuración», junto con el fondo, la hora, la letra y más.</p><div class="bv-usos">'+USOS.map((u,i)=>'<button type="button" data-uso="'+i+'"><i>'+u[0]+'</i><span><b>'+u[1]+'</b>'+u[2]+'</span><em aria-hidden="true">✓</em></button>').join("")+'</div><div class="bv-prev" id="bv-prev"></div>',
+   '<span class="bv-sello">Hazla tuya</span><h2>¿Para qué la quieres?</h2><p style="font-size:15px;margin:0 0 8px">Cada quien la usa a su manera. '+(conBarra?'Elige una y acomodamos tu barra de abajo; la puedes cambiar cuando quieras en «✦ Todo → Configuración», junto con el fondo, la hora, la letra y más.':'Elige una y, al terminar, te llevamos a la sección donde empieza; las demás están siempre en el menú ☰.')+'</p><div class="bv-usos">'+USOS.map((u,i)=>'<button type="button" data-uso="'+i+'"><i>'+u[0]+'</i><span><b>'+u[1]+'</b>'+u[2]+'</span><em aria-hidden="true">✓</em></button>').join("")+'</div><div class="bv-prev" id="bv-prev"></div>',
    '<span class="bv-sello">Tu tonalli</span><h2>¿Qué día naciste?</h2><p style="font-size:15px;margin:0 0 10px">Tu <b>tonalli</b> es el nombre del día en que naciste: su número y su signo. Escribe tu fecha y te decimos cómo se llama. Se queda sólo en este teléfono y lo vuelves a ver en «Hoy».</p>'+'<div class="bv-nac"><input type="date" id="bv-nac" min="1600-01-01" aria-label="Tu fecha de nacimiento"><button type="button" class="bv-btn bv-nacb" id="bv-nac-ok">Ver mi día</button></div><div class="bv-tt" id="bv-tt"></div>'+'<div class="bv-aviso" id="bv-aviso" hidden><span>🔔</span><div><b>¿Te aviso cada mañana?</b><small>Una notificación con el nombre del día. La calcula tu teléfono; no pasa por ningún servidor.</small></div><button type="button" id="bv-aviso-ok">Sí, avísame</button></div>',
-   '<span class="bv-sello">Qué hay adentro</span><h2>Diecisiete secciones</h2><p style="font-size:14.5px;margin:0 0 6px">Toca una para ir directo. Siempre las encuentras en «✦ Todo», abajo.</p><div class="bv-mos">'+SEC.map(([k,i,n,d])=>'<button data-t="'+k+'"><span class="i">'+i+'</span><b>'+n+'</b><span>'+d+'</span></button>').join("")+'</div>',
+   '<span class="bv-sello">Qué hay adentro</span><h2>Diecisiete secciones</h2><p style="font-size:14.5px;margin:0 0 6px">Toca una para ir directo. Siempre las encuentras en '+(conBarra?'«✦ Todo», abajo':'el menú ☰')+'.</p><div class="bv-mos">'+SEC.map(([k,i,n,d])=>'<button data-t="'+k+'"><span class="i">'+i+'</span><b>'+n+'</b><span>'+d+'</span></button>').join("")+'</div>',
    '<span class="bv-sello">Cómo leerla</span><h2>Lo que se sabe y lo que pensamos</h2><p>En los textos verás tres marcas, para que sepas de dónde sale cada cosa:</p><div class="bv-marcas"><div style="border-color:#2f6f9f"><b>Se sabe.</b> Lo dicen las fuentes: los códices, las crónicas, las inscripciones.</div><div style="border-color:#2f7a4f"><b>Se calcula.</b> Sale de la cuenta o del cielo, y cualquiera lo puede repetir.</div><div style="border-color:#a0522d"><b>Pensamos.</b> Es una lectura de la obra; no está probada.</div></div><p>Funciona sin internet y es de uso libre (CC BY 4.0). Los cuatro libros de lectura y la obra completa están en «Más» y en «La obra».</p>'];
   const n=pasos.length;
   const w=document.createElement("div");w.id="bienv";w.setAttribute("role","dialog");w.setAttribute("aria-modal","true");w.setAttribute("aria-label","Bienvenida a Tonalli");
@@ -5787,11 +5974,12 @@ body.noche #bienv .bv-prev span.nv{background:#163b3a;color:#7fe0d6}
   document.body.appendChild(w);requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add("ab")));
   let k=0;const P=w.querySelector(".bv-pasos"),sig=w.querySelector(".sig"),sal=w.querySelector(".sal");
   const va=i=>{k=Math.max(0,Math.min(n-1,i));P.style.transform="translateX("+(-100*k)+"%)";w.querySelectorAll(".bv-puntos i").forEach((d,j)=>d.classList.toggle("on",j===k));sig.textContent=k===n-1?"Empezar":"Siguiente";sal.style.visibility=k===n-1?"hidden":"visible";const pp=w.querySelectorAll(".bv-paso")[k];if(pp)pp.scrollTop=0;};
-  const cierra=()=>{guarda("tonalliBienvenida","1");w.classList.remove("ab");setTimeout(()=>w.remove(),MOV?420:0);};
+  const cierra=()=>{guarda("tonalliBienvenida","1");w.classList.remove("ab");setTimeout(()=>w.remove(),MOV?420:0);if(usoIr){const t=usoIr;usoIr=null;setTimeout(()=>{try{ir(t);scrollTo(0,0);}catch(x){}},MOV?300:0);}};
   sig.onclick=()=>{if(k===n-1)cierra();else va(k+1);};sal.onclick=cierra;w.querySelector(".bv-x").onclick=cierra;
   const prev=()=>{const pv=w.querySelector("#bv-prev");if(!pv||typeof window.barraActual!=="function")return;const nm=k=>{const t=TABS.find(x=>x[0]===k);return t?t[1]:k;};pv.innerHTML='<small>Tu barra</small><div><span>☀️ Hoy</span>'+window.barraActual().map(k=>'<span class="nv">'+nm(k)+'</span>').join("")+'<span>✦ Todo</span></div>';};
   w.addEventListener("click",e=>{const u=e.target.closest("[data-uso]");if(u){const U=USOS[+u.dataset.uso];w.querySelectorAll("[data-uso]").forEach(x=>x.classList.toggle("on",x===u));
-    if(typeof window.ponBarra==="function"){window.ponBarra(U[3]);prev();const pv=w.querySelector("#bv-prev");if(pv){pv.classList.remove("pop");void pv.offsetWidth;pv.classList.add("pop");}}try{navigator.vibrate&&navigator.vibrate(8);}catch(_){}return;}});
+    if(typeof window.ponBarra==="function"){window.ponBarra(U[3]);prev();const pv=w.querySelector("#bv-prev");if(pv){pv.classList.remove("pop");void pv.offsetWidth;pv.classList.add("pop");}}
+    else{usoIr=U[3][0];const pv=w.querySelector("#bv-prev"),nm=k=>{const t=TABS.find(x=>x[0]===k);return t?t[1]:k;};if(pv){pv.innerHTML='<small>Al terminar te llevamos a</small><div>'+U[3].map((k,i)=>'<span'+(i?'':' class="nv"')+'>'+nm(k)+'</span>').join("")+'</div>';pv.classList.remove("pop");void pv.offsetWidth;pv.classList.add("pop");}}try{navigator.vibrate&&navigator.vibrate(8);}catch(_){}return;}});
   setTimeout(prev,0);
   /* tu tonalli */
   {const f=w.querySelector("#bv-nac"),ok=w.querySelector("#bv-nac-ok"),res=w.querySelector("#bv-tt");
@@ -5803,7 +5991,7 @@ body.noche #bienv .bv-prev span.nv{background:#163b3a;color:#7fe0d6}
    ok.onclick=()=>{try{navigator.vibrate&&navigator.vibrate(10);}catch(_){}muestra(true);};f.addEventListener("change",()=>muestra(true));
    const av=w.querySelector("#bv-aviso");if(window.tonalliAviso&&tonalliAviso.puede()){av.hidden=false;const bt=av.querySelector("button");if(tonalliAviso.activo()){bt.textContent="✓ Activado";bt.disabled=true;}
     bt.onclick=async()=>{const r=await tonalliAviso.activar();bt.textContent=r?"✓ Activado":"No se pudo";bt.disabled=!!r;};}}
-  w.addEventListener("click",e=>{if(e.target===w)cierra();const b=e.target.closest(".bv-mos button");if(b){cierra();setTimeout(()=>{try{ir(b.dataset.t);scrollTo(0,0);}catch(x){}},MOV?300:0);}});
+  w.addEventListener("click",e=>{if(e.target===w)cierra();const b=e.target.closest(".bv-mos button");if(b){usoIr=null;cierra();setTimeout(()=>{try{ir(b.dataset.t);scrollTo(0,0);}catch(x){}},MOV?300:0);}});
   let x0=null;P.addEventListener("touchstart",e=>{x0=e.touches[0].clientX;},{passive:true});
   P.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)va(k+(dx<0?1:-1));},{passive:true});
   document.addEventListener("keydown",function kd(e){if(!$("bienv")){document.removeEventListener("keydown",kd);return;}if(e.key==="Escape")cierra();if(e.key==="ArrowRight")va(k+1);if(e.key==="ArrowLeft")va(k-1);});
@@ -7070,6 +7258,9 @@ body.noche #pz-inv .pz-d{background:rgba(255,255,255,.08)}
 .medallon .disco .sig{position:relative;z-index:1;display:grid;place-items:center;width:100px;height:100px;border-radius:50%;background:rgba(255,250,240,.96);box-shadow:0 0 0 2px rgba(255,250,240,.5),inset 0 2px 6px rgba(0,0,0,.08)}
 html.en-app body.noche .medallon .disco .sig{background:rgba(255,250,240,.96)}
 .medallon .disco .sig img.gl{position:relative;z-index:2;height:74px!important;width:74px!important;object-fit:contain;border-radius:0!important;background:none!important;box-shadow:none!important;padding:0!important;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18))}
+/* el día al centro del reloj (11 dic 2026, noche): el disco y su glifo se ajustan al tamaño de la rueda */
+html.fus-hoy .medallon .fus .disco .sig{width:calc(var(--fd)*.29 - 10px);height:calc(var(--fd)*.29 - 10px)}
+html.fus-hoy .medallon .fus .disco .sig img.gl{height:calc(var(--fd)*.21)!important;width:calc(var(--fd)*.21)!important}
 </style>
 <script>
 /* ===== English (beta): traduce la navegación, los menús, la configuración y los títulos de las secciones.
@@ -7788,9 +7979,9 @@ html:not(.tp-venta) #tp-menu{display:none!important}
   if(plat==="play"){msg("Buscando tus compras…");return playInicia().then(()=>({resultado:T.activo()?"ok":"nada"}));}
   return Promise.resolve({resultado:"web"});}
  /* ---- la pantalla ---- */
- const BEN=[["🌱","Tu carta de nacimiento completa","Tus virtudes y tus sombras completas, tus mejores candidatos y tu trecena."],
-  ["💞","Compatibilidad y pareja","Su consejo, su ejercicio de hoy, su lectura completa y la práctica en pareja."],
-  ["🎴","Todos los diseños de tarjeta","5 diseños, 6 colores, 3 acomodos y 5 adornos para compartir."],
+ const BEN=[["🌱","Tu carta de nacimiento completa","Tus virtudes y tus sombras completas, con cómo equilibrarte y potenciarte; tus mejores candidatos y tu trecena."],
+  ["💞","Compatibilidad y pareja","Su consejo, su ejercicio de hoy, su lectura completa y la práctica en pareja; todo, también en tarjetas para compartir."],
+  ["🎴","Todas las tarjetas y sus diseños","El consejo, el cielo, Venus, Mi tonalli y las demás, con el número también en cifras: 5 diseños, 6 colores, 3 acomodos y 5 adornos."],
   ["🖤","Un descuento en la galería",(typeof tiendaTxt==="function"?tiendaTxt():"En las piezas de Corazón de Obsidiana")+"."],
   ["✦","Lo que vayamos sumando","Y sostienes la investigación de la cuenta y los libros, que siguen libres."]];
  const ejemplo=()=>[{id:TPLUS_IDS.anio,titulo:"Tonalli+ Anual",precio:"MX$299.00",valor:299,moneda:"MXN",periodo:"año",prueba:"1 mes gratis"},{id:TPLUS_IDS.mes,titulo:"Tonalli+ Mensual",precio:"MX$39.00",valor:39,moneda:"MXN",periodo:"mes",prueba:null},{id:TPLUS_IDS.siempre,titulo:"Tonalli+ Para siempre",precio:"MX$799.00",valor:799,moneda:"MXN",periodo:null,prueba:null}];
