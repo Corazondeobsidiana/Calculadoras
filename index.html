@@ -39,7 +39,7 @@ const ACC={par:{f:[["Hagan algo nuevo juntos, algo que los emocione un poco: com
   c:[["Escribe 15 o 20 minutos lo que te pesa: qué pasó, qué sentiste y por qué. Sin cuidar la ortografía.","Pennebaker, escritura expresiva"],["Sal a caminar un rato entre árboles: el tiempo en la naturaleza se asocia con más bienestar. Lleva agua y ve preparado. Y deja las decisiones grandes para otro día.","White y otros, Scientific Reports, 2019"]],
   n:[["Antes de dormir, escribe tres cosas buenas del día y por qué pasaron.","diario de gratitud, Greater Good Science Center"],["Agradécele hoy a alguien en persona algo concreto que hizo por ti.","Greater Good Science Center"]]}};
 function accion(tipo,quien,J){const L=ACC[quien][tipo]||ACC[quien].n;return L[((J%L.length)+L.length)%L.length];}
-const APP_VER="12.45 · 13 dic 2026";
+const APP_VER="12.46 · 13 dic 2026";
 /* Tonalli+ (11 dic 2026, Hugo): el conocimiento queda libre para todos; la suscripción abre lo personal (la carta completa, la pareja)
    y todos los diseños de tarjeta, y sostiene el estudio. Sin anuncios.
    Se cobra sólo donde hay tienda: en iPhone (StoreKit) y en Android (Google Play). Mientras la tienda de una plataforma no tenga los
@@ -5205,7 +5205,7 @@ body.noche #t-canchas .out{background:var(--m1t);border-color:var(--linea)}
    bloque(x,W,y,H-(E.fmt==="historia"?225:170),"El "+jn.u+": "+jn.txt+".","500 #px Literata, Georgia, serif",40,P.ac);}
   x.fillStyle=P.su;x.font="600 30px Nunito, system-ui";x.letterSpacing="6px";x.fillText("✦ MÁS EN TONALLI APP",W/2,H-(E.fmt==="historia"?150:90));x.letterSpacing="0px";}
  function chips(){const D=datos(E.J);const pin=(id,arr,act,fn,col)=>{const c0=$(id),c=c0.querySelector(".tira")||c0.querySelector(".cp-opts")||c0;c.querySelectorAll("button").forEach(b=>b.remove());arr.forEach(a=>{const b=document.createElement("button");b.type="button";
-   b.className=col?"cp-col":"cp-ch";if(col){b.style.background=PAL[a[0]].c;b.title=a[1];b.setAttribute("aria-label",a[1]);}else if(id==="cp-que"){b.dataset.q=a[0];const m=document.createElement("canvas");const pf=FMT.find(z=>z[0]===E.fmt);m.width=90;m.height=Math.round(90*pf[3]/pf[2]);b.appendChild(m);const s=document.createElement("span");s.textContent=a[1];b.appendChild(s);}else b.textContent=a[1];b.setAttribute("aria-pressed",String(act(a[0])));b.onclick=()=>{fn(a[0]);chips();dibuja();if(id!=="cp-que")minis();};c.appendChild(b);});};
+   b.className=col?"cp-col":"cp-ch";if(col){b.style.background=PAL[a[0]].c;b.title=a[1];b.setAttribute("aria-label",a[1]);}else if(id==="cp-que"){b.dataset.q=a[0];const m=document.createElement("canvas");const pf=FMT.find(z=>z[0]===E.fmt);m.width=90;m.height=Math.round(90*pf[3]/pf[2]);b.appendChild(m);const s=document.createElement("span");s.textContent=a[1];b.appendChild(s);}else b.textContent=a[1];b.setAttribute("aria-pressed",String(act(a[0])));b.onclick=()=>{fn(a[0]);chips();dibuja();minis();};c.appendChild(b);});};
   pin("cp-que",opciones(D),v=>v===E.que,v=>{E.que=v;});
   pin("cp-tema",Object.keys(PAL).map(k=>[k,k]),v=>v===E.tema,v=>{E.tema=v;guarda();},1);
   pin("cp-aco",ACO,v=>v===(E.aco||"clasico"),v=>{E.aco=v;guarda();});$("cp-aco").style.display=["tonalli","pareja","logros"].includes(E.que)?"none":"";
