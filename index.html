@@ -39,7 +39,7 @@ const ACC={par:{f:[["Hagan algo nuevo juntos, algo que los emocione un poco: com
   c:[["Escribe 15 o 20 minutos lo que te pesa: qué pasó, qué sentiste y por qué. Sin cuidar la ortografía.","Pennebaker, escritura expresiva"],["Sal a caminar un rato entre árboles: el tiempo en la naturaleza se asocia con más bienestar. Lleva agua y ve preparado. Y deja las decisiones grandes para otro día.","White y otros, Scientific Reports, 2019"]],
   n:[["Antes de dormir, escribe tres cosas buenas del día y por qué pasaron.","diario de gratitud, Greater Good Science Center"],["Agradécele hoy a alguien en persona algo concreto que hizo por ti.","Greater Good Science Center"]]}};
 function accion(tipo,quien,J){const L=ACC[quien][tipo]||ACC[quien].n;return L[((J%L.length)+L.length)%L.length];}
-const APP_VER="12.38 · 12 dic 2026";
+const APP_VER="12.39 · 12 dic 2026";
 /* Tonalli+ (11 dic 2026, Hugo): el conocimiento queda libre para todos; la suscripción abre lo personal (la carta completa, la pareja)
    y todos los diseños de tarjeta, y sostiene el estudio. Sin anuncios.
    Se cobra sólo donde hay tienda: en iPhone (StoreKit) y en Android (Google Play). Mientras la tienda de una plataforma no tenga los
@@ -47,9 +47,12 @@ const APP_VER="12.38 · 12 dic 2026";
    «se activa en la app». ?gratis=1 muestra la app como alguien sin suscripción (prueba del autor); ?gratis=0 lo quita. */
 const TPLUS_WEB_VENTA=false;
 const TPLUS_IDS={anio:"tonalli_plus_anio",mes:"tonalli_plus_mes",siempre:"tonalli_plus_siempre"};
+/* Mensajes a la app nativa: iPhone (WKWebView) o Android (WebView, desde la 1.2.0). En un navegador y en la TWA no hay ninguno y devuelve false. */
+window.tonalliNat=m=>{try{const i=window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.tonalli;if(i){i.postMessage(m);return true;}
+ if(window.tonalliAndroid){window.tonalliAndroid.postMessage(JSON.stringify(m));return true;}}catch(e){}return false;};
 window.TPLUS=(()=>{let g=false;try{const q=new URLSearchParams(location.search).get("gratis");if(q==="1")sessionStorage.setItem("tpGratis","1");if(q==="0")sessionStorage.removeItem("tpGratis");g=sessionStorage.getItem("tpGratis")==="1";}catch(e){}
  let st={};try{st=JSON.parse(localStorage.getItem("tonalliPlus")||"{}")||{};}catch(e){}
- const plat=()=>{try{if(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.tonalli)return "ios";}catch(e){}return ("getDigitalGoodsService" in window)?"play":"web";};
+ const plat=()=>{try{if(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.tonalli)return "ios";}catch(e){}return window.tonalliAndroid||("getDigitalGoodsService" in window)?"play":"web";};
  const enVenta=()=>g||(plat()==="web"?TPLUS_WEB_VENTA:!!st.venta);
  /* sin conexión se respeta lo último que dijo la tienda; una suscripción vencida se da por terminada 3 días después */
  const activo=()=>{if(g)return false;if(!enVenta())return true;return !!st.activo&&(!st.hasta||st.hasta>Date.now()-3*864e5);};
@@ -7000,7 +7003,7 @@ html.quieto #pg-chip .f{animation:none}
   inp.addEventListener("change",async()=>{const f=inp.files&&inp.files[0];if(!f)return;try{const o=await lee(f);pend=o;const fe=new Date(o.fecha);
     msj.className="msj";msj.innerHTML='Respaldo del '+fe.toLocaleDateString("es-MX",{day:"numeric",month:"long",year:"numeric"})+' con '+Object.keys(o.datos).length+' datos. Lo que trae el respaldo reemplaza lo mismo en este teléfono; lo demás se queda. <div class="fila2" style="margin-top:8px"><button class="b p" type="button" data-r="si">Sí, recuperar</button><button class="b" type="button" data-r="no">Cancelar</button></div>';}
    catch(err){msj.className="msj mal";msj.textContent=String(err);}});}
- window.tonalliRespaldo={guarda,junta,cajaResp};
+ window.tonalliRespaldo={guarda,junta,cajaResp,lee,recupera};
 
  /* ---------- 2 · la racha: días en que abriste la cuenta; los nemontemi son descanso y no la rompen ---------- */
  function marcaHoy(){const V=leeJ("tonalliVisitas",[]),h=hoyJ();if(!V.includes(h)){V.push(h);V.sort((a,b)=>a-b);while(V.length>800)V.shift();ponJ("tonalliVisitas",V);}return V;}
@@ -7016,7 +7019,7 @@ html.quieto #pg-chip .f{animation:none}
  function logro(id){const G=leeJ("tonalliLogros",{});if(G[id]||!TODOS[id])return false;G[id]=hoyJ();ponJ("tonalliLogros",G);if(listo)avisa(TODOS[id]);else cola.push(TODOS[id]);pintaChip();return true;}
  window.tonalliLogro=logro;
  let listo=false;const cola=[];
- function avisa(x){if(document.getElementById("bienv")||document.getElementById("entrada")||document.getElementById("aviso-cuenta")){setTimeout(()=>avisa(x),1500);return;}vibra([12,40,12]);let t=$("pg-toast");if(!t){t=document.createElement("div");t.id="pg-toast";t.setAttribute("role","status");document.body.appendChild(t);}
+ function avisa(x){if(document.getElementById("bienv")||document.getElementById("entrada")||document.getElementById("aviso-cuenta")||document.getElementById("and-traer")){setTimeout(()=>avisa(x),1500);return;}vibra([12,40,12]);let t=$("pg-toast");if(!t){t=document.createElement("div");t.id="pg-toast";t.setAttribute("role","status");document.body.appendChild(t);}
   t.innerHTML='<span class="i">'+x[1]+'</span><span><small>Logro nuevo</small><b>'+x[2]+'</b><span class="t">'+x[3]+'</span></span>';t.onclick=()=>{t.classList.remove("ve");abre();};
   requestAnimationFrame(()=>t.classList.add("ve"));clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("ve"),3800);
   if(!quieto()){const C=["#f4b400","#d7263d","#0e9f9a","#3b4fd8","#8a4fe0","#f08a24"];for(let i=0;i<26;i++){const c=document.createElement("i");c.className="pg-chispa";c.style.left=(50+(Math.random()*30-15))+"vw";c.style.top="70px";c.style.background=C[i%C.length];
@@ -7173,21 +7176,23 @@ body.noche #pz-inv .pz-d{background:rgba(255,255,255,.08)}
    return fondo?"fondo":"abrir";},
   async quitar(){const reg=await swListo();try{reg&&reg.periodicSync&&await reg.periodicSync.unregister("tonalli-dia");}catch(e){}guarda("tonalliAviso",null);guarda("tonalliAvisoModo",null);}
  };
- const NAT=(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.tonalli)||null;
- /* en la app de iPhone: el aviso lo programa el teléfono; responde llamando a tonalliNativoResp(id, valor) */
+ const AND=window.tonalliAndroid||null,NAT=(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.tonalli)||AND;
+ /* en la app de iPhone y en la nativa de Android: el aviso lo programa el teléfono; responde llamando a tonalliNativoResp(id, valor) */
  const natPide=m=>new Promise(res=>{const R=window.__natR=window.__natR||{},id=Math.random().toString(36).slice(2,10);R[id]=res;
   window.tonalliNativoResp=window.tonalliNativoResp||((i,v)=>{const f=(window.__natR||{})[i];if(f){delete window.__natR[i];f(v);}});
-  setTimeout(()=>{if(R[id]){delete R[id];res(false);}},60000);try{NAT.postMessage(Object.assign({id},m));}catch(e){delete R[id];res(false);}});
+  setTimeout(()=>{if(R[id]){delete R[id];res(false);}},60000);if(!window.tonalliNat(Object.assign({id},m))){delete R[id];res(false);}});
  if(NAT){Object.assign(AV,{puede:()=>true,activo:()=>lee("tonalliAviso")==="1",
   async activar(){const r=await natPide({tipo:"aviso",on:true});if(r!=="fondo")return false;guarda("tonalliAviso","1");guarda("tonalliAvisoModo","fondo");try{window.tonalliAvisoGuarda&&await window.tonalliAvisoGuarda();}catch(e){}return "fondo";},
   async quitar(){await natPide({tipo:"aviso",on:false});guarda("tonalliAviso",null);guarda("tonalliAvisoModo",null);}});}
+ /* Android: si el aviso venía encendido en el respaldo, o le quitaron el permiso, se vuelve a pedir una vez; si dicen que no, queda apagado */
+ if(AND&&AV.activo())setTimeout(async()=>{if(await natPide({tipo:"avisoEstado"})==="no"&&!(await AV.activar())){guarda("tonalliAviso",null);guarda("tonalliAvisoModo",null);}},2500);
  window.tonalliAviso=AV;
  function secAviso(caja){if(caja.querySelector("#cf-aviso"))return;const gs=caja.querySelectorAll("section.cf-g"),ref=caja.querySelector("#cf-datos")||gs[gs.length-1];
   const sec=document.createElement("section");sec.className="cf-g";sec.id="cf-aviso";
   const pinta=(msj)=>{const on=AV.activo();
    sec.innerHTML='<h3>🔔 Aviso del día</h3><p>Cada mañana, una sola notificación: el nombre del día, su consejo y una invitación a anotar tu sueño, con botones para escribirlo o compartir la tarjeta. La calcula tu teléfono; no pasa por ningún servidor.</p>'+
     (AV.puede()?'<div class="cf-op dos"><button type="button" class="'+(on?'on':'')+'" data-av="si"><span class="i">🔔</span><span>Avísame<small>cada mañana</small></span></button><button type="button" class="'+(on?'':'on')+'" data-av="no"><span class="i">🔕</span><span>Sin aviso<small>sólo cuando abro la app</small></span></button></div>'+
-     (on?'<label class="av-hora">⏰ Llega a las <input type="time" id="av-hora" value="'+(window.tonalliAvisoHora?window.tonalliAvisoHora():"08:00")+'"></label>'+(NAT?'':'<p class="nota">En Android el teléfono elige el momento justo: llega a partir de esa hora.</p>'):''):'<p>Para el aviso, instala Tonalli en tu teléfono (desde Google Play o «Agregar a la pantalla de inicio»).</p>')+
+     (on?'<label class="av-hora">⏰ Llega a las <input type="time" id="av-hora" value="'+(window.tonalliAvisoHora?window.tonalliAvisoHora():"08:00")+'"></label>'+(NAT&&!AND?'':'<p class="nota">En Android el teléfono elige el momento justo: llega a partir de esa hora'+(AND?', casi siempre en los 10 minutos siguientes':'')+'.</p>'):''):'<p>Para el aviso, instala Tonalli en tu teléfono (desde Google Play o «Agregar a la pantalla de inicio»).</p>')+
     '<p class="cm-ok" style="'+(msj?'':'display:none')+'">'+(msj||"")+'</p>'+
     '<p>¿Prefieres que llegue sí o sí? El <b>calendario de Tonalli</b> pone el nombre de cada día en el calendario de tu teléfono, con sus propios recordatorios. <a href="#" data-av="cal">Suscribirme ›</a></p>';};
   pinta(AV.activo()?(AV.modo()==="abrir"?"Activado. Tu teléfono sólo deja avisar cuando la app se usa seguido; si no te llega, usa el calendario.":"✓ Activado: te llega cada mañana."):"");
@@ -7227,7 +7232,7 @@ body.noche #pz-inv .pz-d{background:rgba(255,255,255,.08)}
     const A=leeJ("tonalliAniv",[]);(o.a||[]).forEach(([n,f])=>{if(iso2J(f)&&!A.some(x=>x.f===f&&x.n===n))A.push({n:String(n||"").slice(0,40),f});});localStorage.setItem("tonalliAniv",JSON.stringify(A));
     localStorage.setItem("tonalliModo",JSON.stringify("par"));}catch(e){}
    w.querySelector(".pz-c").innerHTML='<span class="pz-e">🌸</span><h2>¡Listo!</h2><p>Ya están en pareja. Abriendo su camino…</p>';setTimeout(()=>location.reload(),1100);};
-  const espera=()=>{if($("entrada")||$("bienv"))setTimeout(espera,400);else pon();};espera();}
+  const espera=()=>{if($("entrada")||$("bienv")||$("and-traer"))setTimeout(espera,400);else pon();};espera();}
  window.tonalliInvitaPareja=arma;
  /* en el modo pareja, la caja de conectar deja de ser «pronto» y manda la invitación */
  function caja(){const cn=$("pc-conecta");if(!cn||cn._pz)return;cn._pz=1;const box=cn.closest("div");if(!box)return;const P=leeJ("tonalliPareja",{}),nom=esc(P.nom||"tu pareja");
@@ -7390,7 +7395,7 @@ html.fus-hoy .medallon .fus .disco .sig img.gl{height:calc(var(--fd)*.21)!import
  const url=t=>location.pathname+location.search+"#"+t;
  let navegando=false,ultimo=0,cima=null;
  /* lo que se abre encima sin su propio «atrás»: se cierra y nos quedamos donde estábamos */
- const ENCIMA=[["aviso-cuenta",".ac-x"],["bienv",".bv-x"],["cp-capa","#cp-cierra"],["td-capa","#td-cierra"],["pz-inv",".no"],["lp","#lp-x"]];
+ const ENCIMA=[["and-traer",".at-x"],["aviso-cuenta",".ac-x"],["bienv",".bv-x"],["cp-capa","#cp-cierra"],["td-capa","#td-cierra"],["pz-inv",".no"],["lp","#lp-x"]];
  /* si otro «atrás» ya cerró algo de éstos un instante antes (la página del libro tiene el suyo), también nos quedamos */
  let cerradoEn=0;const vigila=()=>ENCIMA.forEach(([id])=>{const o=$(id);if(o&&!o._at){o._at=1;new MutationObserver(()=>{if(o.hidden)cerradoEn=Date.now();}).observe(o,{attributes:true,attributeFilter:["hidden"]});}});
  function aviso(t){let a=$("atras-toast");if(!a){a=document.createElement("div");a.id="atras-toast";a.setAttribute("role","status");document.body.appendChild(a);}
@@ -7413,14 +7418,14 @@ html.fus-hoy .medallon .fus .disco .sig img.gl{height:calc(var(--fd)*.21)!import
   const st=e.state;vigila();
   if(Date.now()-cerradoEn<120){try{history.pushState(cima||{tab:visible(),y:scrollY},"",url((cima&&cima.tab)||visible()));}catch(_){}return;}
   /* 1 · algo abierto encima sin historia: se cierra y nos quedamos */
-  for(const [id,x] of ENCIMA){const o=$(id);const abierto=o&&(id==="bienv"||id==="pz-inv"||id==="aviso-cuenta"?true:!o.hidden);
+  for(const [id,x] of ENCIMA){const o=$(id);const abierto=o&&(id==="bienv"||id==="pz-inv"||id==="aviso-cuenta"||id==="and-traer"?true:!o.hidden);
    if(abierto){const b=o.querySelector(x)||document.querySelector(x);if(b)b.click();else if(id!=="bienv")o.hidden=true;
     try{history.pushState(cima||{tab:visible(),y:scrollY},"",url((cima&&cima.tab)||visible()));}catch(_){}return;}}
   if(st&&st.capa)return;               /* las capas con su propio «atrás» se cierran solas */
   if(!st||!st.tab){try{history.replaceState({tab:visible(),raiz:1,y:0},"",url(visible()));history.pushState({tab:visible(),y:0},"",url(visible()));}catch(_){}return;}
   if(st.raiz){
    if(visible()!=="empieza"){navegando=true;try{ir("empieza");}finally{navegando=false;}try{history.pushState({tab:"empieza",y:0},"",url("empieza"));cima=history.state;}catch(_){}scrollTo(0,0);return;}
-   if(Date.now()-ultimo<2600){history.back();return;}
+   if(Date.now()-ultimo<2600){if(window.tonalliAndroid)window.tonalliNat({tipo:"salir"});else history.back();return;}
    ultimo=Date.now();aviso("Desliza «atrás» otra vez para salir");
    try{history.pushState({tab:"empieza",y:scrollY},"",url("empieza"));cima=history.state;}catch(_){}return;}
   cima=st;
@@ -7488,7 +7493,7 @@ body.noche #aviso-cuenta .ac-blq{background:rgba(255,255,255,.05)}
   setTimeout(()=>{try{w.querySelector(".ac-ok").focus({preventScroll:true});}catch(_){}},400);}
  window.abreAvisoCuenta=abre;
  if(lee("tonalliAvisoCuenta")!=="1"&&!/[?&]sinbienvenida=1/.test(location.search)&&!/^#pareja=/.test(location.hash)){
-  const espera=()=>{if($("entrada"))setTimeout(espera,250);else abre();};setTimeout(espera,500);}
+  const espera=()=>{if($("entrada")||$("and-traer"))setTimeout(espera,250);else abre();};setTimeout(espera,500);}
  /* en «Todo», junto a «¿Qué es Tonalli?» */
  const liga=()=>{const m=$("todo");if(!m||m.querySelector("[data-cuenta]"))return;const q=m.querySelector("[data-bienv]");if(!q)return;
   const a=document.createElement("a");a.href="#";a.dataset.cuenta="1";a.innerHTML='<span aria-hidden="true">📏</span><span><b>La cuenta que usamos</b>No es el «Dreamspell»: el método, el modelo y la tesis ›</span>';
@@ -7691,7 +7696,7 @@ body.noche #suenos .sn-it.pensa{background:rgba(240,200,120,.08);border-color:rg
   P.forEach(p=>{const txt=String(p.txt||"").trim();if(!txt)return;const t=+p.t||Date.now();if(ya.has(t+"|"+txt))return;const d=new Date(t);
    L.push({id:"s"+t.toString(36)+Math.random().toString(36).slice(2,5),tipo:p.tipo==="pensa"?"pensa":"sueno",f:iso(d),h:String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"),txt,t});n++;});
   if(n){pon(L);if(caja)pinta();}
-  try{window.webkit.messageHandlers.tonalli.postMessage({tipo:"pendientesOk"});}catch(e){}}
+  window.tonalliNat({tipo:"pendientesOk"});}
  window.tonalliPendientes=pendientes;
 
  monta();pendientes();
@@ -7743,7 +7748,7 @@ body.noche #suenos .sn-it.pensa{background:rgba(240,200,120,.08);border-color:rg
   const activo=localStorage.getItem("tonalliAviso")==="1";if(!activo)return;
   const L=lista(60),datos={gen:Date.now(),abierto:iso(new Date()),hora:hora(),dias:L};
   try{if("caches" in window){const c=await caches.open("tonalli-aviso");await c.put("lista",new Response(JSON.stringify(datos),{headers:{"Content-Type":"application/json"}}));}}catch(e){}
-  try{const N=window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.tonalli;if(N)N.postMessage({tipo:"avisoLista",hora:datos.hora,abierto:datos.abierto,dias:L});}catch(e){}}
+  window.tonalliNat({tipo:"avisoLista",hora:datos.hora,abierto:datos.abierto,dias:L});}
  window.tonalliAvisoGuarda=guarda;
  setTimeout(guarda,1500);
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(guarda,800);});
@@ -7990,23 +7995,27 @@ body.noche #tp-renueva .tr-cancela{background:transparent;color:#ffc9bc;border-c
  const msg=t=>{const e=$("tp-msg");if(e)e.textContent=t;};
  const esc=t=>String(t==null?"":t).replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]));
  const plat=T.plat();
+ /* App nativa de Android: compra con Google Play Billing por el puente, como en iPhone. La Digital Goods API queda sólo para la TWA. */
+ const AND=plat==="play"&&!!window.tonalliAndroid,NATIVA=plat==="ios"||AND;let andDiag="esperando a la tienda…";
  /* ---- precios ---- */
  const fmt=(v,m)=>{try{return new Intl.NumberFormat("es-MX",{style:"currency",currency:m||"MXN",maximumFractionDigits:2}).format(+v);}catch(e){return (m||"$")+" "+v;}};
  const per=p=>/Y$/.test(p||"")?"año":/M$/.test(p||"")?(/^P1M$/.test(p)?"mes":p.replace(/^P(\d+)M$/,"$1 meses")):/W$/.test(p||"")?"semana":null;
  const prueba=p=>{if(!p)return null;const m=/^P(\d+)([DWMY])$/.exec(p);if(!m)return null;const n=+m[1],u={D:["día","días"],W:["semana","semanas"],M:["mes","meses"],Y:["año","años"]}[m[2]];return n+" "+(n===1?u[0]:u[1])+" gratis";};
  function ponProductos(lista){productos=(lista||[]).filter(p=>IDS.includes(p.id)).sort((a,b)=>IDS.indexOf(a.id)-IDS.indexOf(b.id));
   if(!sel||!productos.some(p=>p.id===sel))sel=(productos[0]||{}).id||null;if(!$("tp-capa").hidden)pinta();}
- /* ---- iPhone: StoreKit, por el puente nativo ---- */
+ /* ---- iPhone (StoreKit) y Android nativo (Play Billing), por el puente ---- */
  window.tonalliPlusNativo=function(d){try{if(typeof d==="string")d=JSON.parse(d);}catch(e){return;}
+  if(d.diag){andDiag=d.diag;const e=$("cf-play");if(e)e.textContent=window.tplusDiag();}
   if(d.productos)ponProductos(d.productos.map(p=>({id:p.id,titulo:p.titulo,precio:p.precio,valor:p.valor,moneda:p.moneda,periodo:p.periodo||null,prueba:p.prueba||null})));
-  if("activo" in d)T.pon({venta:!!d.venta,activo:!!d.activo,prod:d.prod||null,hasta:d.hasta||null,renueva:d.renueva!==false,enPrueba:!!d.enPrueba,plat:"ios"});
+  if("activo" in d)T.pon({venta:!!d.venta,activo:!!d.activo,prod:d.prod||null,hasta:d.hasta||null,renueva:d.renueva!==false,enPrueba:!!d.enPrueba,plat});
   if(d.resultado&&pend){const r=pend;pend=null;r(d);} if(!$("tp-capa").hidden)pinta();try{aviso();}catch(e){}};
- const nat=m=>{try{window.webkit.messageHandlers.tonalli.postMessage(m);return true;}catch(e){return false;}};
+ const nat=window.tonalliNat;
  /* ---- Android: Google Play por la Digital Goods API (sólo dentro de la app de Play) ---- */
  /* diagnóstico de Play (12.35): sólo anota qué contestó la tienda y lo escribe al pie de Configuración; no cambia ninguna decisión */
  const DG={t:0,serv:null,det:null,comp:null},dgErr=e=>("error "+[e&&e.name,e&&e.message||(e&&e.name?"":String(e))].filter(Boolean).join(": ")).slice(0,160);
  const dgEspera=()=>DG.t&&Date.now()-DG.t>15000?"sin respuesta":"esperando…";
- window.tplusDiag=()=>{if(!("getDigitalGoodsService" in window))return "Play: getDigitalGoodsService no existe · todo abierto";
+ window.tplusDiag=()=>{if(AND)return (/^Play:/.test(andDiag)?"":"Play: ")+andDiag+" · "+(T.prueba?"modo de prueba":T.enVenta()?"venta encendida":"todo abierto");
+  if(!("getDigitalGoodsService" in window))return "Play: getDigitalGoodsService no existe · todo abierto";
   const L=["Play: getDigitalGoodsService sí existe","servicio: "+(DG.serv||dgEspera())];
   if(DG.serv==="respondió"){const d=DG.det;L.push(Array.isArray(d)?"productos: "+IDS.filter(i=>d.includes(i)).length+" de "+IDS.length+" ("+IDS.map(i=>i+" "+(d.includes(i)?"sí":"no")).join(", ")+")":"productos: "+(d||dgEspera()));
    if(Array.isArray(d)&&DG.comp!=="bien")L.push("compras: "+(DG.comp||dgEspera()));}
@@ -8033,9 +8042,9 @@ body.noche #tp-renueva .tr-cancela{background:transparent;color:#ffc9bc;border-c
    T.pon({venta:true,activo:true,prod:id,hasta:ok.hasta||null,renueva:ok.renueva!==false,enPrueba:!!ok.prueba,plat:"play"});try{localStorage.setItem("tpRev",String(Date.now()));}catch(e){}aviso();return {resultado:"ok"};}
   return {resultado:"error",msg:"No se pudo confirmar la compra. Si se cobró, Google la reembolsa sola; intenta de nuevo con conexión."};}
  /* ---- comprar y restaurar ---- */
- function compra(id){if(plat==="ios")return new Promise(r=>{pend=r;if(!nat({tipo:"plusCompra",id}))r({resultado:"error"});});
+ function compra(id){if(NATIVA)return new Promise(r=>{pend=r;if(!nat({tipo:"plusCompra",id}))r({resultado:"error"});});
   if(plat==="play"&&svc)return compraPlay(id);return Promise.resolve({resultado:"web"});}
- function restaura(){if(plat==="ios"){msg("Buscando tus compras…");return new Promise(r=>{pend=r;nat({tipo:"plusRestaura"});});}
+ function restaura(){if(NATIVA){msg("Buscando tus compras…");return new Promise(r=>{pend=r;nat({tipo:"plusRestaura"});});}
   if(plat==="play"){msg("Buscando tus compras…");return playInicia().then(()=>({resultado:T.activo()?"ok":"nada"}));}
   return Promise.resolve({resultado:"web"});}
  /* ---- la pantalla ---- */
@@ -8090,7 +8099,7 @@ body.noche #tp-renueva .tr-cancela{background:transparent;color:#ffc9bc;border-c
   const ad=$("tp-admin");if(ad)ad.onclick=e=>{e.preventDefault();administra();};}
  let foco=null;
  function abre(origen,opc){alt=opc&&opc.alt||null;foco=document.activeElement;pinta();$("tp-capa").hidden=false;document.documentElement.classList.add("capa-abierta");
-  if(plat==="ios"&&!productos.length)nat({tipo:"plusEstado"});setTimeout(()=>{const x=$("tp-caja").querySelector(".tp-x");if(x)x.focus();},60);}
+  if(NATIVA&&!productos.length)nat({tipo:"plusEstado"});setTimeout(()=>{const x=$("tp-caja").querySelector(".tp-x");if(x)x.focus();},60);}
  function cierra(){$("tp-capa").hidden=true;alt=null;if(!document.querySelector("#cp-capa:not([hidden])"))document.documentElement.classList.remove("capa-abierta");try{foco&&foco.focus&&foco.focus();}catch(e){}}
  $("tp-capa").addEventListener("click",e=>{if(e.target.id==="tp-capa")cierra();});
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("tp-capa").hidden)cierra();});
@@ -8127,7 +8136,7 @@ body.noche #tp-renueva .tr-cancela{background:transparent;color:#ffc9bc;border-c
  T.renovacion=renovacion;
  window.addEventListener("tplus",aviso);setInterval(aviso,60000);setTimeout(aviso,1500);
  /* al arrancar: preguntar a la tienda */
- if(plat==="ios")setTimeout(()=>nat({tipo:"plusEstado"}),400);
+ if(NATIVA)setTimeout(()=>nat({tipo:"plusEstado"}),400);
  else if(plat==="play")setTimeout(playInicia,600);
 })();
 </script>
@@ -8368,6 +8377,46 @@ html.en-app body.repl:not(.abierta) #abajo{visibility:hidden}
  new MutationObserver(M=>{for(const m of M){const t=m.target;if(m.type==="attributes"){pide(null);continue;}if(!t.isConnected||t.closest&&t.closest("svg,.fus-falta,#rjv-falta,#v-dial,#rjv-dial,.acc-esc"))continue;if(![...m.addedNodes].some(n=>n.nodeType===1))continue;pide(t);}}).observe(D.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden","class","open","aria-expanded"]});
  new MutationObserver(()=>pide(null)).observe(H,{attributes:true,attributeFilter:["class"]});
  pasada(D.body);pide(null);
+})();
+</script>
+
+<!-- APP NATIVA DE ANDROID (12 dic 2026): en la primera apertura, traer el cuaderno de la versión que usaba el navegador -->
+<style id="and-css">
+#and-traer{position:fixed;inset:0;z-index:99;display:grid;place-items:center;padding:16px;background:rgba(12,16,28,.6)}
+#and-traer .at-c{width:100%;max-width:440px;max-height:92vh;overflow-y:auto;overscroll-behavior:contain;border-radius:28px;background:#f7f2e8;color:#2a2320;padding:24px 20px 18px;font:500 15.5px/1.5 Nunito,system-ui,sans-serif;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+#and-traer h2{margin:0 0 8px!important;padding:0!important;border:0!important;background:none!important;font:800 23px/1.2 Nunito,system-ui,sans-serif!important;color:inherit!important}
+#and-traer p{margin:0 0 12px}#and-traer ol{margin:0 0 14px;padding-left:22px}#and-traer li{margin:0 0 6px}
+#and-traer button{display:block;width:100%;min-height:48px;margin:8px 0 0;padding:10px 16px;border-radius:99px;border:1.5px solid #2f5d4a;background:transparent;color:#2f5d4a;font:800 15.5px Nunito,system-ui,sans-serif;cursor:pointer}
+#and-traer button.p{background:#2f5d4a;color:#fff}#and-traer .at-x{border-color:transparent}
+#and-traer [hidden]{display:none!important}#and-traer .at-m{font-weight:700}#and-traer .at-m.mal{color:#a3301c}
+body.noche #and-traer .at-c{background:#1b2230;color:#eef0f5}body.noche #and-traer button{border-color:#8fc4ac;color:#a9d8c2}body.noche #and-traer button.p{background:#2f5d4a;color:#fff}body.noche #and-traer .at-x{border-color:transparent}body.noche #and-traer .at-m.mal{color:#ffb3a1}
+</style>
+<script>
+(function(){
+ const I=window.tonalliAndroidInfo,R=window.tonalliRespaldo;if(!window.tonalliAndroid||!R||window.top!==window)return;
+ try{if(localStorage.getItem("tonalliTraido")==="1")return;}catch(e){return;}
+ const ya=()=>{try{localStorage.setItem("tonalliTraido","1");}catch(e){}},antes=!!(I&&I.actualizada);
+ const w=document.createElement("div");w.id="and-traer";w.setAttribute("role","dialog");w.setAttribute("aria-modal","true");w.setAttribute("aria-labelledby","at-t");
+ w.innerHTML='<div class="at-c"><h2 id="at-t">'+(antes?"Trae tu cuaderno":"¿Ya usabas Tonalli?")+'</h2>'+
+  '<div class="at-1"><p>'+(antes?"Tonalli ahora es una app completa y ya no depende del navegador. Lo que escribiste en la versión anterior no pasa solo: tráelo con tu respaldo.":"Si tienes un respaldo de tu cuaderno, recupéralo aquí. Si es tu primera vez, empieza sin más.")+'</p>'+
+  '<p class="at-m" role="status" hidden></p><button type="button" class="p" data-a="si" hidden>Sí, recuperar</button><button type="button" class="p" data-a="abre">⬆️ Recuperar mi respaldo</button><button type="button" data-a="sin">No hice respaldo</button></div>'+
+  '<div class="at-2" hidden><p>Tus notas siguen en el navegador de este teléfono, mientras no borres sus datos. Para sacarlas:</p><ol><li>Toca «Abrir mi navegador». Se abre Tonalli en tu cuaderno.</li><li>Si tu cuaderno tiene candado, ábrelo.</li><li>Baja hasta «Respaldo de tus datos» y toca «Guardar en un archivo».</li><li>Regresa a esta app y toca «Recuperar mi respaldo».</li></ol><button type="button" class="p" data-a="nav">Abrir mi navegador</button><button type="button" data-a="abre">⬆️ Recuperar mi respaldo</button></div>'+
+  '<button type="button" class="at-x" data-a="x">'+(antes?"Más tarde":"Es mi primera vez")+'</button><input type="file" accept="application/json,.json" hidden></div>';
+ document.body.appendChild(w);
+ const q=x=>w.querySelector(x),m=q(".at-m"),inp=q("input"),si=q('[data-a="si"]');let o=null;
+ const di=(t,mal)=>{q(".at-1").hidden=false;q(".at-2").hidden=true;m.hidden=false;m.textContent=t;m.classList.toggle("mal",!!mal);};
+ w.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;
+  if(a==="abre"){inp.value="";inp.click();}
+  if(a==="sin"){q(".at-1").hidden=true;q(".at-2").hidden=false;}
+  if(a==="nav")window.tonalliNat({tipo:"navegadorViejo"});
+  if(a==="si"&&o){const n=R.recupera(o);ya();si.hidden=true;di("✓ Recuperé "+n+" datos. Abriendo tu cuaderno…");setTimeout(()=>location.reload(),1300);}
+  if(a==="x"){ya();w.remove();if(antes&&!o)aviso();}});
+ inp.addEventListener("change",async()=>{const f=inp.files&&inp.files[0];if(!f)return;
+  try{o=await R.lee(f);const d=new Date(o.fecha);di("Respaldo del "+d.toLocaleDateString("es-MX",{day:"numeric",month:"long",year:"numeric"})+", con "+Object.keys(o.datos).length+" datos.");si.hidden=false;const b=q(".at-1 [data-a=abre]");b.textContent="Escoger otro archivo";b.classList.remove("p");q("[data-a=sin]").hidden=true;}
+  catch(err){o=null;si.hidden=true;di(String(err),true);}});
+ /* «Más tarde»: dónde queda la puerta */
+ function aviso(){const t=document.createElement("div");t.id="atras-toast";t.setAttribute("role","status");t.textContent="Cuando quieras: Cuaderno › Respaldo de tus datos";document.body.appendChild(t);requestAnimationFrame(()=>t.classList.add("ve"));setTimeout(()=>t.remove(),5000);}
+ setTimeout(()=>{try{q("[data-a]:not([hidden])").focus({preventScroll:true});}catch(e){}},400);
 })();
 </script>
 
