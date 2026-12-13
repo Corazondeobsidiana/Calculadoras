@@ -39,7 +39,7 @@ const ACC={par:{f:[["Hagan algo nuevo juntos, algo que los emocione un poco: com
   c:[["Escribe 15 o 20 minutos lo que te pesa: qué pasó, qué sentiste y por qué. Sin cuidar la ortografía.","Pennebaker, escritura expresiva"],["Sal a caminar un rato entre árboles: el tiempo en la naturaleza se asocia con más bienestar. Lleva agua y ve preparado. Y deja las decisiones grandes para otro día.","White y otros, Scientific Reports, 2019"]],
   n:[["Antes de dormir, escribe tres cosas buenas del día y por qué pasaron.","diario de gratitud, Greater Good Science Center"],["Agradécele hoy a alguien en persona algo concreto que hizo por ti.","Greater Good Science Center"]]}};
 function accion(tipo,quien,J){const L=ACC[quien][tipo]||ACC[quien].n;return L[((J%L.length)+L.length)%L.length];}
-const APP_VER="12.41 · 12 dic 2026";
+const APP_VER="12.45 · 13 dic 2026";
 /* Tonalli+ (11 dic 2026, Hugo): el conocimiento queda libre para todos; la suscripción abre lo personal (la carta completa, la pareja)
    y todos los diseños de tarjeta, y sostiene el estudio. Sin anuncios.
    Se cobra sólo donde hay tienda: en iPhone (StoreKit) y en Android (Google Play). Mientras la tienda de una plataforma no tenga los
@@ -355,7 +355,7 @@ html.en-app #nav{display:none}
 html.en-app header{padding:12px 16px 6px;position:relative}
 html.en-app header h1{font:700 24px/1.2 Literata,Georgia,serif;letter-spacing:.3px}
 html.en-app header p{display:none}
-.lema{display:none}html.en-app .lema{display:block;font:italic 400 14px/1.3 Literata,Georgia,serif;opacity:.75;margin-top:2px}
+.lema{display:none}html.en-app .lema{display:block;font:italic 400 14px/1.3 Literata,Georgia,serif;opacity:.75;margin-top:2px;max-width:17.9em}@media (max-width:359px){html.en-app .lema{font-size:12px}}
 html.en-app header .tema{top:10px}
 /* barra inferior */
 #abajo{display:none}
@@ -620,10 +620,10 @@ body.noche :is(table.an td,.anm .c,#y-movil .c):is(.nm,.fu) .d{color:#e8e2d6}
 </head><body>
 <header>
  <h1>Tonalli</h1>
- <div class="lema">Para enfrentar la vida sanamente</div>
+ <div class="lema">Aprende la cuenta, estudia tus sueños; camina la serpiente emplumada</div>
  <a class="apoya" href="https://www.corazondeobsidiana.com/apoya" target="_blank" rel="noopener" title="Apoya la libre lectura y descarga los libros">🌱 Apoya</a>
  <button class="tema" id="tema" title="Día o noche">🌗 auto</button>
- <p><b>Para enfrentar la vida sanamente.</b> La cuenta de los días de Anáhuac, en vivo: el nombre de hoy, sus ruedas, su año y su reloj.</p>
+ <p><b>Aprende la cuenta, estudia tus sueños; camina la serpiente emplumada.</b> La cuenta de los días de Anáhuac, en vivo: el nombre de hoy, sus ruedas, su año y su reloj.</p>
 </header>
 <nav id="nav"><button data-t="empieza" class="on">☀️ Hoy</button><button data-t="reloj">🕰️ Reloj</button><button data-t="anio">🗓️ El año</button><button data-t="ruedas">⚙️ Ruedas</button><button data-t="tonal">🔢 Los 260</button><button data-t="atado">🔥 Atado</button><button data-t="mil">📜 Mil años</button><button data-t="canchas">🏟️ Canchas</button><button data-t="tambor">🥁 Tambor</button><button data-t="piedra">🌞 Piedra</button><button data-t="cielo">🌌 Cielo</button><button data-t="obra">📖 La obra</button><button data-t="glosario">📚 Glosario</button><button data-t="practicas">🎯 Prácticas</button><button data-t="estudio">🎓 Estudio</button><button data-t="mas">➕ Más</button></nav>
 <main lang="es">
@@ -5430,7 +5430,7 @@ html.en-app .solo-web{display:none!important}
     '<p>Juntos: '+(lonMin<0?'−':'+')+' '+f(lonMin)+' '+(eot<0?'−':'+')+' '+f(eot)+' = <b>'+(tot<0?'−':'+')+' '+f(tot)+' minutos</b>. Por eso ahora el teléfono marca '+d.toLocaleTimeString("es-MX",{hour:"numeric",minute:"2-digit"})+' y en '+V.lugar+(/^1:/.test(hhmm(sol))?' es la ':' son las ')+'<b>'+hhmm(sol)+'</b> de hora solar.</p>';}catch(x){}}
  document.addEventListener("click",ev=>{const a=ev.target.closest&&ev.target.closest("a.ir-solar");if(!a)return;ev.preventDefault();ir("reloj");
   setTimeout(()=>{const d=$("reloj-solar");if(d){d.open=true;solarTxt();d.scrollIntoView({behavior:"smooth",block:"start"});}},200);});
- function tick(){pon("v-hora","v-hora-tel");pon("rjv-hora","rjv-hora-tel");if($("reloj-solar")&&$("reloj-solar").open)solarTxt();}
+ function tick(){pon("rjv-hora","rjv-hora-tel");if($("reloj-solar")&&$("reloj-solar").open)solarTxt();}
  tick();setInterval(tick,1000);})();
 </script>
 <style>#gc-dlg[hidden]{display:none!important}#gc-dlg .gc-caja{background:#fffaf0!important;color:#1f1a16!important}#gc-dlg ol{margin:.4em 0 .4em 1.2em;padding:0}#gc-dlg li{margin:.35em 0}
@@ -7342,7 +7342,8 @@ html.fus-hoy .medallon .fus .disco .sig img.gl{height:calc(var(--fd)*.21)!import
   "Qué hay adentro":"What's inside","Diecisiete secciones":"Seventeen sections","Cómo leerla":"How to read it","Lo que se sabe y lo que pensamos":"What is known and what we think",
   "Saltar":"Skip","Siguiente":"Next","Empezar":"Start","Se sabe":"Known","Se calcula":"Calculated","Pensamos":"We think",
   "Tu avance":"Your progress","Pregúntate":"Ask yourself","🎯 Practica más ›":"🎯 Practice more ›","Juegos para agilizar la cuenta":"Games to count faster","Ahí te explico cómo se hace, paso a paso":"There I explain how it works, step by step","Logro nuevo":"New badge","Míralo en vivo":"See it live",
-  "Mi camino":"My path","En pareja":"As a couple","Hora":"Hour","Tus ligas en un solo lugar.":"Your links in one place."
+  "Mi camino":"My path","En pareja":"As a couple","Hora":"Hour","Tus ligas en un solo lugar.":"Your links in one place.",
+  "Aprende la cuenta, estudia tus sueños; camina la serpiente emplumada":"Learn the count, study your dreams; walk the feathered serpent"
  };
  const H3={"t-reloj":"Clock of the directions · twenty hours","t-fuentes":"Sources and calculations","t-anio":"The year · day by day, in colors","t-ruedas":"The wheels: the mechanism","t-tonal":"Tonalpohualli · the 260 names","t-atado":"Bundle · 52 years","t-mil":"A thousand years · what was your year called?",
   "t-canchas":"Ballcourt signatures","t-tambor":"The count on the drum","t-piedra":"The Sun Stone layer by layer","t-cielo":"The sky · the three counts, the South, the Equator, the eclipses and the Suns","t-glosario":"Glossary · the words of the count",
@@ -7355,7 +7356,7 @@ html.fus-hoy .medallon .fus .disco .sig img.gl{height:calc(var(--fd)*.21)!import
  function recorre(r){const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);let t;while((t=w.nextNode()))nodo(t);}
  let pend=false;
  function aplica(){pend=false;if(!on())return;RAIZ.forEach(id=>{const r=$(id);if(r)recorre(r);});
-  document.querySelectorAll(".es-cab .es-se,.es-se,.es-qt b,#pg-toast small,.es-total b,.es-ir").forEach(recorre);
+  document.querySelectorAll("header .lema,.es-cab .es-se,.es-se,.es-qt b,#pg-toast small,.es-total b,.es-ir").forEach(recorre);
   Object.entries(H3).forEach(([id,t])=>{const s=$(id);const h=s&&s.querySelector(":scope > h3");if(h&&!h.dataset.orig){h.dataset.orig=h.textContent;h.textContent=t;}});}
  function quita(){document.querySelectorAll("h3[data-orig]").forEach(h=>{if(h.matches("h3")){h.textContent=h.dataset.orig;delete h.dataset.orig;}});location.reload();}
  const mo=new MutationObserver(()=>{if(on()&&!pend){pend=true;requestAnimationFrame(aplica);}});
@@ -7477,15 +7478,13 @@ body.noche #aviso-cuenta .ac-blq{background:rgba(255,255,255,.05)}
  function abre(){if($("aviso-cuenta"))return;
   const w=document.createElement("div");w.id="aviso-cuenta";w.setAttribute("role","dialog");w.setAttribute("aria-modal","true");w.setAttribute("aria-label","La cuenta que usamos");
   w.innerHTML='<div class="ac-c"><span class="ac-sello">Antes de empezar</span><h2>La cuenta que usamos, en corto</h2>'+
-   '<p>Tonalli sigue la cuenta de 260 días que <b>nunca se interrumpió</b>: la que siguen llevando hoy los ajq\'ijab, contadores de los días en Guatemala. '+se("R","Se sabe")+'</p>'+
-   '<div class="ac-blq"><b>Por qué contamos corrido</b><p>Los nombres nunca se detienen: cada día recibe el que sigue, también el 29 de febrero y los nemontemi. Así lo muestran las fuentes de la Colonia y así sigue la cuenta en Guatemala. Los ajustes van en el año, no en los nombres. '+se("R","Se sabe")+'</p></div>'+
-   '<div class="ac-blq"><b>Los ajustes del año</b><p><b>Bisiesto:</b> cada cuatro años, en los años Técpatl, el nemontemi de en medio se cuenta dos veces (3 y 3 bis) y el año tiene 366 días.</p><p><b>La resta:</b> un bisiesto cada cuatro años se pasa un poquito; cada 520 años, al cerrar media rueda, se quitan de jalón los cuatro días que se juntaron. Ese año tiene un solo nemontemi y mide 361 días: …1506, <b>2026</b>, 2546…</p><p>Así el año mide 365 + 63/260 = 365.2423 días; el del Sol, 365.2422. Atlcahualo empieza siempre entre el 21 y el 26 de febrero. '+se("C","Se calcula")+' Dónde se ponen el día de más y la resta es lectura de la obra. '+se("P","Pensamos")+'</p></div>'+
-   '<div class="ac-blq"><b>El día doble</b><p>Una sola vez se repitió un nombre: el <b>8 y el 9 de febrero de 1521</b> (juliano) se llamaron igual, <b>11 Xóchitl</b>. Con eso, la cuenta mexica de antes empata con la que siguió después, la de hoy. Antes, en 1422, la cuenta salta cuatro nombres por Venus. Ningún documento registra ninguno de los dos: son la propuesta de la obra. '+se("P","Pensamos")+'</p></div>'+
-   '<div class="ac-blq"><b>Las anclas que cumple</b><p>La caída de Tenochtitlan, 13 de agosto de 1521 = <b>1 Cóatl</b>; la entrada de Cortés, 8 de noviembre de 1519 = <b>8 Ehécatl</b>; las fechas de los Anales de los Kaqchikeles, de Landa y de Sahagún; y la cuenta viva de Guatemala. '+se("R","Se sabe")+'</p>'+
-   '<p>Lo que no cumple una sola constante: las fechas mayas del Clásico (como el eclipse de Poco Uinic, en 790) piden otra, 584 286. Por eso la ecuación cambia de constante con el tiempo, y desde 1521 vale 584 283. '+se("C","Se calcula")+'</p></div>'+
-   '<div class="ac-blq"><b>En qué se diferencia de otras cuentas</b><p>Del «Dreamspell» o «13 lunas» (Argüelles, 1987): ése saca de la cuenta el 29 de febrero, y sus días ya no coinciden con los tradicionales. De las calculadoras con una sola constante para todas las épocas: coinciden con Tonalli desde 1521, pero no antes. '+se("R","Se sabe")+' '+se("C","Se calcula")+'</p></div>'+
+   '<p>Tonalli sigue la cuenta de 260 días que <b>nunca se interrumpió</b>, la que llevan hoy los ajq\'ijab en Guatemala. Los nombres no se detienen; los ajustes van en el año: bisiesto cada cuatro años y, cada 520, cuatro días menos (<b>2026</b> mide 361). '+se("R","Se sabe")+' '+se("C","Se calcula")+'</p>'+
+   '<div class="ac-blq"><b>Lo que propone la obra</b><p>Un solo día doble en toda la cuenta: el 8 y el 9 de febrero de 1521 (juliano), ambos <b>11 Xóchitl</b>; y un salto de cuatro nombres en 1422, por Venus. Ningún documento los registra. '+se("P","Pensamos")+'</p></div>'+
+   '<div class="ac-blq"><b>Aciertos</b><p>Cumple todas las anclas con nombre de día, del eclipse de Poco Uinic (790) y Venus en el Códice de Dresde a Cortés (<b>8 Ehécatl</b>), la caída de Tenochtitlan (<b>1 Cóatl</b>), los Anales de los Kaqchikeles, Landa y la cuenta viva de Guatemala; y los doce eclipses de los códices. Su año mide 365.2423 días; el del Sol, 365.2422. Una sola constante no lo logra: la más usada (584 283) cumple 12 de 21 anclas y coincide con Tonalli sólo desde 1521. El «Dreamspell» (1987) se salta el 29 de febrero: no es la cuenta tradicional. '+se("R","Se sabe")+' '+se("C","Se calcula")+'</p></div>'+
+   '<div class="ac-blq"><b>Desaciertos</b><p>Lo que propone empata con otra lectura, el «bisiesto olvidado», en el único tramo con datos. Del inicio del año cumple 4 de 6 fuentes (fallan Navas, 1551, y Sahagún, 1563). De 46 predicciones a ciegas, ninguna pasó la corrección estadística. '+se("C","Se calcula")+'</p></div>'+
+   '<div class="ac-blq"><b>Para seguir investigando</b><p>La decidirían o la refutarían: un nombre de día anotado entre el 29 de febrero de 1520 y el 9 de febrero de 1521; un mismo suceso con nombre de día en Texcoco y en Tenochtitlan después de 1422; un ancla nueva entre 790 y 1519. ¿Encuentras uno o propones otra cuenta? En la tesis están el código y las 446 pruebas, con las que fallaron.</p></div>'+
    '<div class="ac-b"><button class="ac-ok" type="button">Entendido</button><a class="ac-tesis" href="'+TESIS+'" target="_blank" rel="noopener">📖 Revisar la tesis</a></div>'+
-   '<p class="ac-ref">Se calcula con la Ecuación unificada de Anáhuac: Muñoz Ortiz, H. (2026), <i>1 Técpatl</i>, Zenodo, doi:10.5281/zenodo.24484100. Con su código, sus pruebas y sus fallos.</p></div>';
+   '<p class="ac-ref">Muñoz Ortiz, H. (2026), <i>1 Técpatl</i>, Zenodo, doi:10.5281/zenodo.24484100.</p></div>';
   document.body.appendChild(w);
   const cierra=()=>{guarda("tonalliAvisoCuenta","1");w.remove();};
   w.querySelector(".ac-ok").onclick=cierra;w.addEventListener("click",e=>{if(e.target===w)cierra();});
