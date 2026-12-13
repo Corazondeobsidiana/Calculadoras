@@ -39,7 +39,7 @@ const ACC={par:{f:[["Hagan algo nuevo juntos, algo que los emocione un poco: com
   c:[["Escribe 15 o 20 minutos lo que te pesa: qué pasó, qué sentiste y por qué. Sin cuidar la ortografía.","Pennebaker, escritura expresiva"],["Sal a caminar un rato entre árboles: el tiempo en la naturaleza se asocia con más bienestar. Lleva agua y ve preparado. Y deja las decisiones grandes para otro día.","White y otros, Scientific Reports, 2019"]],
   n:[["Antes de dormir, escribe tres cosas buenas del día y por qué pasaron.","diario de gratitud, Greater Good Science Center"],["Agradécele hoy a alguien en persona algo concreto que hizo por ti.","Greater Good Science Center"]]}};
 function accion(tipo,quien,J){const L=ACC[quien][tipo]||ACC[quien].n;return L[((J%L.length)+L.length)%L.length];}
-const APP_VER="12.39 · 12 dic 2026";
+const APP_VER="12.40 · 12 dic 2026";
 /* Tonalli+ (11 dic 2026, Hugo): el conocimiento queda libre para todos; la suscripción abre lo personal (la carta completa, la pareja)
    y todos los diseños de tarjeta, y sostiene el estudio. Sin anuncios.
    Se cobra sólo donde hay tienda: en iPhone (StoreKit) y en Android (Google Play). Mientras la tienda de una plataforma no tenga los
@@ -8235,7 +8235,9 @@ html.en-app body.repl:not(.abierta) #abajo{visibility:hidden}
 #cp-puntos .cp-dot.on::before{width:26px;background:linear-gradient(90deg,var(--tab-m1,#d7263d),var(--tab-m3,#1c6dd0))}
 #cp-puntos .cp-dot.cp-plus::before{box-shadow:0 0 0 2px rgba(232,178,90,.55)}
 .comp-sec::after,.cerrar::after,.cerrar-hoja::after{content:"";position:absolute;inset:-6px;border-radius:50%}
-#abajo button{min-height:48px;min-width:44px}#abajo.chica button{min-height:54px;min-width:54px}
+#abajo button{min-height:48px;min-width:44px}#abajo.chica button{min-height:0;min-width:44px;position:relative;justify-content:center}
+#abajo.chica button::before{content:"";position:absolute;inset:-10px -2px}
+#abajo.chica{overflow:visible}
 #es-t-x{min-height:44px}
 .acc-esc{display:inline-flex!important;align-items:center;gap:6px;margin:8px 0 10px!important}
 .acc-esc[hidden]{display:none!important}
