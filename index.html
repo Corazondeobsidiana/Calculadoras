@@ -39,7 +39,7 @@ const ACC={par:{f:[["Hagan algo nuevo juntos, algo que los emocione un poco: com
   c:[["Escribe 15 o 20 minutos lo que te pesa: qué pasó, qué sentiste y por qué. Sin cuidar la ortografía.","Pennebaker, escritura expresiva"],["Sal a caminar un rato entre árboles: el tiempo en la naturaleza se asocia con más bienestar. Lleva agua y ve preparado. Y deja las decisiones grandes para otro día.","White y otros, Scientific Reports, 2019"]],
   n:[["Antes de dormir, escribe tres cosas buenas del día y por qué pasaron.","diario de gratitud, Greater Good Science Center"],["Agradécele hoy a alguien en persona algo concreto que hizo por ti.","Greater Good Science Center"]]}};
 function accion(tipo,quien,J){const L=ACC[quien][tipo]||ACC[quien].n;return L[((J%L.length)+L.length)%L.length];}
-const APP_VER="12.40 · 12 dic 2026";
+const APP_VER="12.41 · 12 dic 2026";
 /* Tonalli+ (11 dic 2026, Hugo): el conocimiento queda libre para todos; la suscripción abre lo personal (la carta completa, la pareja)
    y todos los diseños de tarjeta, y sostiene el estudio. Sin anuncios.
    Se cobra sólo donde hay tienda: en iPhone (StoreKit) y en Android (Google Play). Mientras la tienda de una plataforma no tenga los
@@ -3280,7 +3280,7 @@ const LECT={"vein": {"0": {"n": "Atlcahualo", "ritos": ["Las aguas que se detien
   S.tel=true;b.setAttribute("aria-pressed","true");b.classList.remove("llama");S.fov=clamp(S.fov,50,72);
   info.innerHTML="Levanta el teléfono y apúntalo al cielo, como si fuera una ventana. Toca 📱 otra vez para soltarlo.";info.hidden=false;$("inm-ayuda").classList.add("fuera");setTimeout(()=>info.hidden=true,5000);
   setTimeout(()=>{if(S.tel&&!llegó){sueltaTel();S.tel=false;b.setAttribute("aria-pressed","false");
-   info.innerHTML="Tu navegador no está pasando los sensores de movimiento. En Brave: toca el candado o el menú del sitio → Configuración del sitio → <b>Sensores de movimiento</b> → Permitir, y vuelve a tocar 📱. En la app de Google Play funcionará sin esto.";info.hidden=false;setTimeout(()=>info.hidden=true,12000);}},2000);};
+   info.innerHTML=window.TPLUS&&TPLUS.plat()==="ios"?"El iPhone no está pasando los sensores de movimiento. Cierra la app, ábrela otra vez, toca 📱 y acepta el permiso.":"Tu navegador no está pasando los sensores de movimiento. En Brave: toca el candado o el menú del sitio → Configuración del sitio → <b>Sensores de movimiento</b> → Permitir, y vuelve a tocar 📱. En la app de Google Play funcionará sin esto.";info.hidden=false;setTimeout(()=>info.hidden=true,12000);}},2000);};
  $("inm-full").onclick=()=>{const el=$("inm");if(document.fullscreenElement)document.exitFullscreen();else if(el.requestFullscreen)el.requestFullscreen().catch(()=>{});};
 
  /* ---- dónde estás, la hora, el día ---- */
