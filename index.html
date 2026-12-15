@@ -39,7 +39,7 @@ const ACC={par:{f:[["Hagan algo nuevo juntos, algo que los emocione un poco: com
   c:[["Escribe 15 o 20 minutos lo que te pesa: qué pasó, qué sentiste y por qué. Sin cuidar la ortografía.","Pennebaker, escritura expresiva"],["Sal a caminar un rato entre árboles: el tiempo en la naturaleza se asocia con más bienestar. Lleva agua y ve preparado. Y deja las decisiones grandes para otro día.","White y otros, Scientific Reports, 2019"]],
   n:[["Antes de dormir, escribe tres cosas buenas del día y por qué pasaron.","diario de gratitud, Greater Good Science Center"],["Agradécele hoy a alguien en persona algo concreto que hizo por ti.","Greater Good Science Center"]]}};
 function accion(tipo,quien,J){const L=ACC[quien][tipo]||ACC[quien].n;return L[((J%L.length)+L.length)%L.length];}
-const APP_VER="12.51 · 14 dic 2026";
+const APP_VER="12.52 · 15 dic 2026";
 /* Tonalli+ (11 dic 2026, Hugo): el conocimiento queda libre para todos; la suscripción abre lo personal (la carta completa, la pareja)
    y todos los diseños de tarjeta, y sostiene el estudio. Sin anuncios.
    Se cobra sólo donde hay tienda: en iPhone (StoreKit) y en Android (Google Play). Mientras la tienda de una plataforma no tenga los
@@ -4207,7 +4207,7 @@ body.noche .comp-sec{background:#2e3d55;color:var(--tinta)}
    window._pareja={cons:CONS_P[jn.u-1],ej:EJ_P[hs],hoy:SIG[hs],jn:jn,inc:inc};}
   {const jn=juntos(a,b);li.push('<b>Su día juntos</b> [P]: '+EMO[jn.x]+' <b>'+jn.u+' '+SIG[jn.x]+'</b>. Su suma, contada en la rueda de 13, es el <b>'+jn.u+'</b>: '+jn.txt+(jn.ave?' (su ave: '+jn.ave+')':'')+'; y sus signos juntos dan '+SIG[jn.x]+', el '+CAS[jn.x]+'.'+(()=>{let Jn=hoyJ;for(let j=hoyJ;j<hoyJ+260;j++){const o=dia(j);if(o.s===jn.x&&o.n===jn.u){Jn=j;break;}}return sh({chip:"Nuestro día juntos",tit:"NUESTRO DÍA JUNTOS",txt:"El "+jn.u+": "+jn.txt+".",sub:"Vuelve el "+fecha(Jn),gJ:Jn});})());}
   li.push('<b>Sus trecenas</b> [R]: la tuya mira al '+RT[rtDe(a)]+' ('+RTt[rtDe(a)]+'); la de '+quien+', al '+RT[rtDe(b)]+' ('+RTt[rtDe(b)]+'). <span class="nota">(Borgia 49–53)</span>'+sh({chip:"Nuestras trecenas",tit:"NUESTRAS TRECENAS",txt:"La mía mira al "+RT[rtDe(a)]+" ("+RTt[rtDe(a)]+"); la de "+qn+", al "+RT[rtDe(b)]+" ("+RTt[rtDe(b)]+").",sub:"Códice Borgia 49–53"}));
-  li.push('<b>Sus rumbos</b> [C]: '+(dq===0?'miran al mismo rumbo, el '+RUMBOS[qa].d+'.':dq===2?'miran a rumbos opuestos ('+RUMBOS[qa].d+' y '+RUMBOS[qb].d+'): juntos completan el eje.':'son vecinos ('+RUMBOS[qa].d+' y '+RUMBOS[qb].d+').')+'<br><span class="nota">[C] Curiosidad de la cuenta: unirse con alguien del oriente conserva el rumbo de uno; dos del poniente dan oriente; y los dos rumbos difíciles, norte y sur, unidos dan el oriente. No prueba: es la aritmética de la propuesta.<br>[P] Lectura de la obra: en una sociedad que formaba guerreros, lo más difícil es donde aparece la mayor fortaleza; los dos rumbos duros, unidos, dan el rumbo del Sol, el de los guerreros que lo acompañan.</span>'+sh({chip:"Nuestros rumbos",tit:"NUESTROS RUMBOS",txt:dq===0?"Miramos al mismo rumbo: el "+RUMBOS[qa].d+".":dq===2?"Miramos a rumbos opuestos, "+RUMBOS[qa].d+" y "+RUMBOS[qb].d+": juntos completamos el eje.":"Somos vecinos: "+RUMBOS[qa].d+" y "+RUMBOS[qb].d+".",sub:"Yo, "+nombre(a)+"; "+qn+", "+nombre(b)}));
+  li.push('<b>Sus rumbos</b> [C]: '+(dq===0?'miran al mismo rumbo, el '+RUMBOS[qa].d+'.':dq===2?'miran a rumbos opuestos ('+RUMBOS[qa].d+' y '+RUMBOS[qb].d+'): juntos completan el eje.':'son vecinos ('+RUMBOS[qa].d+' y '+RUMBOS[qb].d+').')+'<br><span class="nota">[C] Curiosidad de la cuenta: unirse con alguien del oriente conserva el rumbo de uno; dos del poniente dan oriente; y los dos rumbos difíciles, norte y sur, unidos dan el oriente. No prueba: es la aritmética de la propuesta.<br>[P] Lectura de la obra: en una sociedad que formaba guerreros, lo más difícil es donde aparece la mayor fortaleza; los dos rumbos duros, unidos, dan el rumbo del Sol, el de los guerreros que lo acompañan. En la boda, la madre de la novia le dice al novio: «titocuauh, titocelouh», eres nuestra águila, nuestro jaguar (Códice Florentino, libro VI, f. 113v).</span>'+sh({chip:"Nuestros rumbos",tit:"NUESTROS RUMBOS",txt:dq===0?"Miramos al mismo rumbo: el "+RUMBOS[qa].d+".":dq===2?"Miramos a rumbos opuestos, "+RUMBOS[qa].d+" y "+RUMBOS[qb].d+": juntos completamos el eje.":"Somos vecinos: "+RUMBOS[qa].d+" y "+RUMBOS[qb].d+".",sub:"Yo, "+nombre(a)+"; "+qn+", "+nombre(b)}));
   {const va=virtudes(a),vb=virtudes(b);li.push('<b>Lo que cada quien pone</b> [P]: tú, '+va.vir[0]+'; '+quien+', '+vb.vir[0]+'. <b>Cuiden</b>: '+[va.som[0],vb.som[0]].filter(Boolean).join(' y ')+'.'+sh({chip:"Lo que ponemos",tit:"LO QUE CADA QUIEN PONE",txt:"Yo, "+va.vir[0]+"; "+qn+", "+vb.vir[0]+".",sub:"Cuidamos: "+[va.som[0],vb.som[0]].filter(Boolean).join(" y ")}));}
   if(a.n===b.n)li.push('<b>Dato curioso</b> [R, no confirmado]: tienen el mismo número. Herrera cuenta que a los nobles mixtecos no los dejaban casarse con alguien de su mismo número (y que el del hombre debía ser mayor); los códices mixtecos no lo confirman.');
   if(a.s===b.s)li.push('<b>Mismo signo</b> [P, no prueba]: se dice que quien nace en tu signo es como tu gemelo. No encontramos fuente que lo pruebe.');
@@ -4262,7 +4262,7 @@ body.noche .comp-sec{background:#2e3d55;color:var(--tinta)}
     if(k==="pi"){const o=(pr.inc||[])[+a.dataset.i];if(!o)return;return abreCompartir("extra",Object.assign({gJ:h,llano:1},o));}
     if(k==="pej")return abreCompartir("extra",{chip:"Nuestro ejercicio",tit:"NUESTRO EJERCICIO DE HOY",txt:pr.ej,sub:"Día "+pr.hoy+", en pareja",gJ:h,llano:1});
     return abreCompartir("extra",{chip:"Nuestro consejo",tit:"NUESTRO CONSEJO DE PAREJA",txt:pr.cons,sub:pr.jn?"Nuestro día juntos: "+pr.jn.u+" "+SIG[pr.jn.x]:"",gJ:h,llano:1});});}
- window.TCOMP={sumaVal,juntos,EJ_P,CONS_P,rtDe,compat,nivelDe,virtudes,enlazaPar};
+ window.TCOMP={sumaVal,juntos,EJ_P,CONS_P,rtDe,compat,nivelDe,virtudes,enlazaPar,BODA,SAHAGUN,RT,RTt,RTv,VV_S,VV_N,VV_SC,VV_NC};
  window.irCompat=function(){try{ir("empieza");}catch(e){}
   setTimeout(()=>{const tt=$("tu-tonalli");if(!tt)return;
    if(nacJ()==null){tt.scrollIntoView({behavior:"smooth",block:"start"});const f=$("tt-f");if(f){f.focus();const n=tt.querySelector(".tc-aviso")||document.createElement("p");n.className="nota tc-aviso";n.textContent="💞 Primero pon tu fecha de nacimiento y toca «Ver mi día»: luego, hasta abajo, «Compatibilidad y pareja».";f.parentElement.after(n);}return;}
@@ -4283,6 +4283,10 @@ body.modo-pareja #cuaderno{display:none!important}
 body.modo-pareja #t-cuaderno>h3:first-of-type,body.modo-pareja #t-cuaderno>p.nota:first-of-type{display:none}
 #par-banner{margin:-4px 0 10px;padding:8px 44px 8px 12px;border-radius:14px;background:linear-gradient(120deg,#fbe4e7,#f6e3c4);color:#4a1f2c;font:15px Nunito,system-ui;text-align:center}
 body.noche #par-banner{background:linear-gradient(120deg,#3a2333,#3b2f22);color:#f6dfe6}
+#par-banner .pu-tipo{margin:8px 0 2px;text-align:center;font:700 15px/1.4 Nunito,system-ui,sans-serif}#par-banner .pu-por{margin:4px 0 8px;padding-left:18px;font:13.5px/1.45 Nunito,system-ui,sans-serif}#par-banner .pu-por li{margin:2px 0}
+#par-banner .pu-nah{margin:6px 0 8px;padding:8px 10px;border-left:3px solid #c98a3e;border-radius:0 10px 10px 0;background:rgba(255,250,240,.55);font-family:Literata,Georgia,serif}body.noche #par-banner .pu-nah{background:rgba(0,0,0,.18)}
+#par-banner .pu-nah em{display:block;font-style:normal;font-size:14.5px;line-height:1.45}#par-banner .pu-nah i{display:block;margin-top:4px;font-size:15px;line-height:1.4;overflow-wrap:anywhere}#par-banner .pu-nah small{display:block;margin-top:4px;font:600 12px/1.4 Nunito,system-ui,sans-serif;opacity:.75}
+#par-banner .pu-bal{font-size:14px;margin:4px 0}#par-banner .pu-el{margin:8px 0 2px;padding-top:6px;border-top:1px dashed rgba(120,60,70,.35)}#par-banner .pu-el summary{cursor:pointer;font-weight:800}#par-banner .pu-el p{margin:6px 0;font:14px/1.45 Nunito,system-ui,sans-serif}
 #par-cuad{background:linear-gradient(160deg,#fff6f4,#fbe7e4 55%,#f6e3c4)!important;border:1px solid #efc9c3!important}
 body.noche #par-cuad{background:linear-gradient(160deg,#2a1f2c,#3a2333 55%,#3b2f22)!important}
 #par-hoy{background:linear-gradient(160deg,#fff6f4,#fbe7e4 55%,#f6e3c4)!important;border:1px solid #efc9c3!important}
@@ -4412,6 +4416,38 @@ body.noche #par-fin{background:linear-gradient(120deg,#3a2333,#3b2f22);color:#f6
    const f=$("pi-an").value;if(iso2J(f)!=null&&f<=hoyI)pon(K.aniv,[{n:"Nuestro aniversario",f}].concat(lee(K.aniv,[])));fin();};
   document.body.appendChild(w);va(desde||0);document.addEventListener("keydown",tecla);requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add("ab")));}
  /* qué tan fuerte es un día para alguien: vuelve su tonalli, su signo, su número, su trecena; la suma de los números con la tabla de matrimonio; el rumbo opuesto */
+ /* Fase 1 (14 dic 2026, Hugo: «todo como recomienda»; ver Formula_pareja.md). El día de la unión es la suma de los dos días (juntos) [C].
+    Se califica sólo con razones con fuente: el signo de boda [R] (Códice Florentino, libro VI, f. 109r; Quiáhuitl, por la lista del libro III, según Boone),
+    el número bueno o malo [R] (Sahagún, libro IV) y el rumbo de la trecena [R] (Borgia 49b–53b, según Boone); más un punto [C] cuando vuelve su día juntos
+    (que eso los favorezca es [P]). 2 o más: fuerte; −1 o menos: complicado. */
+ function fuerzaU(Jy,Jp,h){const T=C(),d=dia(h),jn=T.juntos(dia(Jy),dia(Jp));let s=0;const r=[];
+  if(T.BODA.includes(d.s)){s+=1;r.push(d.s===18?'<b>'+SIG[d.s]+'</b> está en la lista corta de signos de boda del libro III [R] <span class="nota">(Códice Florentino, según Boone)</span>':'<b>'+SIG[d.s]+'</b> es de los signos que se escogían para casarse [R] <span class="nota">(Códice Florentino, libro VI, f. 109r)</span>');}
+  const v=T.SAHAGUN[d.n];if(v){s+=v;r.push('El <b>'+d.n+'</b> es '+(v>0?'número bueno':'número que pesa')+' [R] <span class="nota">(Sahagún, libro IV)</span>');}
+  const k=T.rtDe(d);s+=T.RTv[k];r.push('La trecena de hoy mira al <b>'+T.RT[k]+'</b>: '+T.RTt[k]+' [R] <span class="nota">(Códice Borgia 49b–53b, según Boone)</span>');
+  if(d.s===jn.x&&d.n===jn.u){s+=1;r.push('Hoy vuelve <b>su día juntos</b>, '+jn.u+' '+SIG[jn.x]+' [C]; que eso los favorezca lo pensamos [P]');}
+  return {s,tipo:s>=2?"f":s<=-1?"c":"n",r,jn};}
+ /* Los nueve consejos del día de la unión: Códice Florentino, libro VI, cap. 23 (paleografía de Ignacio Silva Cruz, ECN 54, 2017; traducción nuestra).
+    «imagen de la fuente [R]; acción concreta [P]», el náhuatl con su folio y la línea corta para compartir. Aprobados por Hugo el 14 dic 2026. */
+ const CONS_U={f:[
+   {c:"las parteras anudaban la manta de él con el huipil de ella; hagan hoy juntos una tarea que siempre hace uno solo.",e:"Los atan uno con otro: toman la punta de la manta del hombre, jalan el huipil de la mujer y los anudan.",n:"quinnetechilpia, connacazana in itilma oquichtli, no contilinia in ihuipil cihuatl, niman connetechilpia",f:"Códice Florentino, libro VI, f. 112r",k:"Anudados: hoy, una tarea entre los dos."},
+   {c:"la madre de él les daba de comer cuatro bocados a cada uno, primero a ella; sírvanse hoy el primer bocado uno al otro.",e:"Va primero la mujer y come cuatro bocados; después da de comer al hombre, también cuatro bocados.",n:"ye yacattiuh in cihuatl in quicua nauhcamatl; zatepan quicualtia in oquichtli no nauhcamatl",f:"Códice Florentino, libro VI, f. 112v",k:"Cuatro bocados: hoy sírvanse el uno al otro."},
+   {c:"al cuarto día de casados sacudían su estera en medio del patio; arreglen hoy juntos el lugar donde duermen.",e:"Al llegar el cuarto día levantan su estera y la sacuden en medio del patio.",n:"in oacic nahuilhuitl, niman impetl mehua, ithualnepantla quitzetzeloa",f:"Códice Florentino, libro VI, f. 112v",k:"La estera al sol: hoy arreglen juntos su cuarto."}],
+  n:[
+   {c:"a la novia le pedían hablar bien y saludar bien a la gente; salúdense hoy con calma cada vez que vuelvan a verse.",e:"Habla bien, saluda bien a la gente.",n:"huel xitlato, huel xitetlapalo",f:"Códice Florentino, libro VI, f. 110v",k:"Saludar bien: hoy, sin prisa, al volver a verse."},
+   {c:"a la recién casada le daban mantas para conseguir la cena, el desayuno, el chile, la sal y el ocote; revisen hoy juntos qué falta en casa y vayan por ello.",e:"Con esto conseguirás la cena, el desayuno, el chilito, la sal, el ocote.",n:"ic toconmonextiliz in cochcayotl, in neuhcayotl, in chiltzintli, in iztatzintli, in ocotzintli",f:"Códice Florentino, libro VI, f. 113r",k:"Chile, sal y ocote: hoy, lo que falta en casa."},
+   {c:"al recién casado le pedían no tomar a juego su vida nueva; cumplan hoy algo pequeño que se habían prometido.",e:"Que no lo tomes a juego: ya es tu tierra.",n:"macazamo xommahuilmati, ca ye motlalticpac",f:"Códice Florentino, libro VI, f. 113v",k:"No es juego: hoy cumplan una promesa chica."}],
+  c:[
+   {c:"a los recién casados les decían que cargaban algo muy pesado, como quien sube un cerro; digan hoy qué le pesa a cada uno y repártanse una parte.",e:"Se pusieron debajo de una gran carga, un gran cacaxtle, muy pesado; como si subieran un cerro.",n:"itlan otonmaquilti in iuhqui in huei tlamamalli, in huei cacaxtli, in huel etic … in ma iuhqui antepetlecozque",f:"Códice Florentino, libro VI, f. 113r",k:"Una carga entre dos: hoy repártanla."},
+   {c:"antes de la boda las familias platicaban despacio y con calma, sin que nadie riñera; hablen hoy por turnos, sin interrumpirse.",e:"Despacio, con calma se platica; ya nadie riñe, nadie daña la palabra.",n:"za tlamach, za ihuian in nenonotzalo; aocac tlachalania, aocac quitlacoa in tlatolli",f:"Códice Florentino, libro VI, ff. 108r–108v",k:"Despacio y con calma: hoy hablen por turnos."},
+   {c:"al recién casado le avisaban que pasaría fatiga cruzando barrancos, cerros y llanos; dejen hoy para mañana lo que no urge.",e:"¿No pasarás fatiga al cruzar barrancos, cerros y llanos?",n:"a ticmihiyohuiltiz in ticmopanahuiliz in atlauhtli, in tepetl, in ixtlahuatl",f:"Códice Florentino, libro VI, f. 114r",k:"Barrancos y cerros: hoy, sólo lo que urge."}]};
+ const consejoU=(t,h)=>{const L=CONS_U[t]||CONS_U.n;return L[mod(h,L.length)];};
+ /* El día de la pareja, como apoyo y no como juicio: su lucha [P] (VV_S, VV_N) y cómo acompañarle [R] (VV_SC, VV_NC: El lugar donde uno se vuelve divino). */
+ function suDia(Jp,nom,abre){const T=C(),b=dia(Jp),S=T.VV_S[b.s],N=T.VV_N[b.n-1],SC=T.VV_SC[b.s],NC=T.VV_NC[b.n-1],pg=(LIBRO.signo&&LIBRO.signo[b.s]&&LIBRO.signo[b.s].pag)||"";
+  const somN=N&&N[1]&&N[1]!=="—"?'; la del '+b.n+', '+N[1]:'';
+  return '<details class="pu-el"'+(abre?' open':'')+'><summary>'+EMO[b.s]+' El día de '+nom+' · '+b.n+' '+SIG[b.s]+'</summary>'+
+   '<p><b>Su lucha</b> [P]: la sombra de '+SIG[b.s]+' es '+S[1]+somN+'.</p>'+
+   '<p><b>Cómo acompañarle</b> [R]: su signo le pide «'+SC[1]+'» <span class="nota">(<i>El lugar donde uno se vuelve divino</i>, p. '+pg+')</span>'+(NC&&NC[1]?' Y su número: «'+NC[1]+'» <span class="nota">(p. 88)</span>':'')+'</p>'+
+   '<p class="nota">No es un juicio: es lo que su día de nacimiento le pide trabajar. Pregúntale cómo va con eso y ayúdale a concretarlo [P].</p></details>';}
  function fuerza(Jp,J){const p=dia(Jp),d=dia(J),T=C();let s=0;const r=[];
   if(p.s===d.s&&p.n===d.n){s+=3;r.push("vuelve su tonalli");}else{if(p.s===d.s){s+=1;r.push("vuelve su signo");}if(p.n===d.n){s+=1;r.push("vuelve su número");}}
   if(Math.floor((p.p-1)/13)===Math.floor((d.p-1)/13)){s+=1;r.push("está en su trecena");}
@@ -4423,16 +4459,9 @@ body.noche #par-fin{background:linear-gradient(120deg,#3a2333,#3b2f22);color:#f6
     y cómo procurar al otro; en medio, su día juntos. [P] */
  const conocJ=()=>{try{const v=localStorage.getItem("tonalliConoc");if(v&&iso2J(v)!=null)return iso2J(v);}catch(e){}const A=lee(K.aniv,[]).find(a=>/conoc/i.test(a.n||""));return A?iso2J(A.f):null;};
  const anivJ=()=>{for(const a of lee(K.aniv,[])){const J=iso2J(a.f);if(J!=null)return J;}return conocJ();};
- function duo(Jy,Jp,nom,h){const T=C(),a=dia(Jy),b=dia(Jp),yo=fuerza(Jy,h),el=fuerza(Jp,h),jn=T.juntos(a,b);let prox=h;for(let j=h;j<h+260;j++){const o=dia(j);if(o.s===jn.x&&o.n===jn.u){prox=j;break;}}
-  const per=(t,o,f)=>'<div class="pd-p"><span class="pd-g">'+EMO[o.s]+'</span><b>'+t+'</b><small>'+o.n+' '+SIG[o.s]+'</small><em class="pd-t '+f.tipo+'">'+tipoTxt[f.tipo]+'</em><span class="nota">'+(f.r.join(" · ")||"sin cruces hoy")+'</span></div>';
-  /* Cómo procurarse: de estudios sobre parejas, parafraseados y con su cita.
-     Gable, Reis, Impett y Asher (2004), J. Pers. Soc. Psychol. 87(2): contar lo bueno y que el otro responda con entusiasmo hace bien a los dos.
-     Instituto Gottman: la plática para bajar el estrés (comprender antes de aconsejar; ponerse de su lado), el inicio suave (hablar desde «yo», sin culpar) y voltear hacia el otro.
-     Algoe, Gable y Maisel (2010), Personal Relationships 17: la gratitud de todos los días fortalece a la pareja. */
-  const cEl=el.tipo==="f"?["si hoy te cuenta algo bueno, responde con entusiasmo y pregúntale más.","Gable y otros, 2004"]:el.tipo==="c"?["escúchale y ponte de su lado; primero comprender y, sólo si te lo pide, aconsejar.","Instituto Gottman"]:["cuando busque tu atención con algo pequeño, voltea y respóndele.","Instituto Gottman"];
-  const cYo=yo.tipo==="f"?["cuéntale lo bueno de tu día: compartirlo hace bien a los dos.","Gable y otros, 2004"]:yo.tipo==="c"?["di lo que sientes y lo que necesitas empezando por «yo», sin culpar.","Instituto Gottman"]:["agradécele algo concreto que hizo por ti.","Algoe y otros, 2010"];
-  return '<div class="par-duo">'+per("Tú",a,yo)+'<div class="pd-j"><span class="pd-g">'+EMO[jn.x]+'</span><small>Su día juntos</small><b>'+jn.u+' '+SIG[jn.x]+'</b><span class="nota">'+(prox===h?'¡es hoy!':'en '+(prox-h)+(prox-h===1?' día':' días'))+'</span></div>'+per(nom,b,el)+'</div>'+
-   '<p class="pd-c">🫶 <b>Cómo procurar a '+nom+' hoy:</b> '+cEl[0]+' <span class="nota">('+cEl[1]+')</span></p><p class="pd-c">💚 <b>Para ti:</b> '+cYo[0]+' <span class="nota">('+cYo[1]+')</span></p>';}
+ function duo(Jy,Jp,nom,h){const T=C(),a=dia(Jy),b=dia(Jp),jn=T.juntos(a,b);let prox=h;for(let j=h;j<h+260;j++){const o=dia(j);if(o.s===jn.x&&o.n===jn.u){prox=j;break;}}
+  const per=(t,o)=>'<div class="pd-p"><span class="pd-g">'+EMO[o.s]+'</span><b>'+t+'</b><small>'+o.n+' '+SIG[o.s]+'</small></div>';
+  return '<div class="par-duo">'+per("Tú",a)+'<div class="pd-j"><span class="pd-g">'+EMO[jn.x]+'</span><small>Su unión</small><b>'+jn.u+' '+SIG[jn.x]+'</b><span class="nota">'+(prox===h?'¡es hoy!':'vuelve en '+(prox-h)+(prox-h===1?' día':' días'))+'</span></div>'+per(nom,b)+'</div>';}
  function cuad(){const c=lee(K.cuad,{hechos:{},notas:{}});c.hechos=c.hechos||{};c.notas=c.notas||{};return c;}
  function racha(h){let n=0;for(let j=h[hoyD()]?hoyD():hoyD()-1;h[j]||dia(j).v===18;j--)if(h[j])n++;return n;}
  function selector(){const cs=$("t-cuaderno");if(cs&&!$("modo-sel-c")){const s=document.createElement("div");s.id="modo-sel-c";s.className="solo-app";s.style.cssText="display:flex;gap:6px;justify-content:center;margin:8px 0";s.innerHTML='<button type="button" class="b" data-m="ind">🗡️ Mi camino</button><button type="button" class="b" data-m="par">🌸 En pareja</button>';cs.prepend(s);s.onclick=e=>{const b=e.target.closest("button");if(!b)return;elige(b.dataset.m);};}
@@ -4443,20 +4472,12 @@ body.noche #par-fin{background:linear-gradient(120deg,#3a2333,#3b2f22);color:#f6
   hoy.before(s);s.onclick=e=>{const b=e.target.closest("button");if(!b)return;elige(b.dataset.m);};}
  function panel(){const P=lee(K.par,{}),Jy=miJ(),Jp=iso2J(P.f),T=C();
   if(Jy==null||Jp==null||!T)return'';
-  const h=hoyD(),d=dia(h),yo=fuerza(Jy,h),el=fuerza(Jp,h),nom=esc(P.nom||"tu pareja"),jn=T.juntos(dia(Jy),dia(Jp)),q=cuad();
-  let aviso="";if(yo.tipo==="f"&&el.tipo==="c")aviso="Hoy tú estás fuerte y "+nom+" en día complicado: lleva tú el ritmo, con paciencia.";
-  else if(yo.tipo==="c"&&el.tipo==="f")aviso="Hoy "+nom+" está fuerte y tú en día complicado: déjate llevar.";
-  else if(yo.tipo==="f"&&el.tipo==="f")aviso="Los dos están fuertes hoy: buen día para planes y pláticas importantes.";
-  else if(yo.tipo==="c"&&el.tipo==="c")aviso="Hoy es complicado para los dos: nada de decisiones grandes, mucho cariño.";
-  else if(yo.tipo==="c")aviso="Hoy el día te pesa a ti: pídele a "+nom+" un poco de paciencia y cuídate.";
-  else if(el.tipo==="c")aviso="Hoy el día le pesa a "+nom+": sé tú la calma.";
-  else if(yo.tipo==="f")aviso="Hoy estás fuerte: aprovecha para cuidar a "+nom+".";
-  else if(el.tipo==="f")aviso="Hoy "+nom+" está fuerte: apóyate en su ánimo.";
-  else aviso="Un día tranquilo para los dos.";
-  const m=fuerza(Jy,h+1),mm=fuerza(Jp,h+1);let man="";if(m.tipo==="c")man+="Mañana es día complicado para ti. ";if(mm.tipo==="c")man+="Mañana es día complicado para "+nom+": paciencia. ";
+  const h=hoyD(),d=dia(h),nom=esc(P.nom||"tu pareja"),jn=T.juntos(dia(Jy),dia(Jp)),q=cuad();
+  const U=fuerzaU(Jy,Jp,h),U1=fuerzaU(Jy,Jp,h+1);
+  const aviso={f:"Hoy el día favorece su unión: buen día para planes y pláticas importantes.",c:"Hoy el día le pesa a su unión: nada de decisiones grandes, mucho cariño.",n:"Un día tranquilo para su unión."}[U.tipo]+" [C]";
+  let man=U1.tipo==="c"?"Mañana el día le pesa a su unión: guarden fuerzas. [C]":"";
   let x='<b>🌸 Hoy en pareja · '+EMO[d.s]+' '+d.n+' '+SIG[d.s]+'</b>'+
    '<p style="text-align:right;margin:0"><a href="#" class="nota cp-x" data-x="practica">↗ compartir</a></p><p class="nota" style="margin:2px 0 6px">Su guerra florida de hoy: cada quien se preparó en su camino; aquí libran la batalla juntos, como equipo, y con ternura.</p><p style="font-size:1.1em;margin:8px 0"><b>🌱 Su práctica de hoy:</b> '+T.EJ_P[d.s]+'</p>'+
-   '<div class="par-est"><div><span class="pe-g">'+EMO[dia(Jy).s]+'</span><b>Tú</b> · '+dia(Jy).n+' '+SIG[dia(Jy).s]+'<br>'+tipoTxt[yo.tipo]+'<br><span class="nota">'+(yo.r.join(" · ")||"—")+'</span></div><div><span class="pe-g">'+EMO[dia(Jp).s]+'</span><b>'+nom+'</b> · '+dia(Jp).n+' '+SIG[dia(Jp).s]+'<br>'+tipoTxt[el.tipo]+'<br><span class="nota">'+(el.r.join(" · ")||"—")+'</span></div></div>'+
    '<p>'+aviso+'</p>'+(man?'<p class="nota">⏰ '+man+'</p>':'')+
    (window.CUERPO_DIA?'<p>🫀 <b>Su cuerpo hoy:</b> '+CUERPO_DIA[d.s]+' Háganlo juntos.</p>':'')+'<p class="nota">💌 Su consejo de pareja (su unión es el '+jn.u+'): '+T.CONS_P[jn.u-1]+'</p>';
   // su día en nuestros libros: el de su aniversario, que es el cumpleaños de su unión (12 dic 2026, Hugo)
@@ -4464,9 +4485,9 @@ body.noche #par-fin{background:linear-gradient(120deg,#3a2333,#3b2f22);color:#f6
     :'<p class="nota">Guarden la fecha de su aniversario (el día que se conocieron, su primera cita o su boda): es el cumpleaños de su unión, y aquí verán lo que dicen de ese día nuestros libros.</p><div class="fila"><input id="pl-f" type="date" min="1600-01-01" aria-label="La fecha de su aniversario"><button class="b p" id="pl-ok" type="button">Guardar</button></div>')+'</div>';}
   // calendario
   {const ov=dia(h),j0=h-ov.dv,lg=ov.v===18?(ov.nem||5):20,vn=ov.v===18?"los nemontemi":(VEI[ov.v]||"");
-  x+='<details open><summary>🗓️ Su veintena: '+vn+' · hoy es el lugar '+ov.dv+' de '+lg+' días</summary><p class="nota"><b>▲</b> raya verde: fuerte para alguno sin que el otro esté complicado · <b>▼</b> roja: complicado para alguno · <b>◆</b> dorada: uno fuerte y el otro complicado. Arriba, el lugar en la veintena; abajo, la fecha.</p><div id="par-cal" role="list">';
-  for(let j=j0;j<j0+lg;j++){const a=fuerza(Jy,j).tipo,b=fuerza(Jp,j).tipo,f=fromJ(j),o=dia(j);const cl=(a==="c"||b==="c")?((a==="f"||b==="f")?"fc":"c"):((a==="f"||b==="f")?"f":"");
-   const que={f:["▲","fuerte para alguno"],c:["▼","complicado"],fc:["◆","uno fuerte y el otro complicado"]}[cl]||["","tranquilo para los dos"];
+  x+='<details open><summary>🗓️ Su veintena: '+vn+' · hoy es el lugar '+ov.dv+' de '+lg+' días</summary><p class="nota"><b>▲</b> raya verde: día fuerte para su unión · <b>▼</b> roja: día complicado para su unión [C]. Arriba, el lugar en la veintena; abajo, la fecha.</p><div id="par-cal" role="list">';
+  for(let j=j0;j<j0+lg;j++){const t=fuerzaU(Jy,Jp,j).tipo,f=fromJ(j),o=dia(j);const cl=t==="n"?"":t;
+   const que={f:["▲","fuerte para su unión"],c:["▼","complicado para su unión"]}[cl]||["","tranquilo para su unión"];
    x+='<div role="listitem" class="'+cl+(j===h?' hoy':'')+(j<h?' pas':'')+'" title="'+fecha(j)+' · '+o.n+' '+SIG[o.s]+'"><span class="solo-sr">'+(j===h?'Hoy, ':'')+(ov.v===18?'nemontemi ':'lugar ')+(j-j0)+', '+fecha(j)+', '+o.n+' '+SIG[o.s]+', '+CAS[o.s]+': '+que[1]+'.</span><span aria-hidden="true"><b>'+(j-j0)+(que[0]?' <i class="pc-s">'+que[0]+'</i>':'')+'</b><br>'+EMO[o.s]+'<br><span>'+f.d+'/'+f.m+'</span></span></div>';}
   x+='</div></details>';}
   // su día juntos
@@ -4488,6 +4509,9 @@ body.noche #par-fin{background:linear-gradient(120deg,#3a2333,#3b2f22);color:#f6
     ["🛤️ Los caminos difíciles","Cada quien dice qué le da miedo de la vida juntos (el calor, el viento, la escasez) y cómo lo enfrentarían en equipo."]].map((p,i)=>'<li class="'+(P4[i]?'ok':'')+'"><label><input type="checkbox" class="p4" data-i="'+i+'"'+(P4[i]?' checked':'')+'><span class="nu">'+(i+1)+'</span><span><b>'+p[0]+'</b>'+p[1]+'</span></label></li>').join("")+'</ul>'+
    (hechos===4?'<p>✨ <b>Terminaron su prueba.</b> Como decían los viejos: ya no es broma, ahora son equipo.</p>':'')+
    '<p class="nota">Fuente: Códice Florentino, libro VI, cap. 23, ff. 106r–114r (paleografía y traducción de Ignacio Silva Cruz, <i>Estudios de Cultura Náhuatl</i> 54, 2017). La prueba es adaptación nuestra.</p></details>';}
+  // saber más: investigación de fuera sobre parejas (regla 6 de Hugo); no sigue la fórmula de los códices, por eso va aparte (fase 1, 14 dic 2026)
+  {const L=[].concat(ACC.par.f,ACC.par.n,ACC.par.c,[["Si tu pareja te cuenta algo bueno, responde con entusiasmo y pregúntale más: compartir lo bueno hace bien a los dos.","Gable, Reis, Impett y Asher, 2004"],["Agradécele algo concreto que hizo por ti: la gratitud de todos los días fortalece a la pareja.","Algoe, Gable y Maisel, 2010"]]);
+   x+='<details id="par-saber"><summary>📚 Saber más: lo que dicen los estudios de parejas</summary><p class="nota">Esto no viene de los códices: es investigación de hoy sobre parejas, parafraseada y con su fuente.</p><ul>'+L.map(a=>'<li>'+a[0]+' <span class="nota">('+a[1]+')</span></li>').join("")+'</ul></details>';}
   // aniversarios
   const A=lee(K.aniv,[]);
   x+='<details><summary>🎉 Sus aniversarios</summary><p class="nota">Guarda el día en que se conocieron, su primera cita o su boda. La app te dice qué día era en la cuenta y cuándo regresa (cada 260 días).</p>'+
@@ -4525,24 +4549,21 @@ body.noche #par-fin{background:linear-gradient(120deg,#3a2333,#3b2f22);color:#f6
   const av=$("av-ok");if(av)av.onclick=()=>{const f=$("av-f").value;if(!iso2J(f))return;const A=lee(K.aniv,[]);A.push({n:$("av-n").value.trim()||"Nuestro día",f});pon(K.aniv,A);pinta(true);};
   b.querySelectorAll("[data-borra]").forEach(a=>a.onclick=e=>{e.preventDefault();const A=lee(K.aniv,[]);A.splice(+a.dataset.borra,1);pon(K.aniv,A);pinta(true);});}
  function banner(){const a=document.querySelector("#t-empieza .ahora");if(!a)return;let bn=$("par-banner");if(modo!=="par"){if(bn)bn.remove();return;}
-  const P=lee(K.par,{}),Jy=miJ(),Jp=iso2J(P.f);if(Jy==null||Jp==null||!C()){if(bn)bn.remove();return;}const h=hoyD(),yo=fuerza(Jy,h),el=fuerza(Jp,h),T=C(),d=dia(h),nom=esc(P.nom||"tu pareja");
+  const P=lee(K.par,{}),Jy=miJ(),Jp=iso2J(P.f);if(Jy==null||Jp==null||!C()){if(bn)bn.remove();return;}const h=hoyD(),T=C(),d=dia(h),nom=esc(P.nom||"tu pareja");
   if(!bn){bn=document.createElement("div");bn.id="par-banner";a.prepend(bn);}
-  /* el balance del día, de nuestros libros (10 dic 2026, Hugo) */
-  const ya=yo.tipo,c2=el.tipo,BAL=ya==="c"&&c2==="f"?["Dos que se avisan a tiempo evitan más barrancos que uno solo con buenos pies.","Ce Ácatl, «El canto de Timal»"]
-   :ya==="f"&&c2==="c"?["Pon primero tu mano donde pides la de otros.","Ce Ácatl, «Señor de Tollan»"]
-   :ya==="c"&&c2==="c"?["Nos dieron la risa para que no viviéramos llorando.","Ce Ácatl, «Los meditantes»"]
-   :(ya==="c"||c2==="c")?["Hay un tiempo para estar con la gente y un tiempo para irse al monte.","Ce Ácatl, «Siete años en los montes»"]
-   :["Camina por la cresta del cerro: el camino de la vida es por en medio.","El lugar donde uno se vuelve divino, consejo Nahui"];
-  /* cuando el día es bueno: cómo aprovecharlo [P] (10 dic 2026, Hugo) */
-  const ACT=["empezar algo nuevo","una plática que se ha ido posponiendo","arreglar la casa y hacerla más suya","salir a un lugar nuevo","algo que encienda el cuerpo: bailar, entrenar",
-   "cerrar algo pendiente y celebrarlo","trabajar en un proyecto que importe","una fiesta o comida con los suyos","un baño, un río, un temazcal","acompañar a alguien que lo necesite",
-   "crear: dibujar, cocinar, tocar, escribir","ordenar papeles y deudas","escribir planes y metas","enfrentar lo que da miedo","subir a un cerro y mirar lejos","escuchar a los mayores",
-   "moverse: un viaje corto, una caminata larga","decir una verdad con cariño","limpiar la mente: silencio o meditación","regalar flores, belleza, gratitud"];
-  let pot="";if(ya==="f"&&c2==="f")pot="✨ Día fuerte de los dos: buen día para "+ACT[d.s]+", y para decisiones juntos.";
-  else if(ya==="f")pot="✨ Tu día fuerte: aprovéchalo para "+ACT[d.s]+".";
-  else if(c2==="f")pot="✨ Día fuerte de "+nom+": acompáñale a "+ACT[d.s]+".";
-  const est=(ya==="c"||c2==="c")?"c":(ya==="f"||c2==="f")?"f":"n",AC=accion(est,"par",h);
-  bn.innerHTML='<b class="pb-t">🌸 Su día hoy</b>'+duo(Jy,Jp,nom,h)+'<span class="nota">🌱 '+T.EJ_P[d.s]+'</span><br><span style="font-size:14px">⚖️ <i>«'+BAL[0]+'»</i> <span class="nota">— '+BAL[1]+'</span></span>'+(pot?'<br><span style="font-size:14px">'+pot+'</span>':'')+'<br><span style="font-size:14px">🫶 <b>Hoy hagan esto:</b> '+AC[0]+(AC[1]!=="—"?' <span class="nota">('+AC[1]+')</span>':'')+'</span>';}
+  const U=fuerzaU(Jy,Jp,h),KU=consejoU(U.tipo,h);
+  /* el balance del día, de nuestros libros (10 dic 2026, Hugo); desde la fase 1, según el día de la unión */
+  const BL={f:[["Pon primero tu mano donde pides la de otros.","Ce Ácatl, «Señor de Tollan»"]],
+   n:[["Camina por la cresta del cerro: el camino de la vida es por en medio.","El lugar donde uno se vuelve divino, consejo Nahui"],["Hay un tiempo para estar con la gente y un tiempo para irse al monte.","Ce Ácatl, «Siete años en los montes»"]],
+   c:[["Dos que se avisan a tiempo evitan más barrancos que uno solo con buenos pies.","Ce Ácatl, «El canto de Timal»"],["Nos dieron la risa para que no viviéramos llorando.","Ce Ácatl, «Los meditantes»"]]}[U.tipo],BAL=BL[mod(h,BL.length)];
+  const el=suDia(Jp,nom,U.tipo==="c");
+  bn.innerHTML='<b class="pb-t">🌸 El día de su unión</b>'+duo(Jy,Jp,nom,h)+
+   '<p class="pu-tipo">Hoy, '+EMO[d.s]+' '+d.n+' '+SIG[d.s]+': <em class="pd-t '+U.tipo+'">'+tipoTxt[U.tipo]+'</em> [C]</p>'+
+   '<ul class="pu-por" aria-label="Por qué">'+U.r.map(x=>'<li>'+x+'.</li>').join("")+'</ul>'+(U.tipo==="c"?el:"")+
+   '<p class="pd-c">🚩 <b>Consejo:</b> '+KU.c+' <a href="#" class="nota" id="pu-comp">↗ compartir</a></p>'+
+   '<p class="pu-nah"><em>'+KU.e+'</em><i lang="nah">'+KU.n+'</i><small>Náhuatl: '+KU.f+' · Arriba, lo que entendemos</small></p>'+
+   '<p class="pu-bal">⚖️ <i>«'+BAL[0]+'»</i> <span class="nota">— '+BAL[1]+'</span></p>'+(U.tipo==="c"?"":el);
+  const pc=$("pu-comp");if(pc)pc.onclick=e=>{e.preventDefault();window.abreCompartir&&abreCompartir("extra",{chip:"Nuestro consejo",tit:"EL DÍA DE NUESTRA UNIÓN",txt:KU.k,sub:KU.f,gJ:h,llano:1});};}
  function cuadTab(html){const s=$("t-cuaderno");if(!s)return;let c=$("par-cuad");if(modo!=="par"||!html){if(c)c.remove();return;}
   if(!c){c=document.createElement("div");c.id="par-cuad";c.className="codx solo-app";const sc=$("modo-sel-c");sc?sc.after(c):s.prepend(c);}c.innerHTML='<b>🌸 Nuestro cuaderno</b><p class="nota">En modo pareja, el cuaderno es de los dos. Tu cuaderno individual sigue guardado: vuelve a 🗡️ Mi camino para verlo.</p>'+html;
 }
