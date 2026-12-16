@@ -333,7 +333,7 @@ function marcaNotas(){document.querySelectorAll("#y-grid [data-j],#y-movil [data
  let anim=null;const p0=PINTA.canchas;PINTA.canchas=function(){p0&&p0();if(!anim){CL.dia=hoyN();$c("dia").value=CL.dia;leeLugar();anim=setInterval(()=>{if(!$("t-canchas").hidden&&!CL.play)pinta();},120);}};
 })();
 /* ========================= TU DÍA EN NUESTROS LIBROS =========================
-   Una probada de los cuatro libros de Corazón de Obsidiana (Zenodo, doi:10.5281/zenodo.25226507):
+   Una probada de los cuatro libros de Corazón de Obsidiana (Zenodo, doi:10.5281/zenodo.25261202):
    pocas líneas por sección y un enlace al libro, en la página de donde sale. */
 // corta un texto a sus primeras oraciones, sin pasar de «max» letras (salvo que la primera ya sea más larga)
 const corta=(t,max)=>{const f=t.match(/[^.!?…]+[.!?…]+[»”)]*\s*/g)||[t];let r="";for(const x of f){if(r&&(r+x).length>max)break;r+=x;}return r.trim();};
