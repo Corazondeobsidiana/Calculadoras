@@ -1,5 +1,15 @@
 <!doctype html>
-<html lang="es"><head><script>window.__hash0=location.hash;</script><script>/* Redibujar sin parpadeo (11 dic 2026): lo que se actualiza cada segundo sólo se toca si cambió; en los relojes SVG
+<html lang="es"><head><script>window.__hash0=location.hash;
+/* 12.57 (17 dic 2026): el enlace del QR fija el idioma (?idioma=en, ?lang=en o es) y salta la pantalla de idioma. */
+try{const q=/[?&](?:idioma|lang)=(en|es)(?:&|#|$)/i.exec(location.search);if(q)localStorage.setItem("tonalliIdioma",q[1].toLowerCase());}catch(e){}
+/* 12.56 (17 dic 2026): con la app oculta (otra pestaña, pantalla apagada) los relojes de corta duración no corren;
+   al volver a la vista cada uno se llama una vez para ponerse al día. Los de 60 000 ms o más siguen igual. */
+(function(){const si=window.setInterval.bind(window),ci=window.clearInterval.bind(window),V=new Map();let n=1e6;
+ window.setInterval=function(fn,ms,...a){ms=+ms||0;if(typeof fn!=="function"||ms>=60000)return si(fn,ms,...a);
+  const id=++n,o={ms,nid:null,run:()=>fn.apply(window,a)};if(!document.hidden)o.nid=si(o.run,ms);V.set(id,o);return id;};
+ window.clearInterval=function(id){const o=V.get(id);if(o){if(o.nid!=null)ci(o.nid);V.delete(id);}else ci(id);};
+ document.addEventListener("visibilitychange",()=>{for(const o of [...V.values()]){if(document.hidden){if(o.nid!=null){ci(o.nid);o.nid=null;}}
+  else if(o.nid==null){o.nid=si(o.run,o.ms);try{o.run();}catch(e){setTimeout(()=>{throw e;});}}}});})();</script><script>/* Redibujar sin parpadeo (11 dic 2026): lo que se actualiza cada segundo sólo se toca si cambió; en los relojes SVG
    sólo se mueven la manecilla, el punto y el arco, sin volver a crear los glifos (en iPhone el redibujo completo parpadea). */
 window.ponTxt=function(e,t){if(!e||e._u===t)return;e._u=t;e.textContent=t;};
 window.ponHTML=function(e,h){if(!e||e._u===h)return;e._u=h;e.innerHTML=h;};
@@ -39,7 +49,7 @@ const ACC={par:{f:[["Hagan algo nuevo juntos, algo que los emocione un poco: com
   c:[["Escribe 15 o 20 minutos lo que te pesa: qué pasó, qué sentiste y por qué. Sin cuidar la ortografía.","Pennebaker, escritura expresiva"],["Sal a caminar un rato entre árboles: el tiempo en la naturaleza se asocia con más bienestar. Lleva agua y ve preparado. Y deja las decisiones grandes para otro día.","White y otros, Scientific Reports, 2019"]],
   n:[["Antes de dormir, escribe tres cosas buenas del día y por qué pasaron.","diario de gratitud, Greater Good Science Center"],["Agradécele hoy a alguien en persona algo concreto que hizo por ti.","Greater Good Science Center"]]}};
 function accion(tipo,quien,J){const L=ACC[quien][tipo]||ACC[quien].n;return L[((J%L.length)+L.length)%L.length];}
-const APP_VER="12.55 · 15 dic 2026";
+const APP_VER="12.57b · 17 dic 2026";
 /* Tonalli+ (11 dic 2026, Hugo): el conocimiento queda libre para todos; la suscripción abre lo personal (la carta completa, la pareja)
    y todos los diseños de tarjeta, y sostiene el estudio. Sin anuncios.
    Se cobra sólo donde hay tienda: en iPhone (StoreKit) y en Android (Google Play). Mientras la tienda de una plataforma no tenga los
@@ -420,6 +430,15 @@ html.en-app body.noche .medallon .puntos i{background:#ece6d8}html.en-app body.n
 #entrada.dia .ent-dia{opacity:1;transform:none}
 #entrada.fuera{opacity:0;pointer-events:none}
 @keyframes gira{from{transform:rotate(-260deg) scale(.7);opacity:0}to{transform:none;opacity:1}}
+#idioma-ini{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;background:#f7f2e8;color:#1f1a16;text-align:center;transition:opacity .3s}
+#idioma-ini.fuera{opacity:0}#idioma-ini img{border-radius:28px;box-shadow:0 10px 30px rgba(120,80,30,.2)}
+#idioma-ini b{font:700 30px Literata,Georgia,serif}#idioma-ini p{margin:0 0 8px;font:600 16px Nunito,system-ui,sans-serif;color:#6b5a48}
+#idioma-ini .ii-b{display:flex;flex-direction:column;gap:12px;width:min(320px,100%)}
+#idioma-ini button{min-height:58px;border-radius:16px;border:2px solid #c9b79c;background:#fff;color:#1f1a16;font:800 20px Nunito,system-ui,sans-serif;cursor:pointer}
+#idioma-ini button.pri{background:#8a5418;border-color:#8a5418;color:#fff}
+#idioma-ini button:focus-visible{outline:3px solid #e3a64c;outline-offset:3px}
+body.noche #idioma-ini{background:#121b29;color:#ece6d8}body.noche #idioma-ini p{color:#b8ad9c}body.noche #idioma-ini button{background:#1c2738;color:#ece6d8;border-color:#3a4a62}body.noche #idioma-ini button.pri{background:#f0b96a;border-color:#f0b96a;color:#1a1208}
+@media (prefers-reduced-motion:reduce){#idioma-ini{transition:none}}
 body.noche #entrada{background:#121b29}body.noche #entrada b{color:#ece6d8}body.noche #entrada .ent-dia{color:#f0b96a}
 /* «El año»: la hoja del día */
 html.en-app #y-dia{display:none}
@@ -1500,7 +1519,7 @@ function textosW(J){const o=dia(J);
  $("w-txt").innerHTML="Donde engranan las ruedas: <b>"+o.n+"</b> + <b>"+SIG[o.s]+"</b> = <b>"+nombre(o)+"</b>, el "+fecha(J)+((J-S.eJ)?" ("+((J-S.eJ)>0?"+":"")+(J-S.eJ)+" días)":"")+". Cada diente es un día: cada día los dos engranes avanzan un diente.";}
 let anda=null;
 $("w-sig").onclick=()=>{S.wOff++;giraRuedas(S.eJ+S.wOff);};$("w-ant").onclick=()=>{S.wOff--;giraRuedas(S.eJ+S.wOff);};$("w-vol").onclick=()=>{S.wOff=0;giraRuedas(S.eJ);};
-$("w-and").onclick=()=>{if(anda){clearInterval(anda);anda=null;$("w-and").textContent="⏵ que caminen";}else{anda=setInterval(()=>{S.wOff++;giraRuedas(S.eJ+S.wOff);},1100);$("w-and").textContent="⏸ detener";}};
+$("w-and").onclick=()=>{if(anda){anda.para();anda=null;$("w-and").textContent="⏵ que caminen";}else if(RM()){S.wOff++;giraRuedas(S.eJ+S.wOff);}else{anda=camina(1100,()=>{S.wOff++;giraRuedas(S.eJ+S.wOff);});$("w-and").textContent="⏸ detener";}};
 PINTA.empieza=function(){const o=dia(S.eJ),Y=anioDe(S.eJ);
  $("e-ves").textContent="Estás viendo el "+fecha(S.eJ)+".";$("e-nom").textContent=nombre(o);$("e-emo").textContent=EMO[o.s];$("e-bd").innerHTML=bdSVG(o.n,58);
  $("e-sig").innerHTML="El número "+o.n+" en barras y puntos: un punto vale 1 y una barra vale 5.<br>«"+SIG[o.s]+"» quiere decir "+CAS[o.s]+".";
@@ -1719,8 +1738,15 @@ function armaG(){let s='';const c13=G.c13,c20=G.c20,c365=G.c365,w13=360/13,w20=1
 /* Los engranes giran día por día hasta la fecha, aunque el salto sea grande, y nunca vuelven atrás para reiniciar:
    cada rueda lleva su ángulo acumulado (vueltas completas incluidas). */
 const TW={};
+/* 12.56 (17 dic 2026): quien pide menos movimiento ve las ruedas saltar al día, sin girar */
+const RM=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* «que caminen» con requestAnimationFrame: avanza un día cada «ms»; se detiene solo con la app oculta
+   (el navegador no dibuja cuadros) y al volver sigue sin saltarse días. Con movimiento reducido no camina. */
+function camina(ms,paso){let t0=null,raf=0,vivo=true;
+ const f=now=>{if(!vivo)return;if(document.hidden){t0=null;}else if(t0==null){t0=now;}else if(now-t0>=ms){t0=now;paso();}raf=requestAnimationFrame(f);};
+ raf=requestAnimationFrame(f);return{para(){vivo=false;cancelAnimationFrame(raf);}};}
 function tween(key,from,to,draw,done){if(TW[key])cancelAnimationFrame(TW[key].raf);
- const d=Math.abs(to-from);if(d<1e-9){draw(Math.round(to),0);delete TW[key];if(done)done();return;}
+ const d=RM()?0:Math.abs(to-from);if(d<1e-9){draw(Math.round(to),0);delete TW[key];if(done)done();return;}
  const dur=d<=1?550:Math.min(4000,700+1000*Math.log10(d+1)),t0=performance.now();
  const step=now=>{const u=Math.min(1,(now-t0)/dur),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2,x=from+(to-from)*e,Ji=Math.floor(x+1e-9);
   draw(Ji,x-Ji);if(u<1){TW[key].cur=x;TW[key].raf=requestAnimationFrame(step);}else{delete TW[key];if(done)done();}};
@@ -1753,7 +1779,10 @@ function textosG(J){const o=dia(J),f=fromJ(J);
 ["g-d","g-m","g-y","g-era"].forEach(id=>$(id).addEventListener("change",()=>{const J=leeFecha("g");if(J){G.J=J;giraG(true);}}));
 $("g-hoy").onclick=()=>{G.J=hoyJ;giraG(true);};
 document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{G.J+=+b.dataset.g;giraG(true);});
-let gAnda=null;$("g-and").onclick=()=>{if(gAnda){clearInterval(gAnda);gAnda=null;$("g-and").textContent="⏵ que caminen";}else{gAnda=setInterval(()=>{G.J++;giraG(true);},700);$("g-and").textContent="⏸ detener";}};
+let gAnda=null;$("g-and").onclick=()=>{if(gAnda){gAnda.para();gAnda=null;$("g-and").textContent="⏵ que caminen";}else if(RM()){G.J++;giraG(true);}else{gAnda=camina(700,()=>{G.J++;giraG(true);});$("g-and").textContent="⏸ detener";}};
+/* si se activa «menos movimiento» mientras caminan, se detienen */
+try{matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change",e=>{if(!e.matches)return;
+ if(anda){anda.para();anda=null;$("w-and").textContent="⏵ que caminen";}if(gAnda){gAnda.para();gAnda=null;$("g-and").textContent="⏵ que caminen";}});}catch(e){}
 PINTA.ruedas=function(){if(!$("g13"))armaG();giraG(false);};
 
 /* ========================= LOS GLIFOS DE LOS 20 SIGNOS (8 dic 2026) =========================
@@ -1879,7 +1908,7 @@ if(typeof ponG==="function"&&typeof G==="object"){
   G._fr=fr;try{marca(J);}catch(e){}try{if(window.maqPinta)maqPinta(J,fr);}catch(e){console.error(e);}};
  // el paso de un día con ajuste dura más, para que se vea el mecanismo
  const g0=giraG;giraG=function(anim){
-  if(anim&&G.Jv!=null&&Math.abs(G.J-G.Jv)===1){const a=Math.min(G.J,G.Jv);
+  if(anim&&!RM()&&G.Jv!=null&&Math.abs(G.J-G.Jv)===1){const a=Math.min(G.J,G.Jv);
    if(dia(a+1).D-dia(a).D!==1){if(TW.g){cancelAnimationFrame(TW.g.raf);delete TW.g;}
     const from=G.Jv,to=G.J,dur=3000,t0=performance.now();
     const step=now=>{const u=Math.min(1,(now-t0)/dur),x=from+(to-from)*u,Ji=Math.floor(x+1e-9);ponG(Ji,x-Ji);
@@ -2797,6 +2826,20 @@ const katTxt=k=>k+" Ajaw ("+KAT_MAY[k]+" Ajaw)";
  const KPAG={2020:240,2040:277,2060:291,2080:305,2100:317,2120:329,2140:340,2160:350,2180:359,2200:369,2220:379,2240:388,2260:397},kp=KPAG[K.a20]||463;
  d+='<p class="nota">Rueda de 20 años y rueda de 24, de <i>U k’aajlai k’atunob</i>. Las ruedas completas están en «Ruedas».</p><p class="nota">✦ <i>U k’aajlai k’atunob</i>, p. '+kp+' · <a href="libros/U_kaajlai_katunob_La_memoria_de_los_katunes.pdf#page='+kp+'" target="_blank" rel="noopener">seguir leyendo ›</a></p></details>';
  const i=h.lastIndexOf('</div>');return i<0?h+d:h.slice(0,i)+d+h.slice(i);};}
+/* 12.57 (17 dic 2026, Hugo) · 12.57b: en el primer arranque, antes de la entrada y de cualquier aviso, se elige el idioma,
+   en la app y en el sitio web (quien escanea el QR entra por el navegador). Sólo si nunca se eligió y es la primera vez
+   (quien ya usaba la app no lo ve). Con ?sinbienvenida=1 no sale; ?idioma=en|es lo fija antes (en el <head>). */
+(function(){
+ let pideIdi=false;try{pideIdi=!localStorage.getItem("tonalliIdioma")&&localStorage.getItem("tonalliAvisoCuenta")!=="1"&&localStorage.getItem("tonalliBienvenida")!=="1"&&!/[?&]sinbienvenida=1/.test(location.search);}catch(e){}
+ window.__idiomaPend=pideIdi;if(!pideIdi)return;
+const en=/^en/i.test(navigator.language||"");const w=document.createElement("div");w.id="idioma-ini";w.setAttribute("role","dialog");w.setAttribute("aria-modal","true");w.setAttribute("aria-label","Idioma · Language");
+  const bt=(v,t)=>'<button type="button" data-idi="'+v+'" lang="'+v+'"'+((v==="en")===en?' class="pri"':'')+'>'+t+'</button>';
+  w.innerHTML='<img src="icon-512.png" alt="" width="112" height="112"><b>Tonalli</b><p><span lang="es">Elige tu idioma</span> · <span lang="en">Choose your language</span></p><div class="ii-b">'+(en?bt("en","English")+bt("es","Español"):bt("es","Español")+bt("en","English"))+'</div>';
+  document.body.appendChild(w);setTimeout(()=>{try{w.querySelector(".pri").focus({preventScroll:true});}catch(_){}},300);
+  w.addEventListener("click",e=>{const b=e.target.closest("[data-idi]");if(!b)return;const v=b.dataset.idi;try{localStorage.setItem("tonalliIdioma",v);}catch(_){}
+   if(v==="en"){document.documentElement.lang="en";if(window.tonalliIdioma)window.tonalliIdioma.pon("en");}
+   w.classList.add("fuera");setTimeout(()=>w.remove(),350);window.__idiomaPend=false;const f=window.__trasIdioma;window.__trasIdioma=null;if(f)f();});
+})();
 /* ========================= TONALLI COMO APP =========================
    Todo esto sólo corre cuando la página se abre como app (Google Play, instalada o con ?app=1):
    la marca es html.en-app, que pone el guion del <head>. En el sitio web no cambia nada.
@@ -2898,8 +2941,9 @@ const katTxt=k=>k+" Ajaw ("+KAT_MAY[k]+" Ajaw)";
   const c=d.firstChild,m=c.firstChild;mdG=m.firstChild;mdP.classList.remove("fus-pun");mdR.classList.remove("fus-rum");m.append(mdP,mdR);c.append(nm,$("v-glo"));
   /* 15 dic 2026 (Hugo): el nombre del día y su línea van arriba del glifo; 12.55: juntos, en la misma tarjeta (antes los separaban la hora y «En el cielo») */
   {const hn=document.createElement("div");hn.id="hoy-nombre";hn.append(mdR,nm,c.querySelector("#v-glo"));m.before(hn);}
-  const l=document.createElement("details");l.id="hoy-libros";l.className="codx solo-app";l.innerHTML='<summary><b>📜 Tu día en nuestros libros</b></summary><div class="hl-c"></div>';card.after(d,l);
-  const sg=document.createElement("div");sg.id="hoy-signo";sg.className="codx solo-app";const ej=document.createElement("div");ej.id="hoy-ejer";ej.className="codx solo-app";d.after(sg);l.after(ej);
+  const l=document.createElement("details");l.id="hoy-libros";l.className="codx solo-app";l.innerHTML='<summary><b>📜 Tu día en nuestros libros</b></summary><div class="hl-c"></div>';/* 17 dic 2026 (Hugo): el nombre del día y su glifo van dentro de la tarjeta, justo después del reloj y antes de «Hora N de 20» */
+  const ponDia=()=>{const bh=card.querySelector(".bloque-hora");if(bh){if(bh.previousElementSibling!==d)bh.before(d);}else if(card.nextElementSibling!==d)card.after(d);};ponDia();card.after(l);
+  const sg=document.createElement("div");sg.id="hoy-signo";sg.className="codx solo-app";const ej=document.createElement("div");ej.id="hoy-ejer";ej.className="codx solo-app";card.after(sg);l.after(ej);
   /* el ejercicio del tramo, del mismo libro (In tlilli in tlapalli); los botones son los de «La lectura de hoy» */
   const ejercicio=J=>{const o=dia(J);if(o.fuego)return null;if(o.x>=360){const M=LIBRO.nem,n=o.xr-359;return{t:"Nemontemi",x:n===5?M.cierre:M.dias[n-1],pag:M.pag};}
    const V=LIBRO.vein[o.v],k=o.dv+1,T=V&&V.tramos.find(t=>k>=t[0]&&k<=t[1]);if(!T)return null;return{t:T[2],x:k===20&&V.cierre?V.cierre:T[3],pag:V.pag};};
@@ -2917,8 +2961,8 @@ const katTxt=k=>k+" Ajaw ("+KAT_MAY[k]+" Ajaw)";
    const e=ejercicio(J);ej.innerHTML='<b>🚩 Ejercicio</b>'+(e?'<p><b>'+may1(e.t)+'.</b> '+may1(e.x)+'</p>':'')+palNah(...NAH.ahora)+'<div class="ej-b"></div>'+(e?'<p class="nota">✦ <i>In tlilli in tlapalli</i>, p. '+e.pag+'</p>':'');
    window.lecturaPinta&&lecturaPinta();hoyPractica();};
   window.hoyLibros=J=>{if(Jl!==J){Jl=J;fijas(J);llena();}else if(!ej.querySelector("#lc-ok"))hoyPractica();hoyOrden();};
-  window.hoyOrden=()=>{if(card.nextElementSibling!==d)card.after(d);
-   const L=$("lectura"),cx=$("v-codx"),an=cx&&L&&cx.previousElementSibling===L?cx:L||d;if(an.nextElementSibling!==sg||sg.nextElementSibling!==l||l.nextElementSibling!==ej)an.after(sg,l,ej);};
+  window.hoyOrden=()=>{ponDia();
+   const L=$("lectura"),cx=$("v-codx"),an=cx&&L&&cx.previousElementSibling===L?cx:L||card;if(an.nextElementSibling!==sg||sg.nextElementSibling!==l||l.nextElementSibling!==ej)an.after(sg,l,ej);};
   m.parentElement.addEventListener("click",e=>{if(e.target.closest(".medallon,.nm,#v-glo")&&window.verDiaEnAnio)verDiaEnAnio();});}
  let diaVisto=null;
  const vivo0=vivo;
@@ -2935,11 +2979,14 @@ const katTxt=k=>k+" Ajaw ("+KAT_MAY[k]+" Ajaw)";
  let yaVista=false;try{yaVista=sessionStorage.getItem("tonalliEntrada")==="1"||localStorage.getItem("tonalliSinEntrada")==="1";sessionStorage.setItem("tonalliEntrada","1");}catch(e){}
  /* En la app de iPhone ya hay una portada nativa mientras carga: esta entrada sería una segunda espera de casi 3 s (11 dic 2026, Hugo). */
  try{if(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.tonalli)yaVista=true;}catch(e){}
+ const entra=()=>{
  if(!yaVista){const ov=document.createElement("div");ov.id="entrada";ov.setAttribute("aria-hidden","true");
   ov.innerHTML='<img src="icon-512.png" alt="" width="148" height="148"><b>Tonalli</b><span class="ent-dia"></span>';
   document.body.appendChild(ov);
   setTimeout(()=>{const v=$("v-nom");ov.querySelector(".ent-dia").textContent=v?v.textContent:"";ov.classList.add("dia");},MOV?650:50);
-  setTimeout(()=>{ov.classList.add("fuera");setTimeout(()=>ov.remove(),500);},MOV?2700:1400);}
+  setTimeout(()=>{ov.classList.add("fuera");setTimeout(()=>ov.remove(),500);},MOV?2700:1400);}};
+ /* 12.57b: la pantalla de idioma va aparte (sale también en el sitio web); la entrada la espera */
+ if(window.__idiomaPend)window.__trasIdioma=entra;else entra();
 
  /* ---- «El año»: el día sube como hoja ---- */
  const velo=document.createElement("div");velo.id="velo";document.body.appendChild(velo);
@@ -4194,6 +4241,7 @@ html.en-app #t-empieza .ahora+#hoy-dia{margin-top:0!important;border-top-color:t
 #y-dia .yd-cielo ul{margin:6px 0 4px;padding-left:1.1em}#y-dia .yd-cielo li{margin:5px 0}
 #t-empieza #hoy-dia{text-align:center;padding-top:26px}#hoy-dia .medallon{margin:0;gap:10px}#hoy-dia .medallon .disco{margin-bottom:8px}#hoy-dia .col-hoy .nm{margin-top:0}
 #hoy-dia .medallon .puntos svg{height:34px;width:auto;display:block}
+#t-empieza .ahora #hoy-dia{background:none!important;border:0!important;box-shadow:none!important;margin:6px 0 10px!important;padding:4px 0 0!important;border-radius:0!important}#t-empieza .ahora #hoy-dia::before,#t-empieza .ahora #hoy-dia::after{display:none!important}
 #t-empieza #hoy-nombre{text-align:center;margin:14px 0 6px}#hoy-nombre .nm{margin-top:2px}#hoy-nombre .rumbo{display:block}
 #hoy-libros>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:30px}#hoy-libros>summary::-webkit-details-marker{display:none}
 #hoy-libros>summary::after{content:"";width:9px;height:9px;margin:0 6px 4px 12px;border:solid var(--m1d,#8a5418);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .2s;flex:none}
@@ -4789,7 +4837,7 @@ body.noche #par-fin{background:linear-gradient(120deg,#3a2333,#3b2f22);color:#f6
  function pinta(abreAniv){selector();revisa();document.querySelectorAll("#modo-sel button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.m===modo)));
   document.body.classList.toggle("modo-pareja",modo==="par");document.body.classList.remove("par-lista");
   let b=$("par-hoy");if(modo!=="par"){if(b)b.remove();banner();cuadTab(null);return;}
-  const ref=$("hoy-dia")||document.querySelector("#t-empieza .ahora")||$("lectura");if(!ref)return;
+  const ref=document.querySelector("#t-empieza .ahora")||$("lectura");if(!ref)return;
   if(!b){b=document.createElement("div");b.id="par-hoy";b.className="codx solo-app";}
   if(b.previousElementSibling!==ref)ref.after(b);
   {const P0=lee(K.par,{});document.body.classList.toggle("par-lista",miJ()!=null&&iso2J(P0.f)!=null&&!!C());}
@@ -5331,10 +5379,90 @@ body.noche #t-canchas .out{background:var(--m1t);border-color:var(--linea)}
 #cp-capa .cp-col[aria-pressed=true]{box-shadow:0 0 0 3px var(--tab-m1,#2a1f1a)}
 #cp-capa .cp-bt{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 </style>
+<script id="vivo-js">/* 12.57: vivo.js de Hugo y Claude (17 dic 2026), pegado con un solo cambio: en Publicación la línea de colección sube a 62 px del borde, como en Historia (a 30 px la pisaba el marco de la dorada). */
+/* Tonalli · tarjetas vivas (prototipo 5, 17 dic 2026). Capa que se monta sobre las tarjetas de compartir que ya existen:
+   no cambia diseños, paletas, acomodos ni adornos; sólo añade (1) un motivo que se mueve detrás, tomado del signo del día
+   y pintado con los colores de la paleta elegida, y (2) los niveles: del día / especial / dorada.
+   VIVO.t va de 0 a 1 y todo cierra en ciclo: t=0 y t=1 son el mismo cuadro. */
+(function(){
+const TAU=Math.PI*2,V=window.VIVO={on:true,t:0,nivel:0,ev:null,pal:null,etq:"",porque:"",num:0,cada:""};
+function azar(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const mk=(s,n,f)=>{const r=azar(s);return [...Array(n)].map(()=>f(r));};
+const hex=(h,a)=>{const n=parseInt(h.slice(1),16);return "rgba("+(n>>16)+","+(n>>8&255)+","+(n&255)+","+a+")";};
+let P,claro;
+/* color del trazo: en «del día» el de la paleta; en «especial» corre el arcoíris; en «dorada», oro */
+function c(i,a,ac){if(V.nivel===1)return "hsla("+((i*41+V.t*360)%360)+",92%,"+(claro?42:72)+"%,"+Math.min(1,a*1.9)+")";
+ if(V.nivel===2)return "hsla("+(42+(i%4)*4)+",96%,"+(70+14*Math.sin((V.t+i*.13)*TAU))+"%,"+Math.min(1,a*1.9)+")";
+ return ac?hex(P.ac,a):(claro?"rgba(70,40,25,"+a+")":"rgba(255,250,240,"+a+")");}
+function chispa(x,px,py,r,col){x.save();x.translate(px,py);x.fillStyle=col;for(let k=0;k<2;k++){x.rotate(Math.PI/2*k);x.beginPath();x.moveTo(0,-r);x.quadraticCurveTo(r*.12,0,0,r);x.quadraticCurveTo(-r*.12,0,0,-r);x.fill();}x.restore();}
+const g=V.nivel?1.6:1;
+/* ---- motivos por signo ---- */
+const MOT={};
+MOT[8]=function(x,W,H,cy,t){/* Atl: ondas que corren y anillos que se abren desde el glifo */
+ for(let k=0;k<3;k++){const p=(t+k/3)%1,r=260+p*520;x.strokeStyle=c(k,(1-p)*.3);x.lineWidth=5*(1-p)+1;x.beginPath();x.arc(W/2,cy,r,0,TAU);x.stroke();}
+ for(let k=0;k<7;k++){const y0=H*(.36+k*.1),amp=34+k*5,dir=k%2?1:-1;x.beginPath();
+  const f=X=>y0+Math.sin(X/W*TAU*(1.5+k*.25)+dir*t*TAU+k)*amp+Math.sin(X/W*TAU*3-dir*t*TAU*2+k*2)*amp*.3;
+  for(let X=0;X<=W;X+=14)X?x.lineTo(X,f(X)):x.moveTo(X,f(X));x.strokeStyle=c(k,.2,k%2);x.lineWidth=k%2?3:5;x.stroke();
+  if(V.nivel)for(let j=0;j<3;j++){const X=((j/3+k*.13+dir*t)%1+1)%1*W,a=.5+.5*Math.sin((t*2+j*.3+k*.2)*TAU);chispa(x,X,f(X),8+18*a,c(j+k,.3+.3*a));}}};
+const ROS=mk(13,13,r=>({x:r(),y:r(),r:60+r()*70,f:r(),g:r()<.5?1:-1})),CIE=mk(66,90,r=>({x:r(),y:r(),r:.8+r()*2.4,f:r(),k:1+Math.floor(r()*3)}));
+MOT[13]=function(x,W,H,cy,t){/* Océlotl: la piel del jaguar es el cielo de noche; las manchas respiran y las estrellas titilan */
+ ROS.forEach((o,i)=>{const px=o.x*W,py=o.y*H;if(Math.hypot(px-W/2,py-cy)<300)return;x.save();x.translate(px,py+Math.sin((t+o.f)*TAU)*14);x.rotate(o.g*t*TAU/5+o.f*6);
+  x.strokeStyle=c(i,.16,1);x.lineWidth=10;x.lineCap="round";for(let k=0;k<5;k++){x.beginPath();x.arc(0,0,o.r,k*TAU/5,k*TAU/5+.85);x.stroke();}
+  x.fillStyle=c(i+2,.09,1);x.beginPath();x.arc(0,0,o.r*.38,0,TAU);x.fill();x.restore();});
+ CIE.forEach((e,i)=>{const a=.5+.5*Math.sin((t*e.k+e.f)*TAU);if(e.r>2.2)chispa(x,e.x*W,e.y*H,(5+e.r*6)*a+2,c(i,.45*a));else{x.fillStyle=c(i,.4*a);x.beginPath();x.arc(e.x*W,e.y*H,e.r,0,TAU);x.fill();}});};
+const PET=mk(7,30,r=>({x:r(),f:r(),s:.5+r()*.9,g:r()<.5?1:-1,k:r()}));
+MOT[19]=function(x,W,H,cy,t){/* Xóchitl: una flor grande que gira despacio detrás del glifo y pétalos que suben */
+ x.save();x.translate(W/2,cy);x.rotate(t*TAU/8);for(let i=0;i<8;i++){x.rotate(TAU/8);x.beginPath();x.moveTo(0,250);x.bezierCurveTo(150,360,130,560,0,640);x.bezierCurveTo(-130,560,-150,360,0,250);x.fillStyle=c(i,.05,1);x.fill();x.strokeStyle=c(i,.22,1);x.lineWidth=3;x.stroke();}x.restore();
+ PET.forEach((p,i)=>{const u=(p.f+t)%1,py=H*1.05-u*H*1.1,px=p.x*W+Math.sin((u*2+p.f)*TAU)*50,a=Math.sin(u*Math.PI);x.save();x.translate(px,py);x.rotate(p.g*(u*TAU+p.f*6));x.scale(p.s,p.s);
+  x.beginPath();x.moveTo(0,-30);x.bezierCurveTo(22,-14,22,14,0,30);x.bezierCurveTo(-22,14,-22,-14,0,-30);x.fillStyle=c(i,a*.3,p.k<.6);x.fill();x.restore();});};
+MOT[4]=function(x,W,H,cy,t){/* Cóatl: cuerpos que ondulan y escamas que corren a lo largo */
+ for(let k=0;k<6;k++){const y0=H*(.1+k*.17),amp=60+k*8,dir=k%2?1:-1;x.beginPath();
+  for(let X=-40;X<=W+40;X+=16){const y=y0+Math.sin(X/W*TAU*1.5+dir*t*TAU+k*1.3)*amp;X<0?x.moveTo(X,y):x.lineTo(X,y);}
+  x.lineCap="round";x.strokeStyle=c(k,.07,k%2);x.lineWidth=44;x.stroke();x.strokeStyle=c(k,.3,!(k%2));x.lineWidth=V.nivel?9:4;x.setLineDash(V.nivel?[10,22]:[24,24]);x.lineDashOffset=-dir*t*96;x.stroke();x.setLineDash([]);}};
+const MOTAS=mk(31,46,r=>({x:r(),f:r(),s:r(),k:1+Math.floor(r()*2)}));
+function deriva(x,W,H,cy,t){/* los demás signos, mientras no tengan motivo propio: motas de luz que suben despacio */
+ MOTAS.forEach((m,i)=>{const u=(m.f+t*m.k)%1,py=H-u*H,px=m.x*W+Math.sin((u+m.f)*TAU)*30,a=Math.sin(u*Math.PI);if(m.s>.8)chispa(x,px,py,10+16*a,c(i,.3*a));else{x.fillStyle=c(i,.3*a,m.s<.3);x.beginPath();x.arc(px,py,2+m.s*5,0,TAU);x.fill();}});}
+/* ---- días propios de la cuenta: el fondo dice qué día es ---- */
+const BRA=mk(55,60,r=>({x:r(),f:r(),s:r(),k:1+Math.floor(r()*2)})),PLE=[[0,0,9],[62,-26,8],[112,18,8],[38,52,7],[-44,40,6],[150,-40,6],[84,84,5]];
+const EVF={
+ fuego(x,W,H,cy,t){for(let k=0;k<5;k++){const base=H*(.2-k*.03),amp=95-k*9,dir=k%2?1:-1;x.beginPath();x.moveTo(0,H);
+   for(let X=0;X<=W;X+=12){const u=X/W*TAU,a=Math.abs(Math.sin(u*(2.5+k*.5)+dir*t*TAU+k*1.7)),b=.5+.5*Math.sin(u*(7+k)-dir*t*TAU*2+k);x.lineTo(X,H-base-a*amp-b*amp*.45+k*60);}
+   x.lineTo(W,H);x.closePath();x.fillStyle=["rgba(120,24,8,.5)","rgba(190,52,10,.42)","rgba(232,98,16,.36)","rgba(246,150,30,.3)","rgba(255,214,110,.26)"][k];x.fill();if(V.nivel){x.strokeStyle=c(k,.3);x.lineWidth=4;x.stroke();}}
+  BRA.forEach((b,i)=>{const u=(b.f+t*b.k)%1,py=H-u*H*1.05,px=b.x*W+Math.sin((u*2+b.f)*TAU)*46,a=Math.sin(u*Math.PI);chispa(x,px,py,5+b.s*15*a,"rgba(255,"+(180+b.s*60|0)+",110,"+a*.9+")");});},
+ pleyades(x,W,H,cy,t){CIE.forEach((e,i)=>{const a=.3+.7*(.5+.5*Math.sin((t*e.k+e.f)*TAU));x.fillStyle=c(i,.45*a);x.beginPath();x.arc(e.x*W,e.y*H*.9,e.r,0,TAU);x.fill();});
+  x.save();x.translate(W/2,H/2);x.rotate(-.5);const mg=x.createLinearGradient(0,-260,0,260);mg.addColorStop(0,"rgba(170,190,240,0)");mg.addColorStop(.5,"rgba(170,190,240,.12)");mg.addColorStop(1,"rgba(170,190,240,0)");x.fillStyle=mg;x.fillRect(-W*1.3,-260,W*2.6,520);x.restore();
+  const px=W*.74,py=cy-330;PLE.forEach(([dx,dy,r],i)=>{const a=.65+.35*Math.sin((t*2+i*.17)*TAU),h=x.createRadialGradient(px+dx,py+dy,0,px+dx,py+dy,r*7);h.addColorStop(0,"rgba(190,215,255,"+.5*a+")");h.addColorStop(1,"rgba(190,215,255,0)");x.fillStyle=h;x.beginPath();x.arc(px+dx,py+dy,r*7,0,TAU);x.fill();chispa(x,px+dx,py+dy,r*(3+2*a),"rgba(255,255,255,.98)");});},
+ eclipse(x,W,H,cy,t){const p=.5+.5*Math.sin(t*TAU),h=x.createRadialGradient(W/2,cy,200,W/2,cy,620+40*p);h.addColorStop(0,"rgba(255,246,214,.75)");h.addColorStop(.3,"rgba(255,206,120,.3)");h.addColorStop(1,"rgba(255,180,80,0)");x.fillStyle=h;x.beginPath();x.arc(W/2,cy,680,0,TAU);x.fill();
+  x.save();x.translate(W/2,cy);for(let i=0;i<28;i++){x.rotate(TAU/28);const L=330+110*Math.sin((t*(1+i%2)+i*.21)*TAU)+(i%3)*60;x.beginPath();x.moveTo(-9,230);x.lineTo(0,L+230);x.lineTo(9,230);x.closePath();x.fillStyle="rgba(255,236,190,.26)";x.fill();}x.restore();}};
+/* paletas que mandan sobre la elegida: la dorada y las de los días únicos */
+V.PAL={oro:{c:"#c99a2e",b:["#2a1904","#8a5a12","#e3b64c"],glow:"rgba(255,238,180,",tx:"#fffbea",su:"rgba(255,244,214,.94)",ac:"#fff0a8",pill:"rgba(255,255,255,.17)"},
+ fuego:{c:"#c2410c",b:["#140504","#5a1408","#c2410c"],glow:"rgba(255,190,120,",tx:"#fff6ec",su:"rgba(255,236,214,.92)",ac:"#ffd28a",pill:"rgba(255,255,255,.14)"},
+ cielo:{c:"#2b2f6b",b:["#04060f","#0d1736","#27306a"],glow:"rgba(180,200,255,",tx:"#f3f1ff",su:"rgba(230,230,255,.82)",ac:"#ffe6a6",pill:"rgba(255,255,255,.13)"},
+ eclipse:{c:"#3a2415",b:["#06060b","#191522","#4a2c14"],glow:"rgba(255,226,170,",tx:"#fff8e8",su:"rgba(255,240,214,.9)",ac:"#ffd98a",pill:"rgba(255,255,255,.13)"}};
+V.motivo=function(x,W,H,p,sg,cy,cl){P=p;claro=cl;V._P=p;x.save();
+ if(V.nivel===2&&!V.ev){/* rayos de sol detrás del glifo */x.save();x.translate(W/2,cy);x.rotate(V.t*TAU/16);for(let i=0;i<16;i++){x.rotate(TAU/16);x.beginPath();x.moveTo(-18,250);x.lineTo(0,520+(i%2)*110);x.lineTo(18,250);x.closePath();x.fillStyle="rgba(255,244,196,.16)";x.fill();}x.restore();}
+ (V.ev?EVF[V.ev]:(MOT[sg]||deriva))(x,W,H,cy,V.t);x.restore();};
+function rr(x,a,b,w,h,r){x.beginPath();x.roundRect(a,b,w,h,r);}
+const DES=mk(77,70,r=>({x:r(),y:r(),f:r()}));
+V.encima=function(x,W,H){const p=V._P;if(!p)return;const k=H/1920,t=V.t;x.save();x.textAlign="center";
+ if(V.nivel){DES.forEach((d,i)=>{const a=Math.max(0,Math.sin((t*2+d.f)*TAU))**5;if(a>.03)chispa(x,d.x*W,d.y*H,8+24*a,V.nivel===2?"rgba(255,248,205,"+a+")":"hsla("+((i*47+t*360)%360)+",95%,82%,"+a+")");});
+  let bo;if(x.createConicGradient){bo=x.createConicGradient(t*TAU,W/2,H/2);(V.nivel===2?["#fff6cf","#b9801c","#fff9e2","#8d5c0f","#ffe08a","#fff6cf"]:["#ff9a9a","#ffe08a","#9affc0","#9ad0ff","#d0a0ff","#ff9a9a"]).forEach((q,i)=>bo.addColorStop(i/5,q));}else bo=p.ac;
+  x.strokeStyle=bo;x.lineWidth=V.nivel===2?20:8;rr(x,14,14,W-28,H-28,44);x.stroke();
+  if(V.nivel===2){x.strokeStyle="rgba(70,40,4,.5)";x.lineWidth=3;rr(x,28,28,W-56,H-56,36);x.stroke();x.strokeStyle=bo;x.lineWidth=5;rr(x,39,39,W-78,H-78,30);x.stroke();
+   [[58,58,1,1],[W-58,58,-1,1],[58,H-58,1,-1],[W-58,H-58,-1,-1]].forEach(([a,b,sx,sy])=>{x.save();x.translate(a,b);x.scale(sx,sy);x.strokeStyle="#fff3c0";x.lineWidth=6;x.beginPath();x.moveTo(0,70);x.lineTo(0,0);x.lineTo(70,0);x.moveTo(22,48);x.lineTo(22,22);x.lineTo(48,22);x.stroke();x.restore();});}}
+ /* arriba, sobre la fecha: qué día es. Abajo, bajo la firma: por qué es especial y la línea de colección */
+ if(V.etq){let fs=28;x.letterSpacing="5px";const tx=(V.nivel===2?"☀ ":"✦ ")+V.etq+(V.nivel===2?" ☀":" ✦");for(;fs>17;fs--){x.font="800 "+fs+"px Nunito, system-ui";if(x.measureText(tx).width<W-200)break;}x.fillStyle=p.ac;x.fillText(tx,W/2,H>1500?92:70);x.letterSpacing="0px";}
+ const yb=H-62;
+ if(V.porque){let fs=27;for(;fs>20;fs--){x.font="italic 400 "+fs+"px Literata, Georgia, serif";if(x.measureText(V.porque).width<W-170)break;}x.fillStyle=p.tx;x.fillText(V.porque,W/2,yb-40);}
+ if(V.num){x.font="700 20px Nunito, system-ui";x.letterSpacing="4px";x.fillStyle=p.su;x.fillText("N.º "+V.num+" DE 260  ·  "+(V.nivel===2?"☀ DORADA":V.nivel===1?"✦ ESPECIAL":"● DEL DÍA")+(V.cada?"  ·  "+V.cada.toUpperCase():""),W/2,yb);x.letterSpacing="0px";}
+ x.restore();};
+})();
+</script>
 <div id="cp-capa" hidden role="dialog" aria-label="Compartir">
  <div id="cp-vista"><canvas id="cp-cv" width="1080" height="1920"></canvas></div>
  <div id="cp-puntos"></div>
  <div class="cp-op">
+  <div class="cp-f" id="cp-vivo"><button type="button" class="cp-ch" id="cp-vivo-b" aria-pressed="true">✨ Fondo vivo</button></div>
   <div class="cp-f" id="cp-que"><b>QUÉ COMPARTES <i>· o desliza la tarjeta</i></b><div class="tira"></div></div>
   <!-- 11 dic 2026 (Hugo): color, acomodo, adorno y formato se despliegan; cerrados muestran lo elegido -->
   <div class="cp-f cp-plg" id="cp-tema"><b class="cp-cab" role="button" tabindex="0" aria-expanded="false"><span class="cp-lab">COLOR</span><span class="cp-val"></span><span class="cp-chev" aria-hidden="true"></span></b><div class="cp-opts"></div></div>
@@ -5343,7 +5471,7 @@ body.noche #t-canchas .out{background:var(--m1t);border-color:var(--linea)}
   <div class="cp-f cp-plg" id="cp-fmt"><b class="cp-cab" role="button" tabindex="0" aria-expanded="false"><span class="cp-lab">FORMATO</span><span class="cp-val"></span><span class="cp-chev" aria-hidden="true"></span></b><div class="cp-opts"></div></div>
  </div>
  <div id="cp-plusaviso" hidden role="status"><span>✦ Vista previa de Tonalli+</span><button type="button" id="cp-plusver">Conocer</button></div>
- <div class="cp-bt"><button class="b p" id="cp-comp">↗ Compartir</button><button class="b" id="cp-baja">⬇ Guardar</button><button class="b" id="cp-cierra">Cerrar</button></div>
+ <div class="cp-bt"><button class="b p" id="cp-comp">↗ Compartir</button><button class="b" id="cp-mov" hidden>↗ Compartir con movimiento</button><button class="b" id="cp-baja">⬇ Guardar</button><button class="b" id="cp-cierra">Cerrar</button></div>
  <button type="button" id="cp-x" aria-label="Cerrar">✕</button>
 </div>
 <script>
@@ -5413,6 +5541,7 @@ body.noche #t-canchas .out{background:var(--m1t);border-color:var(--linea)}
   /* piso: abajo, donde van la cuenta y la firma, el fondo se acerca al tono base de la paleta (11 dic 2026: en Atardecer el contraste era 1.7:1) */
   {const pz=x.createLinearGradient(0,H*.5,0,H),b0=P.b[0],rgb=[1,3,5].map(i=>parseInt(b0.substr(i,2),16)).join(",");pz.addColorStop(0,"rgba("+rgb+",0)");pz.addColorStop(.55,"rgba("+rgb+",.42)");pz.addColorStop(1,"rgba("+rgb+",.74)");x.fillStyle=pz;x.fillRect(0,H*.5,W,H*.5);}
   const A=E.ado||"destellos",claro=lumH(P.b[0])>.55,tinta=a=>claro?"rgba(70,40,25,"+a+")":"rgba(255,250,240,"+a+")";
+  if(window.VIVO){try{VIVO.motivo(x,W,H,P,dia(jTarj()).s,cy,claro);}catch(e){}}
   let s=11;const r=()=>{s=(s*9301+49297)%233280;return s/233280;};
   if(A==="destellos"){
   x.save();x.translate(W/2,cy);for(let i=0;i<40;i++){x.rotate(Math.PI/20);x.fillStyle=P.glow+(i%2?.05:.09)+")";x.beginPath();x.moveTo(0,0);x.lineTo(-14,-640);x.lineTo(14,-640);x.fill();}x.restore();
@@ -5427,7 +5556,8 @@ body.noche #t-canchas .out{background:var(--m1t);border-color:var(--linea)}
    for(let i=0;i<9;i++){const px=r()*W,py=r()*H,rr=2+r()*1.6;if(Math.abs(py-cy)<260&&Math.abs(px-W/2)<330)continue;const rg=x.createRadialGradient(px,py,0,px,py,rr*9);rg.addColorStop(0,halo(claro?.8:.35));rg.addColorStop(1,halo(0));x.fillStyle=rg;x.beginPath();x.arc(px,py,rr*9,0,7);x.fill();x.fillStyle=claro?P.ac:tinta(.95);x.beginPath();x.arc(px,py,rr*(claro?.8:1),0,7);x.fill();}}
   else if(A==="grecas"){/* las grecas viven en los bordes: arriba y abajo, fuera de donde va el texto */
    const gg=W/1080*(H>1500?9:7.5),n=Math.ceil((W+20*gg)/(7*gg)),col=tinta(claro?.2:.17),lw=gg*.95,x0=W/2-n*7*gg/2+gg/2;
-   greca(x,x0,(H>1500?38:26)+gg,gg,n,col,lw);x.save();x.translate(W,H);x.rotate(Math.PI);greca(x,W-x0-n*7*gg+gg,(H>1500?38:26)+gg,gg,n,col,lw);x.restore();
+   /* 12.57: con la capa viva, la banda de abajo se salta (ahí van los renglones nuevos) y la de arriba también si hay letrero */
+   const vv=!!window.VIVO;if(!(vv&&VIVO.etq))greca(x,x0,(H>1500?38:26)+gg,gg,n,col,lw);if(!vv){x.save();x.translate(W,H);x.rotate(Math.PI);greca(x,W-x0-n*7*gg+gg,(H>1500?38:26)+gg,gg,n,col,lw);x.restore();}
    for(let i=0;i<40;i++){x.fillStyle=tinta(.12+r()*.35);x.beginPath();x.arc(r()*W,r()*H,r()*1.6+.4,0,7);x.fill();}}
   else if(A==="rueda"){/* la cuenta detrás del glifo: un anillo de 20 marcas (los signos) y otro de 13 puntos (los números) */
    x.save();x.translate(W/2,cy);x.strokeStyle=tinta(claro?.16:.13);x.lineWidth=2;[330,395,520].forEach(rr=>{x.beginPath();x.arc(0,0,rr,0,7);x.stroke();});
@@ -5435,6 +5565,7 @@ body.noche #t-canchas .out{background:var(--m1t);border-color:var(--linea)}
    x.fillStyle=tinta(claro?.2:.17);for(let i=0;i<13;i++){const t=i*2*Math.PI/13-Math.PI/2;x.beginPath();x.arc(Math.cos(t)*362,Math.sin(t)*362,7,0,7);x.fill();}
    x.setLineDash([3,14]);x.beginPath();x.arc(0,0,600,0,7);x.stroke();x.setLineDash([]);x.restore();
    for(let i=0;i<45;i++){x.fillStyle=tinta(.1+r()*.3);x.beginPath();x.arc(r()*W,r()*H,r()*1.5+.4,0,7);x.fill();}}
+  if(window.VIVO&&VIVO.anim)return;
   const im=x.getImageData(0,0,W,H),dt=im.data;for(let i=0;i<dt.length;i+=4){const n=(r()-.5)*14;dt[i]+=n;dt[i+1]+=n;dt[i+2]+=n;}x.putImageData(im,0,0);}
  function medallon(x,W,cy,R,P,sg){if(E.que==="venus"&&VENUS_IMG.complete&&VENUS_IMG.naturalWidth){x.save();x.shadowColor=P.glow+".8)";x.shadowBlur=R*.4;x.beginPath();x.arc(W/2,cy,R,0,7);x.fillStyle="rgba(255,250,240,.93)";x.fill();x.restore();const s=R*1.7/Math.max(VENUS_IMG.width,VENUS_IMG.height);x.drawImage(VENUS_IMG,W/2-VENUS_IMG.width*s/2,cy-VENUS_IMG.height*s/2,VENUS_IMG.width*s,VENUS_IMG.height*s);return;}x.save();x.shadowColor=P.glow+".8)";x.shadowBlur=R*.4;x.beginPath();x.arc(W/2,cy,R,0,7);x.fillStyle="rgba(255,250,240,.93)";x.fill();x.restore();
   const hl=x.createLinearGradient(0,cy-R,0,cy+R);hl.addColorStop(0,"rgba(255,255,255,.9)");hl.addColorStop(.5,"rgba(255,255,255,0)");x.strokeStyle=hl;x.lineWidth=6;x.beginPath();x.arc(W/2,cy,R-3,0,7);x.stroke();
@@ -5500,7 +5631,7 @@ body.noche #t-canchas .out{background:var(--m1t);border-color:var(--linea)}
   let fs=46,ls;for(;fs>=24;fs-=2){x.font="italic 500 "+fs+"px Literata, Georgia, serif";ls=env(x,val,bw-52);if(ls.length*fs*1.2<=bh-70)break;}
   x.fillStyle=P.tx;ls.slice(0,3).forEach((s,i)=>x.fillText(s,bx+26,by+62+fs+i*fs*1.2));x.restore();}
  function dibujaDis(){const f=FMT.find(z=>z[0]===E.fmt),W=f[2],H=f[3],cv=$("cp-cv");cv.width=W;cv.height=H;const x=cv.getContext("2d"),D=datos(E.J),
-   gJ=(E.que==="extra"&&E.extra&&E.extra.gJ!=null)?E.extra.gJ:E.J,o=dia(gJ),sg=o.s,P=PAL[E.tema],k=H/1920,q=E.que,post=E.fmt==="post";
+   gJ=(E.que==="extra"&&E.extra&&E.extra.gJ!=null)?E.extra.gJ:E.J,o=dia(gJ),sg=o.s,P=(window.VIVO&&VIVO.pal)||PAL[E.tema],k=H/1920,q=E.que,post=E.fmt==="post";
   const T=q==="dia"?["EL DÍA",D.L.signo?D.L.signo.tx:"",NUM_REP[D.o.n-1]]:cont(D,o,q);
   const llano=(q==="dia"||q==="cielo"||q==="venus"||q==="cuerpo"||(q==="extra"&&E.extra&&E.extra.llano));
   const tx=llano?(T[1]||""):"«"+(T[1]||"").replace(/^«|»$/g,"")+"»",FD=fichaDatos(gJ),fe=fromJ(gJ),
@@ -5597,8 +5728,9 @@ body.noche #t-canchas .out{background:var(--m1t);border-color:var(--linea)}
   /* 11 dic 2026: las miniaturas se dibujan en un lienzo aparte y de una sola vez: la tarjeta grande ya no parpadea ni muestra letras de otras tarjetas */
   if($("cp-capa").hidden)return;const real=$("cp-cv");let otro=$("cp-cv-mini");if(!otro){otro=document.createElement("canvas");otro.id="cp-cv-mini";otro.style.cssText="position:absolute;left:-9999px;top:0;width:1px;height:1px;visibility:hidden";document.body.appendChild(otro);}
   real.id="cp-cv-real";otro.id="cp-cv";
+  const tv=window.VIVO?VIVO.t:0;if(window.VIVO)VIVO.t=0;
   try{bs.forEach(b=>{const m=b.querySelector("canvas");if(!m)return;E.que=b.dataset.q;try{dibuja();m.getContext("2d").drawImage(otro,0,0,m.width,m.height);}catch(e){}});}
-  finally{E.que=q0;otro.id="cp-cv-mini";real.id="cp-cv";}},350);}
+  finally{E.que=q0;otro.id="cp-cv-mini";real.id="cp-cv";if(window.VIVO)VIVO.t=tv;}},350);}
  /* Accesibilidad (12 dic 2026): lo que dice la tarjeta, en texto. Va como texto alternativo de la imagen y se manda junto con ella al compartir. */
  function textoTarjeta(){const li=t=>String(t||"").replace(/[\p{Extended_Pictographic}\uFE0F✦☼☾➶❔]/gu,"").replace(/\s+/g," ").trim(),fin=t=>{t=li(t);return t?(/[.!?…»]$/.test(t)?t:t+"."):"";},nd=o=>o.n+" "+SIG[o.s]+", "+CAS[o.s];
   const cielo=J=>{const c=partes(J).C.map(z=>z[0]==="VENUS"?"Venus, "+z[1]:z[1]).join("; ");return c?"En el cielo: "+c:"";},q=E.que;
@@ -5610,9 +5742,32 @@ body.noche #t-canchas .out{background:var(--m1t);border-color:var(--linea)}
   if(q==="dia")return [fin(ini),D.L.signo?fin(D.L.signo.tx):"",NUM_REP[o.n-1],fin(cielo(E.J))].filter(Boolean).join(" ");
   const T=cont(D,o,q),tit=li(T[0]).toLowerCase().replace(/^./,m=>m.toUpperCase());return [fin(ini),fin(tit+": "+li(T[1])),fin(T[2])].filter(Boolean).join(" ");}
  window.textoTarjeta=()=>{try{return textoTarjeta();}catch(e){return "";}};
- function dibuja(){dibujaYa();if(document.getElementById("cp-cv-real"))return;/* las miniaturas no cambian el texto */
+ /* 12.57 (17 dic 2026): tarjetas vivas. Qué día es qué sale de la cuenta y del catálogo del cielo, nunca de fechas escritas a mano.
+    La lista es la propuesta de Hugo y Claude (TARJETAS_VIVAS_e_idioma_para_Code.md); Hugo la confirma al revisar.
+    Letreros sólo donde hay texto propuesto; Fuego Nuevo y Pléyades van sin la línea de Sahagún hasta tener folio. */
+ function nivelVivo(){const V=window.VIVO;if(!V)return;const J=jTarj(),o=dia(J);let ev0=[];try{ev0=EV.get(J)||[];}catch(e){}const hay=k=>ev0.some(z=>z[0]===k);
+  let vn="";try{vn=o.v<18?String(LIBRO.vein[o.v].n).toUpperCase():"";}catch(e){}
+  const ASI=["EMPIEZA "+vn,"Hoy toma su asiento la veintena: lugar 1, cero días cumplidos."],D=[],S=[];
+  try{if(mod(o.Y-1507,52)===0&&nocheFuego(o.Y)===J)D.push(["fuego","FUEGO NUEVO",""]);}catch(e){}
+  /* 12.57b (Hugo): dorada sólo si el catálogo dice que se vio desde aquí (los once «visto en Tenochtitlan»); los demás, especial y sin frase */
+  const ecl=ev0.find(z=>z[0]==="⚫");if(ecl){if(/visto en Tenochtitlan/.test(ecl[1]))D.push(["eclipse","ECLIPSE DE SOL","Hoy la Luna cubre al Sol."]);else S.push(["eclipse","ECLIPSE DE SOL",""]);}
+  if(o.n===1&&o.s===4)D.push([null,"REGRESA 1 CÓATL","En un día 1 Cóatl cayó Tenochtitlan: 13 de agosto de 1521."]);
+  if(o.p===260)D.push([null,"",""]);
+  if(o.x===0&&vn)D.push([null,ASI[0],ASI[1]]);
+  if(o.v<18&&o.dv===0&&vn)S.push([null,ASI[0],ASI[1]]);
+  if(o.n===1)S.push([null,"",""]);
+  try{const nj=nacJ();if(nj!=null&&nj!==J&&dia(nj).p===o.p)S.push([null,"",""]);}catch(e){}
+  if(hay("⭐"))S.push(["pleyades","LAS PLÉYADES EN EL MEDIO DEL CIELO",""]);
+  try{if((EV.get(J-4)||[]).some(z=>z[0]==="✨"))S.push([null,"",""]);}catch(e){}
+  const L=D.length?D:S,con=L.find(z=>z[1])||L[0]||[null,"",""],ev=(L.find(z=>z[0])||[null])[0];
+  V.nivel=D.length?2:S.length?1:0;V.ev=ev;V.etq=con[1];V.porque=con[2];V.num=o.p;V.cada=ev==="fuego"?"una vez cada 52 años":ev==="eclipse"||ev==="pleyades"?"":"vuelve en 260 días";
+  V.pal=ev?V.PAL[ev==="pleyades"?"cielo":ev]:V.nivel===2?V.PAL.oro:null;
+  /* Publicación: si no caben los dos renglones de abajo, primero se omite el «por qué» */
+  if(E.fmt==="post")V.porque="";}
+ function pinta(){nivelVivo();dibujaYa();try{if(window.VIVO){const c=$("cp-cv");VIVO.encima(c.getContext("2d"),c.width,c.height);}}catch(e){}}
+ function dibuja(){pinta();if(document.getElementById("cp-cv-real"))return;/* las miniaturas no cambian el texto */
   const cv=$("cp-cv"),t=window.textoTarjeta();cv.setAttribute("role","img");cv.setAttribute("aria-label","Tarjeta para compartir. "+t);}
- function dibujaYa(){if(E.que==="tonalli")return dibujaTonalli();if(E.que==="pareja")return dibujaPareja();if(E.dis&&E.que!=="logros")return dibujaDis();const f=FMT.find(z=>z[0]===E.fmt),W=f[2],H=f[3],cv=$("cp-cv");cv.width=W;cv.height=H;const x=cv.getContext("2d"),D=datos(E.J),o=(E.que==="extra"&&E.extra&&E.extra.gJ!=null)?dia(E.extra.gJ):D.o,sg=o.s,P=PAL[E.tema],k=H/1920,q=E.que;
+ function dibujaYa(){if(E.que==="tonalli")return dibujaTonalli();if(E.que==="pareja")return dibujaPareja();if(E.dis&&E.que!=="logros")return dibujaDis();const f=FMT.find(z=>z[0]===E.fmt),W=f[2],H=f[3],cv=$("cp-cv");cv.width=W;cv.height=H;const x=cv.getContext("2d"),D=datos(E.J),o=(E.que==="extra"&&E.extra&&E.extra.gJ!=null)?dia(E.extra.gJ):D.o,sg=o.s,P=(window.VIVO&&VIVO.pal)||PAL[E.tema],k=H/1920,q=E.que;
   const gen=q==="dia",chico0=gen&&E.fmt==="post",cy=gen?Math.round(H*(chico0?.26:.3)):Math.round(H*(E.fmt==="post"?.2:.2)),R=gen?Math.round(230*Math.min(1,k*1.15)*(chico0?.8:1)):Math.round(150*Math.min(1,k*1.2));
   fondo(x,W,H,P,cy);medallon(x,W,cy,R,P,sg);
   const gJx=(E.que==="extra"&&E.extra&&E.extra.gJ!=null)?E.extra.gJ:E.J,fe=fromJ(gJx),ML=["ENERO","FEBRERO","MARZO","ABRIL","MAYO","JUNIO","JULIO","AGOSTO","SEPTIEMBRE","OCTUBRE","NOVIEMBRE","DICIEMBRE"];
@@ -5659,7 +5814,7 @@ body.noche #t-canchas .out{background:var(--m1t);border-color:var(--linea)}
   x.strokeStyle=P.su;x.globalAlpha=.4;x.lineWidth=2;x.beginPath();x.moveTo(W/2-120,y);x.lineTo(W/2+120,y);x.stroke();x.globalAlpha=1;y+=48;
   x.textAlign="center";x.fillStyle=P.su;x.font="500 25px Nunito, system-ui";L.forEach(l=>{let s=l;while(x.measureText(s).width>900&&s.length>10)s=s.slice(0,-2);x.fillText(s===l?l:s+"…",W/2,y);y+=lh;});}
  function dibujaTonalli(){const f=FMT.find(z=>z[0]===E.fmt),W=f[2],H=f[3],cv=$("cp-cv");cv.width=W;cv.height=H;const x=cv.getContext("2d"),J=nacJ();if(J==null)return;
-  const o=dia(J),sg=o.s,P=PAL[E.tema],k=H/1920,cy=Math.round(H*.3),R=Math.round(230*Math.min(1,k*1.15)),S=(LIBRO.sig||[])[sg]||[],g=mod(o.D+8,9),q=RUMBOS.findIndex(r=>r.s.includes(sg));
+  const o=dia(J),sg=o.s,P=(window.VIVO&&VIVO.pal)||PAL[E.tema],k=H/1920,cy=Math.round(H*.3),R=Math.round(230*Math.min(1,k*1.15)),S=(LIBRO.sig||[])[sg]||[],g=mod(o.D+8,9),q=RUMBOS.findIndex(r=>r.s.includes(sg));
   fondo(x,W,H,P,cy);medallon(x,W,cy,R,P,sg);
   x.textAlign="center";x.fillStyle=P.su;x.font="600 32px Nunito, system-ui";x.letterSpacing="10px";x.fillText("MI TONALLI",W/2,Math.round(120*k+40));x.letterSpacing="0px";
   let y=cy+R+150;x.fillStyle=P.tx;x.shadowColor=P.glow+".6)";x.shadowBlur=30;x.font="italic 500 150px Literata, Georgia, serif";if(enBP())nombreBP(x,W/2,y,o.n,SIG[sg],x.font,172,P.tx);else x.fillText(o.n+" "+SIG[sg],W/2,y);x.shadowBlur=0;
@@ -5673,7 +5828,7 @@ body.noche #t-canchas .out{background:var(--m1t);border-color:var(--linea)}
     const y2=chico(x,W,y1+38,ci,P,26);y=Math.max(y,y2+(E.fmt==="historia"?70:20));}}
   if(y<fin-120&&typeof CONSEJO!=="undefined"){x.fillStyle=P.su;x.font="700 28px Nunito, system-ui";x.letterSpacing="8px";x.fillText("MI CAMINO",W/2,y);x.letterSpacing="0px";y+=40;bloque(x,W,y,fin,CONSEJO[sg],"500 #px Literata, Georgia, serif",48,P.ac);}
   x.fillStyle=P.su;x.font="600 30px Nunito, system-ui";x.letterSpacing="6px";x.fillText("✦ MÁS EN TONALLI APP",W/2,H-(E.fmt==="historia"?150:90));x.letterSpacing="0px";}
- function dibujaPareja(){const U=window.ULT_PAREJA;if(!U)return;const f=FMT.find(z=>z[0]===E.fmt),W=f[2],H=f[3],cv=$("cp-cv");cv.width=W;cv.height=H;const x=cv.getContext("2d"),P=PAL[E.tema],k=H/1920,a=dia(U.J1),b=dia(U.J2),cy=Math.round(H*.27),R=Math.round(165*Math.min(1,k*1.15));
+ function dibujaPareja(){const U=window.ULT_PAREJA;if(!U)return;const f=FMT.find(z=>z[0]===E.fmt),W=f[2],H=f[3],cv=$("cp-cv");cv.width=W;cv.height=H;const x=cv.getContext("2d"),P=(window.VIVO&&VIVO.pal)||PAL[E.tema],k=H/1920,a=dia(U.J1),b=dia(U.J2),cy=Math.round(H*.27),R=Math.round(165*Math.min(1,k*1.15));
   fondo(x,W,H,P,cy);
   const med=(cx,sg)=>{x.save();x.shadowColor=P.glow+".8)";x.shadowBlur=R*.4;x.beginPath();x.arc(cx,cy,R,0,7);x.fillStyle="rgba(255,250,240,.93)";x.fill();x.restore();try{glifoCanvas(x,sg,cx,cy+3,R*1.5,Math.round(R*.85)+"px 'Apple Color Emoji','Noto Color Emoji',sans-serif");}catch(e){}};
   med(W/2-R-30,a.s);med(W/2+R+30,b.s);
@@ -5711,11 +5866,46 @@ body.noche #t-canchas .out{background:var(--m1t);border-color:var(--linea)}
  function abre(que,extra){if(!VENUS_IMG.complete)VENUS_IMG.onload=()=>dibuja();E.J=hoyD();E.que=que||"dia";if(extra)E.extra=extra;if(document.body.classList.contains("modo-pareja")&&!E._parTema){E._parTema=1;E.tema="flor";}$("cp-capa").hidden=false;chips();dibuja();puntos();minis();
   const im=typeof GLIMG!=="undefined"&&GLIMG[dia(E.J).s];if(im&&!im.complete)im.onload=dibuja;if(document.fonts&&document.fonts.ready)document.fonts.ready.then(dibuja);}
  window.abreCompartir=abre;
- const blob=()=>new Promise(ok=>$("cp-cv").toBlob(ok,"image/png"));
+ window.tarjetaActual=()=>({que:E.que,p:dia(jTarj()).p});
+ const blob=()=>new Promise(ok=>{if(window.VIVO){VIVO.anim=false;pinta();}$("cp-cv").toBlob(ok,"image/png");});
+ /* el ciclo: sólo con la hoja abierta y visible; parado con «movimiento reducido» o con «Fondo vivo» apagado (entonces t=0) */
+ const RMv=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+ let raf=0,t0=0,grabando=false,lento=0,salta=0,nfr=0;
+ try{if(window.VIVO)VIVO.on=localStorage.getItem("tonalliFondoVivo")!=="0";}catch(e){}
+ function cuadro(now){raf=0;const V=window.VIVO;if(!V||grabando)return;
+  if($("cp-capa").hidden||document.hidden||!V.on||RMv()){if(V.t){V.t=0;if(!$("cp-capa").hidden)pinta();}t0=0;return;}
+  if(!t0)t0=now-V.t*3000;V.t=((now-t0)/3000)%1;
+  if(salta&&(salta=0,lento>40)){raf=requestAnimationFrame(cuadro);return;}salta=1;
+  const a=performance.now();V.anim=true;try{pinta();}finally{V.anim=false;}const d=performance.now()-a;lento=lento?lento*.9+d*.1:d;window.VIVO_MS=lento;if(!(++nfr%90))try{localStorage.setItem("tonalliVivoMs",lento.toFixed(1));}catch(e){}
+  if(lento<=40)salta=0;raf=requestAnimationFrame(cuadro);}
+ const arranca=()=>{if(!raf&&!grabando)raf=requestAnimationFrame(cuadro);};
+ new MutationObserver(arranca).observe($("cp-capa"),{attributes:true,attributeFilter:["hidden"]});
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)arranca();});
+ try{matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change",arranca);}catch(e){}
+ {const b=$("cp-vivo-b"),pon=()=>b.setAttribute("aria-pressed",String(!!(window.VIVO&&VIVO.on)));pon();
+  b.onclick=()=>{if(!window.VIVO)return;VIVO.on=!VIVO.on;try{localStorage.setItem("tonalliFondoVivo",VIVO.on?"1":"0");}catch(e){}pon();VIVO.t=0;t0=0;dibuja();minis();arranca();};}
+ /* «Compartir con movimiento»: 6 s (dos ciclos) grabados del lienzo; si el aparato no puede, se comparte la imagen */
+ const TIPOS=["video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9","video/webm"];
+ const tipoV=()=>{try{if(!HTMLCanvasElement.prototype.captureStream||typeof MediaRecorder==="undefined")return null;return TIPOS.find(t=>MediaRecorder.isTypeSupported(t))||null;}catch(e){return null;}};
+ if(tipoV())$("cp-mov").hidden=false;
+ function graba(){return new Promise((ok,mal)=>{const ti=tipoV(),V=window.VIVO;if(!ti||!V)return mal();const cv=$("cp-cv");let st,rec;
+  try{st=cv.captureStream(30);rec=new MediaRecorder(st,{mimeType:ti,videoBitsPerSecond:6e6});}catch(e){return mal(e);}
+  const tr=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)tr.push(e.data);};rec.onerror=mal;
+  rec.onstop=()=>{st.getTracks().forEach(t=>t.stop());ok(new Blob(tr,{type:ti.split(";")[0]}));};
+  grabando=true;let ini=0;
+  const paso=n=>{if(!ini)ini=n;const el=n-ini;V.t=(el/3000)%1;V.anim=true;try{pinta();}finally{V.anim=false;}if(el<6000)requestAnimationFrame(paso);else{V.t=0;rec.stop();}};
+  rec.start(250);requestAnimationFrame(paso);});}
+ async function compartirMov(){const b=$("cp-mov"),tx=b.textContent;b.disabled=true;b.setAttribute("aria-busy","true");b.textContent="⏺ Grabando…";
+  let bl=null;try{bl=await graba();}catch(e){bl=null;}finally{grabando=false;b.disabled=false;b.removeAttribute("aria-busy");b.textContent=tx;t0=0;pinta();arranca();}
+  if(!bl||!bl.size)return compartir();
+  const ext=bl.type.includes("mp4")?"mp4":"webm",f=new File([bl],nomA().replace(/\.png$/,"."+ext),{type:bl.type}),o=dia(E.J),t=(window.textoTarjeta()||"Hoy es "+o.n+" "+SIG[o.s]+".")+"\n✦ Tonalli: "+URLA;
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:t});}catch(e){}}
+  else{const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=f.name;document.body.appendChild(a);a.click();a.remove();}}
  const nomA=()=>{const o=dia(E.J);return "tonalli-"+o.n+"-"+SIG[o.s]+"-"+E.que+".png";};
  const URLA="https://corazondeobsidiana.github.io/Calculadoras/";
  function baja(bl){const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=nomA();document.body.appendChild(a);a.click();a.remove();}
  $("cp-comp").onclick=()=>pide(compartir);
+ $("cp-mov").onclick=()=>pide(compartirMov);
  $("cp-plusver").onclick=()=>TPLUS.abre("tarjeta",{alt:{txt:"Usar el diseño libre",fn:aLibre}});
  window.addEventListener("tplus",()=>{if(!$("cp-capa").hidden){chips();puntos();}});
  async function compartir(){const bl=await blob(),f=new File([bl],nomA(),{type:"image/png"}),o=dia(E.J),t=(window.textoTarjeta()||"Hoy es "+o.n+" "+SIG[o.s]+".")+"\n✦ Tonalli: "+URLA;
@@ -6216,7 +6406,11 @@ setInterval(()=>{document.querySelectorAll("#tt-carta,#par-hoy,#par-cuad,#todo-t
  input[type=range],input[type=checkbox]{accent-color:${m3}}
  section,.out,.ficha,.bienv{border-radius:20px!important;border-color:${n?"#2e3d55":`color-mix(in srgb,${m1} 14%,#fff)`}!important;box-shadow:0 8px 22px -16px ${m1}}
  .bienv{border-left-color:${m3}!important}
- h1,.bienv h2{color:${n?"#fff":d}!important}`;};
+ h1,.bienv h2{color:${n?"#fff":d}!important}
+ /* 12.56 (17 dic 2026): Piedra. «Qué ver y cómo» deja aire arriba (no se encima al borde del marco) y su franja de color
+    no se monta en las esquinas; la cápsula toma los colores del panel, no el blanco del tema de día (contraste en oscuro). */
+ .pz-panel{margin-top:18px!important;background-size:calc(100% - 44px) 4px,auto!important;background-position:top center,0 0!important}
+ html body button.pz-cab:not(.on):not(.pri):not([aria-pressed="true"]){background:transparent!important;color:inherit!important}`;};
  function marco(id){const f=document.getElementById(id);if(!f)return;let ult="";const put=()=>{try{const d=f.contentDocument;if(!d||!d.head)return;
    const cs=getComputedStyle(f.closest("section")||document.body),m1=cs.getPropertyValue("--m1").trim()||"#1c6dd0",m2=cs.getPropertyValue("--m2").trim()||"#12b5b0",m3=cs.getPropertyValue("--m3").trim()||"#ff7a1a",n=document.body.classList.contains("noche");
    let s=d.getElementById("viva-in");const k=[m1,m2,m3,n].join();if(s&&ult===k&&s.isConnected)return;ult=k;
@@ -6241,7 +6435,7 @@ setInterval(()=>{document.querySelectorAll("#tt-carta,#par-hoy,#par-cuad,#todo-t
   const q=h.q,p=((h.i%5)+fr)/5;let c=hex(RUMBOS[q].c);
   if(p>.8)c=mix(c,hex(RUMBOS[SIG_Q[q]].c),(p-.8)/.2*.5);else if(p<.2)c=mix(c,hex(RUMBOS[PREV_Q[q]].c),(.2-p)/.2*.5);
   const noche=document.body.classList.contains("noche"),base=hex(noche?"#121b29":"#f7f2e8");
-  const arriba=mix(base,c,noche?.16:.11),medio=mix(base,c,noche?.06:.035);
+  const arriba=mix(base,c,.26),medio=mix(base,c,.10);/* 12.57b: más fuerte, para que el rojo del oriente no se confunda con el crema del poniente */
   const R=document.documentElement.style;R.setProperty("--fondo-a",css(arriba));R.setProperty("--fondo-m",css(medio));
   if(meta)meta.setAttribute("content",css(arriba));
  }catch(e){}}
@@ -6492,7 +6686,7 @@ body.noche #bienv .bv-marcas div{background:#22304a;color:#eef4fb}
     antes se leía y escribía alternado, y la página se recalculaba una vez por regla cada 400 ms (≈160 ms al abrir en WebKit) */
  const todas=()=>{const rs=[...document.querySelectorAll('section[id^="t-"] input[type=range]')].filter(r=>r.offsetParent);rs.forEach(pinta);};
  document.addEventListener("input",e=>{if(e.target.matches&&e.target.matches("input[type=range]"))pinta(e.target);},true);
- setInterval(todas,400);requestAnimationFrame(()=>setTimeout(todas,0));
+ setInterval(todas,1000);requestAnimationFrame(()=>setTimeout(todas,0));
  /* --- botones de ida y vuelta: ◀ … y … ▶ juntos --- */
  document.querySelectorAll('section[id^="t-"] button.b').forEach(b=>{const t=b.textContent.trim(),n=b.nextElementSibling;
   if(t.startsWith("◀")&&n&&n.matches("button.b")&&n.textContent.trim().endsWith("▶")&&!b.parentElement.classList.contains("sx-par")){
@@ -6500,7 +6694,7 @@ body.noche #bienv .bv-marcas div{background:#22304a;color:#eef4fb}
  /* --- selectores plegables --- */
  const PLIEGA=[["ruedas","📅","La fecha de las ruedas"],["reloj","🕰️","Otra fecha, hora y lugar"],["tonal","🔢","Número y signo"],["canchas","📍","Lugar y orientación"],["tambor","🥁","Qué toca"]];
  const CHEV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 9.5l5.5 5.5 5.5-5.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
- let visto=lee("tonalliSelVisto")==="1";const cabs=[];
+ let visto=lee("tonalliSelVisto")==="1";const cabs=[],RESUMEN=[];
  PLIEGA.forEach(([k,ico,tit])=>{const s=$("t-"+k);if(!s)return;const pan=s.querySelector(".panel");if(!pan)return;
   let filas=[...pan.children].filter(e=>e.matches(".fila")&&e.querySelector("select,input:not([type=range])"));
   if(k==="tambor"){const sel=pan.querySelector("select");if(!sel)return;const lb=pan.querySelector('label[for="'+sel.id+'"]');const w=document.createElement("div");w.className="fila";sel.before(w);if(lb)w.appendChild(lb);w.appendChild(sel);filas=[w];}
@@ -6519,7 +6713,9 @@ body.noche #bienv .bv-marcas div{background:#22304a;color:#eef4fb}
   cab.onclick=()=>{try{navigator.vibrate&&navigator.vibrate(8);}catch(e){}abre(cab.getAttribute("aria-expanded")!=="true");if(!visto){visto=true;guarda("tonalliSelVisto","1");cabs.forEach(c=>c.classList.remove("invita"));}};
   s.addEventListener("input",resume);s.addEventListener("change",resume);s.addEventListener("click",()=>setTimeout(resume,30));
   cab.sxAbre=abre;if(lee("tonalliSelAbiertos")==="1")abre(true);
-  cabs.push(cab);setInterval(()=>{if(!s.hidden)resume();},800);resume();});
+  cabs.push(cab);RESUMEN.push(()=>{if(!s.hidden)resume();});resume();});
+ /* 12.56: un solo reloj para los cinco resúmenes (antes uno por selector) */
+ if(RESUMEN.length)setInterval(()=>RESUMEN.forEach(f=>f()),800);
  window.sxTodos=v=>cabs.forEach(c=>c.sxAbre&&c.sxAbre(v));
  /* --- la entrada con el tono de la hora --- */
  const mezcla=(a,b,f)=>{const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16));const A=h(a),B=h(b);return "#"+A.map((v,i)=>Math.round(v+(B[i]-v)*f).toString(16).padStart(2,"0")).join("");};
@@ -6659,7 +6855,7 @@ body.noche #bienv .bv-marcas div{background:#22304a;color:#eef4fb}
    a.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();const c=m.querySelector(".cerrar");if(c)c.click();setTimeout(abre,300);},true);};
   setTimeout(ponD,100);setTimeout(ponD,1700);
  })();
- if(lee("tonalliBienvenida")!=="1"&&!/[?&]sinbienvenida=1/.test(location.search)){const espera=()=>{if($("entrada")||$("aviso-cuenta")||localStorage.getItem("tonalliAvisoCuenta")!=="1")setTimeout(espera,250);else setTimeout(bienvenida,250);};setTimeout(espera,600);}
+ if(lee("tonalliBienvenida")!=="1"&&!/[?&]sinbienvenida=1/.test(location.search)){const espera=()=>{if($("idioma-ini")||$("entrada")||$("aviso-cuenta")||localStorage.getItem("tonalliAvisoCuenta")!=="1")setTimeout(espera,250);else setTimeout(bienvenida,250);};setTimeout(espera,600);}
  /* en «✦ Todo», una liga para volver a verla */
  const ponLiga=()=>{const m=$("todo");if(!m||m.querySelector("[data-bienv]"))return;const o=m.querySelector(".todo-obra");if(!o)return;
   const a=document.createElement("a");a.href="#";a.dataset.bienv="1";a.innerHTML='<span aria-hidden="true">👋</span><span><b>¿Qué es Tonalli?</b>La bienvenida: qué trae, para quién es y cómo leerla ›</span>';
@@ -7490,7 +7686,8 @@ body.noche #todo .cf-abre{background:linear-gradient(120deg,#1f2742,#2d2620);bor
  if(lee("tonalliQuieto")==="1")H.classList.add("quieto");
  if(lee("tonalliLetra")==="grande")H.classList.add("letra-grande");
  const vib0=navigator.vibrate?navigator.vibrate.bind(navigator):null;
- if(vib0){try{navigator.vibrate=function(){return lee("tonalliSinVibrar")==="1"?false:vib0.apply(null,arguments);};}catch(e){}}
+ if(vib0){try{navigator.vibrate=function(){/* 12.56: sin un toque previo el navegador bloquea la vibración y lo marca como error (el logro del primer día) */
+   if(navigator.userActivation&&!navigator.userActivation.hasBeenActive)return false;return lee("tonalliSinVibrar")==="1"?false:vib0.apply(null,arguments);};}catch(e){}}
  /* la hora de «Hoy»: el centro de Anáhuac o el lugar del Reloj */
  const C0={lat:VC.lat,lon:VC.lon,lugar:VC.lugar};
  const horaHoy=()=>{if(lee("tonalliHoraHoy")==="lugar"){VC.lat=V.lat;VC.lon=V.lon;VC.lugar=V.lugar;}else{VC.lat=C0.lat;VC.lon=C0.lon;VC.lugar=C0.lugar;}try{vivo();}catch(e){}};
@@ -7520,7 +7717,7 @@ body.noche #todo .cf-abre{background:linear-gradient(120deg,#1f2742,#2d2620);bor
    '<section class="cf-g"><h3>🔠 Letra</h3><div class="cf-op dos">'+op("letra","normal","Aa","Normal","",lee("tonalliLetra")!=="grande")+op("letra","grande","𝐀𝐚","Grande","",lee("tonalliLetra")==="grande")+'</div></section>'+
    '<section class="cf-g"><h3>📳 Vibración y entrada</h3><div class="cf-op dos">'+op("vib","si","📳","Vibrar al tocar","",lee("tonalliSinVibrar")!=="1")+op("vib","no","🔕","Sin vibrar","",lee("tonalliSinVibrar")==="1")+'</div><div class="cf-op dos" style="margin-top:6px">'+op("ent","si","🌞","Entrada animada","el nombre del día al abrir",lee("tonalliSinEntrada")!=="1")+op("ent","no","⏩","Entrar directo","",lee("tonalliSinEntrada")==="1")+'</div></section>'+
    '<section class="cf-g"><h3>👋 Más</h3><div class="cf-op dos">'+op("mas","bienv","👋","Ver la bienvenida","qué trae y cómo leerla",false)+op("mas","alarma","⏰","Despertador","en el Reloj",false)+'</div></section>'+
-   '<p class="cf-ver">Tonalli · versión '+(typeof APP_VER!=="undefined"?APP_VER:"")+' · se guarda sólo en este aparato</p>'+(enApp&&window.tplusDiag&&TPLUS.plat()!=="ios"?'<p class="cf-ver" id="cf-play" style="overflow-wrap:anywhere"></p>':'')+'</div>';
+   '<p class="cf-ver">Tonalli · versión '+(typeof APP_VER!=="undefined"?APP_VER:"")+' · se guarda sólo en este aparato</p>'+(()=>{let m=null;try{m=localStorage.getItem("tonalliVivoMs");}catch(e){}/* 12.57b: para que Hugo diga cuánto tarda la tarjeta viva en su teléfono */return '<p class="cf-ver" id="cf-vivo">Tarjeta viva: '+(m?String(m).replace(".",",")+' ms por cuadro':'abre una tarjeta para medir')+'</p>';})()+(enApp&&window.tplusDiag&&TPLUS.plat()!=="ios"?'<p class="cf-ver" id="cf-play" style="overflow-wrap:anywhere"></p>':'')+'</div>';
   const dp=$("cf-play");if(dp)dp.textContent=window.tplusDiag();
   const c=w.querySelector(".cf-caja");if(c)c.scrollTop=scroll;}
  function abre(){if(!w){w=document.createElement("div");w.id="cfg";w.hidden=true;document.body.appendChild(w);
@@ -7837,12 +8034,16 @@ body.noche #pz-inv .pz-d{background:rgba(255,255,255,.08)}
   const pinta=(msj)=>{const on=AV.activo();
    sec.innerHTML='<h3>🔔 Aviso del día</h3><p>Cada mañana, una sola notificación: el nombre del día, su consejo y una invitación a anotar tu sueño, con botones para escribirlo o compartir la tarjeta. La calcula tu teléfono; no pasa por ningún servidor.</p>'+
     (AV.puede()?'<div class="cf-op dos"><button type="button" class="'+(on?'on':'')+'" data-av="si"><span class="i">🔔</span><span>Avísame<small>cada mañana</small></span></button><button type="button" class="'+(on?'':'on')+'" data-av="no"><span class="i">🔕</span><span>Sin aviso<small>sólo cuando abro la app</small></span></button></div>'+
-     (on?'<label class="av-hora">⏰ Llega a las <input type="time" id="av-hora" value="'+(window.tonalliAvisoHora?window.tonalliAvisoHora():"08:00")+'"></label>'+(NAT&&!AND?'':'<p class="nota">En Android el teléfono elige el momento justo: llega a partir de esa hora'+(AND?', casi siempre en los 10 minutos siguientes':'')+'.</p>'):''):'<p>Para el aviso, instala Tonalli en tu teléfono (desde Google Play o «Agregar a la pantalla de inicio»).</p>')+
+     (on?'<label class="av-hora">⏰ Llega a las <input type="time" id="av-hora" value="'+(window.tonalliAvisoHora?window.tonalliAvisoHora():"08:00")+'"></label><a href="#" class="av-prueba" data-av="prueba">Probar el aviso ahora</a>'+(NAT&&!AND?'':'<p class="nota">En Android el teléfono elige el momento justo: llega a partir de esa hora'+(AND?', casi siempre en los 10 minutos siguientes':'')+'.</p>'):''):'<p>Para el aviso, instala Tonalli en tu teléfono (desde Google Play o «Agregar a la pantalla de inicio»).</p>')+
     '<p class="cm-ok" style="'+(msj?'':'display:none')+'">'+(msj||"")+'</p>'+
     '<p>¿Prefieres que llegue sí o sí? El <b>calendario de Tonalli</b> pone el nombre de cada día en el calendario de tu teléfono, con sus propios recordatorios. <a href="#" data-av="cal">Suscribirme ›</a></p>';};
   pinta(AV.activo()?(AV.modo()==="abrir"?"Activado. Tu teléfono sólo deja avisar cuando la app se usa seguido; si no te llega, usa el calendario.":"✓ Activado: te llega cada mañana."):"");
   sec.addEventListener("change",e=>{if(e.target.id!=="av-hora")return;const v=e.target.value;if(!/^\d{2}:\d{2}$/.test(v))return;try{localStorage.setItem("tonalliAvisoHora",v);}catch(_){}try{window.tonalliAvisoGuarda&&window.tonalliAvisoGuarda();}catch(_){}const m=sec.querySelector(".cm-ok");if(m){m.style.display="";m.textContent="✓ Listo: llega a las "+v+".";}});
   sec.addEventListener("click",async e=>{const b=e.target.closest("[data-av]");if(!b)return;e.preventDefault();vibra();
+   /* 12.56 (17 dic 2026): probar el aviso ahora. En la app nativa lo manda el teléfono; en el navegador, el service worker */
+   if(b.dataset.av==="prueba"){let ok=false;if(NAT){try{const r=await Promise.race([natPide({tipo:"avisoPrueba"}),new Promise(z=>setTimeout(()=>z(false),8000))]);ok=r==="ok"||r===true;if(r==="no"&&await AV.activar())ok=(await natPide({tipo:"avisoPrueba"}))==="ok";}catch(_){}}
+    else{try{const reg=await swListo();const w=reg&&(reg.active||navigator.serviceWorker.controller);if(w){w.postMessage({tipo:"aviso-prueba"});ok=true;}}catch(_){}}
+    const m=sec.querySelector(".cm-ok");if(m){m.style.display="";m.textContent=ok?"✓ Enviado: revisa tus notificaciones.":"No se pudo: revisa que Tonalli tenga permiso de notificaciones en tu teléfono.";}return;}
    if(b.dataset.av==="si"){const r=await AV.activar();const hh=window.tonalliAvisoHora?window.tonalliAvisoHora():"08:00";pinta(r==="fondo"?(NAT?"✓ Listo: te llega cada día a las "+hh+".":"✓ Listo: te llega cada mañana a partir de las "+hh+", cuando tu teléfono lo permita."):r==="abrir"?"Activado, pero tu teléfono no deja que la app avise sola en segundo plano. Para un aviso seguro, usa el calendario.":"No se pudo: revisa que Tonalli tenga permiso de notificaciones en tu teléfono.");}
    if(b.dataset.av==="no"){await AV.quitar();pinta("Listo, sin aviso.");}
    if(b.dataset.av==="cal"){const x=$("cfg")&&$("cfg").querySelector(".cf-x");if(x)x.click();setTimeout(()=>{try{ir("mas");const c=$("cal-apple");if(c)setTimeout(()=>c.closest("div").scrollIntoView({behavior:"smooth",block:"center"}),300);}catch(_){}},400);}});
@@ -8093,7 +8294,7 @@ html.fus-hoy .medallon .fus .disco .sig img.gl{height:calc(var(--fd)*.21)!import
   "Todo se queda en este teléfono: nada se manda a ningún servidor.":"Everything stays on this phone: nothing is sent to any server.",
   "Tu cuaderno, tus notas, tus prácticas, tu fecha, tu pareja, tus logros y tus ajustes viven sólo en este teléfono. Guárdalos en un archivo (en tu Drive, tu correo o tus archivos) y recupéralos aquí o en otro teléfono.":"Your notebook, notes, practice, birth date, partner, badges and settings live only on this phone. Save them to a file (Drive, email or your files) and restore them here or on another phone.",
   "qué trae y cómo leerla":"what's inside and how to read it","en el Reloj":"in the Clock",
-  "Hoy":"Today","Reloj":"Clock","El año":"The year","Ruedas":"Wheels","· náhuatl, de pohua, «contar»":"· Nahuatl, from pohua, “to count”","Nombre moderno de un tablero para contar de veinte en veinte. El tablero de 13 líneas con 3 + 4 cuentas es propuesta de Esparza Hidalgo (1975 y 1977); lo antiguo es contar de veinte en veinte, con semillas en filas, y escribir con punto, bandera, mechón y bolsa (Santos 2014, p. 133). En la app es «🧮 A mano».":"A modern name for a board for counting in twenties. The 13-line board with 3 + 4 beads is Esparza Hidalgo’s proposal (1975 and 1977); what is ancient is counting in twenties, with seeds in rows, and writing with dot, flag, lock of hair and bag (Santos 2014, p. 133). In the app it is “🧮 By hand”.","A mano":"By hand","🧮 A mano":"🧮 By hand","🧮 a mano":"🧮 by hand","Descifra un nombre":"Decipher a name","descifrar ›":"decipher ›","¿qué guarda este nombre? ›":"what does this name hold? ›","Para descifrar nombres y leer cómo escribían":"To decipher names and read how they wrote","Lo que pensamos":"What we think","En la escritura náhuatl una misma palabra puede ponerse de más de una manera.":"In Nahuatl writing one word can be set down in more than one way.",", serpiente, se escribe con la serpiente, pero también con sonidos: la olla (":", serpent, is written with the serpent, but also with sounds: the pot (",") da":") gives","y el agua (":"and the water (",", y juntas suenan":", and together they sound",". Así se escribió el nombre de Itzcóatl: obsidiana, olla, agua. Ninguna forma está mal; la escritura jugaba con los sonidos y con los sentidos a la vez.":". That is how the name Itzcóatl was written: obsidian, pot, water. No form is wrong; the writing played with sounds and senses at once.","Fuentes: Lacadena 2008, p. 1 (la lectura":"Sources: Lacadena 2008, p. 1 (the reading",", que cita de Aubin, y las lecturas":", which he cites from Aubin, and the readings","de la serpiente en el Códice en Cruz); Vega Villalobos 2019, fig. 5 (Itzcóatl escrito":"of the serpent in the Codex en Cruz); Vega Villalobos 2019, fig. 5 (Itzcóatl written","); Whittaker 2021. Falta citar el códice y el folio del glifo de Itzcóatl con olla y agua.":"); Whittaker 2021. The codex and folio of the Itzcóatl glyph with pot and water are still to be cited.","Cómo escribían":"How they wrote","La flor que está sin verse":"The flower that is there unseen","La llave":"The key","El juego de las raíces":"The game of roots","Una palabra, varios escritos":"One word, several writings","Son pensamiento del autor, no pruebas.":"They are the author’s thinking, not proofs.","¿Tenían cero?":"Did they have zero?","ver en Cuenta a mano":"see it in By hand","Dicen que los mexicas no usaban el cero. Pensamos que lo usaban sin escribirlo como cifra: el cero era la flor, el signo veinte que cierra la cuenta y abre la siguiente. Está como está el Sol en un eclipse: sigue ahí aunque no se vea. En una sociedad hecha de cuenta, lo que cierra no necesita dibujarse; se sabe.":"They say the Mexica had no zero. We think they used it without writing it as a figure: the zero was the flower, the twentieth sign that closes the count and opens the next. It is there the way the Sun is there in an eclipse: present, unseen. In a society made of counting, what closes need not be drawn; it is known.","Las palabras del náhuatl se arman con raíces, y las raíces se pueden leer de varios modos, como en los acertijos del lenguaje de Suyua del Chilam Balam. Pensamos que esos juegos también eran una forma de cifrar: una palabra guarda un número, un rumbo, una historia. Leer así no sustituye a las fuentes; es otra manera de mirarlas.":"Nahuatl words are built from roots, and roots can be read in more than one way, as in the riddles of the Suyua language of the Chilam Balam. We think those games were also a way of encoding: a word holds a number, a direction, a story. Reading this way does not replace the sources; it is another way of looking at them.","Pensamos que cifraban su sociedad con matemáticas: la cuenta de los días, el tributo, el calendario de las fiestas, los nombres de las personas y de los pueblos, todo pasaba por el número. Por eso creemos que en sus matemáticas está la manera de entenderlos: no como un adorno de su cultura, sino como la lengua en que la escribieron.":"We think they encoded their society in mathematics: the count of days, tribute, the calendar of feasts, the names of people and towns, all passed through number. That is why we believe the way to understand them lies in their mathematics: not as an ornament of their culture, but as the language in which they wrote it.","· náhuatl, «medio, la mitad»":"· Nahuatl, “half, the middle”","Medio, la mitad; centlahco, «una mitad»; tlahcoyohual, «medianoche». Se usa en las cuentas: tlahco tomin, «medio real». Lo dice Molina (1571), en las entradas «tlaco» y «centlacol» [R].":"Half, the middle; centlahco, “a half”; tlahcoyohual, “midnight”. It is used in counting: tlahco tomin, “half a real”. So says Molina (1571), under the entries tlaco and centlacol [R].","Un tablero para contar como se contaba: de veinte en veinte, con dedos, manos, banderas y bolsas. Para calcular días, entender sus números y jugar.":"A board to count the way it was counted: in twenties, with fingers, hands, flags and bags. To work out days, understand their numbers and play.","🧮 A mano · la cuenta de veinte":"🧮 By hand · counting in twenties","Los 260":"The 260","Atado":"Bundle","Mil años":"A thousand years","Canchas":"Ballcourts","Tambor":"Drum","Piedra":"Sun Stone","Piedra del Sol":"Sun Stone","Cielo":"Sky","La obra":"The research","Glosario":"Glossary","Prácticas":"Practice","Cuaderno":"Notebook","Estudio":"Study","Más":"More","Todo":"All",
+  "Hoy":"Today","Reloj":"Clock","El año":"The year","Ruedas":"Wheels","· náhuatl, de pohua, «contar»":"· Nahuatl, from pohua, “to count”","Nombre moderno de un tablero para contar de veinte en veinte. El tablero de 13 líneas con 3 + 4 cuentas es propuesta de Esparza Hidalgo (1975 y 1977); lo antiguo es contar de veinte en veinte, con semillas en filas, y escribir con punto, bandera, mechón y bolsa (Santos 2014, p. 133). En la app es «🧮 A mano».":"A modern name for a board for counting in twenties. The 13-line board with 3 + 4 beads is Esparza Hidalgo’s proposal (1975 and 1977); what is ancient is counting in twenties, with seeds in rows, and writing with dot, flag, lock of hair and bag (Santos 2014, p. 133). In the app it is “🧮 By hand”.","A mano":"By hand","🧮 A mano":"🧮 By hand","🧮 Cuenta a mano":"🧮 Count by hand","↑ Volver al día":"↑ Back to the day","Te regresa a la casilla del calendario.":"Takes you back to its square in the calendar.","🧮 a mano":"🧮 by hand","Descifra un nombre":"Decipher a name","descifrar ›":"decipher ›","¿qué guarda este nombre? ›":"what does this name hold? ›","Para descifrar nombres y leer cómo escribían":"To decipher names and read how they wrote","Lo que pensamos":"What we think","En la escritura náhuatl una misma palabra puede ponerse de más de una manera.":"In Nahuatl writing one word can be set down in more than one way.",", serpiente, se escribe con la serpiente, pero también con sonidos: la olla (":", serpent, is written with the serpent, but also with sounds: the pot (",") da":") gives","y el agua (":"and the water (",", y juntas suenan":", and together they sound",". Así se escribió el nombre de Itzcóatl: obsidiana, olla, agua. Ninguna forma está mal; la escritura jugaba con los sonidos y con los sentidos a la vez.":". That is how the name Itzcóatl was written: obsidian, pot, water. No form is wrong; the writing played with sounds and senses at once.","Fuentes: Lacadena 2008, p. 1 (la lectura":"Sources: Lacadena 2008, p. 1 (the reading",", que cita de Aubin, y las lecturas":", which he cites from Aubin, and the readings","de la serpiente en el Códice en Cruz); Vega Villalobos 2019, fig. 5 (Itzcóatl escrito":"of the serpent in the Codex en Cruz); Vega Villalobos 2019, fig. 5 (Itzcóatl written","); Whittaker 2021. Falta citar el códice y el folio del glifo de Itzcóatl con olla y agua.":"); Whittaker 2021. The codex and folio of the Itzcóatl glyph with pot and water are still to be cited.","Cómo escribían":"How they wrote","La flor que está sin verse":"The flower that is there unseen","La llave":"The key","El juego de las raíces":"The game of roots","Una palabra, varios escritos":"One word, several writings","Son pensamiento del autor, no pruebas.":"They are the author’s thinking, not proofs.","¿Tenían cero?":"Did they have zero?","ver en Cuenta a mano":"see it in By hand","Dicen que los mexicas no usaban el cero. Pensamos que lo usaban sin escribirlo como cifra: el cero era la flor, el signo veinte que cierra la cuenta y abre la siguiente. Está como está el Sol en un eclipse: sigue ahí aunque no se vea. En una sociedad hecha de cuenta, lo que cierra no necesita dibujarse; se sabe.":"They say the Mexica had no zero. We think they used it without writing it as a figure: the zero was the flower, the twentieth sign that closes the count and opens the next. It is there the way the Sun is there in an eclipse: present, unseen. In a society made of counting, what closes need not be drawn; it is known.","Las palabras del náhuatl se arman con raíces, y las raíces se pueden leer de varios modos, como en los acertijos del lenguaje de Suyua del Chilam Balam. Pensamos que esos juegos también eran una forma de cifrar: una palabra guarda un número, un rumbo, una historia. Leer así no sustituye a las fuentes; es otra manera de mirarlas.":"Nahuatl words are built from roots, and roots can be read in more than one way, as in the riddles of the Suyua language of the Chilam Balam. We think those games were also a way of encoding: a word holds a number, a direction, a story. Reading this way does not replace the sources; it is another way of looking at them.","Pensamos que cifraban su sociedad con matemáticas: la cuenta de los días, el tributo, el calendario de las fiestas, los nombres de las personas y de los pueblos, todo pasaba por el número. Por eso creemos que en sus matemáticas está la manera de entenderlos: no como un adorno de su cultura, sino como la lengua en que la escribieron.":"We think they encoded their society in mathematics: the count of days, tribute, the calendar of feasts, the names of people and towns, all passed through number. That is why we believe the way to understand them lies in their mathematics: not as an ornament of their culture, but as the language in which they wrote it.","· náhuatl, «medio, la mitad»":"· Nahuatl, “half, the middle”","Medio, la mitad; centlahco, «una mitad»; tlahcoyohual, «medianoche». Se usa en las cuentas: tlahco tomin, «medio real». Lo dice Molina (1571), en las entradas «tlaco» y «centlacol» [R].":"Half, the middle; centlahco, “a half”; tlahcoyohual, “midnight”. It is used in counting: tlahco tomin, “half a real”. So says Molina (1571), under the entries tlaco and centlacol [R].","Un tablero para contar como se contaba: de veinte en veinte, con dedos, manos, banderas y bolsas. Para calcular días, entender sus números y jugar.":"A board to count the way it was counted: in twenties, with fingers, hands, flags and bags. To work out days, understand their numbers and play.","🧮 A mano · la cuenta de veinte":"🧮 By hand · counting in twenties","Los 260":"The 260","Atado":"Bundle","Mil años":"A thousand years","Canchas":"Ballcourts","Tambor":"Drum","Piedra":"Sun Stone","Piedra del Sol":"Sun Stone","Cielo":"Sky","La obra":"The research","Glosario":"Glossary","Prácticas":"Practice","Cuaderno":"Notebook","Estudio":"Study","Más":"More","Todo":"All",
   "Todas las secciones":"All sections","Configuración":"Settings","Tu barra, el fondo, la hora, la letra y más":"Your bar, background, time, text size and more",
   "Racha y logros":"Streak and badges","Tus días con la cuenta, tus logros y el respaldo de tus datos":"Your days with the count, your badges and your data backup",
   "Comunidad":"Community","Invita, manda tu idea o tu hallazgo, investiguen juntos":"Invite, send your idea or finding, research together",
@@ -8122,7 +8323,7 @@ html.fus-hoy .medallon .fus .disco .sig img.gl{height:calc(var(--fd)*.21)!import
   "Tu práctica de veinte días y tu diario: notas, sueños y pensamientos.":"Your twenty-day practice and your journal: notes, dreams and thoughts.",
   "¿Qué es Tonalli?":"What is Tonalli?","Leer la obra":"Read the research",
   "Tu barra":"Your bar","Fondo":"Background","El color de la app.":"The app's color.","El día cambia":"The day changes","Selectores":"Selectors","Movimiento":"Motion","Letra":"Text size","Vibración y entrada":"Vibration and intro",
-  "Normal":"Normal","Grande":"Large","Completo":"Full","Ver la bienvenida":"See the welcome","Despertador":"Alarm","Avísame":"Notify me","Sin aviso":"No notice","cada mañana":"every morning",
+  "Normal":"Normal","Grande":"Large","Completo":"Full","Ver la bienvenida":"See the welcome","Despertador":"Alarm","Avísame":"Notify me","Probar el aviso ahora":"Test the notice now","✓ Enviado: revisa tus notificaciones.":"✓ Sent: check your notifications.","Sin aviso":"No notice","cada mañana":"every morning",
   "🔔 Aviso del día":"🔔 Daily notice","💾 Tus datos":"💾 Your data","👋 Más":"👋 More","🧭 Tu barra":"🧭 Your bar","🎨 Fondo":"🎨 Background","🌅 El día cambia":"🌅 The day changes","🎛️ Selectores":"🎛️ Selectors","✨ Movimiento":"✨ Motion","🔠 Letra":"🔠 Text size","📳 Vibración y entrada":"📳 Vibration and intro",
   "🌐 Idioma":"🌐 Language",
   "⚙️ Configuración":"⚙️ Settings","🏅 Tu racha y tus logros":"🏅 Your streak and badges","🤝 Comunidad":"🤝 Community",
@@ -8260,6 +8461,8 @@ body.noche #aviso-cuenta .ac-b .ac-tesis{background:rgba(255,255,255,.1)}
 body.noche #aviso-cuenta .ac-blq{background:rgba(255,255,255,.05)}
 #aviso-cuenta .ac-blq>b{display:block;font:800 15px Nunito,system-ui,sans-serif}
 #aviso-cuenta .ac-blq p{margin:4px 0 0;font-size:14px}
+/* 12.56 (17 dic 2026): ✕ fija arriba, cierra igual que «Entendido» (que queda al final) */
+#aviso-cuenta .ac-cx{position:sticky;top:0;z-index:3;margin:-6px -6px -34px auto;box-shadow:0 4px 12px -6px rgba(0,0,0,.45)}
 #aviso-cuenta .ac-ref{font:500 12px/1.45 Nunito,system-ui,sans-serif!important;opacity:.72}
 </style>
 <script>
@@ -8273,7 +8476,7 @@ body.noche #aviso-cuenta .ac-blq{background:rgba(255,255,255,.05)}
  const se=(k,t)=>'<span class="ac-se '+k+'">'+t+'</span>';
  function abre(){if($("aviso-cuenta"))return;
   const w=document.createElement("div");w.id="aviso-cuenta";w.setAttribute("role","dialog");w.setAttribute("aria-modal","true");w.setAttribute("aria-label","La cuenta que usamos");
-  w.innerHTML='<div class="ac-c"><span class="ac-sello">Antes de empezar</span><h2>La cuenta que usamos, en corto</h2>'+
+  w.innerHTML='<div class="ac-c"><button type="button" class="cerrar ac-cx" aria-label="Cerrar">✕</button><span class="ac-sello">Antes de empezar</span><h2>La cuenta que usamos, en corto</h2>'+
    '<p>Tonalli sigue la cuenta de 260 días que <b>nunca se interrumpió</b>, la que llevan hoy los ajq\'ijab en Guatemala. Los nombres no se detienen; los ajustes van en el año: bisiesto cada cuatro años y, cada 520, cuatro días menos (<b>2026</b> mide 361). '+se("R","Se sabe")+' '+se("C","Se calcula")+'</p>'+
    '<div class="ac-blq"><b>Lo que propone la obra</b><p>Un solo día doble en toda la cuenta: el 8 y el 9 de febrero de 1521 (juliano), ambos <b>11 Xóchitl</b>; y un salto de cuatro nombres en 1422, por Venus. Ningún documento los registra. '+se("P","Pensamos")+'</p></div>'+
    '<div class="ac-blq"><b>Aciertos</b><p>Cumple todas las anclas con nombre de día, del eclipse de Poco Uinic (790) y Venus en el Códice de Dresde a Cortés (<b>8 Ehécatl</b>), la caída de Tenochtitlan (<b>1 Cóatl</b>), los Anales de los Kaqchikeles, Landa y la cuenta viva de Guatemala; y los doce eclipses de los códices. Su año mide 365.2423 días; el del Sol, 365.2422. Una sola constante no lo logra: la más usada (584 283) cumple 12 de 21 anclas y coincide con Tonalli sólo desde 1521. El «Dreamspell» (1987) se salta el 29 de febrero: no es la cuenta tradicional. '+se("R","Se sabe")+' '+se("C","Se calcula")+'</p></div>'+
@@ -8283,12 +8486,12 @@ body.noche #aviso-cuenta .ac-blq{background:rgba(255,255,255,.05)}
    '<p class="ac-ref">Muñoz Ortiz, H. (2026), <i>1 Técpatl</i>, Zenodo, doi:10.5281/zenodo.24688522.</p></div>';
   document.body.appendChild(w);
   const cierra=()=>{guarda("tonalliAvisoCuenta","1");w.remove();};
-  w.querySelector(".ac-ok").onclick=cierra;w.addEventListener("click",e=>{if(e.target===w)cierra();});
+  w.querySelector(".ac-ok").onclick=cierra;w.querySelector(".ac-cx").onclick=cierra;w.addEventListener("click",e=>{if(e.target===w)cierra();});
   /* para el botón «atrás» */const x=document.createElement("button");x.className="ac-x";x.hidden=true;x.onclick=cierra;w.appendChild(x);
   setTimeout(()=>{try{w.querySelector(".ac-ok").focus({preventScroll:true});}catch(_){}},400);}
  window.abreAvisoCuenta=abre;
  if(lee("tonalliAvisoCuenta")!=="1"&&!/[?&]sinbienvenida=1/.test(location.search)&&!/^#pareja=/.test(location.hash)){
-  const espera=()=>{if($("entrada")||$("and-traer"))setTimeout(espera,250);else abre();};setTimeout(espera,500);}
+  const espera=()=>{if($("idioma-ini")||$("entrada")||$("and-traer"))setTimeout(espera,250);else abre();};setTimeout(espera,500);}
  /* en «Todo», junto a «¿Qué es Tonalli?» */
  const liga=()=>{const m=$("todo");if(!m||m.querySelector("[data-cuenta]"))return;const q=m.querySelector("[data-bienv]");if(!q)return;
   const a=document.createElement("a");a.href="#";a.dataset.cuenta="1";a.innerHTML='<span aria-hidden="true">📏</span><span><b>La cuenta que usamos</b>No es el «Dreamspell»: el método, el modelo y la tesis ›</span>';
@@ -8372,7 +8575,8 @@ body.noche .desliza-asa{background:rgba(255,255,255,.25)}
 #suenos .sn-vacio{font-size:14px;color:var(--tenue,#6b5d4f);font-style:italic}
 body.noche #suenos .sn-it{background:rgba(160,140,255,.08);border-color:rgba(160,140,255,.22)}
 body.noche #suenos .sn-it.pensa{background:rgba(240,200,120,.08);border-color:rgba(240,200,120,.22)}
-#cf-aviso .av-hora{display:flex;align-items:center;gap:8px;margin:8px 0 2px;font-size:15px}
+#cf-aviso .av-prueba{display:inline-block;line-height:20px;padding:12px 0;margin:-6px 0 -8px;font-weight:700}
+.av-hora{display:flex;align-items:center;gap:8px;margin:8px 0 2px;font-size:15px}
 #cf-aviso .av-hora input{padding:6px 8px;border-radius:10px;border:1px solid var(--linea,#e3d6bf);background:var(--papel,#fffaf0);color:var(--tinta,#1f1a16);font:inherit}
 </style>
 <script id="suenos-js">
@@ -9410,12 +9614,27 @@ body.noche :is(#t-mano,#am-velo){--carta:#1b2638;--suave:#26324a;--n13:#ffb27a;-
 #am-c-desc .ds-g{width:28px;height:28px;vertical-align:middle;border-radius:6px;margin-right:4px;background:#fffaf0}
 #am-c-desc .ds-nota{font-size:13px;opacity:.85;margin-top:8px;border-top:1px dashed var(--linea);padding-top:6px}
 #am-c-desc .ds-alt{font:13px Nunito,system-ui,sans-serif;opacity:.7;margin-top:6px}
+.ds-graf{font:13px Nunito,system-ui,sans-serif;opacity:.75;margin:2px 0 6px}
 #am-c-desc .ds-marca{font:11px Nunito,system-ui,sans-serif;padding:1px 6px;border-radius:6px;border:1px solid var(--linea);margin-right:4px}
 #am-c-desc .ds-ley{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 #am-c-desc .ds-ley span{font:12px Nunito,system-ui,sans-serif;padding:3px 8px;border-radius:8px;color:#fff}
 #am-c-desc .ds-ley span.ds-LOC{color:var(--tinta)}
 #am-c-desc .ds-vacio{opacity:.7;font-size:14px}
 button.ds-lnk{background:none!important;border:0!important;padding:0 2px!important;margin:0;min-height:0!important;font:inherit!important;font-size:.92em!important;color:var(--ocre,#b8742a)!important;text-decoration:underline;cursor:pointer;box-shadow:none!important;width:auto!important;display:inline!important}
+/* 12.56 (17 dic 2026): «¿qué guarda este nombre? ›», «descifrar ›» y «En el cielo:» se tocan en ~44 px de alto (mismo texto, misma línea) */
+button.ds-lnk.ds-lnk{display:inline-block!important;line-height:20px!important;padding-block:12px!important;margin-block:-12px!important;position:relative;z-index:1}
+a.cielo-anio{display:inline-block;line-height:20px;padding-block:12px;margin-block:-12px;position:relative;z-index:1}
+/* 12.56: cada botón de la barra de abajo ocupa su quinta parte entera */
+#abajo button{width:100%;flex:1 1 0;justify-self:stretch;box-sizing:border-box}
+#vd-btn{position:fixed;z-index:90;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);min-height:46px;min-width:44px;padding:10px 20px;border:0;border-radius:999px;
+ background:#1f2430;color:#fff;font:800 15px Nunito,system-ui,sans-serif;box-shadow:0 14px 30px -12px rgba(0,0,0,.6);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;animation:vdEntra .35s cubic-bezier(.2,1.3,.4,1)}
+#vd-btn small{font:600 12px Nunito,system-ui,sans-serif;opacity:.85}
+#vd-btn.quieto{animation:none}
+@keyframes vdEntra{from{transform:translate(-50%,40px);opacity:0}}
+.vd-resalta{outline:3px solid #f4b400!important;outline-offset:2px;border-radius:8px;animation:vdLatido 1.2s ease-in-out 2}
+@keyframes vdLatido{50%{outline-color:transparent}}
+@media (prefers-reduced-motion:reduce){#vd-btn,.vd-resalta{animation:none!important}}
+.am-cab{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;margin:2px 0 8px;border-radius:999px;font:800 14px Nunito,system-ui,sans-serif;cursor:pointer}
 #t-mano .am-tx{margin:8px 0 10px;font-size:14.5px;line-height:1.5}#t-mano .am-marca{font:11px Nunito,system-ui,sans-serif;padding:1px 6px;border-radius:6px;border:1px solid var(--linea);margin-right:2px}
 </style>
 <script id="mano-js">
@@ -9582,7 +9801,9 @@ $("c-abaco").addEventListener("toggle",()=>{if($("c-abaco").open&&!leeLS("tabler
 let DSR=null,DSF=null,dsCarga=null;
 function dsLista(){if(DSR)return Promise.resolve(DSR);if(!dsCarga)dsCarga=fetch("raices.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(d=>{const F=[];for(const r of d.R)for(const f of r.f)F.push({f,g:r.g,c:r.c,v:r.v});F.sort((a,b)=>b.f.length-a.f.length);DSF=F;DSR=d;return d;}).catch(e=>{dsCarga=null;throw e;});return dsCarga;}
 const DS_ABS=["tli","tl","li","in","l"],DS_PESO={LOC:1};
-function dsNorm(w){return w.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ç/g,"z").replace(/['ꞌ’\- ]/g,"");}
+function dsNorm(w){w=w.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ç/g,"z").replace(/['ꞌ’\- ]/g,"");
+ /* Una sola grafía (Hugo, 17 dic 2026): las grafías antiguas (Molina y otras fuentes coloniales) se entienden y se pasan a la de la app: v→u, qua/quo→cua/cuo, u ante vocal→hu, y ante consonante→i. */
+ w=w.replace(/v/g,"u").replace(/qu(?=[ao])/g,"cu").replace(/(^|[^cqh])u(?=[aeio])/g,"$1hu").replace(/y(?![aeiou])/g,"i");return w;}
 function dsSeg(w,memo){if(w==="")return[[]];if(memo[w])return memo[w];const res=[];for(const r of DSF){if(w.startsWith(r.f)){for(const rest of dsSeg(w.slice(r.f.length),memo))res.push([r,...rest]);}}memo[w]=res;return res;}
 function dsPunt(p){return[p.length,p.reduce((s,x)=>s+(DS_PESO[x.c]||0),0),-p.reduce((s,x)=>s+x.f.length,0),p.filter(x=>x.f.length<=2).length];}
 function dsCmp(a,b){for(let i=0;i<4;i++)if(a[i]!==b[i])return a[i]-b[i];return 0;}
@@ -9591,7 +9812,7 @@ function descifra(pal,n){n=n||3;const w=dsNorm(pal);if(!w||w.length>40)return[];
 const dsCorto=g=>g.split(";")[0].split(" · ")[0].split(" (")[0];
 const dsE=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 function dsPinta(pal){const o=$("ds-out");const cs=descifra(pal);const P=dsE(pal);if(!cs.length){o.innerHTML=`<div class="ds-res"><b>${P}</b><p class="ds-vacio">No se parte con las raíces de la lista. Puede que falte una raíz en el diccionario o que la palabra esté escrita de otra manera.</p></div>`;return;}
- const {p,suf}=cs[0];let h=`<div class="ds-res"><b style="font-size:18px">${P}</b><div class="ds-piezas">`;
+ const {p,suf}=cs[0];const dsW=p.map(r=>r.f).join("")+(suf?suf.slice(1):""),dsSin=x=>x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/['ꞌ’\- ]/g,""),dsOtra=dsSin(pal)!==dsW,dsT=dsOtra?dsW.charAt(0).toUpperCase()+dsW.slice(1):pal;let h=`<div class="ds-res"><b style="font-size:18px">${dsE(dsT)}</b>${dsOtra?`<p class="ds-graf">Escribiste «${P}». En Tonalli se escribe así, con una sola grafía.</p>`:""}<div class="ds-piezas">`;
  h+=p.map(r=>`<span class="ds-pz ds-${r.c}">${r.f}<small>${dsCorto(r.g)}</small></span>`).join('<span class="ds-mas" aria-hidden="true">+</span>');if(suf)h+=`<span class="ds-pz ds-LOC">${suf}<small>absolutivo</small></span>`;h+=`</div><div class="ds-lect">`;
  const nums=p.filter(r=>r.c==="NUM"&&r.v!=null),sigs=p.filter(r=>r.c==="SIG"),cue=p.filter(r=>r.c==="CUE"),rum=p.filter(r=>r.c==="RUM"),dob=p.filter(r=>r.c==="DOB"),dio=p.filter(r=>r.c==="DIO");
  if(nums.length)h+=`<b>número</b><span>${nums.map(r=>r.v+" · "+r.g.split(":")[0]).join(", ")}</span>`;
@@ -9623,7 +9844,7 @@ addEventListener("popstate",()=>{if(mini)cierraMini(true);});
 function pintaHoy(){const o=dia(hoyJ);$("hoy").textContent="Hoy: "+nombre(o)+" · "+lugarTxt(o)+". Se cuenta desde 1 y la flor, Xóchitl, el 20, cierra en 0.";}
 pintaHoy();
 window.PINTA=window.PINTA||{};PINTA.mano=function(){pintaHoy();pintaAb();pintaRu();dgPinta();};
-window.abreMini=abreMini;
+window.abreMini=abreMini;window.diasAlAsiento=diasAlAsiento;window.anioSigMano=anioSig;
 window.manoDia=J=>{st.J=J;pintaRu();};
 function escA(t){return String(t).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");}
 window.botonMano=botonMano;
@@ -9637,6 +9858,155 @@ document.addEventListener("click",e=>{if(!e.target.closest||!e.target.closest(".
  p=document.createElement("p");p.className="nota am-falta";p.innerHTML=(n>0?"De hoy a esa fecha hay <b>":"De esa fecha a hoy van <b>")+a.toLocaleString("es-MX")+"</b> días: "+Math.floor(a/20)+" veintenas y "+(a%20)+" días. "+
  botonMano(a,(n>0?"De hoy al ":"Del ")+fecha(J)+(n>0?"":" a hoy"),true,"Cae en el "+lugarTxt(o)+", año "+nomAnio(anioDe(J)).txt+", día "+nombre(o)+".")+' <span class="am-lnk">¿cuántos días faltan? cuéntalo a mano</span>';
  const c=d.querySelector("details,.codx,div");d.insertBefore(p,c||null);p.querySelector(".am-lnk").onclick=()=>p.querySelector(".am-btn").click();}catch(e){}};})();
+/* 12.56 (17 dic 2026): pestañas que no muestran un número de días llevan en su cabecera «🧮 Cuenta a mano»:
+   abre la mini calculadora sencilla con los días de hoy al asiento del año siguiente */
+(function(){const CAB=["practicas"];CAB.forEach(k=>{const s=document.getElementById("t-"+k),h=s&&s.querySelector("h3");if(!h||!window.abreMini||!window.diasAlAsiento)return;
+ const b=document.createElement("button");b.type="button";b.className="am-cab";b.textContent="🧮 Cuenta a mano";
+ b.onclick=()=>{try{abreMini(diasAlAsiento(),"De hoy al asiento del año "+anioSigMano(),true);}catch(e){}};h.after(b);});})();
+/* 12.56 (17 dic 2026): «El año». Tras bajar a la hoja del día, un botón «↑ Volver al día» sube a la casilla y la resalta.
+   Se va solo a los 6 s, si la persona sube por su cuenta o toca otra cosa. La primera vez dice para qué sirve. */
+(function(){if(typeof irDia!=="function")return;const RMv=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const AVK="tonalliAviso_volverDia";const lee=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+ let btn=null,tmr=0,y0=0,celdaJ=null;
+ const quita=()=>{clearTimeout(tmr);if(btn){btn.remove();btn=null;}removeEventListener("scroll",alSubir);document.removeEventListener("pointerdown",alTocar,true);};
+ const alSubir=()=>{if(btn&&scrollY<y0-60)quita();};
+ const alTocar=e=>{if(btn&&!btn.contains(e.target))quita();};
+ const celda=J=>[...document.querySelectorAll('#y-grid td[data-j="'+J+'"],#y-movil .c[data-j="'+J+'"]')].find(c=>c.offsetParent!==null);
+ const vuelve=()=>{const c=celda(celdaJ);quita();if(!c)return;c.scrollIntoView({behavior:RMv()?"auto":"smooth",block:"center"});
+  c.classList.remove("vd-resalta");void c.offsetWidth;c.classList.add("vd-resalta");setTimeout(()=>c.classList.remove("vd-resalta"),2600);try{c.focus&&c.focus({preventScroll:true});}catch(_){}};
+ const muestra=()=>{quita();if(celdaJ==null||!celda(celdaJ))return;
+  btn=document.createElement("button");btn.type="button";btn.id="vd-btn";btn.className=RMv()?"quieto":"";
+  const prim=lee(AVK)!=="1";btn.innerHTML='<span>↑ Volver al día</span>'+(prim?'<small>Te regresa a la casilla del calendario.</small>':"");
+  if(prim)try{localStorage.setItem(AVK,"1");}catch(_){}
+  btn.onclick=vuelve;document.body.appendChild(btn);y0=scrollY;
+  addEventListener("scroll",alSubir,{passive:true});document.addEventListener("pointerdown",alTocar,true);tmr=setTimeout(quita,6000);};
+ const ir0=irDia;irDia=function(){try{celdaJ=S.ySel;}catch(_){celdaJ=null;}const r=ir0.apply(this,arguments);
+  if(!document.documentElement.classList.contains("hoja-ab"))setTimeout(muestra,RMv()?120:800);return r;};
+ addEventListener("hashchange",quita);})();
+/* 12.56: el aviso del Fuego Nuevo que se armó antes de que existiera la mini calculadora (en Ruedas) recibe su 🧮 */
+(function(){document.querySelectorAll(".fuego-aviso .fa-falta").forEach(f=>{if(f.querySelector(".am-btn")||!window.botonMano)return;
+ const m=/faltan ([\d\s,.\u00a0\u202f]+) días/.exec(f.textContent);const n=m?+m[1].replace(/\D/g,""):0;
+ if(n>1)f.insertAdjacentHTML("beforeend"," "+botonMano(n,"Atado · faltan para el Fuego Nuevo"));});})();
 (function(){const b=document.getElementById("g-mano");if(b)b.onclick=()=>{try{window.manoDia&&manoDia(G.J);}catch(e){}ir("mano");};})();
+</script>
+<style id="unica-css">
+/* 12.57 · la tarjeta única del mes (1 de 1) */
+#un-av{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;margin:10px 0;padding:10px 14px;min-height:44px;border-radius:14px;border:1px solid rgba(201,154,46,.55);background:linear-gradient(90deg,rgba(201,154,46,.16),rgba(201,154,46,.04));color:inherit;font:700 14px Nunito,system-ui,sans-serif;text-align:left;cursor:pointer}
+#un-av b{color:#a7741a}body.noche #un-av b{color:#f0c56a}#un-av .un-ch{margin-left:auto;opacity:.6}
+#cp-un{all:unset;cursor:pointer;display:block;margin:2px auto 8px;padding:8px 14px;min-height:28px;border-radius:99px;font:700 13px Nunito,system-ui;color:#fff;background:rgba(201,154,46,.4)}
+#un-capa{position:fixed;inset:0;z-index:10060;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(10,8,6,.72)}
+#un-capa[hidden]{display:none}
+#un-capa .un-c{position:relative;width:min(420px,100%);max-height:calc(100% - 20px);overflow:auto;border-radius:22px;background:#fbf6ec;color:#2a1f1a;padding:18px 18px 14px;box-sizing:border-box;font:400 15px/1.45 Nunito,system-ui,sans-serif}
+body.noche #un-capa .un-c{background:#17202e;color:#ece6d8}
+#un-capa h2{margin:0 40px 10px 0;padding:0;background:none;border:0;color:inherit;font:700 21px Literata,Georgia,serif}
+#un-capa canvas{display:block;width:100%;max-width:280px;margin:0 auto 10px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#un-capa .un-est{text-align:center;font-weight:800;margin:6px 0}
+#un-capa .un-prox,#un-capa .un-nota{text-align:center;font-size:13px;opacity:.78;margin:6px 0}
+#un-capa .un-nota{font-size:12px}
+#un-capa label{display:block;font-weight:800;margin:8px 0 4px}
+#un-capa input{width:100%;box-sizing:border-box;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid #c9b79c;font:600 16px Nunito,system-ui;background:#fff;color:#2a1f1a}
+#un-capa .un-b{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+#un-capa .un-b button{min-height:44px;padding:0 16px;border-radius:12px;border:0;background:#8a5418;color:#fff;font:800 15px Nunito,system-ui;cursor:pointer}
+#un-capa .un-b button.s{background:transparent;color:inherit;border:1px solid #c9b79c}
+#un-capa .un-x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.08);color:inherit;font-size:18px;cursor:pointer}
+#un-capa .un-col{margin-top:12px;padding-top:10px;border-top:1px solid rgba(160,130,90,.35);font-size:14px}
+#un-capa .un-col b{display:block;margin-bottom:4px}
+.un-colcuad{margin:14px 0 4px;padding:12px 14px;border-radius:14px;border:1px solid rgba(201,154,46,.45);font:600 14px/1.45 Nunito,system-ui,sans-serif}.un-colcuad b{display:block;margin-bottom:2px}.un-colcuad span{display:block}
+</style>
+<script>
+/* 12.57 (17 dic 2026, Hugo): la tarjeta única del mes. Una sola por mes; la primera persona que la reclama se la queda.
+   El arte y el texto los entregan Hugo y Claude; mientras no lleguen, se ve «Tarjeta del mes · en preparación».
+   El servidor (rutas /unica en el Worker tonalli-pagos) está en archivos, sin desplegar: si no responde, la tarjeta
+   se ve en vista previa y no se puede reclamar. Lo único que se guarda es un identificador al azar del teléfono y el nombre. */
+(function(){
+ const $=id=>document.getElementById(id);
+ const URL_UNICA="https://tonalli-pagos.itzyollotzin369.workers.dev/unica";
+ /* Mientras el servidor no esté desplegado, la app no le pregunta nada (así no carga de peticiones al Worker de pagos).
+    Al desplegarlo (servidor_unica/PASOS.md), cambiar a true. Para probar: localStorage tonalliUnicaPrueba = "1". */
+ const UNICA_ACTIVA=false;
+ /* el arte de cada mes, cuando esté listo: UNICAS["2027-01"]={img:"unicas/2027-01.webp",tit:"…"} */
+ const UNICAS={};
+ const MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+ const lee=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},pon=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
+ const esc=t=>String(t==null?"":t).replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]));
+ const ahora=()=>new Date(),mesK=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
+ const mesTxt=k=>{const [y,m]=k.split("-");return MESES[+m-1]+" de "+y;};
+ const fTxt=iso=>{const d=new Date(iso);return isNaN(d)?"":d.getDate()+" de "+MESES[d.getMonth()]+" de "+d.getFullYear();};
+ const prox=()=>{const d=ahora();return new Date(d.getFullYear(),d.getMonth()+1,1);};
+ function aparato(){let a=lee("tonalliAparato",null);if(!a){a=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));pon("tonalliAparato",a);}return a;}
+ const mias=()=>lee("tonalliUnicas",{}),
+  col=()=>{const c=lee("tonalliColeccion",[]);return Array.isArray(c)?c:[];};
+ /* estado: {srv:true|false, libre, nombre, fecha, tuya} */
+ let EST=null,pidiendo=null;
+ const activa=()=>{if(UNICA_ACTIVA)return true;try{return localStorage.getItem("tonalliUnicaPrueba")==="1";}catch(e){return false;}};
+ async function pide(op,cuerpo){if(!activa())return null;const ct=new AbortController(),t=setTimeout(()=>ct.abort(),6000);
+  try{const r=op==="get"?await fetch(URL_UNICA+"?mes="+mesK(ahora())+"&aparato="+encodeURIComponent(aparato()),{signal:ct.signal,cache:"no-store"})
+    :await fetch(URL_UNICA+"/reclama",{method:"POST",signal:ct.signal,headers:{"Content-Type":"application/json"},body:JSON.stringify(cuerpo)});
+   if(r.status===422)return {err:"nombre"};if(!r.ok&&r.status!==409)return null;const j=await r.json();return j&&typeof j==="object"&&"libre" in j?j:null;}catch(e){return null;}finally{clearTimeout(t);}}
+ async function estado(){const k=mesK(ahora()),m=mias()[k];
+  if(!pidiendo)pidiendo=pide("get").then(j=>{pidiendo=null;return j;});const j=await pidiendo;
+  if(!j)EST={srv:false,libre:!m,nombre:m&&m.nombre,fecha:m&&m.fecha,tuya:!!m};
+  else{EST={srv:true,libre:!!j.libre,nombre:j.nombre||"",fecha:j.fecha||"",tuya:!!j.tuya};if(j.tuya&&!m){const t=mias();t[k]={nombre:j.nombre||"",fecha:j.fecha||""};pon("tonalliUnicas",t);}}
+  aviso();return EST;}
+ /* la tarjeta: marcador mientras no haya arte; banda encima para quien no es dueño */
+ function dibuja(cv,limpia){const W=cv.width=720,H=cv.height=1280,x=cv.getContext("2d"),k=mesK(ahora()),nom=EST&&EST.tuya?EST.nombre:"";
+  const g=x.createLinearGradient(0,0,W*.4,H);g.addColorStop(0,"#140c04");g.addColorStop(.6,"#5a3a0c");g.addColorStop(1,"#c99a2e");x.fillStyle=g;x.fillRect(0,0,W,H);
+  const rg=x.createRadialGradient(W/2,H*.38,0,W/2,H*.38,420);rg.addColorStop(0,"rgba(255,236,180,.5)");rg.addColorStop(1,"rgba(255,236,180,0)");x.fillStyle=rg;x.fillRect(0,0,W,H);
+  x.strokeStyle="#f3d27a";x.lineWidth=10;x.beginPath();x.roundRect(16,16,W-32,H-32,36);x.stroke();
+  x.textAlign="center";x.fillStyle="#fff6dc";const a=UNICAS[k];
+  x.font="700 46px Literata, Georgia, serif";x.fillText(a&&a.tit?a.tit:"Tarjeta del mes",W/2,H*.38);
+  if(!a){x.font="italic 400 32px Literata, Georgia, serif";x.fillStyle="rgba(255,246,220,.85)";x.fillText("en preparación",W/2,H*.38+56);}
+  x.font="800 24px Nunito, system-ui";x.letterSpacing="5px";x.fillStyle="#ffe8a8";
+  if(limpia)x.fillText(("1 DE 1 · "+mesTxt(k)+(nom?" · "+nom:"")).toUpperCase(),W/2,H-80);x.letterSpacing="0px";
+  if(!limpia){x.save();x.translate(W/2,H*.62);x.rotate(-.18);x.fillStyle="rgba(20,12,4,.72)";x.fillRect(-W,-46,W*2,92);x.fillStyle="#ffe8a8";x.font="800 34px Nunito, system-ui";x.letterSpacing="4px";
+   x.fillText(EST&&!EST.libre?"1 DE 1 · RECLAMADA":"1 DE 1 · SIN RECLAMAR",0,12);x.letterSpacing="0px";x.restore();}}
+ function txtEst(){if(!EST)return "";if(EST.tuya)return "Es tuya";if(!EST.libre)return "Reclamada por "+(EST.nombre||"alguien")+(EST.fecha?" el "+fTxt(EST.fecha):"");return "1 de 1 · sin reclamar";}
+ let capa=null;
+ function cierra(){if(capa)capa.hidden=true;}
+ function pinta(){const c=capa.querySelector(".un-c"),k=mesK(ahora()),tuya=EST&&EST.tuya,libre=EST&&EST.libre,srv=EST&&EST.srv,M=mias(),C=col();
+  c.innerHTML='<button type="button" class="un-x" aria-label="Cerrar">✕</button><h2>Tarjeta única del mes</h2><canvas width="720" height="1280" role="img" aria-label="Tarjeta única de '+esc(mesTxt(k))+'"></canvas>'+
+   '<p class="un-est">'+esc(txtEst())+'</p>'+
+   (tuya?'<div class="un-b"><button type="button" data-un="comp">↗ Compartir</button><button type="button" class="s" data-un="baja">⬇ Guardar</button></div>'
+    :libre&&srv?'<label for="un-nom">¿Qué nombre lleva?</label><input id="un-nom" maxlength="24" autocomplete="off" spellcheck="false"><div class="un-b"><button type="button" data-un="rec">Reclamarla</button></div>'
+    :!srv?'<p class="un-prox">Vista previa</p>':'')+
+   '<p class="un-prox">La próxima sale el '+esc(fTxt(prox().toISOString()))+'</p>'+
+   '<p class="un-nota">La imagen se puede copiar; lo que es único es el registro: aquí queda escrito de quién es.</p><p class="un-nota">Si cambias de teléfono, la tarjeta se queda en el anterior.</p>'+
+   '<div class="un-col"><b>Mi colección</b>'+C.length+' de 260 tarjetas del día'+(Object.keys(M).length?'<br>'+Object.keys(M).sort().map(m=>'✦ 1 de 1 · '+esc(mesTxt(m))+(M[m].nombre?' · '+esc(M[m].nombre):'')).join('<br>'):'')+'</div>';
+  dibuja(c.querySelector("canvas"),!!tuya);}
+ async function abre(){if(!capa){capa=document.createElement("div");capa.id="un-capa";capa.hidden=true;capa.setAttribute("role","dialog");capa.setAttribute("aria-modal","true");capa.setAttribute("aria-label","Tarjeta única del mes");capa.innerHTML='<div class="un-c"></div>';document.body.appendChild(capa);
+   capa.addEventListener("click",e=>{if(e.target===capa||e.target.closest(".un-x"))return cierra();const b=e.target.closest("[data-un]");if(b)accion(b.dataset.un,b);});
+   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&capa&&!capa.hidden)cierra();});}
+  if(!EST)EST={srv:false,libre:true};capa.hidden=false;pinta();await estado();if(!capa.hidden)pinta();}
+ window.abreUnica=abre;
+ const blob=()=>new Promise(ok=>{const cv=document.createElement("canvas");dibuja(cv,true);cv.toBlob(ok,"image/png");});
+ async function accion(q,b){
+  if(q==="rec"){const n=(capa.querySelector("#un-nom").value||"").replace(/\s+/g," ").trim().slice(0,24);b.disabled=true;
+   const j=await pide("post",{mes:mesK(ahora()),aparato:aparato(),nombre:n});b.disabled=false;
+   if(j&&j.err){let m=capa.querySelector(".un-msg");if(!m){m=document.createElement("p");m.className="un-prox un-msg";m.setAttribute("role","alert");b.parentElement.after(m);}m.textContent="Ese nombre no se puede usar: elige otro.";return;}
+   if(!j){EST.srv=false;pinta();return;}
+   EST={srv:true,libre:false,nombre:j.nombre||"",fecha:j.fecha||"",tuya:!!j.tuya};
+   if(j.tuya){const t=mias();t[mesK(ahora())]={nombre:j.nombre||"",fecha:j.fecha||new Date().toISOString()};pon("tonalliUnicas",t);}
+   aviso();pinta();return;}
+  if(!(EST&&EST.tuya))return;const bl=await blob(),f=new File([bl],"tonalli-1-de-1-"+mesK(ahora())+".png",{type:"image/png"});
+  if(q==="comp"&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:"1 de 1 · "+mesTxt(mesK(ahora()))+"\n✦ Tonalli"});}catch(e){}return;}
+  const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=f.name;document.body.appendChild(a);a.click();a.remove();}
+ /* el aviso en «Hoy» y en la hoja de compartir */
+ function aviso(){colCuad();if(!activa()){["un-av","cp-un"].forEach(i=>{const e=$(i);if(e)e.remove();});return;}const h=document.querySelector("#t-empieza .ahora");const t="Tarjeta única del mes · "+(EST&&EST.tuya?"es tuya":EST&&!EST.libre?"reclamada":"sin reclamar");
+  if(h){let a=$("un-av");if(!a){a=document.createElement("button");a.type="button";a.id="un-av";a.onclick=abre;}
+   /* después de la lectura del día, para no romper su orden (ahora, día, lectura, signo, libros, ejercicio, tu tonalli) */
+   const ref=$("tu-tonalli")||$("hoy-ejer")||h;if(a.previousElementSibling!==ref)ref.after(a);
+   a.innerHTML='<span aria-hidden="true">✦</span><span><b>Tarjeta única del mes</b> · '+esc(t.split(" · ")[1])+'</span><span class="un-ch" aria-hidden="true">›</span>';}
+  const cb=$("cp-capa")&&$("cp-capa").querySelector(".cp-bt");if(cb){let u=$("cp-un");if(!u){u=document.createElement("button");u.type="button";u.id="cp-un";u.onclick=abre;cb.before(u);}u.textContent="✦ "+t;}}
+ /* 12.57b (Hugo): «Mi colección» también en el Cuaderno; funciona sin servidor */
+ function colCuad(){const c=$("t-cuaderno");if(!c)return;let d=$("un-colcuad");
+  if(!d){d=document.createElement("div");d.id="un-colcuad";d.className="un-colcuad";}const ref=$("cuaderno");if(ref&&ref.parentElement===c){if(d.previousElementSibling!==ref)ref.after(d);}else if(d.parentElement!==c)c.appendChild(d);
+  const M=mias(),n=col().length,k=Object.keys(M).sort();
+  d.innerHTML='<b>✦ Mi colección</b><span>'+n+' de 260 tarjetas del día'+(k.length?'</span><span>'+k.map(m=>'1 de 1 · '+esc(mesTxt(m))+(M[m].nombre?' · '+esc(M[m].nombre):'')).join('</span><span>'):'')+'</span>';}
+ /* «Mi colección»: cada tarjeta del día compartida o guardada cuenta una vez (de las 260) */
+ const cuenta=()=>{try{const t=window.tarjetaActual&&window.tarjetaActual();if(!t||t.que!=="dia")return;const c=col();if(!c.includes(t.p)){c.push(t.p);pon("tonalliColeccion",c);colCuad();}}catch(e){}};
+ ["cp-comp","cp-baja","cp-mov"].forEach(id=>{const b=$(id);if(b)b.addEventListener("click",cuenta);});
+ const ini=()=>{EST={srv:false,libre:!mias()[mesK(ahora())],tuya:!!mias()[mesK(ahora())]};aviso();setTimeout(estado,1500);};
+ if(document.readyState==="complete")ini();else addEventListener("load",ini);
+})();
 </script>
 </body></html>
