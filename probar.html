@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prueba Tonalli · Try Tonalli</title>
+<style>
+:root{--papel:#f7f2e8;--tinta:#1f1a16;--ocre:#b8742a;--c0:#3d7a5c}
+@media(prefers-color-scheme:dark){:root{--papel:#121b29;--tinta:#ece6d8}}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:system-ui,sans-serif;line-height:1.45}
+main{max-width:520px;margin:0 auto;padding:28px 20px 48px}
+h1{font-size:1.7em;margin:.2em 0 0}
+.sub{opacity:.75;margin:0 0 1.4em}
+.lang{display:flex;gap:8px;margin-bottom:18px}
+.lang button{flex:1;padding:10px;border:1.5px solid var(--ocre);background:none;color:var(--tinta);border-radius:10px;font-size:1em}
+.lang button[aria-pressed=true]{background:var(--ocre);color:#fff}
+.paso{border:1.5px solid rgba(128,128,128,.35);border-radius:14px;padding:16px;margin:14px 0}
+.paso h2{margin:0 0 6px;font-size:1.1em}
+.paso p{margin:0 0 12px;opacity:.85}
+a.btn{display:block;text-align:center;padding:14px;border-radius:12px;background:var(--c0);color:#fff;text-decoration:none;font-weight:600;font-size:1.05em}
+a.btn.sec{background:none;border:1.5px solid var(--c0);color:var(--tinta)}
+.paso ol,.paso ul{margin:0 0 12px 20px;padding:0}.paso li{margin:4px 0}.req{background:rgba(184,116,42,.08);border-color:var(--ocre)}
+.nota{font-size:.9em;opacity:.7;margin-top:22px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<div class="lang" role="group" aria-label="Idioma / Language">
+ <button id="es" aria-pressed="true">Español</button>
+ <button id="en" aria-pressed="false">English</button>
+</div>
+
+<section data-l="es">
+ <h1>Prueba Tonalli</h1>
+ <p class="sub">La cuenta de los días, en tu teléfono. Es una prueba cerrada: sigue los pasos en orden.</p>
+
+ <div class="paso req">
+  <h2>Lo que necesitas</h2>
+  <ul>
+   <li>Un teléfono <b>Android</b> con Google Play.</li>
+   <li>Una <b>cuenta de Google</b> (la misma en los dos pasos).</li>
+   <li>Unos 5 minutos. No cuesta nada.</li>
+  </ul>
+  <p>¿iPhone, o prefieres no instalar? Baja hasta «Abrir en el navegador».</p>
+ </div>
+
+ <div class="paso">
+  <h2>Paso 1 · Únete al grupo de probadores</h2>
+  <ol>
+   <li>Toca el botón de abajo. Se abre el grupo «Tonalli Testers».</li>
+   <li>Si te lo pide, entra con tu cuenta de Google.</li>
+   <li>Toca <b>«Unirse al grupo»</b> y luego <b>«Unirme a este grupo»</b>.</li>
+   <li>Vuelve a esta página.</li>
+  </ol>
+  <p>El grupo sólo sirve para darte acceso. No recibirás correos.</p>
+  <a class="btn" href="https://groups.google.com/g/tonalli-testers">Unirse al grupo</a>
+ </div>
+
+ <div class="paso">
+  <h2>Paso 2 · Acepta la prueba</h2>
+  <ol>
+   <li>Toca el botón de abajo. Se abre la página de la prueba en Google Play.</li>
+   <li>Toca <b>«Convertirme en probador»</b>. Si dice que no tienes acceso, espera un minuto y vuelve a cargar: el grupo tarda en avisarle a Play.</li>
+  </ol>
+  <a class="btn" href="https://play.google.com/apps/testing/com.corazondeobsidiana.tonalli">Abrir la prueba en Google Play</a>
+ </div>
+
+ <div class="paso">
+  <h2>Paso 3 · Descarga e instala</h2>
+  <ol>
+   <li>En esa misma página, toca <b>«Descargar en Google Play»</b> y luego <b>«Instalar»</b>.</li>
+   <li>Al abrirla, acepta los avisos si quieres que te avise cada día.</li>
+  </ol>
+  <p>Si no aparece el botón de descargar, cierra Google Play, ábrelo de nuevo y busca «Tonalli».</p>
+ </div>
+
+ <div class="paso">
+  <h2>Abrir en el navegador</h2>
+  <p>Para iPhone o para probarla sin instalar. Es la misma app.</p>
+  <a class="btn sec" href="https://corazondeobsidiana.github.io/Calculadoras/?idioma=es">Abrir en el navegador</a>
+ </div>
+
+ <p class="nota">Está en fase de prueba: tu opinión nos ayuda a mejorarla. La app no pide cuenta ni datos personales; tu fecha de nacimiento se guarda sólo en tu teléfono.</p>
+</section>
+
+<section data-l="en" hidden>
+ <h1>Try Tonalli</h1>
+ <p class="sub">The count of days, on your phone. This is a closed test: follow the steps in order.</p>
+
+ <div class="paso req">
+  <h2>What you need</h2>
+  <ul>
+   <li>An <b>Android</b> phone with Google Play.</li>
+   <li>A <b>Google account</b> (the same one in both steps).</li>
+   <li>About 5 minutes. It's free.</li>
+  </ul>
+  <p>iPhone, or rather not install? Scroll down to “Open in the browser”.</p>
+ </div>
+
+ <div class="paso">
+  <h2>Step 1 · Join the testers group</h2>
+  <ol>
+   <li>Tap the button below. The “Tonalli Testers” group opens.</li>
+   <li>Sign in with your Google account if asked.</li>
+   <li>Tap <b>“Join group”</b>, then <b>“Join this group”</b>.</li>
+   <li>Come back to this page.</li>
+  </ol>
+  <p>The group only grants you access. You won't get emails.</p>
+  <a class="btn" href="https://groups.google.com/g/tonalli-testers">Join the group</a>
+ </div>
+
+ <div class="paso">
+  <h2>Step 2 · Accept the test</h2>
+  <ol>
+   <li>Tap the button below. The test page opens on Google Play.</li>
+   <li>Tap <b>“Become a tester”</b>. If it says you don't have access, wait a minute and reload: the group takes a moment to tell Play.</li>
+  </ol>
+  <a class="btn" href="https://play.google.com/apps/testing/com.corazondeobsidiana.tonalli">Open the test on Google Play</a>
+ </div>
+
+ <div class="paso">
+  <h2>Step 3 · Download and install</h2>
+  <ol>
+   <li>On that same page, tap <b>“Download it on Google Play”</b>, then <b>“Install”</b>.</li>
+   <li>When you open it, allow notifications if you want a daily reminder.</li>
+  </ol>
+  <p>If the download button doesn't show, close Google Play, open it again and search for “Tonalli”.</p>
+ </div>
+
+ <div class="paso">
+  <h2>Open in the browser</h2>
+  <p>For iPhone, or to try it without installing. It's the same app. Some sections are still in Spanish.</p>
+  <a class="btn sec" href="https://corazondeobsidiana.github.io/Calculadoras/?idioma=en">Open in the browser</a>
+ </div>
+
+ <p class="nota">Still in testing: your feedback helps us improve it. The app asks for no account or personal data; your birth date stays on your phone.</p>
+</section>
+</main>
+<script>
+(function(){
+ var q=new URLSearchParams(location.search),l=q.get("idioma")||q.get("lang")||((navigator.language||"").slice(0,2)==="en"?"en":"es");
+ function pon(k){document.querySelectorAll("[data-l]").forEach(function(s){s.hidden=s.dataset.l!==k});["es","en"].forEach(function(i){document.getElementById(i).setAttribute("aria-pressed",String(i===k))});document.documentElement.lang=k;}
+ pon(l==="en"?"en":"es");
+ document.getElementById("es").onclick=function(){pon("es")};document.getElementById("en").onclick=function(){pon("en")};
+})();
+</script>
+</body>
+</html>

@@ -33,7 +33,7 @@ window.pintaSVG=function(e,svg,clave){if(!e)return;
 const TIENDA={url:"https://www.corazondeobsidiana.com",plus:{pct:5,codigo:""},siempre:{pct:20,codigo:""}};
 function tiendaTxt(){const p=TIENDA.plus,q=TIENDA.siempre,cod=c=>c?" (código "+c+")":"";if(!p.pct&&!q.pct)return "Con tu suscripción, un descuento en las piezas de la galería";
  return "En la tienda en línea"+(p.pct?": "+p.pct+"% mientras mantengas tu plan Anual o Mensual"+cod(p.codigo):"")+(q.pct?(p.pct?", y ":": ")+q.pct+"% de por vida con el pago «Para siempre»"+cod(q.codigo):"");}
-const delCas=s=>s===5?"«muerte»":([2,3,4,5,11,12,18,19].includes(s)?"de la ":"del ")+CAS[s];
+const delCas=s=>CAS[s];/* 12.58 (Hugo): «el día agua», «el día casa», «el día muerte»: el nombre tal cual, sin artículo (antes «el día del agua», «el día «muerte»») */
 const VENUS_IMG=new Image();VENUS_IMG.src="glifos/venus.webp";
 setInterval(()=>{const r=document.querySelector("#t-empieza .ahora");if(!r)return;const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);const ns=[];while(w.nextNode())if(w.currentNode.nodeValue.includes("🌟"))ns.push(w.currentNode);
  ns.forEach(n=>{const i=n.nodeValue.indexOf("🌟");if(!/^\s*Venus/.test(n.nodeValue.slice(i+2)))return;const a=n.splitText(i);a.nodeValue=a.nodeValue.slice(2);const im=document.createElement("img");im.src="glifos/venus.webp";im.alt="";im.dataset.venus=1;im.style.cssText="height:1.5em;vertical-align:-.4em";a.before(im);});},1500);
@@ -49,7 +49,7 @@ const ACC={par:{f:[["Hagan algo nuevo juntos, algo que los emocione un poco: com
   c:[["Escribe 15 o 20 minutos lo que te pesa: qué pasó, qué sentiste y por qué. Sin cuidar la ortografía.","Pennebaker, escritura expresiva"],["Sal a caminar un rato entre árboles: el tiempo en la naturaleza se asocia con más bienestar. Lleva agua y ve preparado. Y deja las decisiones grandes para otro día.","White y otros, Scientific Reports, 2019"]],
   n:[["Antes de dormir, escribe tres cosas buenas del día y por qué pasaron.","diario de gratitud, Greater Good Science Center"],["Agradécele hoy a alguien en persona algo concreto que hizo por ti.","Greater Good Science Center"]]}};
 function accion(tipo,quien,J){const L=ACC[quien][tipo]||ACC[quien].n;return L[((J%L.length)+L.length)%L.length];}
-const APP_VER="12.57b · 17 dic 2026";
+const APP_VER="12.58 · 17 dic 2026";
 /* Tonalli+ (11 dic 2026, Hugo): el conocimiento queda libre para todos; la suscripción abre lo personal (la carta completa, la pareja)
    y todos los diseños de tarjeta, y sostiene el estudio. Sin anuncios.
    Se cobra sólo donde hay tienda: en iPhone (StoreKit) y en Android (Google Play). Mientras la tienda de una plataforma no tenga los
@@ -2312,8 +2312,23 @@ function vivo(){try{const {J,t}=ahoraJt(VC.lon),E=esfera(J,t,VC.lat,false),h=E.h
  const tt=h.tt,g=seg.find(z=>tt>=z.a&&tt<z.b)||seg[0],falta=Math.max(0,(g.b-tt)*3600),fr=(tt-g.a)/(g.b-g.a);
  pintaSVG($("v-dial"),E.svg,J+"|"+h.i+"|"+VC.lat+"|"+CORTE.v);ponTxt($("v-nom"),n+" "+SIG[sg]);ponTxt($("v-emo"),EMO[sg]);
  ponTxt($("v-glo"),n+" "+CAS[sg]+" · en maya "+n+" "+MAY[sg]+(h.D!==diaD(J)?" · ya pasó el ocaso: con el día al ocaso, corre el día siguiente":(t>=h.ocaso?" · ya pasó el ocaso; el día cambia a medianoche":"")));
- ponHTML($("v-hora"),"Hora "+(h.i+1)+" de 20 · <b>"+h.num+" "+SIG[h.s]+" "+EMO[h.s]+"</b> · "+RUMBOS[h.q].r+" ("+RUMBOS[h.q].d+") · <span id=\"v-hhmm\"></span> hora solar del centro de Anáhuac");ponTxt($("v-hhmm"),hhmm(t));
+ ponHTML($("v-hora"),"Hora "+(h.i+1)+" de 20 · <b>"+h.num+" "+SIG[h.s]+" "+EMO[h.s]+"</b> · "+RUMBOS[h.q].r+" ("+RUMBOS[h.q].d+") · <span id=\"v-hhmm\"></span> hora solar del centro de Anáhuac (la referencia) · <span id=\"v-hmx\"></span>");ponTxt($("v-hhmm"),hhmm(t));/* 12.58 (Hugo): junto a la hora solar de Anáhuac, que queda siempre de referencia, la hora de cada quien: la de su teléfono o la del país que escoja */try{tuHora();}catch(e){}
  ponTxt($("v-falta"),Math.floor(falta/60)+":"+String(Math.floor(falta%60)).padStart(2,"0"));$("v-barra").style.width=(fr*100).toFixed(1)+"%";}catch(e){console.log(e);}}
+
+/* 12.58 (Hugo): «tu hora». Por omisión, la del teléfono; en la pestaña «Reloj» se puede escoger otro país (zona horaria). Se guarda en el aparato (tonalliZona). */
+const ZONAS=[["","la de mi teléfono"],["America/Mexico_City","México (centro)"],["America/Cancun","México (Quintana Roo)"],["America/Chihuahua","México (Chihuahua)"],["America/Hermosillo","México (Sonora)"],["America/Mazatlan","México (Pacífico)"],["America/Tijuana","México (Baja California)"],["America/Guatemala","Guatemala, El Salvador, Honduras, Nicaragua, Costa Rica"],["America/Panama","Panamá"],["America/Bogota","Colombia"],["America/Lima","Perú"],["America/Guayaquil","Ecuador"],["America/Caracas","Venezuela"],["America/La_Paz","Bolivia"],["America/Santiago","Chile"],["America/Argentina/Buenos_Aires","Argentina"],["America/Montevideo","Uruguay"],["America/Asuncion","Paraguay"],["America/Sao_Paulo","Brasil (Brasilia)"],["America/Havana","Cuba"],["America/Santo_Domingo","República Dominicana, Puerto Rico"],["America/Los_Angeles","EE. UU. (Pacífico)"],["America/Denver","EE. UU. (Montaña)"],["America/Chicago","EE. UU. (Centro)"],["America/New_York","EE. UU. (Este)"],["America/Toronto","Canadá (Este)"],["Europe/Madrid","España"],["Europe/London","Reino Unido"],["Europe/Paris","Francia, Alemania, Italia"]];
+function tuHora(){const s=$("v-hmx");if(!s)return;let z="";try{z=localStorage.getItem("tonalliZona")||"";}catch(e){}
+ const n=(ZONAS.find(x=>x[0]===z)||ZONAS[0])[1],op={hour:"2-digit",minute:"2-digit",hour12:false};let h="";
+ try{h=new Date().toLocaleTimeString("es-MX",z?Object.assign({timeZone:z},op):op);}catch(e){h=new Date().toLocaleTimeString("es-MX",op);}
+ const txt=h+" "+(z?"hora de "+n:"tu hora");if(s.textContent!==txt)s.textContent=txt;
+}/* 12.58 (Hugo): en «Hoy» sólo se ve; el selector está en la pestaña «Reloj» */
+function zonaGuardada(){try{return localStorage.getItem("tonalliZona")||"";}catch(e){return "";}}
+/* el selector de «Tu hora», en la pestaña «Reloj»; al cambiarlo, cambia también la hora de «Hoy» */
+function zonaSelector(despues,fid,sid){if($(fid))return;const f=document.createElement("div");f.id=fid;f.className="zona-f";
+ f.innerHTML='<label for="'+sid+'">Tu hora:</label> <select id="'+sid+'" class="zona-sel">'+ZONAS.map(x=>'<option value="'+x[0]+'">'+x[1]+'</option>').join("")+'</select>';
+ despues.after(f);const se=f.querySelector("select");se.value=zonaGuardada();
+ se.onchange=()=>{try{se.value?localStorage.setItem("tonalliZona",se.value):localStorage.removeItem("tonalliZona");}catch(e){}
+  document.querySelectorAll(".zona-sel").forEach(o=>{if(o!==se)o.value=se.value;});try{tuHora();}catch(e){}try{window.tuHoraTel&&tuHoraTel();}catch(e){}};}
 
 /* ----- la pestaña Reloj ----- */
 const RJ={J:hoyJ,t:12,lat:19.6925,lon:-98.8438};
@@ -2932,6 +2947,10 @@ const en=/^en/i.test(navigator.language||"");const w=document.createElement("div
    mdP.classList.add("puntos","fus-pun");nm.insertBefore(mdP,nm.firstChild);mdR.classList.add("rumbo","fus-rum");nm.after(mdR);
    const fl=$("v-falta"),q=fl&&fl.nextElementSibling;if(fl&&q&&q.classList.contains("q")){const r=document.createElement("div");r.className="fus-falta";fl.before(r);r.appendChild(fl);r.appendChild(q);q.textContent="para la siguiente hora";}
    const cap=document.createElement("div");cap.className="fus-cap";cap.textContent="Reloj de los rumbos · al centro, el día; alrededor, sus 20 horas";f.after(cap);
+   /* 12.58 (Hugo): el número del día (el «4» de 4 Atl), chiquito y en puntos y barras, abajo del glifo y dentro de su círculo */
+   {const nu=document.createElement("div");nu.className="fus-num";nu.setAttribute("aria-hidden","true");mdD.appendChild(nu);const vn=$("v-nom");let ya="";const pon=()=>{const m=/^\s*(\d+)/.exec(vn?vn.textContent:""),k=m?m[1]:"";if(k===ya)return;ya=k;nu.innerHTML=k?bdSVG(+k,40):"";};pon();if(vn)new MutationObserver(pon).observe(vn,{childList:true,characterData:true,subtree:true});}
+   /* 12.58 (Hugo): la cuenta regresiva con su barra, justo abajo del reloj y antes de «Hora N de 20» */
+   {const hr=$("v-hora"),ff=hr&&hr.parentElement.querySelector(":scope>.fus-falta"),br=hr&&hr.parentElement.querySelector(":scope>.br");if(hr&&ff){hr.before(ff);if(br)hr.before(br);}}
    window.FUS_HOY=true;med.removeAttribute("aria-hidden");mdD.setAttribute("aria-hidden","true");document.documentElement.classList.add("fus-hoy");try{dial._svgClave=null;}catch(e){}}catch(e){}}
  /* 14 dic 2026 (Hugo): vuelve la tarjeta del día, con su glifo en grande, entre la de la hora y «La lectura de hoy» (estaba así hasta la 12.25; el reloj conserva el día al centro).
     Debajo, «Tu día en nuestros libros» plegado, con la lectura completa. No son textos nuevos: son las mismas piezas en otro lugar. */
@@ -2941,8 +2960,8 @@ const en=/^en/i.test(navigator.language||"");const w=document.createElement("div
   const c=d.firstChild,m=c.firstChild;mdG=m.firstChild;mdP.classList.remove("fus-pun");mdR.classList.remove("fus-rum");m.append(mdP,mdR);c.append(nm,$("v-glo"));
   /* 15 dic 2026 (Hugo): el nombre del día y su línea van arriba del glifo; 12.55: juntos, en la misma tarjeta (antes los separaban la hora y «En el cielo») */
   {const hn=document.createElement("div");hn.id="hoy-nombre";hn.append(mdR,nm,c.querySelector("#v-glo"));m.before(hn);}
-  const l=document.createElement("details");l.id="hoy-libros";l.className="codx solo-app";l.innerHTML='<summary><b>📜 Tu día en nuestros libros</b></summary><div class="hl-c"></div>';/* 17 dic 2026 (Hugo): el nombre del día y su glifo van dentro de la tarjeta, justo después del reloj y antes de «Hora N de 20» */
-  const ponDia=()=>{const bh=card.querySelector(".bloque-hora");if(bh){if(bh.previousElementSibling!==d)bh.before(d);}else if(card.nextElementSibling!==d)card.after(d);};ponDia();card.after(l);
+  const l=document.createElement("details");l.id="hoy-libros";l.className="codx solo-app";l.innerHTML='<summary><b>📜 Tu día en nuestros libros</b></summary><div class="hl-c"></div>';/* 17 dic 2026 (Hugo): el nombre del día y su glifo van dentro de la tarjeta; 12.58 (Hugo): hasta arriba, luego el reloj con su leyenda y después «Hora N de 20» */
+  const ponDia=()=>{const fu=card.querySelector(".fus"),md=fu&&fu.closest(".medallon"),bh=card.querySelector(".bloque-hora");if(md&&md.parentElement){if(md.previousElementSibling!==d)md.before(d);}else if(bh){if(bh.previousElementSibling!==d)bh.before(d);}else if(card.nextElementSibling!==d)card.after(d);};ponDia();card.after(l);
   const sg=document.createElement("div");sg.id="hoy-signo";sg.className="codx solo-app";const ej=document.createElement("div");ej.id="hoy-ejer";ej.className="codx solo-app";card.after(sg);l.after(ej);
   /* el ejercicio del tramo, del mismo libro (In tlilli in tlapalli); los botones son los de «La lectura de hoy» */
   const ejercicio=J=>{const o=dia(J);if(o.fuego)return null;if(o.x>=360){const M=LIBRO.nem,n=o.xr-359;return{t:"Nemontemi",x:n===5?M.cierre:M.dias[n-1],pag:M.pag};}
@@ -4185,6 +4204,24 @@ html.en-app #t-empieza .no-app{display:none!important}
  const ahora=hoy.querySelector(".ahora"),sel=$("v-lugar")?$("v-lugar").closest(".q"):null;
  const cielo=document.createElement("div");cielo.id="hoy-cielo";cielo.setAttribute("data-sin-glifo","1");
  if(sel)sel.replaceWith(cielo);else if(ahora)ahora.appendChild(cielo);
+ /* 12.58 (Hugo): en el sitio web (sin el reloj fundido de la app) el día —«4 Atl» con su glifo, su línea y «Escuchar»— va hasta arriba de la tarjeta, antes del reloj, y luego «En el cielo» */
+ const diaArriba=()=>{try{if(document.documentElement.classList.contains("fus-hoy")||!ahora)return;const dl=$("v-dial"),nm=ahora.querySelector(".nm"),gl=$("v-glo");if(!dl||!nm||dl.parentElement!==ahora)return;
+  let w=$("hoy-dia-sitio");if(!w){w=document.createElement("div");w.id="hoy-dia-sitio";}if(dl.previousElementSibling!==w)dl.before(w);
+  const es=gl&&gl.nextElementSibling&&gl.nextElementSibling.classList.contains("acc-esc")?gl.nextElementSibling:(nm.parentElement===w?w.querySelector(".acc-esc"):null);
+  [nm,gl,es,cielo].forEach(e=>{if(e&&e.parentElement!==w)w.appendChild(e);});
+  /* 12.58 (Hugo): la cuenta regresiva con su barra va justo abajo del reloj, antes de «Hora N de 20» */
+  {const hr=$("v-hora"),fl=$("v-falta"),q=fl&&fl.nextElementSibling,br=q&&q.nextElementSibling;if(hr&&fl&&fl.parentElement===hr.parentElement&&fl.previousElementSibling!==null&&hr.nextElementSibling===fl){hr.before(fl);if(q&&q.classList.contains("q"))hr.before(q);if(br&&br.classList.contains("br"))hr.before(br);}}
+  /* 12.58 (Hugo): en pantalla ancha, el reloj (más grande) con su hora abajo, a la izquierda; y en el espacio de la derecha empieza el resto de la info del día:
+     «La lectura de hoy» y «Tu día en nuestros libros». En pantalla angosta vuelven a su lugar, después de la tarjeta. */
+  let der=$("hoy-der");if(!der){der=document.createElement("div");der.id="hoy-der";
+   /* otras tarjetas se ponen junto a «La lectura de hoy»; aquí sólo van las dos del día: las demás salen, en su orden, después de la tarjeta */
+   const saca=()=>{let ref=ahora;while(ref.nextElementSibling&&ref.nextElementSibling._fuera)ref=ref.nextElementSibling;[...der.children].forEach(c=>{if(c.id!=="lectura"&&c.id!=="v-codx"){c._fuera=true;ref.after(c);ref=c;}});};
+   new MutationObserver(saca).observe(der,{childList:true});der._saca=saca;}
+  const ancho=matchMedia("(min-width:701px)").matches,piezas=[$("lectura"),$("v-codx")].filter(Boolean);
+  if(ancho){if(der.parentElement!==ahora)ahora.appendChild(der);piezas.forEach(e=>{if(e.parentElement!==der){if(!e._lugar){e._lugar=document.createComment("lugar de "+e.id);e.before(e._lugar);}der.appendChild(e);}});der._saca();}
+  else{piezas.forEach(e=>{if(e._lugar&&e.parentElement===der)e._lugar.after(e);});der.remove();}
+  ahora.classList.toggle("hoy-ancho",ancho);}catch(e){}};/* 12.58 (Hugo): y «En el cielo» justo debajo de «Escuchar» */
+ diaArriba();addEventListener("load",()=>setTimeout(diaArriba,0));try{matchMedia("(min-width:701px)").addEventListener("change",diaArriba);}catch(e){}
  function pintaCielo(){try{const J=hoyD(),ct=cieloTxt(J,false);cielo.innerHTML=ct?'🌌 '+(document.documentElement.classList.contains("en-app")?'<a href="#" class="cielo-anio"><b>En el cielo:</b></a>':'<b>En el cielo:</b>')+' '+ct+'<span class="vc-sep"> · </span><a href="#" class="ver-cancha" data-j="'+J+'">verlo desde la cancha ›</a>':"";const ca=cielo.querySelector(".cielo-anio");if(ca)ca.onclick=e=>{e.preventDefault();verDiaEnAnio();setTimeout(()=>{const d=document.querySelector("#y-dia .yd-cielo");if(d)d.scrollIntoView({block:"center"});},900);};}catch(e){}}
  pintaCielo();setInterval(pintaCielo,60000);
  function ordena(){const vc=$("v-codx"),lec=$("lectura"),tt=$("tu-tonalli"),fu=$("fuego-hoy");if(!vc)return;
@@ -4202,7 +4239,7 @@ html.en-app #t-empieza .no-app{display:none!important}
    bt.onclick=()=>{const J=leeFecha("e");if(!J)return;try{S.yY=fromJ(J).y;S.ySel=J;}catch(x){}ir("anio");setTimeout(()=>{try{diaInfo(J);document.querySelectorAll("#y-dia details").forEach(d=>d.open=true);(window.irDiaHoja||irDia)();}catch(x){}},120);};}}}catch(e){}
  /* tocar el reloj lleva a Reloj; tocar el día lleva a ese día en «El año» */
  if(ahora)ahora.addEventListener("click",ev=>{if(ev.target.closest("a,select,button"))return;
-  if(ev.target.closest("#v-dial")){ir("reloj");if(document.documentElement.classList.contains("en-app"))setTimeout(()=>{const d=$("al-dlg");if(d){$("al-h").value=($("desp-h")||{}).value||"07:00";d.hidden=false;}},250);return;}
+  if(ev.target.closest("#v-dial")){ir("reloj");if(document.documentElement.classList.contains("en-app"))setTimeout(()=>{const d=$("al-dlg");let no=0;try{no=localStorage.getItem("tonalliAlarmaNo");}catch(e){}/* 12.58 (Hugo): si ya dijo «Ahora no», no se vuelve a preguntar */if(d&&!no){$("al-h").value=($("desp-h")||{}).value||"07:00";d.hidden=false;}},250);return;}
   if(ev.target.closest(".medallon,.nm,#v-glo"))verDiaEnAnio();});
  window.verDiaEnAnio=()=>{{const J=hoyD();try{S.yY=fromJ(J).y;S.ySel=J;}catch(e){}ir("anio");setTimeout(()=>{try{diaInfo(J);document.querySelectorAll("#y-dia details").forEach(d=>d.open=true);(document.documentElement.classList.contains("en-app")&&window.irDiaHoja?window.irDiaHoja:irDia)();}catch(e){}},120);}};
  /* --- Reloj: el reloj vivo arriba, la alarma, los cuadrantes y abajo para moverle --- */
@@ -4480,7 +4517,7 @@ body.noche .comp-sec{background:#2e3d55;color:var(--tinta)}
   if(a.s===b.s)li.push('<b>Mismo signo</b> [P, no prueba]: se dice que quien nace en tu signo es como tu gemelo. No encontramos fuente que lo pruebe.');
   const pb=proximosBoda(J1,J2);if(pb)li.push('<b>Días buenos para su unión</b> [R + C]: los signos de boda de Sahagún en trecenas del oriente o del poniente: '+pb+'. <span class="nota">(Códice Florentino, libro VI, f. 109r; Quiáhuitl, por la lista del libro III, según Boone)</span><br><span class="nota"><b>Por qué esos signos</b> [C]: la cuenta acomoda. Los números nones, los preferidos para fijar las fechas según Motolinía, caen siempre en el eje del signo que abre la trecena. En 1 Cipactli, la trecena que «era buena» (Códice Florentino, libro IV; Máynez, ECN 42, p. 413), ese eje es el del oriente y el poniente, donde los códices pintan a las parejas felices (Borgia 49b–53b, según Boone). Por eso los días de boda del Florentino caen ahí con número non. No prueba: propone.</span>'+sh({chip:"Días buenos",tit:"DÍAS BUENOS PARA NUESTRA UNIÓN",txt:limpia(pb).replace(/[\u{1F000}-\u{1FFFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/\s+/g," ").trim().replace(/ · /g,"; ")+".",sub:"Los signos de boda de Sahagún, en trecenas del oriente o del poniente"}));
   if(Jc!=null){const oc=dia(Jc),ci=cieloTxt(Jc);let r=Jc+260*Math.ceil((hoyJ-Jc)/260);if(r<hoyJ)r+=260;
-   li.push('<b>El día que se conocieron</b> [C]: '+fecha(Jc)+' · '+EMO[oc.s]+' <b>'+oc.n+' '+SIG[oc.s]+'</b>, el día '+(typeof delCas==="function"?delCas(oc.s):"de "+CAS[oc.s])+'.'+(ci?' En el cielo de ese día: '+esc(ci)+'.':'')+' Regresa en la cuenta el '+fecha(r)+(r===hoyJ?' (¡hoy!)':'')+'.'+sh({chip:"Nos conocimos",tit:"EL DÍA QUE NOS CONOCIMOS",txt:"Fue "+oc.n+" "+SIG[oc.s]+" en la cuenta, y regresa el "+fecha(r)+".",sub:ci?"En el cielo: "+ci:"",gJ:Jc}));}
+   li.push('<b>El día que se conocieron</b> [C]: '+fecha(Jc)+' · '+EMO[oc.s]+' <b>'+oc.n+' '+SIG[oc.s]+'</b>, el día '+(typeof delCas==="function"?delCas(oc.s):CAS[oc.s])+'.'+(ci?' En el cielo de ese día: '+esc(ci)+'.':'')+' Regresa en la cuenta el '+fecha(r)+(r===hoyJ?' (¡hoy!)':'')+'.'+sh({chip:"Nos conocimos",tit:"EL DÍA QUE NOS CONOCIMOS",txt:"Fue "+oc.n+" "+SIG[oc.s]+" en la cuenta, y regresa el "+fecha(r)+".",sub:ci?"En el cielo: "+ci:"",gJ:Jc}));}
   const cab='<p style="font-size:1.25em;margin:10px 0 4px">'+nivel[1]+' <b>'+nivel[0]+'</b></p>';
   const pr=window._pareja,extra='<div style="margin:10px 0;padding:10px 12px;border-radius:14px;background:rgba(232,178,90,.14)"><p><b>💌 Su consejo de pareja</b> [P]: '+pr.cons+'</p><p><b>🌱 Su ejercicio de hoy</b> [P], día '+pr.hoy+': '+pr.ej+'</p>'+(TPLUS.activo()?'<p class="nota" style="margin:6px 0 0"><a href="#" class="cp-x" data-x="pcons">↗ compartir nuestro consejo</a> · <a href="#" class="cp-x" data-x="pej">↗ compartir nuestro ejercicio</a> · <a href="#" class="cp-x" data-x="punion">↗ nuestra unión</a></p>':'')+'</div>';
   if(!TPLUS.activo())return cab+'<ul><li>'+li[0]+'</li><li>'+li[1]+'</li><li>'+li[2]+'</li></ul><div class="tp-lock">'+extra+'<ul>'+li.slice(3,5).map(x=>'<li>'+x+'</li>').join("")+'</ul></div><button class="b p tp-cta" type="button">✦ Su consejo, su ejercicio de hoy y su lectura completa, en Tonalli+</button>';
@@ -5939,7 +5976,7 @@ V.encima=function(x,W,H){const p=V._P;if(!p)return;const k=H/1920,t=V.t;x.save()
 <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px"><button class="b p" id="al-si">Agregar a mi calendario</button><button class="b" id="al-no">Ahora no</button></div></div></div>
 <script>
 (function(){const $=id=>document.getElementById(id),d=$("al-dlg");if(!d)return;const c=()=>{d.hidden=true;};
- $("al-no").onclick=c;d.addEventListener("click",e=>{if(e.target===d)c();});
+ const no=()=>{try{localStorage.setItem("tonalliAlarmaNo","1");}catch(e){}c();};$("al-no").onclick=no;d.addEventListener("click",e=>{if(e.target===d)no();});
  $("al-si").onclick=()=>{const h=$("desp-h"),b=$("desp-ok");if(h&&b){h.value=$("al-h").value||"07:00";b.click();}c();};})();
 </script>
 <style>
@@ -6088,7 +6125,9 @@ html.en-app .solo-web{display:none!important}
 <script>
 /* Debajo de la hora solar, la hora del teléfono y su huso horario (10 dic 2026, Hugo). */
 (function(){const $=id=>document.getElementById(id);
- function txt(){const d=new Date(),h=d.toLocaleTimeString("es-MX",{hour:"numeric",minute:"2-digit"}),o=-d.getTimezoneOffset(),sg=o>=0?"+":"−",oh=Math.floor(Math.abs(o)/60),om=Math.abs(o)%60;
+ function txt(){/* 12.58 (Hugo): si escogiste otro país en «Tu hora», se muestra esa hora */
+  const zg=typeof zonaGuardada==="function"?zonaGuardada():"";if(zg){try{const n=(ZONAS.find(x=>x[0]===zg)||["",zg])[1];return "🕒 "+new Date().toLocaleTimeString("es-MX",{timeZone:zg,hour:"numeric",minute:"2-digit"})+" hora de "+n+" (tu hora)";}catch(e){}}
+  const d=new Date(),h=d.toLocaleTimeString("es-MX",{hour:"numeric",minute:"2-digit"}),o=-d.getTimezoneOffset(),sg=o>=0?"+":"−",oh=Math.floor(Math.abs(o)/60),om=Math.abs(o)%60;
   let zona="",nom="";try{zona=Intl.DateTimeFormat().resolvedOptions().timeZone||"";}catch(e){}
   try{nom=(new Intl.DateTimeFormat("es-MX",{timeZoneName:"long"}).formatToParts(d).find(p=>p.type==="timeZoneName")||{}).value||"";}catch(e){}
   return "📱 "+h+" en tu teléfono · "+(nom?nom+" ":"")+"(UTC"+sg+oh+(om?":"+String(om).padStart(2,"0"):"")+(zona?", "+zona.replace(/_/g," "):"")+")";}
@@ -6106,7 +6145,8 @@ html.en-app .solo-web{display:none!important}
     '<p>Juntos: '+(lonMin<0?'−':'+')+' '+f(lonMin)+' '+(eot<0?'−':'+')+' '+f(eot)+' = <b>'+(tot<0?'−':'+')+' '+f(tot)+' minutos</b>. Por eso ahora el teléfono marca '+d.toLocaleTimeString("es-MX",{hour:"numeric",minute:"2-digit"})+' y en '+V.lugar+(/^1:/.test(hhmm(sol))?' es la ':' son las ')+'<b>'+hhmm(sol)+'</b> de hora solar.</p>';}catch(x){}}
  document.addEventListener("click",ev=>{const a=ev.target.closest&&ev.target.closest("a.ir-solar");if(!a)return;ev.preventDefault();ir("reloj");
   setTimeout(()=>{const d=$("reloj-solar");if(d){d.open=true;solarTxt();d.scrollIntoView({behavior:"smooth",block:"start"});}},200);});
- function tick(){pon("rjv-hora","rjv-hora-tel");if($("reloj-solar")&&$("reloj-solar").open)solarTxt();}
+ window.tuHoraTel=()=>{pon("rjv-hora","rjv-hora-tel");};
+ function tick(){pon("rjv-hora","rjv-hora-tel");try{const e=$("rjv-hora-tel");if(e&&typeof zonaSelector==="function")zonaSelector(e,"rj-zona-f","rj-zona");}catch(e){}if($("reloj-solar")&&$("reloj-solar").open)solarTxt();}
  tick();setInterval(tick,1000);})();
 </script>
 <style>#gc-dlg[hidden]{display:none!important}#gc-dlg .gc-caja{background:#fffaf0!important;color:#1f1a16!important}#gc-dlg ol{margin:.4em 0 .4em 1.2em;padding:0}#gc-dlg li{margin:.35em 0}
@@ -8145,6 +8185,17 @@ html.en-app body.noche .medallon .disco .sig{background:rgba(255,250,240,.96)}
 /* el día al centro del reloj (11 dic 2026, noche): el disco y su glifo se ajustan al tamaño de la rueda */
 html.fus-hoy .medallon .fus .disco .sig{width:calc(var(--fd)*.29 - 10px);height:calc(var(--fd)*.29 - 10px)}
 html.fus-hoy .medallon .fus .disco .sig img.gl{height:calc(var(--fd)*.21)!important;width:calc(var(--fd)*.21)!important}
+/* 12.58 (Hugo): el número del día, chiquito y en puntos y barras, abajo del glifo y dentro de su círculo. El disco queda del tamaño de siempre;
+   el glifo sube y se achica un poco para dejarle lugar. Se mueve con márgenes, no con transform, porque en la app el disco «respira» con transform. */
+html.fus-hoy .medallon .fus .disco>*{grid-area:1/1}
+html.fus-hoy .medallon .fus .disco .sig img.gl{height:calc(var(--fd)*.165)!important;width:calc(var(--fd)*.165)!important;margin-bottom:calc(var(--fd)*.05)}
+html.fus-hoy .medallon .fus .disco .fus-num{position:relative;z-index:3;align-self:end;margin-bottom:calc(var(--fd)*.028);line-height:0;pointer-events:none}
+html.fus-hoy .medallon .fus .disco .fus-num svg{display:block;height:calc(var(--fd)*.075);width:auto}
+/* 12.58 (Hugo): el número se veía muy chico; el glifo cede un poco más de lugar */
+html.fus-hoy .medallon .fus .disco .sig img.gl{height:calc(var(--fd)*.15)!important;width:calc(var(--fd)*.15)!important;margin-bottom:calc(var(--fd)*.065)}
+html.fus-hoy .medallon .fus .disco .fus-num{margin-bottom:calc(var(--fd)*.022)}
+/* 12.58 (Hugo): sin el medallón grande repetido arriba; el glifo del día ya está al centro del reloj */
+html.fus-hoy #hoy-dia .col-hoy>.medallon:not(:has(.fus)){display:none!important}
 </style>
 <script>
 /* ===== English (beta): traduce la navegación, los menús, la configuración y los títulos de las secciones.
@@ -9290,6 +9341,21 @@ html.en-app body.repl:not(.abierta) #abajo{visibility:hidden}
 #es-t-x{min-height:44px}
 .acc-esc{display:inline-flex!important;align-items:center;gap:6px;margin:8px 0 10px!important}
 .acc-esc[hidden]{display:none!important}
+#hoy-dia-sitio{grid-column:1/-1;justify-self:stretch;text-align:center;margin:0 0 4px}
+#hoy-dia-sitio .nm{margin-top:0;justify-content:center}
+.zona-f{font:600 12.5px Nunito,system-ui,sans-serif;color:var(--gris);margin:4px 0 2px;text-align:center}
+.zona-f select{font:inherit;color:var(--tinta);background:transparent;border:1px solid var(--linea);border-radius:8px;padding:3px 6px;max-width:72vw}
+html body .zona-f label{display:inline!important;margin:0 4px 0 0!important;font:inherit!important}
+html body .zona-f select{display:inline-block!important;width:auto!important;min-height:0!important;height:auto!important;padding:3px 26px 3px 8px!important;font:600 13px Nunito,system-ui,sans-serif!important;border-radius:10px!important;margin:0!important;vertical-align:middle}
+html:not(.fus-hoy) #t-empieza .ahora .br+#v-hora{margin-top:10px}
+.fus-hoy #t-empieza .bloque-hora .br+#v-hora{margin-top:10px}
+html:not(.fus-hoy) #t-empieza .ahora>#v-dial svg{width:min(330px,84vw)!important;height:auto!important}
+html:not(.fus-hoy) #t-empieza .ahora.hoy-ancho{grid-template-columns:auto 1fr;grid-template-rows:auto auto auto 1fr;align-items:start;max-width:none}
+html:not(.fus-hoy) #t-empieza .ahora.hoy-ancho>#v-dial{grid-column:1;grid-row:2;justify-self:center}
+html:not(.fus-hoy) #t-empieza .ahora.hoy-ancho>#v-dial+div{grid-column:1;grid-row:3;text-align:center;max-width:360px;justify-self:center}
+html:not(.fus-hoy) #t-empieza .ahora.hoy-ancho>#v-dial+div .br{margin:4px auto 0}
+html:not(.fus-hoy) #t-empieza .ahora.hoy-ancho>#hoy-der{grid-column:2;grid-row:2/5;min-width:0;text-align:left}
+html:not(.fus-hoy) #t-empieza .ahora.hoy-ancho>#hoy-der>*{margin-top:0}
 </style>
 <script id="acc-js">
 (function(){
