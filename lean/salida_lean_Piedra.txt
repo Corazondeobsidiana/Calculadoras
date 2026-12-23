@@ -1,0 +1,12 @@
+'Piedra.sol_4_ollin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Piedra.sol_4_atl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Piedra.sol_4_ehecatl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Piedra.sol_4_ocelotl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Piedra.sol_4_quiahuitl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Piedra.recorrido_dos_vueltas' does not depend on any axioms
+'Piedra.saltos_exactos_en_tercios' does not depend on any axioms
+'Piedra.el_tercio_perdido' does not depend on any axioms
+'Piedra.inventario' does not depend on any axioms
+'Piedra.mismo_numero_mismo_anillo' depends on axioms: [propext, Quot.sound]
+'Piedra.anillo_del_cuatro' does not depend on any axioms
+'Piedra.brincos_de_los_soles_multiplos_de_trece' does not depend on any axioms

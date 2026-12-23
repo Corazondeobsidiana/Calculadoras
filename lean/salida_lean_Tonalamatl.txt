@@ -1,0 +1,22 @@
+'Tonalamatl.veinte_trecenas' does not depend on any axioms
+'Tonalamatl.posicion_es_numero' depends on axioms: [propext, Quot.sound]
+'Tonalamatl.signo_del_lugar' depends on axioms: [propext, Quot.sound]
+'Tonalamatl.trecena_abre_con_uno' depends on axioms: [propext, Quot.sound]
+'Tonalamatl.abridores_distintos' depends on axioms: [propext, Quot.sound]
+'Tonalamatl.cada_signo_abre_una' depends on axioms: [propext, Quot.sound]
+'Tonalamatl.telar_sin_huecos' depends on axioms: [propext, Quot.sound]
+'Tonalamatl.rangos_telar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tonalamatl.rumbo_avanza' depends on axioms: [propext, Quot.sound]
+'Tonalamatl.cada_signo_trece_lugares' does not depend on any axioms
+'Tonalamatl.rumbos_65' does not depend on any axioms
+'Tonalamatl.espejo_involucion' depends on axioms: [propext, Quot.sound]
+'Tonalamatl.espejo_distinto' depends on axioms: [propext, Quot.sound]
+'Tonalamatl.espejo_rumbo_opuesto' depends on axioms: [propext, Quot.sound]
+'Tonalamatl.espejo_a_media_rueda' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tonalamatl.media_rueda_en_lugar' depends on axioms: [propext, Quot.sound]
+'Tonalamatl.engrane_chino_a_medias' depends on axioms: [propext, Quot.sound]
+'Tonalamatl.telares_frente_a_frente' depends on axioms: [propext]
+'Tonalamatl.lamina_20_abre_1_tochtli' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tonalamatl.dia_260_es_13_xochitl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tonalamatl.casilla_doble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tonalamatl.nueve_no_cierra' does not depend on any axioms

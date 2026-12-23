@@ -109,7 +109,7 @@ select,input{max-width:100%}
  <div class="scroll"><div id="huecoFig" style="min-width:560px"></div></div>
  <div class="scroll"><table id="huecoTab"></table></div>
  <div class="scroll"><div id="huecoCiclo" style="min-width:560px"></div></div>
- <p class="nota"><b>En la piedra.</b> El muro semicircular de Catequilla (107 m) se midió orientado a 23.49° respecto al ecuador: la inclinación del eje de la Tierra, lo que el Sol de solsticio se aparta del este visto desde aquí; sus extremos miran a 113° y 293° [R]. Desde Catequilla, Cochasquí queda a 64.5° con las coordenadas del sitio, dentro del hueco de la Luna, o a 66.3° con las de la entrada del parque, en el Sol de junio. Una dirección al azar cae en alguno de los cuatro huecos un 5.7 % de las veces [C]. Falta una estructura que apunte al extremo exacto de la Luna (61° o 119°). Nodo medio (Meeus); el verdadero oscila unas semanas alrededor.</p>
+ <p class="nota"><b>En la piedra.</b> El muro semicircular de Catequilla (64 m) se midió orientado a 23.49° respecto al ecuador: la inclinación del eje de la Tierra, lo que el Sol de solsticio se aparta del este visto desde aquí [R]. Desde Catequilla, Cochasquí queda a 64.5° con las coordenadas del sitio, dentro del hueco de la Luna (falta la fuente de las coordenadas). Una dirección al azar cae en alguno de los cuatro huecos un 5.7 % de las veces [C]. Falta una estructura que apunte al extremo exacto de la Luna (61° o 119°). Nodo medio (Meeus); el verdadero oscila unas semanas alrededor.</p>
 </section>
 
 <section class="ancho">
@@ -136,7 +136,7 @@ select,input{max-width:100%}
 </section>
 
 </main>
-<p class="nota" style="text-align:center;margin:20px 0">Las calculadoras: <a href="Cuenta_de_Anahuac_completa.html">Cuenta de Anáhuac (norte)</a> · <a href="Cuenta_del_Sur.html">Cuenta del Sur</a> · <a href="Cuenta_del_Ecuador.html">Cuenta del Ecuador</a> · <a href="Las_tres_ecuaciones.html">Las tres ecuaciones</a> · <a href="La_Piedra_del_Sol.html">La Piedra del Sol por capas</a>. Ábrelas desde la misma carpeta para que los enlaces funcionen.<br>Obra completa, código y datos: edición v34 · DOI general: <a href="https://doi.org/10.5281/zenodo.24688522">doi.org/10.5281/zenodo.24688522</a> (v36: 10.5281/zenodo.25261200 · v35: <a href="https://doi.org/10.5281/zenodo.25226505">10.5281/zenodo.25226505</a> · v34: 10.5281/zenodo.25074777 · v33: 10.5281/zenodo.25073053; v32: 10.5281/zenodo.25029753; v31: 10.5281/zenodo.24975592; v30: 10.5281/zenodo.24941988; v29: 10.5281/zenodo.24723921; v28: 10.5281/zenodo.24694695; v27: 10.5281/zenodo.24688523; v25: 10.5281/zenodo.24484101; v24: 10.5281/zenodo.24442174; anterior: v20, <a href="https://doi.org/10.5281/zenodo.24397561">doi.org/10.5281/zenodo.24397561</a>) · Hugo Muñoz Ortiz, Corazón de Obsidiana · CC BY 4.0</p>
+<p class="nota" style="text-align:center;margin:20px 0">Las calculadoras: <a href="Cuenta_de_Anahuac_completa.html">Cuenta de Anáhuac (norte)</a> · <a href="Cuenta_del_Sur.html">Cuenta del Sur</a> · <a href="Cuenta_del_Ecuador.html">Cuenta del Ecuador</a> · <a href="Las_tres_ecuaciones.html">Las tres ecuaciones</a> · <a href="La_Piedra_del_Sol.html">La Piedra del Sol por capas</a>. Ábrelas desde la misma carpeta para que los enlaces funcionen.<br>Obra completa, código y datos: edición v38 · DOI general: <a href="https://doi.org/10.5281/zenodo.24688522">doi.org/10.5281/zenodo.24688522</a> (v38: 10.5281/zenodo.25458100) · Hugo Muñoz Ortiz, Corazón de Obsidiana · CC BY 4.0</p>
 <script>
 // ===== Núcleo de la cuenta: las mismas fórmulas de la calculadora principal (E1–E7) =====
 const NAH=["Cipactli","Ehécatl","Calli","Cuetzpalin","Cóatl","Miquiztli","Mázatl","Tochtli","Atl","Itzcuintli","Ozomatli","Malinalli","Ácatl","Océlotl","Cuauhtli","Cozcacuauhtli","Ollin","Técpatl","Quiáhuitl","Xóchitl"];
@@ -181,7 +181,7 @@ const nomb=t=>`${t.n} ${NAH[t.s]}`;
 const miles=n=>n.toLocaleString("es-MX");
 const $=id=>document.getElementById(id);
 function lcTexto(D){if(D===0)return "13.0.0.0.0";const c=cuentaLarga(D);return c[0]<-13?c.join("."):c[0]<0?`${c[0]+13}.${c.slice(1).join(".")}`:c[0]>=20?`${Math.floor(c[0]/20)}.${c[0]%20}.${c.slice(1).join(".")}`:c.join(".");}
-function vtxt(x){return x.nem?`nemontemi ${x.nem} de 5`:`${x.dia===0?"asiento":"lugar "+x.dia} de ${XIUH[x.vein]}`;}
+function vtxt(x){return x.nem?`nemontemi ${x.nem} de 5`:`${x.dia===0?"asiento (lugar 1, 0 cumplidos)":"lugar "+(x.dia+1)} de ${XIUH[x.vein]}`;}
 // ===== Luna, Sol y Pléyades en vivo (teoría abreviada de Meeus; ΔT = −20 + 32u² s) =====
 const RAD=Math.PI/180, DEG=180/Math.PI;
 const norm360=x=>((x%360)+360)%360;
@@ -355,9 +355,9 @@ function calEcuadorTexto(J,t0){const r=calEcuador(J);if(!r)return "—";
 function render(){const J=est.J,D0=J-584285,t=tonal(D0),hb=haab(D0),x=xiuh(D0),N=anioE5(J),ini=iniE5(N),xe=J-ini,R=Math.floor((J-J_DIA1)/RUEDA),dR=mod(J-J_DIA1,RUEDA),C=constante(J),y=anioDe(J);
  $("ecNombre").textContent=nomb(t);
  $("ecGlosa").textContent=`${t.n} ${GLOSA[t.s]} · en maya ${t.n} ${MAYA[t.s]} · ${fmtJ(J)}`;
- const ve=xe>=360?`nemontemi ${xe-359} de 5`:`${xe%20===0?"asiento":"lugar "+(xe%20)} de ${XIUH[Math.floor(xe/20)]}`;
+ const ve=xe>=360?`nemontemi ${xe-359} de 5`:`${xe%20===0?"asiento (lugar 1, 0 cumplidos)":"lugar "+(xe%20+1)} de ${XIUH[Math.floor(xe/20)]}`;
  const cz=Math.abs(y)<=4000?cenitE5(N):null,sig=J_DIA1+RUEDA*(R+1),dN=584285-C;
- const fil=[["Cuenta pura",`D = J − 584 285 = ${miles(D0)} · trecena 1 ${NAH[mod(Math.floor(t.p/13)*13,20)]} · señor de la noche G${senorNoche(D0)}`],
+ const fil=[["Cuenta pura",`D = J − 584 285 = ${miles(D0)} · trecena 1 ${NAH[mod(Math.floor(t.p/13)*13,20)]} · serie G maya G${senorNoche(D0)}`],
   ["Cuenta larga pura",lcTexto(D0)],["Haab' maya",`${hb.dia} ${HAAB[hb.mes]}`],["Veintena de la cuenta corrida",vtxt(x)],
   ["Año E5 (con su bisiesto)",`año ${miles(N)}, ${portadorE5(N)} · día ${xe} · ${ve}`],
   ["Cenit del ecuador (equinoccio de marzo)",cz?`${fmtJ(cz.J)}, ${hm(cz.h)} en Pedernales · día <b>${cz.dia}</b> del año E5 ${cz.dia===23||cz.dia===24?"(como dice la obra: 23 o 24)":""} · ${J<cz.J?`faltan ${cz.J-J} días`:J===cz.J?"es hoy":`hace ${J-cz.J} días`}`:"fuera del tramo calculado aquí (±4 000 años); ver la gráfica de abajo"],
@@ -417,7 +417,7 @@ function huecoRender(J){const n=nodoEc(J),jMay=J+n.Om/NODO_R,jAnt=jMay-360/NODO_
   g+=`<rect x="${X(90-n.mx)}" y="${y0-38}" width="${X(90+n.mx)-X(90-n.mx)}" height="12" rx="3" fill="var(--q1)" fill-opacity=".55"/><text x="${X(90)}" y="${y0-29}" font-size="9" text-anchor="middle" fill="var(--card)">la Luna este mes</text>`;
   g+=`<rect x="${X(90-n.eps)}" y="${y0-18}" width="${X(90+n.eps)-X(90-n.eps)}" height="12" rx="3" fill="var(--ocre)" fill-opacity=".8"/><text x="${X(90)}" y="${y0-9}" font-size="9" text-anchor="middle" fill="var(--card)">el Sol en el año</text>`;
   [[61.41],[118.59]].forEach(([a])=>{g+=`<line x1="${X(a)}" y1="${y0-60}" x2="${X(a)}" y2="${y0}" stroke="var(--q1)" stroke-dasharray="1 2"/>`;});
-  [[64.55,"Cochasquí, sitio (64.5°)","end",y0-96],[66.28,"Cochasquí, entrada (66.3°)","start",y0-82],[113,"muro de Catequilla (113°)","end",y0-68]].forEach(([a,t,an,yy])=>{g+=`<line x1="${X(a)}" y1="${yy+3}" x2="${X(a)}" y2="${y0}" stroke="var(--cinabrio)" stroke-dasharray="3 2"/><text x="${X(a)+(an==="end"?-4:4)}" y="${yy}" font-size="9" text-anchor="${an}" fill="var(--cinabrio)" paint-order="stroke" stroke="var(--card)" stroke-width="3">${t}</text>`;});
+  [[64.55,"Cochasquí, sitio (64.5°)","end",y0-96]].forEach(([a,t,an,yy])=>{g+=`<line x1="${X(a)}" y1="${yy+3}" x2="${X(a)}" y2="${y0}" stroke="var(--cinabrio)" stroke-dasharray="3 2"/><text x="${X(a)+(an==="end"?-4:4)}" y="${yy}" font-size="9" text-anchor="${an}" fill="var(--cinabrio)" paint-order="stroke" stroke="var(--card)" stroke-width="3">${t}</text>`;});
   g+=`<text x="${X1}" y="12" font-size="9" text-anchor="end" fill="var(--q1)">${n.abierto?"sombreado: el hueco, donde sale la Luna y nunca el Sol":"hueco cerrado este año"}</text>`;
   $("huecoFig").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Horizonte del oriente en el ecuador: el Sol, la Luna y el hueco">${g}</svg>`;}
  // el ciclo de 18.6 años

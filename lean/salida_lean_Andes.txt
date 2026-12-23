@@ -1,0 +1,23 @@
+'Andes.ceques_y_huacas' does not depend on any axioms
+'Andes.la_cuenta_de_las_328_noches' does not depend on any axioms
+'Andes.el_complemento_37' does not depend on any axioms
+'Andes.quipu_dos_anios' does not depend on any axioms
+'Andes.rueda_de_254' does not depend on any axioms
+'Andes.contador_254' depends on axioms: [propext, Quot.sound]
+'Andes.atadura_puente' does not depend on any axioms
+'Andes.objecion_de_prem' does not depend on any axioms
+'Andes.siete_contra_diecinueve' depends on axioms: [propext]
+'Andes.ciento_veintisiete_primo' does not depend on any axioms
+'Andes.norte_y_sur' depends on axioms: [propext]
+'Andes.paso_anual_del_sur' depends on axioms: [propext]
+'Andes.atadura_del_sur' depends on axioms: [propext]
+'Andes.cuarenta_y_uno_primo' does not depend on any axioms
+'Andes.espejo_de_la_luna' depends on axioms: [propext, Quot.sound]
+'Andes.los_cuartos_opuestos' does not depend on any axioms
+'Andes.el_cinco_compartido' depends on axioms: [propext]
+'Andes.residuo_lunar' does not depend on any axioms
+'Andes.salto_de_la_luna' does not depend on any axioms
+'Andes.epacta_completa' depends on axioms: [propext]
+'Andes.telar_del_sur' depends on axioms: [propext]
+'Andes.espejo_del_sur' depends on axioms: [propext, Quot.sound]
+'Andes.las_tres_sobras' depends on axioms: [propext]

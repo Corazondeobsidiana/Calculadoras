@@ -1,0 +1,10 @@
+'Reloj.hora_pareja' does not depend on any axioms
+'Reloj.cuatro_cuartos' does not depend on any axioms
+'Reloj.cada_cuarto_cinco_horas' does not depend on any axioms
+'Reloj.bisiesto_un_cuarto' does not depend on any axioms
+'Reloj.mismo_cuatro' does not depend on any axioms
+'Reloj.anio_avanza_cinco_signos' depends on axioms: [propext, Quot.sound]
+'Reloj.portadores_son_cuatro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reloj.escalones_del_fractal' does not depend on any axioms
+'Reloj.fractal_del_dia' does not depend on any axioms
+'Reloj.hora_en_rango' depends on axioms: [propext, Classical.choice, Quot.sound]

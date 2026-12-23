@@ -1,0 +1,16 @@
+'Tecpatl.ancla_2026' does not depend on any axioms
+'Tecpatl.ancla_1521' does not depend on any axioms
+'Tecpatl.ancla_1994' does not depend on any axioms
+'Tecpatl.constante_era_actual' depends on axioms: [propext, Quot.sound]
+'Tecpatl.trece_veinte_coprimos' depends on axioms: [propext]
+'Tecpatl.mcm_260' depends on axioms: [propext]
+'Tecpatl.periodicidad_260' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tecpatl.nada_antes_de_260' depends on axioms: [propext, Quot.sound]
+'Tecpatl.lugar_equivale_a_numero_y_signo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tecpatl.portador_signo' depends on axioms: [propext, Quot.sound]
+'Tecpatl.portador_numero' depends on axioms: [propext, Quot.sound]
+'Tecpatl.cuatro_portadores' depends on axioms: [propext, Quot.sound]
+'Tecpatl.senor_dia_260' depends on axioms: [propext, Quot.sound]
+'Tecpatl.senor_reinicia' depends on axioms: [propext, Quot.sound]
+'Tecpatl.nueve_no_cierra' does not depend on any axioms
+'Tecpatl.rangos' depends on axioms: [propext, Classical.choice, Quot.sound]

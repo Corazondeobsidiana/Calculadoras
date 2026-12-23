@@ -1,0 +1,10 @@
+# Sello formal, sexta pieza: la Piedra del Sol · 23 dic 2026
+`Piedra.lean`: 12 teoremas, Lean 4.22.0, núcleo solo, cero errores, cero `sorry`. El sello completo queda en **98 teoremas** (Tecpatl 16 + Tonalamatl 20 + RegladelAnio 16 + CuentaLarga 16 + Andes 8 + Piedra 12 + Reloj 10).
+
+**La historia que esta pieza deja en acta.** Al preparar su teorema se halló que la Obra decía «52, 56, 43, 52 y 56… suman los 260», y esos enteros suman 259. La sesión de la tesis rastreó la causa: eran redondeos de tercios — los saltos exactos son 52, 56⅓, 43⅓, 52 y 56⅓, que suman 260 justos — y corrigió la frase con nota fechada (CAMBIOS §51, zip 64529029…). Este archivo demuestra la versión exacta: los lugares de los cinco Soles en la rueda (4 Ollin 17, 4 Atl 69, 4 Ehécatl 82, 4 Océlotl 134, 4 Quiáhuitl 199), el recorrido retrógrado del hueco (52+143+130+52+143 = 520 = dos vueltas), los saltos exactos en tercios (×3: 156+169+130+156+169 = 780 = 3×260), **por qué los redondeos daban 259** (el tercio perdido tres veces = el 1 que faltaba), y la aritmética del inventario contado (4+1 Soles, 8 rayos, 40 = 2×20 quincunces, 20×13 = 260). Seis de los doce teoremas salen sin ningún axioma. **Añadido del mismo día (pedido por Hugo): el anillo del 4** — dos días con el mismo número distan siempre un múltiplo de 13; el anillo del 4 tiene exactamente 20 lugares, uno por trecena; y los brincos entre los cinco Soles son todos múltiplos de 13 (4×13, 13, 4×13, 5×13, 6×13): al compartir el número, los cinco viven sobre el mismo anillo y sólo el signo los distingue. Es además la justificación aritmética escrita del diseño del juego de la app (los «ecos de los Soles» de cada carril).
+
+**Qué no certifica:** las lecturas de qué anillo es qué ciclo ([P] ◇), las mediciones sobre la foto y los periodos de eclipse medidos — empírico, como siempre.
+
+**Cómo repetirlo:** `lean --tstack=512000 Piedra.lean` → exit 0 y los `#print axioms` de `salida_lean_Piedra.txt`. Huella: `Piedra.lean.sha256`.
+
+**Para el paquete:** va con los otros cinco en `codigo/lean/` (Code tesis). Conteo para los textos de la app si Hugo aprueba todas las piezas: **98**.

@@ -1,0 +1,329 @@
+{
+ "numeros": [
+  {
+   "n": 1,
+   "es": "El asiento: todo apenas toma su lugar, y lo que se siembra hoy define la trecena entera",
+   "consejo_es": "siembra una sola cosa y cuídala toda la trecena.",
+   "en": "The seat: everything is just taking its place, and what is sown today shapes the whole trecena",
+   "consejo_en": "sow just one thing and tend it all trecena long."
+  },
+  {
+   "n": 2,
+   "es": "La dualidad: dos fuerzas frente a frente que piden acuerdo, no victoria",
+   "consejo_es": "no fuerces el acuerdo: nómbralo, y deja que las dos partes se miren.",
+   "en": "Duality: two forces face to face that ask for agreement, not victory",
+   "consejo_en": "do not force the agreement: name it, and let the two sides look at each other."
+  },
+  {
+   "n": 3,
+   "es": "La resolución: levanta los opuestos a un nivel más alto, y ahí dan fruto",
+   "consejo_es": "junta lo que parecía pelearse; de ahí sale lo nuevo.",
+   "en": "Resolution: it raises the opposites to a higher level, and there they bear fruit",
+   "consejo_en": "bring together what seemed to be fighting; that is where the new comes from."
+  },
+  {
+   "n": 4,
+   "es": "La estabilidad: los cuatro rumbos sostienen la mesa; es día de cimentar",
+   "consejo_es": "pon piedra sobre piedra; hoy no es día de apostar, es día de construir.",
+   "en": "Stability: the four directions hold up the table; it is a day to lay foundations",
+   "consejo_en": "lay stone upon stone; today is not a day to gamble, it is a day to build."
+  },
+  {
+   "n": 5,
+   "es": "El centro que se arriesga: cinco es salir de la esquina al medio del patio",
+   "consejo_es": "da el paso que llevas tiempo midiendo; el riesgo de hoy tiene suelo.",
+   "en": "The center that takes a risk: five is leaving the corner for the middle of the courtyard",
+   "consejo_en": "take the step you have been measuring for a while; today’s risk has ground beneath it."
+  },
+  {
+   "n": 6,
+   "es": "La constancia: el paso parejo que no deslumbra y llega",
+   "consejo_es": "repite lo que funciona una vez más, sin aburrirte de que funcione.",
+   "en": "Constancy: the steady pace that does not dazzle, and arrives",
+   "consejo_en": "repeat what works one more time, without getting bored that it works."
+  },
+  {
+   "n": 7,
+   "es": "El centro de la cuenta: lo alto de la pirámide, donde se ve a los dos lados",
+   "consejo_es": "mira desde arriba: decide poco, pero decide con todo el paisaje.",
+   "en": "The center of the count: the top of the pyramid, from where both sides are seen",
+   "consejo_en": "look from above: decide little, but decide with the whole landscape."
+  },
+  {
+   "n": 8,
+   "es": "El tejido: los hilos sueltos empiezan a reconocerse como manta",
+   "consejo_es": "ata cabos: una llamada, una disculpa, un pendiente que cierra el tejido.",
+   "en": "The weaving: the loose threads begin to recognize themselves as cloth",
+   "consejo_en": "tie up loose ends: a call, an apology, a pending thing that closes the weave."
+  },
+  {
+   "n": 9,
+   "es": "La hondura: nueve es la cifra de la noche, lo que trabaja bajo tierra",
+   "consejo_es": "trabaja en lo que nadie ve; ahí se está decidiendo lo visible.",
+   "en": "Depth: nine is the number of the night, what works underground",
+   "consejo_en": "work on what no one sees; that is where the visible is being decided."
+  },
+  {
+   "n": 10,
+   "es": "La cosecha a medias: diez junta lo andado y pregunta qué falta",
+   "consejo_es": "haz cuentas honestas: celebra lo logrado y nombra el faltante sin drama.",
+   "en": "The harvest halfway: ten gathers what has been walked and asks what is missing",
+   "consejo_en": "do honest accounts: celebrate what was achieved and name what is missing without drama."
+  },
+  {
+   "n": 11,
+   "es": "Lo que rebasa: once desborda el molde; sirve si tiene cauce",
+   "consejo_es": "dale cauce a lo que te desborda antes de que él se lo busque solo.",
+   "en": "What overflows: eleven spills over the mold; it serves if it has a channel",
+   "consejo_en": "give a channel to what overflows you before it finds one on its own."
+  },
+  {
+   "n": 12,
+   "es": "La víspera: doce prepara, pule, deja listo",
+   "consejo_es": "prepara el terreno de mañana: afila, ordena, deja servido.",
+   "en": "The eve: twelve prepares, polishes, leaves things ready",
+   "consejo_en": "prepare tomorrow’s ground: sharpen, put in order, leave it served."
+  },
+  {
+   "n": 13,
+   "es": "La plenitud: trece es la carga llena; se entrega y se vuelve a empezar",
+   "consejo_es": "entrega completo y suelta: lo lleno no se guarda, se ofrece.",
+   "en": "Fullness: thirteen is the full load; it is handed over and begins again",
+   "consejo_en": "give it whole and let go: what is full is not kept, it is offered."
+  }
+ ],
+ "signos": [
+  {
+   "s": 0,
+   "signo": "Cipactli",
+   "es": "la tierra nueva que asoma",
+   "verbo_es": "Empezar",
+   "en": "the new earth that rises",
+   "verbo_en": "Beginning"
+  },
+  {
+   "s": 1,
+   "signo": "Ehécatl",
+   "es": "el aliento y la palabra",
+   "verbo_es": "Decir",
+   "en": "breath and the word",
+   "verbo_en": "Speaking"
+  },
+  {
+   "s": 2,
+   "signo": "Calli",
+   "es": "el techo que abriga",
+   "verbo_es": "Guardar",
+   "en": "the roof that shelters",
+   "verbo_en": "Keeping"
+  },
+  {
+   "s": 3,
+   "signo": "Cuetzpalin",
+   "es": "la piel que se renueva",
+   "verbo_es": "Renovarse",
+   "en": "the skin that renews itself",
+   "verbo_en": "Renewing yourself"
+  },
+  {
+   "s": 4,
+   "signo": "Cóatl",
+   "es": "el camino que ondula",
+   "verbo_es": "Avanzar",
+   "en": "the road that winds",
+   "verbo_en": "Moving forward"
+  },
+  {
+   "s": 5,
+   "signo": "Miquiztli",
+   "es": "el umbral que transforma",
+   "verbo_es": "Soltar",
+   "en": "the threshold that transforms",
+   "verbo_en": "Letting go"
+  },
+  {
+   "s": 6,
+   "signo": "Mázatl",
+   "es": "el paso alerta del monte",
+   "verbo_es": "Percibir",
+   "en": "the alert step of the forest",
+   "verbo_en": "Perceiving"
+  },
+  {
+   "s": 7,
+   "signo": "Tochtli",
+   "es": "la abundancia que salta",
+   "verbo_es": "Multiplicar",
+   "en": "the abundance that leaps",
+   "verbo_en": "Multiplying"
+  },
+  {
+   "s": 8,
+   "signo": "Atl",
+   "es": "el agua que baja y da vida",
+   "verbo_es": "Limpiar",
+   "en": "the water that comes down and gives life",
+   "verbo_en": "Cleansing"
+  },
+  {
+   "s": 9,
+   "signo": "Itzcuintli",
+   "es": "la lealtad que acompaña",
+   "verbo_es": "Acompañar",
+   "en": "the loyalty that keeps company",
+   "verbo_en": "Keeping company"
+  },
+  {
+   "s": 10,
+   "signo": "Ozomatli",
+   "es": "el ingenio que juega",
+   "verbo_es": "Inventar",
+   "en": "the wit that plays",
+   "verbo_en": "Inventing"
+  },
+  {
+   "s": 11,
+   "signo": "Malinalli",
+   "es": "la cuerda que torcida se hace fuerte",
+   "verbo_es": "Unir",
+   "en": "the rope that grows strong when twisted",
+   "verbo_en": "Joining"
+  },
+  {
+   "s": 12,
+   "signo": "Ácatl",
+   "es": "la vara hueca que apunta al cielo",
+   "verbo_es": "Apuntar",
+   "en": "the hollow reed that points to the sky",
+   "verbo_en": "Aiming"
+  },
+  {
+   "s": 13,
+   "signo": "Océlotl",
+   "es": "la valentía que ve de noche",
+   "verbo_es": "Sostener",
+   "en": "the courage that sees at night",
+   "verbo_en": "Holding firm"
+  },
+  {
+   "s": 14,
+   "signo": "Cuauhtli",
+   "es": "la mirada que sube al sol",
+   "verbo_es": "Mirar lejos",
+   "en": "the gaze that rises to the sun",
+   "verbo_en": "Looking far"
+  },
+  {
+   "s": 15,
+   "signo": "Cozcacuauhtli",
+   "es": "la honra de la larga vida",
+   "verbo_es": "Perdurar",
+   "en": "the honor of a long life",
+   "verbo_en": "Enduring"
+  },
+  {
+   "s": 16,
+   "signo": "Ollin",
+   "es": "el temblor que mueve al sol",
+   "verbo_es": "Moverse",
+   "en": "the tremor that moves the sun",
+   "verbo_en": "Moving"
+  },
+  {
+   "s": 17,
+   "signo": "Técpatl",
+   "es": "el filo que decide",
+   "verbo_es": "Decidir",
+   "en": "the edge that decides",
+   "verbo_en": "Deciding"
+  },
+  {
+   "s": 18,
+   "signo": "Quiáhuitl",
+   "es": "el don que cae del cielo",
+   "verbo_es": "Recibir",
+   "en": "the gift that falls from the sky",
+   "verbo_en": "Receiving"
+  },
+  {
+   "s": 19,
+   "signo": "Xóchitl",
+   "es": "el canto que culmina en flor",
+   "verbo_es": "Culminar",
+   "en": "the song that culminates in flower",
+   "verbo_en": "Culminating"
+  }
+ ],
+ "noches": [
+  {
+   "g": 1,
+   "senor": "Xiuhtecuhtli",
+   "es": "el fuego del hogar que no se apaga",
+   "en": "the hearth fire that never goes out"
+  },
+  {
+   "g": 2,
+   "senor": "Itztli",
+   "es": "el filo que corta lo que sobra",
+   "en": "the edge that cuts away what is left over"
+  },
+  {
+   "g": 3,
+   "senor": "Piltzintecuhtli",
+   "es": "el sol joven que todo lo estrena",
+   "en": "the young sun that makes everything new"
+  },
+  {
+   "g": 4,
+   "senor": "Centéotl",
+   "es": "el maíz que madura callado",
+   "en": "the maize that ripens quietly"
+  },
+  {
+   "g": 5,
+   "senor": "Mictlantecuhtli",
+   "es": "el silencio hondo donde se suelta lo muerto",
+   "en": "the deep silence where what is dead is let go"
+  },
+  {
+   "g": 6,
+   "senor": "Chalchiuhtlicue",
+   "es": "la falda de jades que lava y renueva",
+   "en": "the jade skirt that washes and renews"
+  },
+  {
+   "g": 7,
+   "senor": "Tlazoltéotl",
+   "es": "la confesión que limpia el corazón",
+   "en": "the confession that cleanses the heart"
+  },
+  {
+   "g": 8,
+   "senor": "Tepeyóllotl",
+   "es": "el corazón del monte que retumba",
+   "en": "the heart of the mountain that resounds"
+  },
+  {
+   "g": 9,
+   "senor": "Tláloc",
+   "es": "la lluvia que no distingue a quién moja",
+   "en": "the rain that does not choose whom it soaks"
+  }
+ ],
+ "numerales": [
+  "ce",
+  "ome",
+  "yei",
+  "nahui",
+  "macuilli",
+  "chicuace",
+  "chicome",
+  "chicuei",
+  "chiconahui",
+  "matlactli",
+  "matlactlionce",
+  "matlactli omome",
+  "matlactli omei"
+ ],
+ "_LEEME": "Piezas del telar de las 260 combinaciones (Almanaque v1 de Claude, sha 0b81c46b…). Hugo corrige aquí pieza por pieza: un número cambia sus 20 días; un signo, sus 13; una noche, todos los días de esa noche. Todo es ◇ (lo pensamos). El inglés es traducción de Code, para revisar."
+}

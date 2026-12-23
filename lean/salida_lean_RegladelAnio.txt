@@ -1,0 +1,16 @@
+'RegladelAnio.ancla_1521' does not depend on any axioms
+'RegladelAnio.asiento_2027' does not depend on any axioms
+'RegladelAnio.asiento_2027_es_21_feb' does not depend on any axioms
+'RegladelAnio.anio_corto_2026' does not depend on any axioms
+'RegladelAnio.anio_corto_1506' does not depend on any axioms
+'RegladelAnio.anio_tecpatl' does not depend on any axioms
+'RegladelAnio.regla_periodica' depends on axioms: [propext, Quot.sound]
+'RegladelAnio.rueda_suma_desde_250' does not depend on any axioms
+'RegladelAnio.rueda_suma_desde_466' does not depend on any axioms
+'RegladelAnio.rueda_suma_desde_1507' does not depend on any axioms
+'RegladelAnio.anio_del_sol' does not depend on any axioms
+'RegladelAnio.familia_mismo_anio_medio' does not depend on any axioms
+'RegladelAnio.trampa_1_cada_1040' does not depend on any axioms
+'RegladelAnio.ventana_250_a_2100' does not depend on any axioms
+'RegladelAnio.asiento_1583' does not depend on any axioms
+'RegladelAnio.ventana_desde_1583' does not depend on any axioms

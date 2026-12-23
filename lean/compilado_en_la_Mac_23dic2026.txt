@@ -1,0 +1,145 @@
+Compilación del sello Lean en la Mac del autor · 23 dic 2026, 14:22 · sesión de la tesis
+Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)
+Instalado con elan (script oficial de elan.lean-lang.org; toolchain leanprover/lean4:v4.22.0 de releases.lean-lang.org).
+Orden: lean --tstack=512000 <archivo>.lean, sobre copias idénticas (misma huella que su .sha256).
+Rehecha a las 10:56 con Andes.lean de 17 teoremas (109 en total) y otra vez ahora, con Andes.lean de 23 (zip 110044ba…, Hugo: «Que entre hoy»).
+
+Tecpatl.lean · sha256 8e026a6168396f76d9466e735d89a17386a952804ab2dc77e91920d86e60f801 · exit 0 · 16 teoremas · #print axioms iguales a salida_lean_Tecpatl.txt: sí
+Tonalamatl.lean · sha256 b6a80713db20096506c22a4545f39ff48205e3df7592f0f3a45f6096aeb18f86 · exit 0 · 22 teoremas · #print axioms iguales a salida_lean_Tonalamatl.txt: sí
+RegladelAnio.lean · sha256 e2389ecff22331d46be1ed2ba58e29c446cfb3742696dc9ad573a1d3d78648c9 · exit 0 · 16 teoremas · #print axioms iguales a salida_lean_RegladelAnio.txt: sí
+CuentaLarga.lean · sha256 999d1043ecebca9945b15c06b6a84f2fb1562a927cb0d77bde343185ee84586d · exit 0 · 16 teoremas · #print axioms iguales a salida_lean_CuentaLarga.txt: sí
+Andes.lean · sha256 55fcfc976afe60d1362ba94d623774f68ebd5228d5a3bd817686f8d184de3736 · exit 0 · 23 teoremas · #print axioms iguales a salida_lean_Andes.txt: sí
+Piedra.lean · sha256 bff3c305da7e9e186d94423e8d27a66e45d346d28d1ad32beae851677ed4b776 · exit 0 · 12 teoremas · #print axioms iguales a salida_lean_Piedra.txt: sí
+Reloj.lean · sha256 1d97112ca1d026908075edea737d926639491173c15e4416e7d44d0e75a2c0dd · exit 0 · 10 teoremas · #print axioms iguales a salida_lean_Reloj.txt: sí
+
+Total: 7 archivos, 115 teoremas, exit 0 los siete, sin advertencias ni errores; ningún sorryAx.
+Axiomas: 57 teoremas sin ninguno; 12 sólo propext; 28 propext y Quot.sound; 18 los tres estándar (propext, Classical.choice, Quot.sound).
+
+== salida de Tecpatl.lean
+'Tecpatl.ancla_2026' does not depend on any axioms
+'Tecpatl.ancla_1521' does not depend on any axioms
+'Tecpatl.ancla_1994' does not depend on any axioms
+'Tecpatl.constante_era_actual' depends on axioms: [propext, Quot.sound]
+'Tecpatl.trece_veinte_coprimos' depends on axioms: [propext]
+'Tecpatl.mcm_260' depends on axioms: [propext]
+'Tecpatl.periodicidad_260' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tecpatl.nada_antes_de_260' depends on axioms: [propext, Quot.sound]
+'Tecpatl.lugar_equivale_a_numero_y_signo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tecpatl.portador_signo' depends on axioms: [propext, Quot.sound]
+'Tecpatl.portador_numero' depends on axioms: [propext, Quot.sound]
+'Tecpatl.cuatro_portadores' depends on axioms: [propext, Quot.sound]
+'Tecpatl.senor_dia_260' depends on axioms: [propext, Quot.sound]
+'Tecpatl.senor_reinicia' depends on axioms: [propext, Quot.sound]
+'Tecpatl.nueve_no_cierra' does not depend on any axioms
+'Tecpatl.rangos' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== salida de Tonalamatl.lean
+'Tonalamatl.veinte_trecenas' does not depend on any axioms
+'Tonalamatl.posicion_es_numero' depends on axioms: [propext, Quot.sound]
+'Tonalamatl.signo_del_lugar' depends on axioms: [propext, Quot.sound]
+'Tonalamatl.trecena_abre_con_uno' depends on axioms: [propext, Quot.sound]
+'Tonalamatl.abridores_distintos' depends on axioms: [propext, Quot.sound]
+'Tonalamatl.cada_signo_abre_una' depends on axioms: [propext, Quot.sound]
+'Tonalamatl.telar_sin_huecos' depends on axioms: [propext, Quot.sound]
+'Tonalamatl.rangos_telar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tonalamatl.rumbo_avanza' depends on axioms: [propext, Quot.sound]
+'Tonalamatl.cada_signo_trece_lugares' does not depend on any axioms
+'Tonalamatl.rumbos_65' does not depend on any axioms
+'Tonalamatl.espejo_involucion' depends on axioms: [propext, Quot.sound]
+'Tonalamatl.espejo_distinto' depends on axioms: [propext, Quot.sound]
+'Tonalamatl.espejo_rumbo_opuesto' depends on axioms: [propext, Quot.sound]
+'Tonalamatl.espejo_a_media_rueda' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tonalamatl.media_rueda_en_lugar' depends on axioms: [propext, Quot.sound]
+'Tonalamatl.engrane_chino_a_medias' depends on axioms: [propext, Quot.sound]
+'Tonalamatl.telares_frente_a_frente' depends on axioms: [propext]
+'Tonalamatl.lamina_20_abre_1_tochtli' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tonalamatl.dia_260_es_13_xochitl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tonalamatl.casilla_doble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tonalamatl.nueve_no_cierra' does not depend on any axioms
+
+== salida de RegladelAnio.lean
+'RegladelAnio.ancla_1521' does not depend on any axioms
+'RegladelAnio.asiento_2027' does not depend on any axioms
+'RegladelAnio.asiento_2027_es_21_feb' does not depend on any axioms
+'RegladelAnio.anio_corto_2026' does not depend on any axioms
+'RegladelAnio.anio_corto_1506' does not depend on any axioms
+'RegladelAnio.anio_tecpatl' does not depend on any axioms
+'RegladelAnio.regla_periodica' depends on axioms: [propext, Quot.sound]
+'RegladelAnio.rueda_suma_desde_250' does not depend on any axioms
+'RegladelAnio.rueda_suma_desde_466' does not depend on any axioms
+'RegladelAnio.rueda_suma_desde_1507' does not depend on any axioms
+'RegladelAnio.anio_del_sol' does not depend on any axioms
+'RegladelAnio.familia_mismo_anio_medio' does not depend on any axioms
+'RegladelAnio.trampa_1_cada_1040' does not depend on any axioms
+'RegladelAnio.ventana_250_a_2100' does not depend on any axioms
+'RegladelAnio.asiento_1583' does not depend on any axioms
+'RegladelAnio.ventana_desde_1583' does not depend on any axioms
+
+== salida de CuentaLarga.lean
+'CuentaLarga.ida_y_vuelta' depends on axioms: [propext, Quot.sound]
+'CuentaLarga.rangos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuentaLarga.katun_mismo_signo' depends on axioms: [propext, Quot.sound]
+'CuentaLarga.katun_numero' does not depend on any axioms
+'CuentaLarga.trece_numeros_distintos' does not depend on any axioms
+'CuentaLarga.rueda_de_katunes' does not depend on any axioms
+'CuentaLarga.rueda_cierra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuentaLarga.dos_campanas' does not depend on any axioms
+'CuentaLarga.g_maya_cierra_con_tun' depends on axioms: [propext, Quot.sound]
+'CuentaLarga.atadura' depends on axioms: [propext]
+'CuentaLarga.setenta_y_tres_primo' does not depend on any axioms
+'CuentaLarga.atadura_cierra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuentaLarga.marte' does not depend on any axioms
+'CuentaLarga.venus' does not depend on any axioms
+'CuentaLarga.eclipses' does not depend on any axioms
+'CuentaLarga.ochocientos_diecinueve' does not depend on any axioms
+
+== salida de Andes.lean
+'Andes.ceques_y_huacas' does not depend on any axioms
+'Andes.la_cuenta_de_las_328_noches' does not depend on any axioms
+'Andes.el_complemento_37' does not depend on any axioms
+'Andes.quipu_dos_anios' does not depend on any axioms
+'Andes.rueda_de_254' does not depend on any axioms
+'Andes.contador_254' depends on axioms: [propext, Quot.sound]
+'Andes.atadura_puente' does not depend on any axioms
+'Andes.objecion_de_prem' does not depend on any axioms
+'Andes.siete_contra_diecinueve' depends on axioms: [propext]
+'Andes.ciento_veintisiete_primo' does not depend on any axioms
+'Andes.norte_y_sur' depends on axioms: [propext]
+'Andes.paso_anual_del_sur' depends on axioms: [propext]
+'Andes.atadura_del_sur' depends on axioms: [propext]
+'Andes.cuarenta_y_uno_primo' does not depend on any axioms
+'Andes.espejo_de_la_luna' depends on axioms: [propext, Quot.sound]
+'Andes.los_cuartos_opuestos' does not depend on any axioms
+'Andes.el_cinco_compartido' depends on axioms: [propext]
+'Andes.residuo_lunar' does not depend on any axioms
+'Andes.salto_de_la_luna' does not depend on any axioms
+'Andes.epacta_completa' depends on axioms: [propext]
+'Andes.telar_del_sur' depends on axioms: [propext]
+'Andes.espejo_del_sur' depends on axioms: [propext, Quot.sound]
+'Andes.las_tres_sobras' depends on axioms: [propext]
+
+== salida de Piedra.lean
+'Piedra.sol_4_ollin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Piedra.sol_4_atl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Piedra.sol_4_ehecatl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Piedra.sol_4_ocelotl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Piedra.sol_4_quiahuitl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Piedra.recorrido_dos_vueltas' does not depend on any axioms
+'Piedra.saltos_exactos_en_tercios' does not depend on any axioms
+'Piedra.el_tercio_perdido' does not depend on any axioms
+'Piedra.inventario' does not depend on any axioms
+'Piedra.mismo_numero_mismo_anillo' depends on axioms: [propext, Quot.sound]
+'Piedra.anillo_del_cuatro' does not depend on any axioms
+'Piedra.brincos_de_los_soles_multiplos_de_trece' does not depend on any axioms
+
+== salida de Reloj.lean
+'Reloj.hora_pareja' does not depend on any axioms
+'Reloj.cuatro_cuartos' does not depend on any axioms
+'Reloj.cada_cuarto_cinco_horas' does not depend on any axioms
+'Reloj.bisiesto_un_cuarto' does not depend on any axioms
+'Reloj.mismo_cuatro' does not depend on any axioms
+'Reloj.anio_avanza_cinco_signos' depends on axioms: [propext, Quot.sound]
+'Reloj.portadores_son_cuatro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reloj.escalones_del_fractal' does not depend on any axioms
+'Reloj.fractal_del_dia' does not depend on any axioms
+'Reloj.hora_en_rango' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -62,7 +62,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
  <p><b>Cantares.</b> Quince fórmulas de teponaztli recogidas de los Cantares Mexicanos (ti, to, co, qui…). Aquí «ti» suena agudo y «to» grave, como las dos lengüetas del tambor; «co» y «qui», en medio. Duran de 6 a 12 golpes: no son de 13 ni de 20 (registro 232). La relación de sílaba a tono es una lectura moderna, no una regla conocida.</p>
  <p class="mini">Todo lo de esta página es una propuesta para oír la cuenta, no una reconstrucción de la música antigua.</p>
 </section>
-<p style="text-align:center;font-size:.85em;margin:2em 0">Parte de <em>1 Técpatl · La ecuación unificada de Anáhuac</em>, de Hugo Muñoz Ortiz · edición v34 · DOI general <a href="https://doi.org/10.5281/zenodo.24688522">10.5281/zenodo.24688522</a> · DOI de esta versión (v36): 10.5281/zenodo.25261200 · v35: <a href="https://doi.org/10.5281/zenodo.25226505">10.5281/zenodo.25226505</a> · v34: <a href="https://doi.org/10.5281/zenodo.25074777">10.5281/zenodo.25074777</a> · v33: <a href="https://doi.org/10.5281/zenodo.25073053">10.5281/zenodo.25073053</a> · v31: <a href="https://doi.org/10.5281/zenodo.24975592">10.5281/zenodo.24975592</a></p>
+<p style="text-align:center;font-size:.85em;margin:2em 0">Parte de <em>1 Técpatl · La ecuación unificada de Anáhuac</em>, de Hugo Muñoz Ortiz · edición v38 · DOI general <a href="https://doi.org/10.5281/zenodo.24688522">10.5281/zenodo.24688522</a> · DOI de esta versión (v38): <a href="https://doi.org/10.5281/zenodo.25458100">10.5281/zenodo.25458100</a></p>
 <script>
 {
 const S=["Cipactli","Ehécatl","Calli","Cuetzpalin","Cóatl","Miquiztli","Mázatl","Tochtli","Atl","Itzcuintli","Ozomatli","Malinalli","Ácatl","Océlotl","Cuauhtli","Cozcacuauhtli","Ollin","Técpatl","Quiáhuitl","Xóchitl"];
@@ -81,8 +81,8 @@ function sonar(p,t){const m=modo();
  else{const s=CS[pi].s[p];const f=s.startsWith("ti")?300:s.startsWith("to")?150:210;golpe(t,f,0.7);}
 }
 function cuadro(p){const m=modo(),L=largo();
- if(m==="t"){$("nombre").textContent=`${p%13+1} ${S[p%20]}`;$("pos").textContent=`lugar ${p} de 260 (golpe ${p+1}) · trecena ${Math.floor(p/13)+1} · veintena ${Math.floor(p/20)+1}`;}
- else if(m==="x"){$("nombre").textContent=p<360?`${p%20===0?"asiento (lugar 0)":"lugar "+(p%20)} de la veintena ${Math.floor(p/20)+1}`:`nemontemi ${p-359} de 5`;$("pos").textContent=`golpe ${p+1} de 365`;}
+ if(m==="t"){$("nombre").textContent=`${p%13+1} ${S[p%20]}`;$("pos").textContent=`lugar ${p+1} de 260${p===259?" (vale 0)":""} · trecena ${Math.floor(p/13)+1} · veintena ${Math.floor(p/20)+1}`;}
+ else if(m==="x"){$("nombre").textContent=p<360?`${p%20===0?"asiento (lugar 1, 0 cumplidos)":"lugar "+(p%20+1)} de la veintena ${Math.floor(p/20)+1}`:`nemontemi ${p-359} de 5`;$("pos").textContent=`golpe ${p+1} de 365`;}
  else if(m==="v"){$("nombre").textContent=`${p%8===0?"8 ":""}${p%5===0?"5 ":""}${p%40===0?"· juntos":""}`.trim()||"·";$("pos").textContent=`golpe ${p+1} de 40 · el de 5 golpea cada 8 y el de 8 cada 5`;}
  else{$("nombre").textContent=`Fórmula ${CS[pi].k}`;$("pos").textContent=`golpe ${p+1} de ${L}`;[...$("pat").children].forEach((e,i)=>e.classList.toggle("on",i===p));}
  const r=$("rueda");const pts=r.querySelectorAll("circle.p");pts.forEach((c,i)=>c.setAttribute("r",i===p?7:i<p?3.2:2.6));pts.forEach((c,i)=>c.style.opacity=i<=p?1:.35);

@@ -1,0 +1,16 @@
+'CuentaLarga.ida_y_vuelta' depends on axioms: [propext, Quot.sound]
+'CuentaLarga.rangos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuentaLarga.katun_mismo_signo' depends on axioms: [propext, Quot.sound]
+'CuentaLarga.katun_numero' does not depend on any axioms
+'CuentaLarga.trece_numeros_distintos' does not depend on any axioms
+'CuentaLarga.rueda_de_katunes' does not depend on any axioms
+'CuentaLarga.rueda_cierra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuentaLarga.dos_campanas' does not depend on any axioms
+'CuentaLarga.g_maya_cierra_con_tun' depends on axioms: [propext, Quot.sound]
+'CuentaLarga.atadura' depends on axioms: [propext]
+'CuentaLarga.setenta_y_tres_primo' does not depend on any axioms
+'CuentaLarga.atadura_cierra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuentaLarga.marte' does not depend on any axioms
+'CuentaLarga.venus' does not depend on any axioms
+'CuentaLarga.eclipses' does not depend on any axioms
+'CuentaLarga.ochocientos_diecinueve' does not depend on any axioms
