@@ -53,7 +53,7 @@ Ruedas y Cancha se revisaron en teléfono y en pantalla ancha, de día y de noch
 
 Cuatro archivos (los de la carpeta `subir_a_GitHub`), a la raíz del repo, reemplazando los que están: `La_Piedra_del_Sol.html`, `index.html`, `sw.js` y este `LEEME.md`.
 
-**Piedra.** «Ver» (dibujo de la tesis, piedra real o esquema) y «Cómo» (entera o separada por capas) son ahora dos controles aparte: las capas salen de lo que estás viendo, y mover un deslizador ya no regresa al esquema. Con el dibujo o la foto, cada capa es su anillo recortado de la imagen, con los cortes en los límites de sección del dibujo (rostro 116.5, Ollin 236, días 300, quincunces 349, rayos 442, serpientes 527 unidades). La ficha de cada capa dice qué hay [R], cómo se lee (por dónde empezar y qué contar), qué dicen sus números [C] y qué significa [P], con botones para pasar a la capa de afuera o de adentro; sin capa elegida, explica cómo leer la piedra, las marcas y qué tan firme es. El texto sale del apartado «La Piedra del Sol: lectura y explicación» de la v32; no hay datos nuevos.
+**Piedra.** «Ver» (piedra real o esquema; el dibujo de la tesis se retiró el 23 dic 2026) y «Cómo» (entera o separada por capas) son ahora dos controles aparte: las capas salen de lo que estás viendo, y mover un deslizador ya no regresa al esquema. Con el dibujo o la foto, cada capa es su anillo recortado de la imagen, con los cortes en los límites de sección del dibujo (rostro 116.5, Ollin 236, días 300, quincunces 349, rayos 442, serpientes 527 unidades). La ficha de cada capa dice qué hay [R], cómo se lee (por dónde empezar y qué contar), qué dicen sus números [C] y qué significa [P], con botones para pasar a la capa de afuera o de adentro; sin capa elegida, explica cómo leer la piedra, las marcas y qué tan firme es. El texto sale del apartado «La Piedra del Sol: lectura y explicación» de la v32; no hay datos nuevos.
 
 **Ruedas (y todo el sitio): falta la carpeta `glifos/` en el repo.** El sitio pone los glifos de los códices donde antes iban los emoji y los busca en `glifos/00.webp` … `glifos/19.webp`, pero esa carpeta nunca se subió a GitHub: por eso en las ruedas, en las tarjetas de las correcciones y en «Hoy» salían imágenes rotas. Ahora, si no los encuentra, la página vuelve a los emoji. Para ver los glifos hay que subir la carpeta `glifos/` (20 archivos) de la entrega del 8 de diciembre.
 
@@ -79,8 +79,7 @@ Copiar estos archivos a la raíz del repo, reemplazando los que ya están.
 
 | Archivo | Qué trae |
 |---|---|
-| `La_Piedra_del_Sol.html` | la calculadora de la piedra con la vista nueva «Dibujo» |
-| `piedra_dibujo.webp` | archivo nuevo: el dibujo de línea (2112 px, fondo transparente fuera del disco) |
+| `La_Piedra_del_Sol.html` | la calculadora de la piedra |
 | `piedra_relieve.webp` | sin cambios desde la entrega anterior; va por si hiciera falta |
 | `index.html` | con los DOI de la v32 (tesis) y v31 (libros) |
 | las seis calculadoras | sólo el pie: DOI de la v32 |
@@ -95,11 +94,7 @@ entrega del 9 no tenía. Los nombres son los que ya están en el repo: reemplaza
 Nada más del repo cambia: `capturas/`, `fuentes/`, los iconos, `manifest.json`, `privacidad.html`,
 `cuenta.ics` y el README se quedan igual, y las dos páginas de redirección del cuaderno también.
 
-Crédito del dibujo (ya va en la página): línea propia de la obra, a escala de la piedra
-(1 unidad = 3.42 mm; disco de 3.60 m), marcada y ajustada por secciones sobre la foto frontal del
-original (INAH / Canon 2014, Wikimedia Commons, CC BY-SA 4.0), con el grosor de los surcos medido
-en la foto; referencias con licencia: Vargas, Georgiev, Dreamstime. Se comparte bajo CC BY-SA 4.0,
-como el render en relieve.
+El dibujo de línea de la piedra se retiró de la página el 23 de diciembre de 2026: Dreamstime contestó que es un derivado de sus imágenes y no puede compartirse con Creative Commons. Queda la piedra real (render en relieve a partir de la foto INAH / Canon 2014, Wikimedia Commons, CC BY-SA 4.0).
 
 ## Lo que cambia con la v32 y la v31 (9 de diciembre, noche)
 
