@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>La cuenta en tambor</title>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
 <style>
 /* VOICE: ritual, sobria, de noche junto al fuego
    IDEA: un teponaztli que toca la cuenta: la rueda de 13 × 20 como piel del tambor
@@ -34,7 +34,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 </style></head><body>
 <section class="band">
  <h1>La cuenta en tambor</h1>
- <p class="sub">Propuesta [P]: cómo sonaría la cuenta si cada día fuera un golpe del teponaztli. Golpe grave en cada día; agudo al empezar la trecena (número 1); acento al empezar la veintena (Cipactli).</p>
+ <p class="sub">◇ Lo que pensamos: cómo sonaría la cuenta si cada día fuera un golpe del teponaztli. Golpe grave en cada día; agudo al empezar la trecena (número 1); acento al empezar la veintena (Cipactli).</p>
  <div class="grid">
   <div class="fig"><svg id="rueda" viewBox="0 0 400 400" role="img" aria-label="Rueda de la cuenta"></svg></div>
   <div class="panel">
@@ -59,10 +59,10 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
  <p><b>Cuenta de días.</b> Los números del 1 al 13 y los 20 signos avanzan juntos; la frase de 20 golpes se repite con el acento corrido y sólo vuelve igual a los 260 golpes. A 60 golpes por minuto, la cuenta entera dura 4 minutos y 20 segundos.</p>
  <p><b>Año.</b> 18 frases de 20 golpes y al final 5 golpes sueltos, más suaves: los nemontemi.</p>
  <p><b>Venus.</b> Dos tambores: uno parte el ciclo en 5 y otro en 8 (5 vueltas de Venus = 8 años). Coinciden al principio de cada ciclo de 40 golpes.</p>
- <p><b>Cantares.</b> Quince fórmulas de teponaztli recogidas de los Cantares Mexicanos (ti, to, co, qui…). Aquí «ti» suena agudo y «to» grave, como las dos lengüetas del tambor; «co» y «qui», en medio. Duran de 6 a 12 golpes: no son de 13 ni de 20 (registro 232). La relación de sílaba a tono es una lectura moderna, no una regla conocida.</p>
+ <p><b>Cantares.</b> Quince fórmulas de teponaztli recogidas de los Cantares Mexicanos (ti, to, co, qui…); la última termina en «etc.» y no se cuenta: 14 en la prueba. Aquí «ti» suena agudo y «to» grave, como las dos lengüetas del tambor; «co» y «qui», en medio. Duran de 6 a 12 golpes: no son de 13 ni de 20 (registro 233). La relación de sílaba a tono es una lectura moderna, no una regla conocida.</p>
  <p class="mini">Todo lo de esta página es una propuesta para oír la cuenta, no una reconstrucción de la música antigua.</p>
 </section>
-<p style="text-align:center;font-size:.85em;margin:2em 0">Parte de <em>1 Técpatl · La ecuación unificada de Anáhuac</em>, de Hugo Muñoz Ortiz · edición v38 · DOI general <a href="https://doi.org/10.5281/zenodo.24688522">10.5281/zenodo.24688522</a> · DOI de esta versión (v38): <a href="https://doi.org/10.5281/zenodo.25458100">10.5281/zenodo.25458100</a></p>
+<p style="text-align:center;font-size:.85em;margin:2em 0">Parte de <em>1 Técpatl · La ecuación unificada de Anáhuac</em>, de Hugo Muñoz Ortiz · edición v39 · DOI general <a href="https://doi.org/10.5281/zenodo.24688522">10.5281/zenodo.24688522</a> · DOI de la v38: <a href="https://doi.org/10.5281/zenodo.25458100">10.5281/zenodo.25458100</a> · DOI de esta versión (v39): 10.5281/zenodo.25603803</p>
 <script>
 {
 const S=["Cipactli","Ehécatl","Calli","Cuetzpalin","Cóatl","Miquiztli","Mázatl","Tochtli","Atl","Itzcuintli","Ozomatli","Malinalli","Ácatl","Océlotl","Cuauhtli","Cozcacuauhtli","Ollin","Técpatl","Quiáhuitl","Xóchitl"];
@@ -104,4 +104,5 @@ $("pulso").addEventListener("input",()=>$("bpm").textContent=bpm());
 dibujar();
 }
 </script>
+<script>/* v39bp: signo menos (−) en lo que se muestra; las cuentas no cambian */(function(){if(typeof MutationObserver==="undefined"||!document.body)return;const R=/(^|[\s(\[«“"=:;,\/])-(?=\d)/g;function f(n){if(n.nodeType===3){const v=n.nodeValue;if(v.indexOf("-")>=0){const w=v.replace(R,"$1\u2212");if(w!==v)n.nodeValue=w;}}else if(n.nodeType===1&&!/^(SCRIPT|STYLE|TEXTAREA|INPUT|SELECT|OPTION)$/.test(n.nodeName)){for(const c of n.childNodes)f(c);}}f(document.body);new MutationObserver(ms=>{for(const m of ms){if(m.type==="characterData")f(m.target);else m.addedNodes.forEach(f);}}).observe(document.body,{childList:true,subtree:true,characterData:true});})();</script>
 </body></html>

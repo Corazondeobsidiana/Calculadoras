@@ -7,4 +7,6 @@
 
 **Cómo repetirlo:** `lean --tstack=512000 Piedra.lean` → exit 0 y los `#print axioms` de `salida_lean_Piedra.txt`. Huella: `Piedra.lean.sha256`.
 
-**Para el paquete:** va con los otros cinco en `codigo/lean/` (Code tesis). Conteo para los textos de la app si Hugo aprueba todas las piezas: **98**.
+*(23 dic 2026: entró al paquete con los otros cinco en `codigo/lean/`; el conteo de entonces, con todas las piezas, era de **98** teoremas.)*
+
+**Nota fechada (24 dic 2026):** el total de esta NOTA es el de su hora. El vigente (v39) es 166 teoremas en doce archivos (núcleo 70, fuera del núcleo 96; `compilado_en_la_Mac_24dic2026.txt`); `Piedra.lean` sigue con 12, 6 sin ningún axioma. La pieza ya está en el paquete.

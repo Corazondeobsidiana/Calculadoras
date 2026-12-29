@@ -1,0 +1,5 @@
+'piedra_clave_coherencia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'piedra_clave_determinacion' depends on axioms: [propext, Quot.sound]
+'piedra_clave_existencia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ancla_1521' does not depend on any axioms
+'telar_del_senor' depends on axioms: [propext]

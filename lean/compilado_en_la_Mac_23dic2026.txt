@@ -1,8 +1,8 @@
-Compilación del sello Lean en la Mac del autor · 23 dic 2026, 14:22 · sesión de la tesis
+Compilación del sello Lean en la Mac del autor · 23 dic 2026, 22:10 · sesión de la tesis (v38.1)
 Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)
 Instalado con elan (script oficial de elan.lean-lang.org; toolchain leanprover/lean4:v4.22.0 de releases.lean-lang.org).
 Orden: lean --tstack=512000 <archivo>.lean, sobre copias idénticas (misma huella que su .sha256).
-Rehecha a las 10:56 con Andes.lean de 17 teoremas (109 en total) y otra vez ahora, con Andes.lean de 23 (zip 110044ba…, Hugo: «Que entre hoy»).
+Rehecha a las 10:56 con Andes.lean de 17 teoremas (109 en total) a las 14:22, con Andes.lean de 23 (zip 110044ba…, Hugo: «Que entre hoy»; 115, la v38 publicada), y otra vez ahora, con TelaresDelCielo.lean (9; Hugo: «No hay v39. Va a ser v38.1»).
 
 Tecpatl.lean · sha256 8e026a6168396f76d9466e735d89a17386a952804ab2dc77e91920d86e60f801 · exit 0 · 16 teoremas · #print axioms iguales a salida_lean_Tecpatl.txt: sí
 Tonalamatl.lean · sha256 b6a80713db20096506c22a4545f39ff48205e3df7592f0f3a45f6096aeb18f86 · exit 0 · 22 teoremas · #print axioms iguales a salida_lean_Tonalamatl.txt: sí
@@ -11,9 +11,10 @@ CuentaLarga.lean · sha256 999d1043ecebca9945b15c06b6a84f2fb1562a927cb0d77bde343
 Andes.lean · sha256 55fcfc976afe60d1362ba94d623774f68ebd5228d5a3bd817686f8d184de3736 · exit 0 · 23 teoremas · #print axioms iguales a salida_lean_Andes.txt: sí
 Piedra.lean · sha256 bff3c305da7e9e186d94423e8d27a66e45d346d28d1ad32beae851677ed4b776 · exit 0 · 12 teoremas · #print axioms iguales a salida_lean_Piedra.txt: sí
 Reloj.lean · sha256 1d97112ca1d026908075edea737d926639491173c15e4416e7d44d0e75a2c0dd · exit 0 · 10 teoremas · #print axioms iguales a salida_lean_Reloj.txt: sí
+TelaresDelCielo.lean · sha256 2cc5f4314252197402c32f18d2a619f26d3d0067214911f936d489edbef5fa77 · exit 0 · 9 teoremas · #print axioms iguales a salida_lean_TelaresDelCielo.txt: sí
 
-Total: 7 archivos, 115 teoremas, exit 0 los siete, sin advertencias ni errores; ningún sorryAx.
-Axiomas: 57 teoremas sin ninguno; 12 sólo propext; 28 propext y Quot.sound; 18 los tres estándar (propext, Classical.choice, Quot.sound).
+Total: 8 archivos, 124 teoremas, exit 0 los ocho, sin advertencias ni errores; ningún sorryAx.
+Axiomas: 64 teoremas sin ninguno; 14 sólo propext; 28 propext y Quot.sound; 18 los tres estándar (propext, Classical.choice, Quot.sound).
 
 == salida de Tecpatl.lean
 'Tecpatl.ancla_2026' does not depend on any axioms
@@ -143,3 +144,14 @@ Axiomas: 57 teoremas sin ninguno; 12 sólo propext; 28 propext y Quot.sound; 18 
 'Reloj.escalones_del_fractal' does not depend on any axioms
 'Reloj.fractal_del_dia' does not depend on any axioms
 'Reloj.hora_en_rango' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== salida de TelaresDelCielo.lean
+'TelaresDelCielo.telar_del_sol_dientes' does not depend on any axioms
+'TelaresDelCielo.ciento_cincuenta_y_tres' does not depend on any axioms
+'TelaresDelCielo.deuda_coprima' depends on axioms: [propext]
+'TelaresDelCielo.deuda_de_un_dia' does not depend on any axioms
+'TelaresDelCielo.telar_de_la_luna_dientes' does not depend on any axioms
+'TelaresDelCielo.mil_setecientos_cincuenta_y_uno' does not depend on any axioms
+'TelaresDelCielo.luna_coprima' depends on axioms: [propext]
+'TelaresDelCielo.deuda_de_la_luna' does not depend on any axioms
+'TelaresDelCielo.mil_veces_mas_aprisa' does not depend on any axioms

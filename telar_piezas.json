@@ -321,9 +321,8 @@
   "chicuei",
   "chiconahui",
   "matlactli",
-  "matlactlionce",
+  "matlactli once",
   "matlactli omome",
   "matlactli omei"
- ],
- "_LEEME": "Piezas del telar de las 260 combinaciones (Almanaque v1 de Claude, sha 0b81c46b…). Hugo corrige aquí pieza por pieza: un número cambia sus 20 días; un signo, sus 13; una noche, todos los días de esa noche. Todo es ◇ (lo pensamos). El inglés es traducción de Code, para revisar."
+ ]
 }

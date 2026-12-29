@@ -1,0 +1,9 @@
+'TelaresDelCielo.telar_del_sol_dientes' does not depend on any axioms
+'TelaresDelCielo.ciento_cincuenta_y_tres' does not depend on any axioms
+'TelaresDelCielo.deuda_coprima' depends on axioms: [propext]
+'TelaresDelCielo.deuda_de_un_dia' does not depend on any axioms
+'TelaresDelCielo.telar_de_la_luna_dientes' does not depend on any axioms
+'TelaresDelCielo.mil_setecientos_cincuenta_y_uno' does not depend on any axioms
+'TelaresDelCielo.luna_coprima' depends on axioms: [propext]
+'TelaresDelCielo.deuda_de_la_luna' does not depend on any axioms
+'TelaresDelCielo.mil_veces_mas_aprisa' does not depend on any axioms

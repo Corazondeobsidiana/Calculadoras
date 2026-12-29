@@ -1,0 +1,13 @@
+'deuda_anual_ficha_A' does not depend on any axioms
+'deuda_en_minimos_A' does not depend on any axioms
+'ventana_k1' does not depend on any axioms
+'ventana_k2' does not depend on any axioms
+'ventana_k3' does not depend on any axioms
+'ancla_k1' does not depend on any axioms
+'ancla_k2' does not depend on any axioms
+'ancla_k3' does not depend on any axioms
+'deuda_anual_ficha_B' does not depend on any axioms
+'deuda_en_minimos_B' does not depend on any axioms
+'ventana_k1_fina' does not depend on any axioms
+'banda_del_ritmo' does not depend on any axioms
+'rueda_exacta' depends on axioms: [propext]

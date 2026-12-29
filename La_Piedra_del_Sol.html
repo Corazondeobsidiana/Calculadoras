@@ -55,8 +55,7 @@ body>*:not(.escena){position:relative;z-index:2}
 .real .sobre .luna *{fill:#9fd0f0!important;fill-opacity:.45!important;stroke:#cde9fb!important;stroke-opacity:1}
 .real .sobre .venus *{fill:#ffb347!important;fill-opacity:.45!important;stroke:#ffd29a!important;stroke-opacity:1}
 #cred-real{display:none;text-align:center}.f-real~#cred-real{display:block}
-.ver-dibujo .real .sobre *{stroke:#b05a00!important;stroke-opacity:.55}.ver-dibujo .real .velo{fill:#f3ead8;fill-opacity:.72}.ver-dibujo .real .aro{stroke:#b05a00}
-/* ---- 10 dic: las capas salen del dibujo o de la foto; la ficha explica ---- */
+/* ---- 10 dic: las capas salen de la foto o del esquema; la ficha explica ---- */
 .barra .et{font:bold 13px Arial,sans-serif;color:var(--gris);margin-right:2px}
 .capa{pointer-events:none}.capa svg>*{pointer-events:visiblePainted}.capa svg .sobre,.capa svg defs,.capa svg .filo{pointer-events:none}
 .pila.img .sobre *{fill:none;stroke:none}
@@ -84,10 +83,10 @@ body>*:not(.escena){position:relative;z-index:2}
 </style></head><body>
 <h1>La Piedra del Sol por capas</h1>
 <div class="bienv" id="bienvenida"><h2>La Piedra del Sol en breve</h2>
-<p>Es un disco de basalto de 3.60 m, tallado por los mexicas, que apareció enterrado en 1790 en la plaza mayor de la Ciudad de México <span class="R">[R]</span>. No se lee como un libro: guarda las cuentas con que se llevaban los días.</p>
-<p>Al centro, un rostro. Alrededor, 4 Ollin, «movimiento», con los cuatro Soles que ya pasaron. Luego los 20 signos de los días, que con los números del 1 al 13 dan los 260 nombres de la cuenta. Más afuera, los quincunces, los ocho rayos con sus casitas y dos serpientes de fuego que cierran el círculo, con 13 Ácatl arriba. La obra la lee como un contador de ciclos: el año de 365 días, la cuenta de 260, los atados de 52 años y Venus <span class="P">[P]</span>.</p>
+<p>Es un disco de basalto de 3.60 m, tallado por los mexicas, que apareció enterrado en 1790 en la plaza mayor de la Ciudad de México <span class="R">◆</span>. No se lee como un libro: guarda las cuentas con que se llevaban los días.</p>
+<p>Al centro, un rostro. Alrededor, 4 Ollin, «movimiento», con los cuatro Soles que ya pasaron. Luego los 20 signos de los días, que con los números del 1 al 13 dan los 260 nombres de la cuenta. Más afuera, los quincunces, los ocho rayos con sus casitas y dos serpientes de fuego que cierran el círculo, con 13 Ácatl arriba. La obra la lee como un contador de ciclos: el año de 365 días, la cuenta de 260, los atados de 52 años y Venus <span class="P">◇</span>.</p>
 <p><b>Toca cualquier parte de la piedra:</b> se acerca y te explica qué es, cómo se lee, qué dicen sus números y qué significa. Toca otra parte para pasar a ella, o la misma para alejarte. Con «Separar por capas» la desarmas anillo por anillo, y con «Lectura guiada» la recorres paso a paso.</p></div>
-<p class="nota">Calculadora de la v32 (edición maestra, §21–22, Lámina 5 y el apartado «La Piedra del Sol: lectura y explicación»). Se ve la <b>piedra real</b> (render en relieve a partir de una foto del original), y se puede <b>separar por capas</b>, como una tomografía: cada anillo sube con su ficha, que dice qué hay, cómo se lee, qué dicen sus números y qué significa.</p>
+<p class="nota">Calculadora de la edición maestra (§21–22 y el apartado «La Piedra del Sol: lectura y explicación»). Se ve la <b>piedra real</b> (render en relieve a partir de una foto del original). El dibujo de línea y el esquema de lectura que traía antes se quitaron el 23 de diciembre de 2026 (una de las imágenes de referencia que se consultaron para el dibujo no permite compartirlo con licencia libre). Se puede <b>separar por capas</b>, como una tomografía: cada anillo sube con su ficha, que dice qué hay, cómo se lee, qué dicen sus números y qué significa.</p>
 
 <div class="barra" role="group" aria-label="Entera o por capas"><span class="et">Cómo:</span>
  <button id="a-entera" class="on">Entera</button> <button id="a-capas">Separar por capas</button>
@@ -105,112 +104,106 @@ body>*:not(.escena){position:relative;z-index:2}
 <div class="out" id="o-guia" aria-live="polite" hidden></div>
 
 <h2>Lo firme y lo abierto</h2>
-<div class="lista2"><div class="out"><b>Lo firme</b> <span class="R">[R]</span> <span class="C">[C]</span><ul>
-<li>Los conteos, sobre la foto de alta resolución del original: 10 cajas por serpiente, 64 bolitas por fuera, la caja del cascabel con 17 y su media bolita, 40 quincunces, 70 «u», 20 signos, 8 rayos.</li>
-<li>Su aritmética: un atado son 73 vueltas de 260 y 32.5 de Venus; 520 años cierran a la vez el año, el 260 y Venus; 64 años son 40 vueltas de Venus; 104 años cierran Venus y los eclipses.</li>
-<li>Los anillos, medidos en la foto frontal: las terrazas se repiten (0.8 %); la escalera de √2 de la v30, no.</li>
+<div class="lista2"><div class="out"><b>Lo firme</b> <span class="R">◆</span> <span class="C">✦</span><ul>
+<li>Los conteos, sobre la foto de alta resolución del original: 10 cajas por serpiente, 62 bolitas a la vista por fuera de cada una, la caja del cascabel con 17 y su media bolita, 40 quincunces, una fila de 70 casitas («u»), 20 signos, 8 rayos.</li>
+<li>Su aritmética: un atado son 73 vueltas de 260 y 32.5 de Venus; 520 años cierran a la vez el año, el 260 y Venus; 104 años cierran Venus y los eclipses.</li>
+<li>Los anillos, medidos en la foto frontal del original: 19 surcos, y ninguna serie de radios que se distinga del azar.</li>
 <li>Las sombras de un gnomon no caen en los surcos más que al azar (registro 254, no ciego): se lee como contador de ciclos, no como reloj de horas.</li>
 <li>Lo que se probó y no salió también cuenta: el nodo de la Luna no aparece (257), la piedra como número en base veinte no da señal (258), las tres fechas del centro no caen juntas en el cielo (259).</li></ul></div>
-<div class="out"><b>Lo abierto</b> <span class="P">[P]</span><ul>
+<div class="out"><b>Lo abierto</b> <span class="P">◇</span><ul>
 <li>Las dos serpientes como Venus de la mañana y de la tarde, si la bolita de más cuenta igual en las dos partes.</li>
-<li>Las casitas en dos capas: la visible con la Luna y la completa con Venus.</li>
 <li>La cañita de 1 Ácatl abajo, que abriría la trecena de años que 13 Ácatl cierra arriba.</li>
 <li>Las columnas de los símbolos del espacio grande como barras de cinco; la piedra como pirámide de tiempos; la cuentita como asiento cero.</li>
 <li>Los 4 amarres y las 12 bolitas de las colas siguen sin lectura.</li></ul>
 <p class="nota">Todas salieron después de ver la piedra: leer unas bolitas como atados y otras como años es una elección, y cada capa suma maneras de que algo cierre. No cuentan como prueba. Lo decidiría un escaneo 3D del original y predicciones escritas antes de contar lo que falta.</p></div></div>
 
 <h2>1 · La cuenta de una serpiente</h2>
-<p>Cada Xiuhcóatl tiene 10 cajas en el cuerpo, con 10 bolitas en L de cabeza y, a la mitad del lado de la cabeza, una media bolita (un chalchihuite, la bolita 11) con un signo como flor (xóchitl), y una caja de 17 bolitas en forma de «[» con una media bolita y su flor (18) en el cascabel <span class="R">[R]</span>. Si las bolitas se leen como atados de 52 años, un atado son 18 980 días = 73 × 260 = 32.5 vueltas de Venus de 584 <span class="C">[C]</span>: un número par de atados cierra con Venus y uno non lo voltea, de mañana a tarde.</p>
+<p>Cada Xiuhcóatl tiene 10 cajas en el cuerpo, con 10 bolitas en L de cabeza y, a la mitad del lado de la cabeza, una media bolita (un chalchihuite, la bolita 11) con un signo como flor (xóchitl), y una caja de 17 bolitas en forma de «[» con una media bolita y su flor (18) en el cascabel <span class="R">◆</span>. Si las bolitas se leen como atados de 52 años, un atado son 18 980 días = 73 × 260 = 32.5 vueltas de Venus de 584 <span class="C">✦</span>: un número par de atados cierra con Venus y uno non lo voltea, de mañana a tarde.</p>
 <div class="chk"><label><input type="checkbox" id="ch-cuerpo"> en el cuerpo cuenta la media bolita (11)</label><label><input type="checkbox" id="ch-csb"> en el cascabel cuenta su media bolita (18)</label></div>
 <div class="out" id="o-serp"></div>
 
-<h2>2 · Las casitas en dos capas</h2>
-<p>En la franja de arquitos se ven 25 casitas por cuarto, de voluta a voluta; contando las que quedarían bajo el rayo diagonal y las volutas serían 30 <span class="R">[R]</span>. Pueden ser lecturas encimadas, cada una sostenida por sí sola <span class="P">[P]</span>.</p>
-<div class="barra"><button id="c-luna">🌙 Capa visible: 25</button><button id="c-venus">✦ Capa completa: 30</button><button id="c-nada">Quitar</button></div>
-<div class="out" id="o-cas"></div>
-
-<h2>3 · ¿Con qué cierra?</h2>
-<p>Escribe un número de años de 365 días (o de atados) y mira qué tan cerca cierra con cada ciclo del cielo <span class="C">[C]</span>. «Cierra» quiere decir que sobra o falta poco, en días.</p>
+<h2>2 · ¿Con qué cierra?</h2>
+<p>Escribe un número de años de 365 días (o de atados) y mira qué tan cerca cierra con cada ciclo del cielo <span class="C">✦</span>. «Cierra» quiere decir que sobra o falta poco, en días.</p>
 <div class="barra"><input id="n-num" type="number" min="1" max="20000" value="25" aria-label="Número"> <select id="n-uni" aria-label="Unidad"><option value="a">años</option><option value="t">atados (52 años)</option></select></div>
 <div class="out" id="o-cierra"></div>
 <p class="nota">Aviso de método: entre muchos números y muchos ciclos, alguna coincidencia es fácil. Cuenta contra cuántas lecturas probaste, no sólo la que cerró.</p>
 
-<h2>4 · Los anillos, medidos en el original</h2>
-<p>La v30 midió los anillos sobre una reproducción. En la v31 se midieron sobre la foto frontal del original: los anillos son circulares; el borde está descentrado 2.4 % hacia abajo, así que el radio queda en R ± 20 px <span class="C">[C]</span>.</p>
-<table><tr><th>Serie de la v30</th><th>En el original</th><th>Error medio</th><th>Al azar</th></tr>
-<tr><td>Terrazas: 0.209, 0.432, 0.659, 0.840</td><td>0.207, 0.436, 0.664, 0.836</td><td class="ok">0.8 %</td><td>3 % con R fijo; 14 % con R libre</td></tr>
-<tr><td>Escalera de √2: 0.252, 0.360, 0.4146, 0.502</td><td>0.259, 0.340 o 0.376, 0.436, 0.475 o 0.533</td><td class="no">4.4 %</td><td>peor que casi cualquier serie al azar</td></tr></table>
-<p class="nota">Las terrazas se repiten; la escalera de √2 de adentro no. La foto es una captura de pantalla: falta la original en alta resolución o un escaneo 3D.</p>
+<h2>3 · Los anillos, medidos en el original</h2>
+<p>Los anillos se midieron sobre la foto frontal del original (INAH / Canon, 2014) que viene en el paquete de la obra: son circulares, con 19 surcos. Se buscaron dos series de radios y se compararon con 20 000 series al azar <span class="C">✦</span>.</p>
+<table><tr><th>Serie que se buscó</th><th>Surco más cercano</th><th>Error medio</th><th>Al azar sale igual o mejor</th></tr>
+<tr><td>Escalones: 0.209, 0.432, 0.659, 0.840</td><td>0.228, 0.435, 0.676, 0.824</td><td class="no">3.5 %</td><td>70 %</td></tr>
+<tr><td>Escalera de √2: 0.252, 0.360, 0.4146, 0.502</td><td>0.254, 0.337, 0.435, 0.532</td><td class="no">4.6 %</td><td>65 %</td></tr></table>
+<p class="nota">Ninguna de las dos se distingue del azar: los radios no guardan una geometría que se pueda probar. El calendario está en los conteos (edición maestra, §22).</p>
 
-<h2>5 · ¿Reloj de horas o contador de ciclos?</h2>
-<p>Nada en la piedra muestra que midiera horas: no hay hueco para un gnomon en el centro (es el rostro), ni aguja ni marcas a intervalos, y no se sabe su orientación, porque apareció en 1790 enterrada y fuera de su sitio <span class="R">[R]</span>. Sí tiene anillos divididos en números exactos y cuentas que cierran con ciclos del cielo: por eso se lee como contador de ciclos largos <span class="P">[P]</span>.</p>
+<h2>4 · ¿Reloj de horas o contador de ciclos?</h2>
+<p>Nada en la piedra muestra que midiera horas: no hay hueco para un gnomon en el centro (es el rostro), ni aguja ni marcas a intervalos, y no se sabe su orientación, porque apareció en 1790 enterrada y fuera de su sitio <span class="R">◆</span>. Sí tiene anillos divididos en números exactos y cuentas que cierran con ciclos del cielo: por eso se lee como contador de ciclos largos <span class="P">◇</span>.</p>
 <div class="barra"><label>Latitud <input id="lat" type="number" step="0.1" value="19.4" style="width:6em"></label></div>
 <div class="out" id="o-reloj"></div>
-<p>Pruébalo con sombras. Pon la piedra acostada, un gnomon en el centro y mira dónde cae la punta de la sombra sobre los 24 surcos medidos en el original <span class="C">[C]</span>. La altura del gnomon nadie la sabe: muévela y verás que, con la altura adecuada, cualquier fecha cae en algún surco.</p>
+<p>Pruébalo con sombras. Pon la piedra acostada, un gnomon en el centro y mira dónde cae la punta de la sombra sobre los 19 surcos medidos en el original <span class="C">✦</span>. La altura del gnomon nadie la sabe: muévela y verás que, con la altura adecuada, cualquier fecha cae en algún surco.</p>
 <div class="barra"><label>Día del año <input id="s-dia" type="range" min="1" max="365" value="355"></label><span id="s-fecha" class="nota"></span>
  <button data-d="355">Solsticio dic</button><button data-d="80">Equinoccio</button><button data-d="136">Cenit</button><button data-d="172">Solsticio jun</button></div>
 <div class="barra"><label>Hora solar <input id="s-hora" type="range" min="6" max="18" step="0.25" value="12"></label><span id="s-h" class="nota"></span>
  <label>Gnomon (× radio) <input id="s-gno" type="range" min="0.05" max="0.8" step="0.01" value="0.3"></label><span id="s-g" class="nota"></span></div>
 <svg class="sim" id="sim" viewBox="-110 -110 220 220" role="img" aria-label="Sombra del gnomon sobre los anillos"></svg>
 <div class="out" id="o-som"></div>
-<p class="nota">Registro 254: a mediodía, la sombra del equinoccio mide 0.379 de la del solsticio de diciembre en Tenochtitlan. Hay 10 surcos donde las dos caen en surco (±1 % del radio), pero con 24 surcos al azar eso pasa el 35 % de las veces. Las sombras no distinguen nada: la piedra se lee como contador de ciclos, no como reloj de horas. El norte va arriba; la orientación real de la piedra no se conoce.</p>
+<p class="nota">Registro 254: a mediodía, la sombra del equinoccio mide 0.379 de la del solsticio de diciembre en Tenochtitlan. Hay 7 surcos donde las dos caen en surco (±1 % del radio), pero con 19 surcos al azar eso pasa el 31 % de las veces. Las sombras no distinguen nada: la piedra se lee como contador de ciclos, no como reloj de horas. El norte va arriba; la orientación real de la piedra no se conoce.</p>
 
-<h2>6 · Lo que suma y lo que resta la v31</h2>
+<h2>5 · Lo que suma y lo que resta la medición en el original</h2>
 <div class="lista2"><div class="out"><b>Suma</b><ul>
-<li>El inventario contado en la foto de alta resolución, con lo que se ve claro, lo que se ve apenas y lo descartado <span class="R">[R]</span>.</li>
-<li>Las serpientes contra el cielo: 520 años cierran 365, 260 y Venus; 64 años = 40 Venus; 104 años, Venus y eclipses juntos <span class="C">[C]</span>.</li>
-<li>13 Ácatl en el cielo: conjunción inferior de Venus con eclipse en 1427; superior en 1479 <span class="C">[C]</span>.</li>
-<li>La corrección del reloj: saltar 51 días cada 1 040 años <span class="C">[C]</span>.</li>
-<li>Las terrazas de los anillos se repiten en el original (0.8 %) <span class="C">[C]</span>.</li></ul></div>
+<li>El inventario contado en la foto de alta resolución, con lo que se ve claro, lo que se ve apenas y lo descartado <span class="R">◆</span>.</li>
+<li>Las serpientes contra el cielo: 520 años cierran 365, 260 y Venus; 104 años, Venus y eclipses juntos <span class="C">✦</span>.</li>
+<li>13 Ácatl en el cielo: conjunción inferior de Venus con eclipse en 1427; superior en 1479 <span class="C">✦</span>.</li>
+<li>La corrección del reloj: saltar 51 días cada 1 040 años <span class="C">✦</span>.</li>
+</ul></div>
 <div class="out"><b>Resta</b><ul>
-<li>La escalera de √2 de adentro no aparece en el original.</li>
+<li>Ni los escalones de 0.21 radios ni la escalera de √2 se distinguen del azar.</li>
 <li>Se retira 6 + 18 = 24 años: el cascabel tiene 4 amarres, no 6 cuentas.</li>
 <li>Se retira R/√2 ≈ base de los rayos: se escogió después de ver los números.</li>
 <li>Se descarta la «cuenta única» sobre la cara.</li>
 <li>El reloj de sol no pasa la prueba de las sombras (registro 254).</li></ul></div></div>
-<p class="nota">Cómo se interpreta <span class="P">[P]</span>: un contador de ciclos largos cuyos números casi nunca cierran solos; el movimiento lo lleva quien cuenta, el tonalpouhqui. Pesa poco como prueba: fotos de una piedra gastada, elecciones hechas después de ver los números y muchas capas. Lo decidiría un escaneo 3D del original.</p>
+<p class="nota">Cómo se interpreta <span class="P">◇</span>: un contador de ciclos largos cuyos números casi nunca cierran solos; el movimiento lo lleva quien cuenta, el tonalpouhqui. Pesa poco como prueba: fotos de una piedra gastada, elecciones hechas después de ver los números y muchas capas. Lo decidiría un escaneo 3D del original.</p>
 
-<p class="nota" style="margin-top:2em">Muñoz Ortiz, Hugo. 2026. <i>1 Técpatl. La ecuación unificada de Anáhuac</i> (edición maestra v38). Zenodo. https://doi.org/10.5281/zenodo.24688522. Licencia CC BY 4.0.</p>
+<p class="nota" style="margin-top:2em">Muñoz Ortiz, Hugo. 2026. <i>1 Técpatl. La ecuación unificada de Anáhuac</i> (edición maestra v39). Zenodo. DOI general: https://doi.org/10.5281/zenodo.24688522 · DOI de la v38: 10.5281/zenodo.25458100 · DOI de esta versión (v39): 10.5281/zenodo.25603803. Licencia CC BY 4.0 (el render de la piedra, CC BY-SA 4.0).</p>
 
 <script>
-/* 24 dic 2026: el esquema de lectura se retiró (Hugo); se queda sólo la caja. */
+/* 23 dic 2026: el esquema de lectura se quitó; se queda sólo la caja. */
 const CAPAS={"serpientes": "", "rayos": "", "quincunces": "", "dias": "", "ollin": "", "rostro": "", "viewBox": "295 270 1060 1060"};
 const ORDEN=["serpientes","rayos","quincunces","dias","ollin","rostro"];
 const INFO={
  serpientes:{t:"Las dos Xiuhcóatl y 13 Ácatl",
-  R:["Cuerpo: 10 cajas por lado; en cada una, 10 bolitas en L de cabeza y, a la mitad del lado de la cabeza, una media bolita: un chalchihuite (la bolita 11) del que sale un signo como flor (xóchitl) (10 u 11, según si se cuenta la media bolita).","Por fuera: 64 bolitas por lado, del cascabel a la cabeza.","Cascabel: 4 amarres encimados, como crótalos, y una caja con 17 bolitas en forma de «[», como caja sin tapa, y, en el lado abierto, una media bolita con su flor que da 18.","Colas: triángulos con 12 bolitas en «V», sin cerrar la base, con la punta hacia 13 Ácatl, y una columna de 5 bolitas que los separa de la caja del cascabel. Frente: una caña, 2 Ácatl. Arriba, entre las colas, 13 Ácatl. Abajo, junto a la cabeza derecha y sin pareja en la izquierda, un signo con una cuentita: 1 Ácatl o 1 Xóchitl (registro 257); de cerca, el tallo tiene nudos: se lee como 1 Ácatl. Si es 1 Ácatl, abre abajo la trecena de años que 13 Ácatl cierra arriba: 12 años, como las 12 bolitas de las colas."],
-  C:["10 atados = 520 años = 325 Venus = 730 × 260.","64 años = 40 Venus (+3 días).","52 años: el año de 365 días se corre 13.3 días contra las Pléyades (una trecena) y 12.6 contra el Sol; la diferencia es la precesión.","18 años ≈ un saros (le faltan 15 días).","Si los 4 amarres fueran atados: 208 años = 2 × 104 = 130 Venus. Las 12 de las colas: en años, 7.5 Venus (voltea); en atados, 624 años = 390 Venus = 6 × 104 (cierra). Lecturas pendientes.","En los años 13 Ácatl: conjunción inferior de Venus el 11 abr 1427 (eclipse anular el 26 abr, 5 % en Tenochtitlan); superior el 30 mar 1479."],
+  R:["Cuerpo: 10 cajas por lado; en cada una, 10 bolitas en L de cabeza y, a la mitad del lado de la cabeza, una media bolita: un chalchihuite (la bolita 11) del que sale un signo como flor (xóchitl) (10 u 11, según si se cuenta la media bolita).","Por fuera: 62 bolitas a la vista por lado, del cascabel a la cabeza.","Cascabel: 4 amarres encimados, como crótalos, y una caja con 17 bolitas en forma de «[», como caja sin tapa, y, en el lado abierto, una media bolita con su flor que da 18.","Colas: triángulos con 12 bolitas en «V», sin cerrar la base, con la punta hacia 13 Ácatl, y una columna de 6 bolitas que los separa de la caja del cascabel. Frente: una caña, 2 Ácatl. Arriba, entre las colas, 13 Ácatl. Abajo, junto a la cabeza derecha y sin pareja en la izquierda, un signo con una cuentita: 1 Ácatl o 1 Xóchitl (registro 257); de cerca, el tallo tiene nudos: se lee como 1 Ácatl. Si es 1 Ácatl, abre abajo la trecena de años que 13 Ácatl cierra arriba: 12 años, como las 12 bolitas de las colas."],
+  C:["10 atados = 520 años = 325 Venus = 730 × 260.","104 años (2 atados) = 65 Venus = 146 × 260.","52 años: el año de 365 días se corre 13.3 días contra las Pléyades (una trecena) y 12.6 contra el Sol; la diferencia es la precesión.","18 años ≈ un saros (le faltan 15 días).","Si los 4 amarres fueran atados: 208 años = 2 × 104 = 130 Venus. Las 12 de las colas: en años, 7.5 Venus (voltea); en atados, 624 años = 390 Venus = 6 × 104 (cierra). Lecturas pendientes.","En los años 13 Ácatl: conjunción inferior de Venus el 11 abr 1427 (eclipse anular el 26 abr, cubre el 12 % del diámetro en Tenochtitlan); superior el 30 mar 1479."],
   P:["Venus de mañana y de tarde: cada serpiente voltea a Venus y las dos juntas lo cierran (si la bolita de más, base del chalchihuite y central del cascabel, cuenta igual en las dos partes).","El chalchihuite es el atado de más que mantiene el giro, como el diente cazador de un reloj."],
-  sub:[["cola","Colas"],["csb","Cascabel"],["cuerpo","Cuerpo"],["bol64","64 bolitas"],["cabeza","Cabezas"],["a13","13 Ácatl"]]},
+  sub:[["cola","Colas"],["csb","Cascabel"],["cuerpo","Cuerpo"],["bol64","62 bolitas a la vista"],["cabeza","Cabezas"],["a13","13 Ácatl"]]},
  rayos:{t:"Rayos, almenas, rosetas y casitas",
-  R:["8 rayos; el de arriba sube entre las colas hasta 13 Ácatl y el de abajo baja entre las cabezas.","8 almenas, 4 por lado, sobre las casitas, con su quincunce y una bola en la punta.","En el espacio grande, a los lados de cada rayo, 6 símbolos por lado, como una hierba o lluvia que brota del costado del rayo: una banda con un gancho en cada punta y 4 columnas, parecida al signo quiahuitl (registro 255).","Banda rayada en 6 tramos por lado, cada uno con su roseta, y una séptima junto a las colas.","Casitas: 25 visibles por cuarto (30 con las ocultas)."],
-  C:["8 años = 5 Venus = 13 órbitas.","25 años = 309 lunas (+0.05 días); 4 × 30 = 120 años = 75 Venus (+5.9 días).","Base de los rayos en 0.711 del radio del original."],
-  P:["Los ocho años de Venus.","Las casitas, en dos capas: la visible con la Luna y la completa con Venus."],
+  R:["8 rayos; el de arriba sube entre las colas hasta 13 Ácatl y el de abajo baja entre las cabezas.","8 almenas, 4 por lado, sobre las casitas, con su quincunce y una bola en la punta.","En el espacio grande, a los lados de cada rayo, 6 símbolos por lado, como una hierba o lluvia que brota del costado del rayo: una banda con un gancho en cada punta y 4 columnas, parecida al signo quiahuitl (registro 255).","Banda rayada en 6 tramos por lado, cada uno con su roseta, y una séptima junto a las colas.","Casitas («u»): una fila de 70 al pie de los rayos, 10 por sector entre rayo y rayo y 5 por lado abajo, junto a las caras."],
+  C:["8 años = 5 Venus = 13 órbitas.","70 casitas: leídas como años no cierran con Venus (43.75 vueltas) ni con la Luna (865.2).","Base de los rayos en 0.701 del radio del original (medido en la foto frontal; no sale en la Obra)."],
+  P:["Los ocho años de Venus.","La fila de casitas queda sin lectura."],
   sub:[["ray","Rayos"],["alm","Almenas"],["ros","Rosetas"],["cas","Casitas"]]},
  quincunces:{t:"Los 40 quincunces",
-  R:["40 recuadros de cinco puntos: 20 por lado, 10 por cuarto entre volutas, 5 y 5.","Bajo cada rayo diagonal, una bolita sola; entre los quincunces no hay nada más.","Sobre los quincunces, una fila de 70 «u»: 10 por sector entre los rayos grandes, salvo abajo, junto a las caras, 5 por lado."],
-  C:["40 × 73 = 2 920 días = 8 años = 5 Venus.","En el original, la franja va de 0.58 a 0.645 del radio."],
+  R:["40 recuadros de cinco puntos: 20 por lado, 10 por cuarto entre volutas, 5 y 5.","Bajo cada rayo diagonal, una bolita sola; entre los quincunces no hay nada más.","Sobre los quincunces corre la fila de 70 casitas («u»): 10 por sector entre los rayos grandes y, abajo, junto a las caras, 5 por lado."],
+  C:["40 × 73 = 2 920 días = 8 años = 5 Venus.","En el original, la franja va de 0.575 a 0.638 del radio (medido en la foto frontal; no sale en la Obra)."],
   P:["8 × 5: el ciclo de 8 años con sus 5 conjunciones."],sub:[["qq","Quincunces"]]},
  dias:{t:"Los 20 signos de los días",
   R:["20 signos, desde Cipactli, junto a lo alto, hacia la izquierda."],
-  C:["13 × 20 = 260; en el original el anillo va de 0.448 a 0.534 del radio (no termina en la mitad)."],
+  C:["13 × 20 = 260; en el original el anillo va de 0.471 a 0.532 del radio."],
   P:["La rueda de los dedos."],sub:[]},
  ollin:{t:"4 Ollin y los cuatro Soles",
   R:["4 Ehécatl, 4 Océlotl, 4 Quiáhuitl y 4 Atl alrededor de 4 Ollin.","Junto a la punta, 1 Técpatl y el xiuhuitzolli; abajo, 1 Quiáhuitl y 7 Ozomatli.","Garras con 3 cuentas en el cuello, entre dos chalchihuites."],
-  C:["1 Quiáhuitl cae 221 días después de 1 Técpatl y 7 Ozomatli 253.","Borde del Ollin en 0.436 del radio (la v30 daba 0.432)."],
-  P:["Cuatro vueltas cerradas y la quinta en curso.","Las garras: el costo del ajuste; la cuenta «come» un día para seguir viva.","1 Técpatl es el día 1 del ecuador (§19), un resultado frágil."],sub:[]},
+  C:["1 Quiáhuitl cae 221 días después de 1 Técpatl y 7 Ozomatli 253.","Borde del Ollin en 0.435 del radio."],
+  P:["Cuatro vueltas cerradas y la quinta en curso.","Las garras: el costo del ajuste; la cuenta «come» un día para seguir viva.","1 Técpatl es el día en que el año E5 del ecuador arranca con el cenit (24 485 a. C., §19), un nombre frágil."],sub:[]},
  rostro:{t:"El rostro y la lengua de pedernal",
   R:["Rostro con diadema y orejeras; la lengua es un técpatl, que se dibuja siempre con ojo y dientes."],
   C:["Rostro hasta 0.19 del radio; su marco, hasta 0.22."],
   P:["El cero del contador: el eclipse, el Sol oscurecido que corrige. El cuchillo con ojos: un corte que mira."],sub:[]}};
-const COMO={"serpientes": "Empieza arriba, en la cartela de 13 Ácatl, entre las dos colas. De ahí baja por un lado y luego por el otro: primero la cola (el triángulo de 12 bolitas en «V» y la columna de 5), luego los 4 amarres del cascabel y su caja de 17 bolitas en «[», y después el cuerpo, caja por caja, hasta la cabeza. Las dos cabezas se encuentran abajo, cara a cara; junto a la derecha hay un signo con una cuentita, que se lee como 1 Ácatl. Las 64 bolitas corren por fuera del cuerpo. En cada caja busca la media bolita a la mitad del lado de la cabeza, con su flor: decide si la caja cuenta 10 u 11, y la del cascabel 17 o 18. La lectura cuenta esas bolitas como atados de 52 años.", "rayos": "Ubica primero el rayo de arriba, que sube entre las colas hasta 13 Ácatl, y el de abajo, que baja entre las cabezas; los otros seis se reparten entre ellos. Entre rayo y rayo, de adentro hacia afuera: la banda rayada con sus rosetas, la franja de casitas y, encima, las almenas. Las casitas se cuentan por cuarto, de voluta a voluta: 25 a la vista, 30 si se suman las que quedarían bajo el rayo y las volutas. En el espacio grande, a los lados de cada rayo, hay 6 símbolos por lado.", "quincunces": "Van justo encima del anillo de los días. Cada quincunce es un recuadro de cinco puntos, como el cinco de un dado. Se cuentan por cuarto, entre volutas: 5 y 5, 10 por cuarto y 40 en toda la piedra. Bajo cada rayo diagonal hay una bolita sola, que no es quincunce. Encima corre la fila de 70 «u»: 10 por sector entre los rayos grandes y 5 por lado abajo, junto a las caras.", "dias": "Empieza junto a lo alto, en Cipactli, y sigue hacia la izquierda: Cipactli, Ehécatl, Calli, Cuetzpalin… hasta Xóchitl, el vigésimo, que cierra la vuelta. Es el orden de la cuenta: cada signo es un día, y con los números del 1 al 13 forman los 260 nombres.", "ollin": "La figura en aspa que rodea el rostro es el signo Ollin, «movimiento». En sus cuatro brazos están los cuatro Soles que ya pasaron, cada uno con su fecha (4 Ehécatl, 4 Océlotl, 4 Quiáhuitl y 4 Atl); la figura entera es 4 Ollin. Los cinco Soles llevan el número 4 y caen en los lugares 17 (4 Ollin), 69 (4 Atl), 82 (4 Ehécatl), 134 (4 Océlotl) y 199 (4 Quiáhuitl) de la rueda: distan 52, 13, 52, 65 y 78 días, que suman los 260 y son 4, 1, 4, 5 y 6 trecenas [C]. Quedan así en un mismo anillo, y sólo el signo los distingue ◇. Junto a la punta de arriba está 1 Técpatl con el xiuhuitzolli; abajo, 1 Quiáhuitl y 7 Ozomatli. A los lados del rostro, las garras, con 3 cuentas en el cuello entre dos chalchihuites.", "rostro": "Al centro, el rostro, con diadema y orejeras. La lengua sale como un cuchillo de pedernal (técpatl): búscale el ojo y los dientes, que el técpatl lleva siempre. Es el final de la lectura de afuera hacia adentro."};
-const UNO={"serpientes": "Dos serpientes de fuego (Xiuhcóatl) que rodean la piedra y se encuentran abajo; arriba, 13 Ácatl.", "rayos": "Ocho rayos con sus almenas, rosetas y la franja de casitas.", "quincunces": "Cuarenta recuadros de cinco puntos y la fila de 70 «u».", "dias": "Los 20 signos de los días, desde Cipactli.", "ollin": "4 Ollin, «movimiento», con los cuatro Soles que ya pasaron.", "rostro": "El rostro del centro, con la lengua de pedernal."};
+const COMO={"serpientes": "Empieza arriba, en la cartela de 13 Ácatl, entre las dos colas. De ahí baja por un lado y luego por el otro: primero la cola (el triángulo de 12 bolitas en «V» y la columna de 6), luego los 4 amarres del cascabel y su caja de 17 bolitas en «[», y después el cuerpo, caja por caja, hasta la cabeza. Las dos cabezas se encuentran abajo, cara a cara; junto a la derecha hay un signo con una cuentita, que se lee como 1 Ácatl. Por fuera del cuerpo corren las bolitas del borde: 62 a la vista por lado. En cada caja busca la media bolita a la mitad del lado de la cabeza, con su flor: decide si la caja cuenta 10 u 11, y la del cascabel 17 o 18. La lectura cuenta esas bolitas como atados de 52 años.", "rayos": "Ubica primero el rayo de arriba, que sube entre las colas hasta 13 Ácatl, y el de abajo, que baja entre las cabezas; los otros seis se reparten entre ellos. Entre rayo y rayo, de adentro hacia afuera: la banda rayada con sus rosetas, la franja de casitas y, encima, las almenas. Las casitas («u») se cuentan por sector: 10 entre rayo y rayo y 5 por lado abajo, junto a las caras; 70 en total. En el espacio grande, a los lados de cada rayo, hay 6 símbolos por lado.", "quincunces": "Van justo encima del anillo de los días. Cada quincunce es un recuadro de cinco puntos, como el cinco de un dado. Se cuentan por cuarto, entre volutas: 5 y 5, 10 por cuarto y 40 en toda la piedra. Bajo cada rayo diagonal hay una bolita sola, que no es quincunce. Encima corre la fila de casitas («u»).", "dias": "Empieza junto a lo alto, en Cipactli, y sigue hacia la izquierda: Cipactli, Ehécatl, Calli, Cuetzpalin… hasta Xóchitl, el vigésimo, que cierra la vuelta. Es el orden de la cuenta: cada signo es un día, y con los números del 1 al 13 forman los 260 nombres.", "ollin": "La figura en aspa que rodea el rostro es el signo Ollin, «movimiento». En sus cuatro brazos están los cuatro Soles que ya pasaron, cada uno con su fecha (4 Ehécatl, 4 Océlotl, 4 Quiáhuitl y 4 Atl); la figura entera es 4 Ollin. Los cinco Soles llevan el número 4 y caen en los lugares 17 (4 Ollin), 69 (4 Atl), 82 (4 Ehécatl), 134 (4 Océlotl) y 199 (4 Quiáhuitl) de la rueda: distan 52, 13, 52, 65 y 78 días, que suman los 260 y son 4, 1, 4, 5 y 6 trecenas (✦ se calcula). Quedan así en un mismo anillo, y sólo el signo los distingue ◇. Junto a la punta de arriba está 1 Técpatl con el xiuhuitzolli; abajo, 1 Quiáhuitl y 7 Ozomatli. A los lados del rostro, las garras, con 3 cuentas en el cuello entre dos chalchihuites.", "rostro": "Al centro, el rostro, con diadema y orejeras. La lengua sale como un cuchillo de pedernal (técpatl): búscale el ojo y los dientes, que el técpatl lleva siempre. Es el final de la lectura de afuera hacia adentro."};
+const UNO={"serpientes": "Dos serpientes de fuego (Xiuhcóatl) que rodean la piedra y se encuentran abajo; arriba, 13 Ácatl.", "rayos": "Ocho rayos con sus almenas, rosetas y la franja de casitas.", "quincunces": "Cuarenta recuadros de cinco puntos, bajo la fila de casitas («u»).", "dias": "Los 20 signos de los días, desde Cipactli.", "ollin": "4 Ollin, «movimiento», con los cuatro Soles que ya pasaron.", "rostro": "El rostro del centro, con la lengua de pedernal."};
 const NOMBRE={serpientes:"Serpientes",rayos:"Rayos y casitas",quincunces:"Quincunces",dias:"Días",ollin:"Ollin",rostro:"Rostro"};
 const $=id=>document.getElementById(id);
 const pila=$("pila");
 let fondo="real",capas=false,sel=null,casCapa=null;
 const VBR=[205,180,1240,1240],CX=825,CY=800;
-/* Cortes entre capas: los límites de sección del dibujo de la tesis (09_Dibujo_de_la_piedra/00_LEEME.md):
+/* Cortes entre capas: los límites de sección medidos sobre la foto del original (Obra, §22):
    rostro y su medallón hasta 116.5; Ollin hasta 236; banda, días y banda lisa hasta 300;
    quincunces y fila de «u» hasta 349; rayos y casitas hasta 442; serpientes y canto hasta 527. */
 const ANI={rostro:[0,116.5],ollin:[116.5,236],dias:[236,300],quincunces:[300,349],rayos:[349,442],serpientes:[442,530]};
@@ -221,16 +214,15 @@ function capaImg(f,clip){const I=IMG[f],c=clip?' clip-path="url(#'+clip+')"':'';
  if(f==="plano")return '<rect x="'+VBR[0]+'" y="'+VBR[1]+'" width="'+VBR[2]+'" height="'+VBR[3]+'" fill="#faf8f4"/>'+'<g class="esq">'+ORDEN.map(k=>CAPAS[k]).join("")+'</g>';
  let h='<image href="'+I[0]+'" x="'+I[1]+'" y="'+I[2]+'" width="'+I[3]+'" height="'+I[4]+'"'+c+'/>';
  return h;}
-function pintaReal(){const I=IMG[fondo]||IMG.real;const im=fondo==="plano"?'<circle cx="'+CX+'" cy="'+CY+'" r="530"/>':'<image href="'+I[0]+'" x="'+I[1]+'" y="'+I[2]+'" width="'+I[3]+'" height="'+I[4]+'"/>';let h='<svg viewBox="'+VBR.join(" ")+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+(fondo==="plano"?"La Piedra del Sol: esquema de lectura de la tesis":I[5])+'"><defs><mask id="mpie" style="mask-type:alpha">'+im+'</mask></defs>'+capaImg(fondo);
+function pintaReal(){const I=IMG[fondo]||IMG.real;const im=fondo==="plano"?'<circle cx="'+CX+'" cy="'+CY+'" r="530"/>':'<image href="'+I[0]+'" x="'+I[1]+'" y="'+I[2]+'" width="'+I[3]+'" height="'+I[4]+'"/>';let h='<svg viewBox="'+VBR.join(" ")+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+I[5]+'"><defs><mask id="mpie" style="mask-type:alpha">'+im+'</mask></defs>'+capaImg(fondo);
  OFF.forEach(k=>{const [a,b]=ANI[k];h+='<path class="quitada" fill-rule="evenodd" d="'+aro(rF(b))+(a?aro(rF(a)):"")+'"/>';});
  if(sel){const [a0,b0]=ANI[sel],a=rF(a0),b=rF(b0);h+='<path class="velo" mask="url(#mpie)" d="M'+VBR[0]+" "+VBR[1]+"h"+VBR[2]+"v"+VBR[3]+"h"+(-VBR[2])+"z"+aro(b)+(a?aro(a):"")+'"/>'+'<g class="sobre">'+CAPAS[sel]+'</g>'+'<path class="aro" d="'+aro(b)+(a?aro(a):"")+'"/>';}
  $("real").innerHTML=h+"</svg>";if(casCapa)document.querySelectorAll("#real .cas").forEach(x=>x.classList.add(casCapa));}
-/* Las seis capas: con el dibujo o la foto, cada capa es su anillo recortado de la imagen; con el esquema, el dibujo de lectura. */
+/* Las seis capas: cada capa es su anillo recortado de la foto. 23 dic 2026: sólo queda la foto; el esquema y el dibujo se quitaron. */
 function armaCapas(){pila.innerHTML="";const im=fondo!=="plano";pila.classList.toggle("img",im);
  ORDEN.forEach((k,i)=>{const d=document.createElement("div");d.className="capa";d.dataset.k=k;d.dataset.i=i;let h=CAPAS[k];
   if(im){const I=IMG[fondo],[a,b]=ANI[k],an=aro(b)+(a?aro(a):"");
    h='<defs><clipPath id="cl-'+k+'"><path clip-rule="evenodd" d="'+an+'"/></clipPath></defs>'+
-    (fondo==="dibujo"?'<path class="fondo" fill-rule="evenodd" d="'+an+'"/>':'')+
     capaImg(fondo,"cl-"+k)+
     '<path class="filo" d="'+an+'"/><g class="sobre">'+CAPAS[k]+'</g>';}
   d.innerHTML='<svg viewBox="'+CAPAS.viewBox+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+NOMBRE[k]+'">'+h+'</svg>';
@@ -240,14 +232,13 @@ $("real").addEventListener("click",e=>{e.stopPropagation();const sv=$("real").qu
  const x=VBR[0]+(e.clientX-b.left)/b.width*VBR[2],y=VBR[1]+(e.clientY-b.top)/b.height*VBR[3],r=Math.hypot(x-CX,y-CY);
  const k=Object.keys(ANI).find(k=>r>=ANI[k][0]&&r<ANI[k][1]);elige(k&&k!==sel?k:null);});
 function pinta(){const sep=+$("r-sep").value*Math.min(1,$("escena").clientWidth/600),inc=+$("r-inc").value,gir=+$("r-gir").value,es=$("escena"),verReal=!capas;
- es.classList.toggle("ver-real",verReal);es.classList.toggle("ver-dibujo",fondo==="dibujo");
- es.classList.toggle("f-real",fondo==="real");if(verReal)pintaReal();
+ es.classList.toggle("ver-real",verReal);es.classList.toggle("f-real",fondo==="real");if(verReal)pintaReal();
  pila.classList.toggle("capas",capas);
  /* la pila se baja la mitad de lo que sube, para que la capa de arriba no se salga del cuadro */
  pila.style.transform=capas?"translateY("+(2.5*sep*Math.sin(inc*Math.PI/180)*.8).toFixed(1)+"px) rotateX("+inc+"deg) rotateZ("+gir+"deg) scale(.72)":"none";
  pila.querySelectorAll(".capa").forEach(c=>{const i=+c.dataset.i;c.style.transform=capas?"translateZ("+(i*sep)+"px)":"none";
   c.classList.toggle("apagada",!!sel&&c.dataset.k!==sel);c.classList.toggle("sel",c.dataset.k===sel);});}
-/* Dos controles independientes: qué se ve (dibujo, foto o esquema) y cómo (entera o por capas).
+/* Dos controles independientes: qué se ve (desde el 23 dic 2026, sólo la foto) y cómo (entera o por capas).
    Mover un deslizador separa las capas, pero no cambia lo que se ve. */
 const verFondo=f=>{fondo=f;armaCapas();pinta();ficha();};
 const verCapas=c=>{capas=c;$("a-entera").classList.toggle("on",!c);$("a-capas").classList.toggle("on",c);pinta();};
@@ -276,15 +267,15 @@ function li(arr){return arr.map(x=>'<li>'+x+'</li>').join("");}
 function ficha(){const f=$("ficha");
  if(!sel){f.innerHTML='<h3>Cómo leer la piedra</h3><p>La piedra se lee por anillos, de afuera hacia adentro. Son seis capas; toca una (en la piedra o aquí) para ver qué hay en ella, cómo se lee, qué dicen sus números y qué significa. Con «Separar por capas» cada anillo sube aparte, como en una tomografía; con «Lectura guiada» la piedra se recorre paso a paso.</p>'+
   '<ol class="capas6">'+ORDEN.map((k,i)=>'<li><button data-k="'+k+'">'+(i+1)+' · '+NOMBRE[k]+'</button>'+UNO[k]+'</li>').join("")+'</ol>'+
-  '<div class="leyenda nota"><b>Las marcas.</b> <span class="R">[R]</span> se ve en la piedra (conteos sobre la foto de alta resolución del original). <span class="C">[C]</span> se calcula y cualquiera lo repite. <span class="P">[P]</span> es la lectura del autor: puede caer sin tocar lo demás.<br><b>Qué tan firme es.</b> Lo firme son los conteos y la aritmética. La lectura pesa poco como prueba: los conteos salen de fotos de una piedra gastada, leer unas bolitas como atados y otras como años se decidió después de ver los números, y cada capa suma maneras de que algo cierre. Lo decidiría un escaneo 3D del original.</div>';
+  '<div class="leyenda nota"><b>Las marcas.</b> <span class="R">◆</span> se ve en la piedra (conteos sobre la foto de alta resolución del original). <span class="C">✦</span> se calcula y cualquiera lo repite. <span class="P">◇</span> es lo que pensamos: puede caer sin tocar lo demás.<br><b>Qué tan firme es.</b> Lo firme son los conteos y la aritmética. La lectura pesa poco como prueba: los conteos salen de fotos de una piedra gastada, leer unas bolitas como atados y otras como años se decidió después de ver los números, y cada capa suma maneras de que algo cierre. Lo decidiría un escaneo 3D del original.</div>';
   f.querySelectorAll("button[data-k]").forEach(b=>b.onclick=()=>elige(b.dataset.k));return;}
  const I=INFO[sel];
  f.innerHTML='<h3>'+(ORDEN.indexOf(sel)+1)+' · '+I.t+'</h3>'+
-  '<h4>Qué hay <span class="R">[R]</span></h4><ul>'+li(I.R)+'</ul>'+
+  '<h4>Qué hay <span class="R">◆</span></h4><ul>'+li(I.R)+'</ul>'+
   '<h4>Cómo se lee</h4><p>'+COMO[sel]+'</p>'+
   
-  '<h4>Qué dicen sus números <span class="C">[C]</span></h4><ul>'+li(I.C)+'</ul>'+
-  '<h4>Qué significa <span class="P">[P]</span> <span class="nota">· lectura del autor, no prueba</span></h4><ul>'+li(I.P)+'</ul>'+
+  '<h4>Qué dicen sus números <span class="C">✦</span></h4><ul>'+li(I.C)+'</ul>'+
+  '<h4>Qué significa <span class="P">◇</span> <span class="nota">· lo que pensamos, no prueba</span></h4><ul>'+li(I.P)+'</ul>'+
   '<div class="barra"><button data-ir="-1">◀ capa de afuera</button><button data-ir="0">Todas</button><button data-ir="1">capa de adentro ▶</button></div>';
  f.querySelectorAll("button[data-ir]").forEach(b=>{const d=+b.dataset.ir,n=ORDEN.indexOf(sel)+d;
   if(d&&(n<0||n>=ORDEN.length))b.disabled=true;b.onclick=()=>elige(d?ORDEN[n]:null);});
@@ -295,38 +286,29 @@ const V=583.9214,V0=584,L=29.530589,E=346.620075/2,S=6585.3211,A=18980;
 function serp(){const cu=$("ch-cuerpo").checked,cs=$("ch-csb").checked;
  const c=cu?11:10,k=cs?18:17,n=c+k,dias=n*A,vu=dias/V0;
  const non=n%2===1;
- $("o-serp").innerHTML='Cuerpo <b>'+c+'</b> + cascabel <b>'+k+'</b> = <span class="grande">'+n+'</span> atados = '+(n*52)+' años = '+dias.toLocaleString("es-MX")+' días = '+vu.toFixed(1)+' vueltas de Venus de 584.<br>'+
-  (non?'<b>Non:</b> cada serpiente voltea a Venus (de mañana a tarde) y las dos juntas, '+(2*n)+' atados, lo cierran. <span class="P">[P]</span> Venus de mañana y de tarde.':
+ $("o-serp").innerHTML='Cuerpo <b>'+c+'</b> + cascabel <b>'+k+'</b> = <span class="grande">'+n+'</span> atados = '+(n*52).toLocaleString("es-MX").replace(/,/g,"\u00a0")+' años = '+dias.toLocaleString("es-MX").replace(/,/g,"\u00a0")+' días = '+vu.toFixed(1).replace(/\B(?=(\d{3})+\.)/g,"\u00a0")+' vueltas de Venus de 584.<br>'+
+  (non?'<b>Non:</b> cada serpiente voltea a Venus (de mañana a tarde) y las dos juntas, '+(2*n)+' atados, lo cierran. <span class="P">◇</span> Venus de mañana y de tarde.':
    '<b>Par:</b> cada serpiente cierra sola con Venus; las dos no se complementan. Así sale si la bolita de más cuenta en una sola de las dos partes.')+
   '<br><span class="nota">Falta decidir si la bolita de más cuenta igual en las dos partes. Y otra elección: el 18 del cascabel se lee también en años (casi un saros).</span>';}
 $("ch-cuerpo").onchange=serp;$("ch-csb").onchange=serp;serp();
-/* ---- 2 · casitas ---- */
-function cas(capa){casCapa=capa;document.querySelectorAll(".cas").forEach(x=>{x.classList.remove("luna","venus");if(capa)x.classList.add(capa);});
- $("c-luna").classList.toggle("on",capa==="luna");$("c-venus").classList.toggle("on",capa==="venus");
- const r=(n,c)=>{const d=n*365,m=d/c;return [m,(m-Math.round(m))*c];};
- if(capa==="luna"){const [m,e]=r(25,L),[m4,e4]=r(100,L);$("o-cas").innerHTML='<b>Capa visible: 25 por cuarto.</b> 25 años = '+m.toFixed(2)+' lunas ('+(e>=0?"+":"")+e.toFixed(2)+' días). Los cuatro cuartos, 100 años = '+m4.toFixed(2)+' lunas ('+(e4>=0?"+":"")+e4.toFixed(2)+' días) <span class="C">[C]</span>. La Luna.';}
- else if(capa==="venus"){const [v,e]=r(120,V);$("o-cas").innerHTML='<b>Capa completa: 30 por cuarto</b> (25 a la vista y 5 bajo el rayo y las volutas). 30 años no cierra con la Luna ('+r(30,L)[1].toFixed(1)+' días), pero los cuatro cuartos, 120 años = '+v.toFixed(3)+' vueltas de Venus ('+(e>=0?"+":"")+e.toFixed(1)+' días) <span class="C">[C]</span>. Venus.';}
- else $("o-cas").textContent='Elige una capa para ver su cuenta.';
- if(capa&&sel!=="rayos")elige("rayos");}
-$("c-luna").onclick=()=>cas("luna");$("c-venus").onclick=()=>cas("venus");$("c-nada").onclick=()=>cas(null);cas(null);
-/* ---- 3 · ¿con qué cierra? ---- */
+/* ---- 2 · ¿con qué cierra? ---- */
 function cierra(){let n=+$("n-num").value||0;const ata=$("n-uni").value==="t";const anios=ata?n*52:n,d=anios*365;
  const CIC=[["Venus real",V,8],["Venus de la cuenta (584)",V0,8],["Luna (mes sinódico)",L,1.5],["Medio año de eclipses",E,10],["Saros",S,10],["Cuenta de 260",260,0.5],["Año de 365",365,0.5]];
- let h='<b>'+anios.toLocaleString("es-MX")+' años = '+d.toLocaleString("es-MX")+' días</b>'+(ata?' ('+n+' atados)':'')+'<table><tr><th>Ciclo</th><th>Vueltas</th><th>Sobra o falta</th><th></th></tr>';
+ let h='<b>'+anios.toLocaleString("es-MX").replace(/,/g,"\u00a0")+' años = '+d.toLocaleString("es-MX").replace(/,/g,"\u00a0")+' días</b>'+(ata?' ('+n.toLocaleString("es-MX").replace(/,/g,"\u00a0")+' atados)':'')+'<table><tr><th>Ciclo</th><th>Vueltas</th><th>Sobra o falta</th><th></th></tr>';
  CIC.forEach(([nm,p,tol])=>{const v=d/p,r=Math.round(v),e=(v-r)*p;const ok=Math.abs(e)<=tol;
   let extra='';if(nm==="Venus de la cuenta (584)"){const fr=(v%1+1)%1;extra=Math.abs(fr-.5)<.02?' · media vuelta: voltea mañana↔tarde':'';}
-  h+='<tr><td>'+nm+'</td><td>'+v.toFixed(3)+'</td><td>'+(e>=0?"+":"")+e.toFixed(2)+' días</td><td class="'+(ok?"ok":"no")+'">'+(ok?"cierra":"no")+extra+'</td></tr>';});
+  h+='<tr><td>'+nm+'</td><td>'+v.toFixed(3).replace(/\B(?=(\d{3})+\.)/g,"\u00a0")+'</td><td>'+(e>=0?"+":"")+e.toFixed(2).replace(/\B(?=(\d{3})+\.)/g,"\u00a0")+' días</td><td class="'+(ok?"ok":"no")+'">'+(ok?"cierra":"no")+extra+'</td></tr>';});
  $("o-cierra").innerHTML=h+'</table>';}
 $("n-num").oninput=cierra;$("n-uni").onchange=cierra;cierra();
-/* ---- 5 · reloj ---- */
+/* ---- 4 · reloj ---- */
 function reloj(){const f=(+$("lat").value||0)*Math.PI/180,e=23.44*Math.PI/180;const c=Math.sin(e)/Math.cos(f);
  if(Math.abs(c)>1){$("o-reloj").textContent="A esa latitud el Sol no sale en el solsticio.";return;}
  const az=Math.acos(c)*180/Math.PI,dist=x=>Math.min(...[0,45,90,135,180].map(r=>Math.abs(x-r)));
- $("o-reloj").innerHTML='Con un gnomon en el centro y la piedra acostada, el Sol saldría en el solsticio de junio a <b>'+az.toFixed(1)+'°</b> y en el de diciembre a <b>'+(180-az).toFixed(1)+'°</b> <span class="C">[C]</span>. Los 8 rayos van cada 45°: el más cercano queda a '+dist(az).toFixed(1)+'°. No marcan solsticios; podrían marcar rumbos, que no es medir el tiempo. La prueba que falta: las sombras de un gnomon sobre los anillos medidos, en las fechas clave, escrita antes de calcular.';}
+ $("o-reloj").innerHTML='Con un gnomon en el centro y la piedra acostada, el Sol saldría en el solsticio de junio a <b>'+az.toFixed(1)+'°</b> y en el de diciembre a <b>'+(180-az).toFixed(1)+'°</b> <span class="C">✦</span>. Los 8 rayos van cada 45°: el más cercano queda a '+dist(az).toFixed(1)+'°. No marcan solsticios; podrían marcar rumbos, que no es medir el tiempo. La prueba que falta: las sombras de un gnomon sobre los anillos medidos, en las fechas clave, escrita antes de calcular.';}
 $("lat").oninput=()=>{reloj();som();};reloj();
 /* ---- 5b · sombras ---- */
-const SURCOS=[0.109,0.139,0.191,0.207,0.223,0.259,0.306,0.34,0.376,0.436,0.475,0.533,0.558,0.568,0.581,0.645,0.664,0.694,0.71,0.773,0.814,0.836,0.866,0.903];
-const TERR=[0.207,0.436,0.664,0.836];
+const SURCOS=[0.100,0.133,0.186,0.228,0.254,0.297,0.337,0.435,0.471,0.532,0.561,0.575,0.611,0.638,0.676,0.701,0.749,0.824,0.891];
+const TERR=[0.186,0.435,0.532,0.824];
 const MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
 function fechaDe(n){const d=new Date(2026,0,n);return d.getDate()+" "+MES[d.getMonth()];}
 function som(){const n=+$("s-dia").value,t=+$("s-hora").value,g=+$("s-gno").value,f=(+$("lat").value||0)*Math.PI/180;
@@ -352,18 +334,18 @@ document.querySelectorAll("button[data-d]").forEach(b=>b.onclick=()=>{$("s-dia")
 som();
 /* ---- lectura guiada ---- */
 const GUIA=[
- [null,null,"La Piedra del Sol no se lee como un libro: guarda cuentas para quien las lleva. Vamos de afuera hacia adentro, separando lo que se ve [R], lo que se calcula [C] y lo que se lee [P]."],
+ [null,null,"La Piedra del Sol no se lee como un libro: guarda cuentas para quien las lleva. Vamos de afuera hacia adentro, separando lo que se ve (◆), lo que se calcula (✦) y lo que pensamos (◇)."],
  ["serpientes","cuerpo","Cada Xiuhcóatl lleva 10 cajas en el cuerpo, cada una con 10 bolitas y un chalchihuite. Leídas como atados de 52 años, 10 cajas son 520 años: ahí cierran a la vez el año de 365, la cuenta de 260 y Venus."],
- ["serpientes","bol64","Por fuera corren 64 bolitas: 64 años son 40 vueltas de Venus, casi exactas."],
+ ["serpientes","bol64","Por fuera corren las bolitas del borde: 62 a la vista por lado. No se les ha hallado un cierre."],
  ["serpientes","csb","El cascabel: 4 amarres y una caja de 17 bolitas con una media bolita y su flor (18). 18 años son casi un saros, el ciclo que repite los eclipses."],
  ["serpientes","cuerpo","Un atado son 32.5 vueltas de Venus: un número par de atados la cierra y uno non la voltea. Cada serpiente suma un número non (27 o 29), así que voltea a Venus de mañana a tarde, y las dos juntas la cierran. Prueba la cuenta abajo, en «La cuenta de una serpiente»."],
  ["serpientes","a13","Arriba, 13 Ácatl. En los años 13 Ácatl, Venus pasó por la conjunción inferior en 1427, con un eclipse, y por la superior en 1479."],
- ["rayos","cas","Entre los rayos, las casitas: 25 a la vista por cuarto (con la Luna: 25 años = 309 lunas) y 30 contando las ocultas (con Venus: 120 años = 75 vueltas)."],
+ ["rayos","cas","Al pie de los rayos, la fila de casitas («u»): 70, 10 por sector entre rayo y rayo y 5 por lado abajo. Leídas como años no cierran con la Luna ni con Venus."],
  ["quincunces","qq","Los 40 quincunces: 8 × 5, el ciclo de 8 años de Venus con sus 5 conjunciones."],
  ["dias",null,"Los 20 signos de los días: 13 × 20 = 260."],
  ["ollin",null,"4 Ollin con los cuatro Soles: cuatro vueltas cerradas y la quinta en curso. Las garras sujetan el costo del ajuste."],
  ["rostro",null,"Al centro, el rostro con la lengua de pedernal: el cero del contador, el corte que mira. No hay hueco para un gnomon, y las sombras no caen en los anillos más que al azar: es un contador de ciclos, no un reloj de horas."],
- [null,null,"Los números de la piedra casi nunca cierran solos: cada uno deja a quien cuenta a medio paso del siguiente. El movimiento no está tallado; lo lleva el tonalpouhqui, el que cuenta los días. Todo esto es lectura [P] sobre conteos [R] y cálculos [C]."]];
+ [null,null,"Los números de la piedra casi nunca cierran solos: cada uno deja a quien cuenta a medio paso del siguiente. El movimiento no está tallado; lo lleva el tonalpouhqui, el que cuenta los días. Todo esto es lo que pensamos (◇) sobre conteos (◆) y cálculos (✦)."]];
 let gi=-1;
 function guia(i){gi=Math.max(0,Math.min(GUIA.length-1,i));const [k,sub,t]=GUIA[gi];
  $("o-guia").hidden=false;$("o-guia").innerHTML=t.replace(/\[(R|C|P)\]/g,'<span class="$1">[$1]</span>');
@@ -371,10 +353,10 @@ function guia(i){gi=Math.max(0,Math.min(GUIA.length-1,i));const [k,sub,t]=GUIA[g
  elige(k);if(sub){document.querySelectorAll("."+sub).forEach(x=>x.classList.add("brilla"));
   const b=$("ficha").querySelector('button[data-s="'+sub+'"]');if(b)b.classList.add("on");}}
 $("g-ini").onclick=()=>guia(0);$("g-ant").onclick=()=>guia(gi-1);$("g-sig").onclick=()=>guia(gi+1);
-/* ===== 10 dic 2026 · Por pieza: toca cualquier parte de la piedra (vista entera, dibujo o foto) y se acerca y se explica.
+/* ===== 10 dic 2026 · Por pieza: toca cualquier parte de la piedra (vista entera, foto o esquema) y se acerca y se explica.
    Coordenadas en unidades de la piedra (1 = 3.42 mm), centro en (CX, CY); ángulos de pantalla (0 a la derecha, 90 abajo).
    Los textos salen de las fichas de la tesis (INFO, COMO) y, para los signos, de «El lugar donde uno se vuelve divino». ===== */
-/* El esquema ya viene llevado a los radios de la piedra (esquema_a_la_piedra.py, 10 dic): las tres vistas coinciden. */
+/* Radios de los anillos en unidades de la piedra (10 dic 2026). 23 dic 2026: sólo queda la foto; el esquema y el dibujo se quitaron. */
 const KA=[0,116.5,236,300,349,442,530],KE=KA;
 const interp=(r,A,B)=>{for(let i=1;i<A.length;i++)if(r<=A[i])return B[i-1]+(r-A[i-1])*(B[i]-B[i-1])/(A[i]-A[i-1]);return B[B.length-1]+(r-A[A.length-1]);};
 const enEsq=()=>fondo==="plano",rF=r=>enEsq()?interp(r,KA,KE):r,rI=r=>enEsq()?interp(r,KE,KA):r;
@@ -384,14 +366,15 @@ $("vis").addEventListener("click",e=>{const b=e.target.closest("button[data-v]")
  if(k==="*")OFF.clear();else if(OFF.has(k))OFF.delete(k);else OFF.add(k);
  $("vis").querySelectorAll("button[data-v]").forEach(x=>{const on=x.dataset.v==="*"?false:!OFF.has(x.dataset.v);x.classList.toggle("on",on);x.setAttribute("aria-pressed",on);});
  pila.querySelectorAll(".capa").forEach(c=>c.classList.toggle("quitada",OFF.has(c.dataset.k)));pinta();});
-const SIGNOS=[{"n": "Cipactli", "sig": "Dragón, ser primordial", "maya": "Imix", "el": "Fuego", "cuerpo": "Hígado, energía vital", "vida": "El origen, la formación del cuerpo", "txt": "La lectura tolteca no traduce Cipactli como lagarto sino como dragón, un ser que no existe en la naturaleza tal cual, porque reúne en un solo cuerpo los cuatro elementos «base»: fuego, tierra, agua y aire, todo unido por el movimiento. Hacen referencia a los cuatro estados de agregación de la materia, sólido, líquido, gas y plasma: todo lo que es el mundo a nuestro alrededor.", "pag": 27}, {"n": "Ehécatl", "sig": "Viento", "maya": "Ik'", "el": "Aire", "cuerpo": "Aliento", "vida": "La concepción", "txt": "Ehécatl pertenece al norte, al aire, a la polaridad masculina pasiva, la que guarda y protege lo logrado, y se relaciona con el aliento. Sus acompañantes son la serpiente emplumada, Quetzalcóatl en náhuatl y K'uk'ulkan en maya.", "pag": 32}, {"n": "Calli", "sig": "Casa", "maya": "Ak'bal", "el": "Agua", "cuerpo": "Cerebro", "vida": "La gestación", "txt": "Calli pertenece al poniente, al agua, a la polaridad femenina pasiva, la que suelta lo que sobra, y se relaciona con el cerebro. Su acompañante es Tepeyóllotl, el corazón del monte.", "pag": 36}, {"n": "Cuetzpalin", "sig": "Lagartija", "maya": "K'an", "el": "Tierra", "cuerpo": "Matriz", "vida": "El parto", "txt": "Cuetzpalin pertenece al sur, a la tierra, a la polaridad femenina activa, la que renueva y hace fructificar, y se relaciona con la matriz, la creatividad. Sus acompañantes son Huehuecóyotl, el coyote viejo, e Ixnextli.", "pag": 41}, {"n": "Cóatl", "sig": "Serpiente", "maya": "Chikchan", "el": "Fuego", "cuerpo": "Sexo", "vida": "La niñez", "txt": "Cóatl pertenece al oriente, al fuego, a la polaridad masculina activa que rompe la inercia, y se relaciona con el órgano que fecunda, el que da vida a los proyectos. Sus acompañantes son Chalchiuhtlicue y Piltzintecuhtli.", "pag": 45}, {"n": "Miquiztli", "sig": "Muerte", "maya": "Kimi", "el": "Aire", "cuerpo": "Cráneo", "vida": "La entrada a la edad adulta", "txt": "Miquiztli pertenece al norte, al aire, a la polaridad masculina pasiva, y se relaciona con el cráneo. Sus acompañantes son, nada menos, Tecuciztécatl y Tonatiuh: el que se volvió luna y el sol.", "pag": 49}, {"n": "Mázatl", "sig": "Venado", "maya": "Manik'", "el": "Agua", "cuerpo": "Pie derecho", "vida": "El adulto joven, el trabajo", "txt": "Mázatl pertenece al poniente, al agua, a la polaridad femenina pasiva, y se relaciona con el pie derecho, el que equilibra lo que se ve y lo que no se ve. Su acompañante es Tláloc.", "pag": 62}, {"n": "Tochtli", "sig": "Conejo", "maya": "Lamat", "el": "Tierra", "cuerpo": "Oído izquierdo", "vida": "La madurez y la paternidad", "txt": "Tochtli pertenece al sur, a la tierra, a la polaridad femenina activa, y se relaciona con el oído izquierdo, el que escucha lo que está más allá de las apariencias. Sus acompañantes son Mayáhuel, la del maguey, y Centéotl, el maíz.", "pag": 65}, {"n": "Atl", "sig": "Agua", "maya": "Muluk", "el": "Fuego", "cuerpo": "Cabello", "vida": "La vejez", "txt": "Atl, el agua, pertenece curiosamente al oriente y al fuego, a la polaridad masculina activa, y se relaciona con el cabello, que enseña a dar a cada cosa su justa importancia. Su acompañante es Xiuhtecuhtli, el señor del fuego.", "pag": 71}, {"n": "Itzcuintli", "sig": "Perro", "maya": "Ok", "el": "Aire", "cuerpo": "Nariz", "vida": "La muerte y su huella", "txt": "Itzcuintli pertenece al norte, al aire, a la polaridad masculina pasiva, y se relaciona con la nariz, la intuición. Sus acompañantes son Mictecacíhuatl y Mictlantecuhtli, la señora y el señor de los muertos.", "pag": 76}, {"n": "Ozomatli", "sig": "Mono", "maya": "Chuwen", "el": "Agua", "cuerpo": "Brazo izquierdo", "vida": "El inicio de las pruebas", "txt": "Ozomatli pertenece al poniente, al agua, a la polaridad femenina pasiva, y se relaciona con el brazo izquierdo. Su acompañante es Xochipilli.", "pag": 81}, {"n": "Malinalli", "sig": "Hierba torcida", "maya": "Eb'", "el": "Tierra", "cuerpo": "Intestino", "vida": "La visión profunda", "txt": "Malinalli pertenece al sur, a la tierra, a la polaridad femenina activa, y se relaciona con el intestino. Su acompañante es Patécatl, el señor de la medicina.", "pag": 84}, {"n": "Ácatl", "sig": "Caña", "maya": "B'en", "el": "Fuego", "cuerpo": "Corazón", "vida": "Levantarse tras la caída", "txt": "Ácatl pertenece al oriente, al fuego, a la polaridad masculina activa, y se relaciona con el corazón, el que se entrega sin reservas. Su acompañante es Itztlacoliuhqui, el cuchillo curvo.", "pag": 95}, {"n": "Océlotl", "sig": "Jaguar", "maya": "Ix", "el": "Aire", "cuerpo": "Pie izquierdo", "vida": "El subconsciente y el sueño", "txt": "Océlotl pertenece al norte, al aire, a la polaridad masculina pasiva, y se relaciona con el pie izquierdo, el que investiga los motivos profundos. Su acompañante es Tlazoltéotl.", "pag": 100}, {"n": "Cuauhtli", "sig": "Águila", "maya": "Men", "el": "Agua", "cuerpo": "Brazo derecho", "vida": "La conciencia que se mantiene despierta", "txt": "Cuauhtli pertenece al poniente, al agua, a la polaridad femenina pasiva, y se relaciona con el brazo derecho. Su acompañante es Xipe Tótec, el desollado, el que cambia de piel, el que se desprende de lo viejo para renovarse.", "pag": 103}, {"n": "Cozcacuauhtli", "sig": "Zopilote rey", "maya": "K'ib'", "el": "Tierra", "cuerpo": "Oído derecho", "vida": "La luz interior", "txt": "Cozcacuauhtli pertenece al sur, a la tierra, a la polaridad femenina activa, y se relaciona con el oído derecho. Su acompañante es Itzpapálotl, la mariposa de obsidiana.", "pag": 106}, {"n": "Ollin", "sig": "Movimiento", "maya": "Kab'an", "el": "Fuego", "cuerpo": "Lengua", "vida": "La transformación por el fuego", "txt": "Ollin pertenece al oriente, al fuego, a la polaridad masculina activa, y se relaciona con la lengua, la que busca el entendimiento entre las partes. Sus acompañantes son Xólotl y el sol de la tierra.", "pag": 113}, {"n": "Técpatl", "sig": "Pedernal", "maya": "Etz'nab'", "el": "Aire", "cuerpo": "Dientes", "vida": "La entrega de uno mismo, el merecimiento", "txt": "Técpatl pertenece al norte, al aire, a la polaridad masculina pasiva, y se relaciona con los dientes, con aprender a defenderse. Su acompañante es Chalchiuhtotolin, el guajolote precioso.", "pag": 118}, {"n": "Quiáhuitl", "sig": "Lluvia", "maya": "Kawak", "el": "Agua", "cuerpo": "Ojos", "vida": "El practicante que vence el ruido de la mente", "txt": "Quiáhuitl pertenece al poniente, al agua, a la polaridad femenina pasiva, y se relaciona con los ojos. Su acompañante es Chantico, la del fuego del hogar.", "pag": 123}, {"n": "Xóchitl", "sig": "Flor", "maya": "Ajaw", "el": "Tierra", "cuerpo": "Pecho", "vida": "La realización", "txt": "Xóchitl pertenece al sur, a la tierra, a la polaridad femenina activa, y se relaciona con el pecho. Su acompañante es Xochiquétzal.", "pag": 128}];
-const LIB="libros/El_lugar_donde_uno_se_vuelve_divino.pdf";
+const SIGNOS=[{"n": "Cipactli", "sig": "Dragón, ser primordial", "maya": "Imix", "el": "Fuego", "cuerpo": "Hígado, energía vital", "vida": "El origen, la formación del cuerpo", "txt": "La lectura tolteca no traduce Cipactli como lagarto sino como dragón, un ser que no existe en la naturaleza tal cual, porque reúne en un solo cuerpo los cuatro elementos «base»: fuego, tierra, agua y aire, todo unido por el movimiento. Hacen referencia a los cuatro estados de agregación de la materia, sólido, líquido, gas y plasma: todo lo que es el mundo a nuestro alrededor.", "pag": 27}, {"n": "Ehécatl", "sig": "Viento", "maya": "Ik’", "el": "Aire", "cuerpo": "Aliento", "vida": "La concepción", "txt": "Ehécatl pertenece al norte, al aire, a la polaridad masculina pasiva, la que guarda y protege lo logrado, y se relaciona con el aliento. Sus acompañantes son la serpiente emplumada, Quetzalcóatl en náhuatl y K’uk’ulkan en maya.", "pag": 32}, {"n": "Calli", "sig": "Casa", "maya": "Ak’bal", "el": "Agua", "cuerpo": "Cerebro", "vida": "La gestación", "txt": "Calli pertenece al poniente, al agua, a la polaridad femenina pasiva, la que suelta lo que sobra, y se relaciona con el cerebro. Su acompañante es Tepeyóllotl, el corazón del monte.", "pag": 36}, {"n": "Cuetzpalin", "sig": "Lagartija", "maya": "K’an", "el": "Tierra", "cuerpo": "Matriz", "vida": "El parto", "txt": "Cuetzpalin pertenece al sur, a la tierra, a la polaridad femenina activa, la que renueva y hace fructificar, y se relaciona con la matriz, la creatividad. Sus acompañantes son Huehuecóyotl, el coyote viejo, e Ixnextli.", "pag": 41}, {"n": "Cóatl", "sig": "Serpiente", "maya": "Chikchan", "el": "Fuego", "cuerpo": "Sexo", "vida": "La niñez", "txt": "Cóatl pertenece al oriente, al fuego, a la polaridad masculina activa que rompe la inercia, y se relaciona con el órgano que fecunda, el que da vida a los proyectos. Sus acompañantes son Chalchiuhtlicue y Piltzintecuhtli.", "pag": 45}, {"n": "Miquiztli", "sig": "Muerte", "maya": "Kimi", "el": "Aire", "cuerpo": "Cráneo", "vida": "La entrada a la edad adulta", "txt": "Miquiztli pertenece al norte, al aire, a la polaridad masculina pasiva, y se relaciona con el cráneo. Sus acompañantes son, nada menos, Tecuciztécatl y Tonatiuh: el que se volvió luna y el sol.", "pag": 49}, {"n": "Mázatl", "sig": "Venado", "maya": "Manik’", "el": "Agua", "cuerpo": "Pie derecho", "vida": "El adulto joven, el trabajo", "txt": "Mázatl pertenece al poniente, al agua, a la polaridad femenina pasiva, y se relaciona con el pie derecho, el que equilibra lo que se ve y lo que no se ve. Su acompañante es Tláloc.", "pag": 62}, {"n": "Tochtli", "sig": "Conejo", "maya": "Lamat", "el": "Tierra", "cuerpo": "Oído izquierdo", "vida": "La madurez y la paternidad", "txt": "Tochtli pertenece al sur, a la tierra, a la polaridad femenina activa, y se relaciona con el oído izquierdo, el que escucha lo que está más allá de las apariencias. Sus acompañantes son Mayáhuel, la del maguey, y Centéotl, el maíz.", "pag": 65}, {"n": "Atl", "sig": "Agua", "maya": "Muluk", "el": "Fuego", "cuerpo": "Cabello", "vida": "La vejez", "txt": "Atl, el agua, pertenece curiosamente al oriente y al fuego, a la polaridad masculina activa, y se relaciona con el cabello, que enseña a dar a cada cosa su justa importancia. Su acompañante es Xiuhtecuhtli, el señor del fuego.", "pag": 71}, {"n": "Itzcuintli", "sig": "Perro", "maya": "Ok", "el": "Aire", "cuerpo": "Nariz", "vida": "La muerte y su huella", "txt": "Itzcuintli pertenece al norte, al aire, a la polaridad masculina pasiva, y se relaciona con la nariz, la intuición. Sus acompañantes son Mictecacíhuatl y Mictlantecuhtli, la señora y el señor de los muertos.", "pag": 76}, {"n": "Ozomatli", "sig": "Mono", "maya": "Chuwen", "el": "Agua", "cuerpo": "Brazo izquierdo", "vida": "El inicio de las pruebas", "txt": "Ozomatli pertenece al poniente, al agua, a la polaridad femenina pasiva, y se relaciona con el brazo izquierdo. Su acompañante es Xochipilli.", "pag": 81}, {"n": "Malinalli", "sig": "Hierba torcida", "maya": "Eb", "el": "Tierra", "cuerpo": "Intestino", "vida": "La visión profunda", "txt": "Malinalli pertenece al sur, a la tierra, a la polaridad femenina activa, y se relaciona con el intestino. Su acompañante es Patécatl, el señor de la medicina.", "pag": 84}, {"n": "Ácatl", "sig": "Caña", "maya": "Ben", "el": "Fuego", "cuerpo": "Corazón", "vida": "Levantarse tras la caída", "txt": "Ácatl pertenece al oriente, al fuego, a la polaridad masculina activa, y se relaciona con el corazón, el que se entrega sin reservas. Su acompañante es Itztlacoliuhqui, el cuchillo curvo.", "pag": 95}, {"n": "Océlotl", "sig": "Jaguar", "maya": "Ix", "el": "Aire", "cuerpo": "Pie izquierdo", "vida": "El subconsciente y el sueño", "txt": "Océlotl pertenece al norte, al aire, a la polaridad masculina pasiva, y se relaciona con el pie izquierdo, el que investiga los motivos profundos. Su acompañante es Tlazoltéotl.", "pag": 100}, {"n": "Cuauhtli", "sig": "Águila", "maya": "Men", "el": "Agua", "cuerpo": "Brazo derecho", "vida": "La conciencia que se mantiene despierta", "txt": "Cuauhtli pertenece al poniente, al agua, a la polaridad femenina pasiva, y se relaciona con el brazo derecho. Su acompañante es Xipe Tótec, el desollado, el que cambia de piel, el que se desprende de lo viejo para renovarse.", "pag": 103}, {"n": "Cozcacuauhtli", "sig": "Zopilote rey", "maya": "Kib", "el": "Tierra", "cuerpo": "Oído derecho", "vida": "La luz interior", "txt": "Cozcacuauhtli pertenece al sur, a la tierra, a la polaridad femenina activa, y se relaciona con el oído derecho. Su acompañante es Itzpapálotl, la mariposa de obsidiana.", "pag": 106}, {"n": "Ollin", "sig": "Movimiento", "maya": "Kaban", "el": "Fuego", "cuerpo": "Lengua", "vida": "La transformación por el fuego", "txt": "Ollin pertenece al oriente, al fuego, a la polaridad masculina activa, y se relaciona con la lengua, la que busca el entendimiento entre las partes. Sus acompañantes son Xólotl y el sol de la tierra.", "pag": 113}, {"n": "Técpatl", "sig": "Pedernal", "maya": "Etz’nab", "el": "Aire", "cuerpo": "Dientes", "vida": "La entrega de uno mismo, el merecimiento", "txt": "Técpatl pertenece al norte, al aire, a la polaridad masculina pasiva, y se relaciona con los dientes, con aprender a defenderse. Su acompañante es Chalchiuhtotolin, el guajolote precioso.", "pag": 118}, {"n": "Quiáhuitl", "sig": "Lluvia", "maya": "Kawak", "el": "Agua", "cuerpo": "Ojos", "vida": "El practicante que vence el ruido de la mente", "txt": "Quiáhuitl pertenece al poniente, al agua, a la polaridad femenina pasiva, y se relaciona con los ojos. Su acompañante es Chantico, la del fuego del hogar.", "pag": 123}, {"n": "Xóchitl", "sig": "Flor", "maya": "Ajaw", "el": "Tierra", "cuerpo": "Pecho", "vida": "La realización", "txt": "Xóchitl pertenece al sur, a la tierra, a la polaridad femenina activa, y se relaciona con el pecho. Su acompañante es Xochiquétzal.", "pag": 128}];
+/* 24 dic 2026: los libros no van en este paquete; la liga va al DOI de los libros y la página queda como texto. */
+const LIB="https://doi.org/10.5281/zenodo.24487595";
 const SR=INFO.serpientes.R,SC=INFO.serpientes.C,SP=INFO.serpientes.P,RR=INFO.rayos.R,RC=INFO.rayos.C,RP=INFO.rayos.P;
 const SOLES=[[315,13,"4 Océlotl","Sol de jaguar"],[225,1,"4 Ehécatl","Sol de viento"],[135,18,"4 Quiáhuitl","Sol de lluvia"],[45,8,"4 Atl","Sol de agua"]];
 const RAYO_N=["de arriba, que sube entre las colas hasta 13 Ácatl","de arriba a la derecha","de la derecha","de abajo a la derecha","de abajo, que baja entre las cabezas","de abajo a la izquierda","de la izquierda","de arriba a la izquierda"];
 const CUARTO=["de arriba a la derecha","de abajo a la derecha","de abajo a la izquierda","de arriba a la izquierda"];
 const sigTxt=k=>{const s=SIGNOS[k];return [s.txt,"Elemento: "+s.el.toLowerCase()+"; en maya, "+s.maya+". En el cuerpo: "+s.cuerpo.toLowerCase()+". En la vida: "+s.vida.toLowerCase()+"."];};
-const libLink=k=>SIGNOS[k].pag?'<a href="'+LIB+'#page='+SIGNOS[k].pag+'" target="_blank" rel="noopener">El lugar donde uno se vuelve divino, p. '+SIGNOS[k].pag+' ›</a>':"";
+const libLink=k=>SIGNOS[k].pag?'<a href="'+LIB+'" target="_blank" rel="noopener"><i>El lugar donde uno se vuelve divino</i></a>, p. '+SIGNOS[k].pag:"";
 /* cada pieza: id, anillo, nombre, forma (sec: r0,r1,a0,a1 | box: u0,v0,u1,v1), textos */
 const PZ=[];
 const sec=(r0,r1,a0,a1)=>({sec:[r0,r1,a0,a1]}),box=(u0,v0,u1,v1)=>({box:[u0,v0,u1,v1]});
@@ -403,7 +386,7 @@ for(let k=0;k<20;k++){const a1=270-k*18,a0=a1-18;
 SOLES.forEach(([a,s,n,d],i)=>PZ.push(Object.assign({id:"sol-"+i,k:"ollin",t:n+" · "+d,
  R:["En un brazo del Ollin, "+n+": uno de los cuatro Soles que ya pasaron, con su fecha. Los otros tres son "+SOLES.filter((x,j)=>j!==i).map(x=>x[2]).join(", ")+"; la figura entera es 4 Ollin, «movimiento»."],
  C:[],P:["Cuatro vueltas cerradas y la quinta en curso."],L:sigTxt(s),lk:libLink(s),grupo:"soles"},sec(120,236,a-24,a+24))));
-PZ.push(Object.assign({id:"tecpatl1",k:"ollin",t:"1 Técpatl, junto a la punta de arriba",R:[INFO.ollin.R[1],"Su interior se trazó sobre la foto del original con las marcas del autor: almendra, máscara con el ojo, tres dientes y el arete con su borla."],C:[INFO.ollin.C[0]],P:[INFO.ollin.P[2]],L:sigTxt(17),lk:libLink(17)},box(10,-255,100,-145)));
+PZ.push(Object.assign({id:"tecpatl1",k:"ollin",t:"1 Técpatl, junto a la punta de arriba",R:[INFO.ollin.R[1]],C:[INFO.ollin.C[0]],P:[INFO.ollin.P[2]],L:sigTxt(17),lk:libLink(17)},box(10,-255,100,-145)));
 PZ.push(Object.assign({id:"xiuh",k:"ollin",t:"El xiuhuitzolli, junto a la punta de arriba",R:[INFO.ollin.R[1],"El xiuhuitzolli es la diadema de turquesa, a la izquierda de la punta; 1 Técpatl queda a la derecha."],C:[],P:[]},box(-100,-240,-15,-145)));
 PZ.push(Object.assign({id:"quiahuitl1",k:"ollin",t:"1 Quiáhuitl, abajo a la izquierda",R:[INFO.ollin.R[1]],C:[INFO.ollin.C[0]],P:[],L:sigTxt(18),lk:libLink(18)},box(-105,170,-15,255)));
 PZ.push(Object.assign({id:"ozomatli7",k:"ollin",t:"7 Ozomatli, abajo a la derecha",R:[INFO.ollin.R[1]],C:[INFO.ollin.C[0]],P:[],L:sigTxt(10),lk:libLink(10)},box(20,165,95,250)));
@@ -414,8 +397,8 @@ for(let q=0;q<4;q++)PZ.push(Object.assign({id:"qq-"+q,k:"quincunces",t:"Quincunc
 for(let j=0;j<8;j++){const a=270+j*45;
  PZ.push(Object.assign({id:"rayo-"+j,k:"rayos",t:"El rayo "+RAYO_N[j],R:[RR[0],RR[1]],C:[RC[0]],P:[RP[0]],grupo:"rayos"},sec(349,442,a-11,a+11)));
  PZ.push(Object.assign({id:"cas-"+j,k:"rayos",t:"Entre rayos: casitas, rosetas y símbolos ("+(j+1)+" de 8)",R:[RR[2],RR[3],RR[4]],C:[RC[1]],P:[RP[1]],grupo:"cas"},sec(349,442,a+11,a+34)));}
-PZ.push(Object.assign({id:"a13",k:"serpientes",t:"13 Ácatl, arriba, entre las colas",R:["Arriba, entre las colas de las dos serpientes, la cartela de 13 Ácatl. Ahí empieza la lectura de las serpientes."],C:[SC[9]],P:[],L:sigTxt(12),lk:libLink(12)},box(-60,-530,60,-438)));
-[["i","izquierda",235,270],["d","derecha",270,305]].forEach(([s,l,a0,a1])=>PZ.push(Object.assign({id:"cola-"+s,k:"serpientes",t:"Cola y cascabel de la serpiente de la "+l,R:[SR[3],SR[2]],C:[SC[7],SC[8]],P:[],grupo:"colas"},sec(436,530,a0,a1))));
+PZ.push(Object.assign({id:"a13",k:"serpientes",t:"13 Ácatl, arriba, entre las colas",R:["Arriba, entre las colas de las dos serpientes, la cartela de 13 Ácatl. Ahí empieza la lectura de las serpientes."],C:[SC[5]],P:[],L:sigTxt(12),lk:libLink(12)},box(-60,-530,60,-438)));
+[["i","izquierda",235,270],["d","derecha",270,305]].forEach(([s,l,a0,a1])=>PZ.push(Object.assign({id:"cola-"+s,k:"serpientes",t:"Cola y cascabel de la serpiente de la "+l,R:[SR[3],SR[2]],C:[SC[4],SC[3]],P:[],grupo:"colas"},sec(436,530,a0,a1))));
 PZ.push(Object.assign({id:"caras",k:"serpientes",t:"Las cabezas de las serpientes, cara a cara",R:["Las dos cabezas de las Xiuhcóatl se encuentran abajo, cara a cara, con un rostro en cada fauce. "+SR[3].slice(SR[3].indexOf("Abajo,"))],C:[],P:["La cañita de 1 Ácatl abajo abriría la trecena de años que 13 Ácatl cierra arriba (lectura abierta)."]},sec(436,530,55,125)));
 [["i","izquierda",125,235],["d","derecha",-55,55]].forEach(([s,l,a0,a1])=>PZ.push(Object.assign({id:"cuerpo-"+s,k:"serpientes",t:"El cuerpo de la serpiente de la "+l,R:[SR[0],SR[1]],C:[SC[0],SC[1],SC[2]],P:SP,como:COMO.serpientes,grupo:"cuerpo"},sec(436,530,a0,a1))));
 const PZID={};PZ.forEach(p=>PZID[p.id]=p);
@@ -448,15 +431,15 @@ function eligePieza(id){const p=PZID[id]||null;pz=p;
 function fichaPieza(){const f=$("ficha");if(!pz){ficha();return;}const p=pz,I=INFO[p.k];
  const grupo=p.grupo?PZ.filter(x=>x.grupo===p.grupo):[],gi=grupo.indexOf(p);
  f.innerHTML='<h3>'+p.t+'</h3><p class="nota">Anillo: '+NOMBRE[p.k]+' · <a href="#" data-anillo="'+p.k+'">ver el anillo completo ›</a></p>'+
-  (p.R&&p.R.length?'<h4>Qué hay <span class="R">[R]</span></h4><ul>'+li(p.R)+'</ul>':'')+
+  (p.R&&p.R.length?'<h4>Qué hay <span class="R">◆</span></h4><ul>'+li(p.R)+'</ul>':'')+
   (p.como?'<h4>Cómo se lee</h4><p>'+p.como+'</p>':'')+
-  (p.C&&p.C.length?'<h4>Qué dicen sus números <span class="C">[C]</span></h4><ul>'+li(p.C)+'</ul>':'')+
-  (p.P&&p.P.length?'<h4>Qué significa <span class="P">[P]</span> <span class="nota">· lectura del autor, no prueba</span></h4><ul>'+li(p.P)+'</ul>':'')+
+  (p.C&&p.C.length?'<h4>Qué dicen sus números <span class="C">✦</span></h4><ul>'+li(p.C)+'</ul>':'')+
+  (p.P&&p.P.length?'<h4>Qué significa <span class="P">◇</span> <span class="nota">· lo que pensamos, no prueba</span></h4><ul>'+li(p.P)+'</ul>':'')+
   (p.L?'<h4>En nuestros libros</h4>'+p.L.map(x=>'<p>'+x+'</p>').join("")+(p.lk?'<p class="nota">'+p.lk+'</p>':''):'')+
   '<div class="barra">'+(grupo.length>1?'<button data-pz="'+grupo[(gi-1+grupo.length)%grupo.length].id+'">◀ anterior</button><button data-pz="'+grupo[(gi+1)%grupo.length].id+'">siguiente ▶</button>':'')+'<button data-pz="">Ver la piedra entera</button></div>';
  f.querySelectorAll("button[data-pz]").forEach(b=>b.onclick=()=>eligePieza(b.dataset.pz||null));
  const an=f.querySelector("a[data-anillo]");if(an)an.onclick=e=>{e.preventDefault();pz=null;vista(VBR);elige(an.dataset.anillo);};}
-/* el toque en la piedra entera (dibujo o foto) elige la pieza, también ya acercada */
+/* el toque en la piedra entera (foto o esquema) elige la pieza, también ya acercada */
 $("real").addEventListener("click",e=>{const sv=$("real").querySelector("svg");if(!sv)return;e.stopImmediatePropagation();
  const b=sv.getBoundingClientRect(),x=vb[0]+(e.clientX-b.left)/b.width*vb[2],y=vb[1]+(e.clientY-b.top)/b.height*vb[3];
  const p=piezaEn(x,y);if(!p||(pz&&p.id===pz.id)){eligePieza(null);return;}eligePieza(p.id);},true);
@@ -470,7 +453,7 @@ function dePieza(){const m=/pieza=([\w-]+)/.exec(location.hash);if(m&&PZID[m[1]]
 addEventListener("hashchange",dePieza);addEventListener("message",e=>{if(e.data&&e.data.pieza&&PZID[e.data.pieza])eligePieza(e.data.pieza);});
 
 /* En el sitio web, las ligas a los libros llevan a la página de donativo. En la app (?app=1) no hay PDF: «saber más ›»
-   le pide a la app que abra el texto de esa página, y desde ahí se va a los libros completos (10 dic 2026, Hugo). */
+   le pide a la app que abra el texto de esa página, y desde ahí se va a los libros completos (10 dic 2026). */
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[href]");if(!a)return;const h=a.getAttribute("href")||"";
  if(!/(^|\/)libros\/[^?#]*\.pdf/i.test(h))return;e.preventDefault();
  if(!/[?&]app=1/.test(location.search))window.open("https://www.corazondeobsidiana.com/apoya","_blank","noopener");
@@ -480,13 +463,13 @@ if(/[?&]app=1/.test(location.search)){const lim=()=>document.querySelectorAll('#
 verFondo("real");addEventListener("resize",()=>{if(capas)pinta();});
 dePieza();
 /* ===== En la app (?app=1): la piedra primero y la explicación abajo; y se mueve, se acerca y se gira con los dedos
-   (10 dic 2026, Hugo). Dos dedos: acercar, mover y girar. Un dedo: mover cuando está acercada (entera, se desliza la página). */
+   (10 dic 2026). Dos dedos: acercar, mover y girar. Un dedo: mover cuando está acercada (entera, se desliza la página). */
 if(/[?&]app=1/.test(location.search)){
  document.documentElement.classList.add("en-app");
  (function(){const B=document.body,h1=B.querySelector("h1");if(h1)h1.style.display="none";
   const info=document.createElement("div");info.id="info-abajo";info.style.cssText="margin-top:22px;padding-top:12px;border-top:1px dashed var(--linea)";
   ["bienvenida","cred-real"].forEach(id=>{const e=$(id);if(e)info.appendChild(e);});
-  const v32=[...B.children].find(e=>e.tagName==="P"&&e.classList.contains("nota")&&/Calculadora de la v32/.test(e.textContent));if(v32)info.insertBefore(v32,info.children[1]||null);
+  const v32=[...B.children].find(e=>e.tagName==="P"&&e.classList.contains("nota")&&/Calculadora de la edición maestra/.test(e.textContent));if(v32)info.insertBefore(v32,info.children[1]||null);
   const grupos=[];let g=null;[...B.children].forEach(e=>{if(e.tagName==="H2"){g=[e];grupos.push(g);}else if(g&&e.tagName!=="SCRIPT"&&e.id!=="info-abajo")g.push(e);});
   const fin=B.querySelector("script");const pon=x=>fin?B.insertBefore(x,fin):B.appendChild(x);
   const inter=x=>x.some(e=>e.matches("input,select,button,textarea")||e.querySelector("input,select,button,textarea"));
@@ -538,4 +521,5 @@ if(/[?&]app=1/.test(location.search)){
 /* altura para el sitio que la incrusta */
 (function(){let u=0;setInterval(()=>{const h=document.documentElement.scrollHeight;if(h!==u){u=h;try{parent.postMessage({piedraAltura:h},"*");}catch(e){}}},600);})();
 </script>
+<script>/* v39bp: signo menos (−) en lo que se muestra; las cuentas no cambian */(function(){if(typeof MutationObserver==="undefined"||!document.body)return;const R=/(^|[\s(\[«“"=:;,\/])-(?=\d)/g;function f(n){if(n.nodeType===3){const v=n.nodeValue;if(v.indexOf("-")>=0){const w=v.replace(R,"$1\u2212");if(w!==v)n.nodeValue=w;}}else if(n.nodeType===1&&!/^(SCRIPT|STYLE|TEXTAREA|INPUT|SELECT|OPTION)$/.test(n.nodeName)){for(const c of n.childNodes)f(c);}}f(document.body);new MutationObserver(ms=>{for(const m of ms){if(m.type==="characterData")f(m.target);else m.addedNodes.forEach(f);}}).observe(document.body,{childList:true,subtree:true,characterData:true});})();</script>
 </body></html>

@@ -1,0 +1,15 @@
+'atadura_de_52' does not depend on any axioms
+'el_cinco_compartido' does not depend on any axioms
+'gcd_anio_rueda' depends on axioms: [propext]
+'lcm_anio_rueda' depends on axioms: [propext]
+'portador_numero' does not depend on any axioms
+'portador_signo' does not depend on any axioms
+'venus_sobre_la_rueda' does not depend on any axioms
+'ocho_anios_cinco_luceros' does not depend on any axioms
+'epacta_once' does not depend on any axioms
+'unidades_conservan_signo' does not depend on any axioms
+'paso_del_numero' does not depend on any axioms
+'escalera_de_unidades' does not depend on any axioms
+'parches_netos' does not depend on any axioms
+'concordia_3060' does not depend on any axioms
+'sur_y_anio' does not depend on any axioms

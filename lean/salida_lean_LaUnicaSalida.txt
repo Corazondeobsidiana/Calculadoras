@@ -1,0 +1,9 @@
+'dia_unico' depends on axioms: [propext, Quot.sound]
+'atadura_existe' does not depend on any axioms
+'atadura_chica' does not depend on any axioms
+'atadura_unica' depends on axioms: [propext, Quot.sound]
+'ventana_unica' depends on axioms: [propext, Classical.choice, Quot.sound]
+'venus_unico_parche' depends on axioms: [propext, Classical.choice, Quot.sound]
+'venus_resto' does not depend on any axioms
+'epacta_unica' depends on axioms: [propext, Classical.choice, Quot.sound]
+'correlaciones_hermanas' depends on axioms: [propext, Quot.sound]
